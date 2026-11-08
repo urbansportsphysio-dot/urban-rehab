@@ -1,0 +1,415 @@
+{
+ "fps": 30,
+ "lang": "en",
+ "aroll": "VID-20261108-WA0012.mp4",
+ "segments": [
+  {
+   "id": "H1.1",
+   "group": "H1",
+   "spk": "P",
+   "in": 0.21,
+   "out": 1.72,
+   "note": "i already done the acs surgery"
+  },
+  {
+   "id": "H1.2",
+   "group": "H1",
+   "spk": "P",
+   "in": 1.97,
+   "out": 3.12,
+   "note": "so i can do this"
+  },
+  {
+   "id": "H1.3",
+   "group": "H1",
+   "spk": "P",
+   "in": 3.311,
+   "out": 4.401,
+   "note": "exercise by myself"
+  },
+  {
+   "id": "H2a",
+   "group": "H2a",
+   "spk": "Y",
+   "in": 116.369,
+   "out": 117.879,
+   "note": "i never say cannot do"
+  },
+  {
+   "id": "H2b",
+   "group": "H2b",
+   "spk": "Y",
+   "in": 120.29,
+   "out": 122.26,
+   "note": "ask yourself first are you fit to do"
+  },
+  {
+   "id": "B1a.1",
+   "group": "B1a",
+   "spk": "P",
+   "in": 4.701,
+   "out": 7.361,
+   "note": "people might think okay rehab means do exercise"
+  },
+  {
+   "id": "B1a.2",
+   "group": "B1a",
+   "spk": "P",
+   "in": 7.531,
+   "out": 8.401,
+   "note": "to strengthen"
+  },
+  {
+   "id": "B1b.1",
+   "group": "B1b",
+   "spk": "P",
+   "in": 9.452,
+   "out": 12.822,
+   "note": "how we will differentiate what does the rehab means"
+  },
+  {
+   "id": "B1b.2",
+   "group": "B1b",
+   "spk": "P",
+   "in": 13.152,
+   "out": 14.132,
+   "note": "with the exercise"
+  },
+  {
+   "id": "B2a.1",
+   "group": "B2a",
+   "spk": "P",
+   "in": 15.012,
+   "out": 15.863,
+   "note": "usually people"
+  },
+  {
+   "id": "B2a.2",
+   "group": "B2a",
+   "spk": "P",
+   "in": 16.113,
+   "out": 17.373,
+   "note": "might have a misconception"
+  },
+  {
+   "id": "B2b.1",
+   "group": "B2b",
+   "spk": "Y",
+   "in": 19.833,
+   "out": 20.383,
+   "note": "because"
+  },
+  {
+   "id": "B2b.2",
+   "group": "B2b",
+   "spk": "Y",
+   "in": 20.833,
+   "out": 22.304,
+   "note": "when it comes to exercise they think"
+  },
+  {
+   "id": "B2b.3",
+   "group": "B2b",
+   "spk": "Y",
+   "in": 22.494,
+   "out": 23.554,
+   "note": "it's just exercise"
+  },
+  {
+   "id": "B3.1",
+   "group": "B3",
+   "spk": "Y",
+   "in": 25.454,
+   "out": 27.084,
+   "note": "they'll teach about 10 exercises"
+  },
+  {
+   "id": "B3.2",
+   "group": "B3",
+   "spk": "Y",
+   "in": 27.254,
+   "out": 28.985,
+   "note": "the 10 exercises i keep doing it"
+  },
+  {
+   "id": "B4a",
+   "group": "B4a",
+   "spk": "Y",
+   "in": 29.335,
+   "out": 32.785,
+   "note": "but when you come to a rehab center or you go and see a physio"
+  },
+  {
+   "id": "B4b.1",
+   "group": "B4b",
+   "spk": "Y",
+   "in": 35.176,
+   "out": 36.926,
+   "note": "each and every time when you go there"
+  },
+  {
+   "id": "B4b.2",
+   "group": "B4b",
+   "spk": "Y",
+   "in": 37.256,
+   "out": 38.166,
+   "note": "they will keep"
+  },
+  {
+   "id": "B4b.3",
+   "group": "B4b",
+   "spk": "Y",
+   "in": 38.676,
+   "out": 39.406,
+   "note": "teaching you"
+  },
+  {
+   "id": "B4b.4",
+   "group": "B4b",
+   "spk": "Y",
+   "in": 39.696,
+   "out": 41.247,
+   "note": "new new exercises"
+  },
+  {
+   "id": "B4b.5",
+   "group": "B4b",
+   "spk": "Y",
+   "in": 41.477,
+   "out": 43.107,
+   "note": "and challenging exercises"
+  },
+  {
+   "id": "B5a.1",
+   "group": "B5a",
+   "spk": "Y",
+   "in": 43.327,
+   "out": 44.467,
+   "note": "let's say yesterday"
+  },
+  {
+   "id": "B5a.2",
+   "group": "B5a",
+   "spk": "Y",
+   "in": 45.807,
+   "out": 46.288,
+   "note": "i did"
+  },
+  {
+   "id": "B5a.3",
+   "group": "B5a",
+   "spk": "Y",
+   "in": 47.718,
+   "out": 49.968,
+   "note": "a movement without any resisted band"
+  },
+  {
+   "id": "B5b",
+   "group": "B5b",
+   "spk": "Y",
+   "in": 50.298,
+   "out": 52.989,
+   "note": "then you go back again they'll teach you with resist the band"
+  },
+  {
+   "id": "B5c",
+   "group": "B5c",
+   "spk": "Y",
+   "in": 53.059,
+   "out": 55.429,
+   "note": "probably the first resisted band is a green color"
+  },
+  {
+   "id": "B5d",
+   "group": "B5d",
+   "spk": "Y",
+   "in": 57.109,
+   "out": 58.31,
+   "note": "they will upgrade a bit"
+  },
+  {
+   "id": "B5e.1",
+   "group": "B5e",
+   "spk": "Y",
+   "in": 58.46,
+   "out": 63.43,
+   "note": "then you'll go to the blue color they upgrade a bit they go for black color then probably they'll put you on the booster ball"
+  },
+  {
+   "id": "B5e.2",
+   "group": "B5e",
+   "spk": "Y",
+   "in": 63.74,
+   "out": 64.911,
+   "note": "you don't do that at home"
+  },
+  {
+   "id": "B6a",
+   "group": "B6a",
+   "spk": "Y",
+   "in": 67.421,
+   "out": 70.411,
+   "note": "there is always a upgrading of the exercises"
+  },
+  {
+   "id": "B6b",
+   "group": "B6b",
+   "spk": "Y",
+   "in": 70.582,
+   "out": 71.572,
+   "note": "there's always"
+  },
+  {
+   "id": "B6c",
+   "group": "B6c",
+   "spk": "Y",
+   "in": 74.642,
+   "out": 76.212,
+   "note": "modifying of exercises"
+  },
+  {
+   "id": "B7a.1",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 76.683,
+   "out": 77.273,
+   "note": "let's say"
+  },
+  {
+   "id": "B7a.2",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 78.143,
+   "out": 79.273,
+   "note": "a person has"
+  },
+  {
+   "id": "B7a.3",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 80.103,
+   "out": 83.614,
+   "note": "some difference of the posture probably on the spine"
+  },
+  {
+   "id": "B7b",
+   "group": "B7b",
+   "spk": "Y",
+   "in": 83.614,
+   "out": 83.924,
+   "note": "maybe"
+  },
+  {
+   "id": "B7c.1",
+   "group": "B7c",
+   "spk": "Y",
+   "in": 85.184,
+   "out": 86.014,
+   "note": "scoliosis"
+  },
+  {
+   "id": "B7c.2",
+   "group": "B7c",
+   "spk": "Y",
+   "in": 86.384,
+   "out": 87.214,
+   "note": "b patient"
+  },
+  {
+   "id": "B7c.3",
+   "group": "B7c",
+   "spk": "Y",
+   "in": 87.404,
+   "out": 87.974,
+   "note": "nothing"
+  },
+  {
+   "id": "B7d.1",
+   "group": "B7d",
+   "spk": "Y",
+   "in": 90.445,
+   "out": 95.136,
+   "note": "when we want to do certain exercises probably will modify a bit for the a because the patient"
+  },
+  {
+   "id": "B7d.2",
+   "group": "B7d",
+   "spk": "Y",
+   "in": 95.306,
+   "out": 97.676,
+   "note": "having scoliosis maybe it's compensating somewhere"
+  },
+  {
+   "id": "B7e.1",
+   "group": "B7e",
+   "spk": "Y",
+   "in": 100.186,
+   "out": 101.497,
+   "note": "but b patient no need"
+  },
+  {
+   "id": "B7e.2",
+   "group": "B7e",
+   "spk": "Y",
+   "in": 102.247,
+   "out": 103.177,
+   "note": "we will teach directly"
+  },
+  {
+   "id": "B8a.1",
+   "group": "B8a",
+   "spk": "Y",
+   "in": 103.177,
+   "out": 106.757,
+   "note": "so there's a reason why you have to go and find a proper"
+  },
+  {
+   "id": "B8a.2",
+   "group": "B8a",
+   "spk": "Y",
+   "in": 107.468,
+   "out": 108.478,
+   "note": "professional"
+  },
+  {
+   "id": "B8a.3",
+   "group": "B8a",
+   "spk": "Y",
+   "in": 108.928,
+   "out": 109.638,
+   "note": "rehab"
+  },
+  {
+   "id": "B8a.4",
+   "group": "B8a",
+   "spk": "Y",
+   "in": 109.868,
+   "out": 110.458,
+   "note": "physio"
+  },
+  {
+   "id": "B8b",
+   "group": "B8b",
+   "spk": "Y",
+   "in": 110.828,
+   "out": 111.398,
+   "note": "to get"
+  },
+  {
+   "id": "B8c.1",
+   "group": "B8c",
+   "spk": "Y",
+   "in": 111.908,
+   "out": 112.558,
+   "note": "this kind of"
+  },
+  {
+   "id": "B8c.2",
+   "group": "B8c",
+   "spk": "Y",
+   "in": 112.848,
+   "out": 116.36,
+   "note": "rehabilitation proper one but not doing at home watching you"
+  }
+ ]
+}
