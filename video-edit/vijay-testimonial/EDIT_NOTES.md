@@ -1,6 +1,6 @@
 # Testimoni Vijay (heel pain): nota edit, PREVIEW v2
 
-**Status:** preview sahaja (540x960, ada watermark PREVIEW). Final 1080x1920 **belum render**, tunggu approval.
+**Status:** FINAL dirender (1080x1920, 52.7s, -14.9 LUFS, tanpa watermark) selepas approve preview v2.
 **Panjang:** 80s raw → **52.7s** (48.5s cakap + 4.2s end card)
 
 Sumber (Google Drive, folder "Claude Urban"):
