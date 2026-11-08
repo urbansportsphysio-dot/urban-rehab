@@ -1,7 +1,7 @@
-# Testimoni Vijay (heel pain): nota edit, PREVIEW v1
+# Testimoni Vijay (heel pain): nota edit, PREVIEW v2
 
 **Status:** preview sahaja (540x960, ada watermark PREVIEW). Final 1080x1920 **belum render**, tunggu approval.
-**Panjang:** 80s raw → **51.7s** (48.5s cakap + 3.2s end card)
+**Panjang:** 80s raw → **52.7s** (48.5s cakap + 4.2s end card)
 
 Sumber (Google Drive, folder "Claude Urban"):
 - `VID-20261108-WA0003.mp4`: A-roll testimoni (720x1280, 80s)
@@ -50,7 +50,7 @@ Visual hook: warna desaturate + vignette merah (SEBELUM) → potong ke close-up,
 | 0:30.6–0:39.3 | T1–T3 | satu lagi kena ikut… cara rehat, cara buat, semua kena ikut. Then memang boleh dapat nampak perubahan | **B-roll** close-up kaki semasa "macam mana nak rehat/buat"; punch 1.45x on "perubahan" |
 | 0:39.3–0:47.0 | C1–C2b | kalau in future saya masih datang kat sini lagi. Memang boleh cakap puas hati lah datang sini | 1.0x → 1.2x → 1.32x |
 | 0:47.0–0:48.5 | E1 | thank you very much | 1.0x |
-| 0:48.5–0:51.7 | — | End card | URBAN SPORTS PHYSIO / Sakit tumit? Kami boleh bantu. / BOOK SESI ANDA / Link di bio |
+| 0:48.4–0:52.7 | — | End card (putih, circle reveal) | Logo Urban Sports & Rehab Centre / Sakit tumit? Kami boleh bantu. / **WhatsApp 017-800 8083** / Book sesi anda sekarang |
 
 ## 4. Animation & motion graphics
 
@@ -62,11 +62,11 @@ Visual hook: warna desaturate + vignette merah (SEBELUM) → potong ke close-up,
 | 0:06.5 | Lower third slide-in: **VIJAY**, Pesakit · Sakit tumit (heel pain) |
 | 0:14.3 | Badge bulat **5 SESI** pop |
 | 0:17.6 | Badge kuning **+2 EXTRA** pop sebelah |
-| 0:23.1 | Lower third: **AMIRUL**, Team Urban Sports |
-| 0:24.4 / 0:28.0 | Tag **SESI REHAB** atas B-roll |
+| 0:23.1 | Lower third: **AMIRUL**, Sports Therapist |
+| 0:24.4 / 0:28.0 | Tag **BERSAMA AMIRUL** atas B-roll |
 | 0:30.6 | Panel **KUNCI DIA:** → ✓ CARA REHAT → ✓ CARA BUAT EXERCISE → ✓ SEMUA KENA IKUT → **= NAMPAK PERUBAHAN** (setiap satu masuk ikut perkataan dia) |
 | 0:45.4 | 5 bintang pop satu-satu + **PUAS HATI** |
-| 0:48.5 | End card (pulse pada butang CTA) |
+| 0:48.4 | End card: logo masuk, teks naik, butang WhatsApp hijau pulse |
 | sepanjang | Caption word-by-word (huruf besar, perkataan aktif kuning; merah = sakit, hijau = hasil, cyan = nama/brand), progress bar cyan atas |
 
 ## 5. Sound FX
@@ -90,14 +90,23 @@ Visual hook: warna desaturate + vignette merah (SEBELUM) → potong ke close-up,
 
 Semua SFX disintesis sendiri (tiada lesen diperlukan). Audio dinormalkan ke ~-14 LUFS (standard IG/TikTok).
 
-## 6. Perlu confirm sebelum render final
+### Background music (`music.py`)
+Track original (dijana kod, tiada isu copyright), 96 BPM, C major, mood uplifting/hangat:
+- **0:00–0:05.5 (hook "SEBELUM"):** pad gelap Am → F sahaja, tension.
+- **0:05.5 (flash):** beat **drop** tepat pada transition: C–G–Am–F loop (pad, pluck arpeggio, bass, kick/snare/hat).
+- **Auto-ducking:** music turun 14 dB bila Vijay bercakap (sekitar 6–11 dB bawah suara), naik balik masa pause & end card.
+- **End card:** music penuh, fade out 1.6s.
 
-1. **Nama brand di end card**: sekarang "URBAN SPORTS PHYSIO". Betul ke? Ada logo (PNG) untuk letak?
-2. **CTA**: "BOOK SESI ANDA / Link di bio". Nak tukar ke nombor WhatsApp / alamat?
-3. **Amirul**: title dia apa (Physiotherapist / Rehab Coach)? Sekarang tulis "Team Urban Sports". Therapist dalam B-roll tu Amirul ke?
-4. **B-roll kualiti rendah** (464x832, WhatsApp compress). Kalau ada file original dari phone, hantar, nanti final lagi tajam.
-5. **Background music**: belum letak. Nak saya letak (bagi track anda / royalty-free), atau biar voice + SFX sahaja?
-6. **"Kalau in future saya masih datang kat sini lagi"**: simpan atau buang? (dah buang separuh "sebab service dia bagus, staff dia ok" sebab ulang)
+## 6. Keputusan client (dah masuk dalam v2)
+
+- Brand: **Urban Sports & Rehab Centre** (logo client, `assets/logo_src.jpg`)
+- CTA: **WhatsApp 017-800 8083**
+- Amirul: **Sports Therapist**, dan therapist dalam B-roll ialah Amirul
+- Background music: ya
+
+Masih terbuka:
+- B-roll kualiti WhatsApp (464x832). File original dari phone akan buat final lagi tajam.
+- "Kalau in future saya masih datang kat sini lagi": sekarang disimpan.
 
 ## Cara render semula
 

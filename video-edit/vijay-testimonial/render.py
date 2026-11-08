@@ -13,12 +13,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sfx as SFX  # noqa: E402
+import music as MUSIC  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINAL = "--final" in sys.argv
 W, H = (1080, 1920) if FINAL else (540, 960)
 FPS = 30
-END_CARD = 3.2  # seconds appended after the last word
+END_CARD = 4.2  # seconds appended after the last word (time to read the WhatsApp number)
+WHATSAPP = "017-800 8083"
+LOGO = os.path.join(HERE, "assets", "logo_src.jpg")
+LOGO_CROP = (145, 155, 1070, 1030)  # trims the scan border off the supplied logo
+WA_GREEN = (37, 211, 102)
 
 FONT_BLACK = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FONT_XBOLD = "/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf"
@@ -356,12 +361,12 @@ def main(raw, build, out_path):
 
     h2 = seg_by_id["H2"]["out_start"]
     i1 = seg_by_id["I1"]["out_start"]
-    end_card_t = seg_by_id["E1"]["out_end"] + 0.15
+    end_card_t = seg_by_id["E1"]["out_end"] - 0.15
 
     # B-roll cutaways (output-time windows); clip, src start, zoom, focus
     BROLL = [
-        {"clip": "VID-20261108-WA0001.mp4", "t0": A("cara")["s"] - 0.05, "t1": A("macam", 2)["s"] - 0.03, "src": 0.6, "zoom": 1.05, "focus": (0.45, 0.5), "tag": "SESI REHAB"},
-        {"clip": "VID-20261108-WA0000.mp4", "t0": A("macam", 2)["s"] - 0.03, "t1": seg_by_id["V3b"]["out_end"], "src": 1.0, "zoom": 1.08, "focus": (0.45, 0.5), "tag": "SESI REHAB"},
+        {"clip": "VID-20261108-WA0001.mp4", "t0": A("cara")["s"] - 0.05, "t1": A("macam", 2)["s"] - 0.03, "src": 0.6, "zoom": 1.05, "focus": (0.45, 0.5), "tag": "BERSAMA AMIRUL"},
+        {"clip": "VID-20261108-WA0000.mp4", "t0": A("macam", 2)["s"] - 0.03, "t1": seg_by_id["V3b"]["out_end"], "src": 1.0, "zoom": 1.08, "focus": (0.45, 0.5), "tag": "BERSAMA AMIRUL"},
         {"clip": "VID-20261108-WA0001.mp4", "t0": A("macam", 3)["s"] - 0.03, "t1": A("semua")["s"] - 0.03, "src": 6.5, "zoom": 1.7, "focus": (0.32, 0.72), "tag": None},
     ]
 
@@ -396,6 +401,9 @@ def main(raw, build, out_path):
         s = bank[name]
         i0 = max(0, int(t * sr))
         mix[i0:i0 + len(s)] += s[:len(mix) - i0] * g
+    bed = MUSIC.generate(T_END, i1)
+    bed = MUSIC.duck(bed, voice, floor_db=-14.0)
+    mix[:len(bed)] += bed * 0.12
     mix = mix[:int(T_END * sr)]
     mix_path = os.path.join(build, "mix.wav")
     sf.write(mix_path, np.stack([mix, mix], 1), sr)
@@ -407,6 +415,11 @@ def main(raw, build, out_path):
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-"] + enc + [tmp_video], stdin=subprocess.PIPE)
 
+    lg = Image.open(LOGO).convert("RGB")
+    global LOGO_BG
+    LOGO_BG = lg.getpixel((40, 40))
+    lg = lg.crop(LOGO_CROP)
+    logo_img = lg.resize((px(0.74), int(px(0.74) * lg.height / lg.width)), Image.LANCZOS).convert("RGBA")
     rng = np.random.default_rng(3)
     last_aroll = None
     broll_readers = {}
@@ -428,7 +441,6 @@ def main(raw, build, out_path):
     seg = next(seg_iter)
     rd = Reader(os.path.join(raw, json.load(open(os.path.join(HERE, "edl.json")))["aroll"]), seg["src_in"], seg["frames"])
     seg_left = seg["frames"]
-    end_bg = None
     while frame_no < total_frames:
         t = frame_no / FPS
         if frame_no < tl["frames"]:
@@ -461,11 +473,7 @@ def main(raw, build, out_path):
                 base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
             frame = base.convert("RGBA")
         else:
-            if end_bg is None:
-                eb = last_aroll.filter(ImageFilter.GaussianBlur(px(0.03)))
-                ov = Image.new("RGB", (W, H), NAVY)
-                end_bg = Image.blend(eb, ov, 0.72).convert("RGBA")
-            frame = end_bg.copy()
+            frame = last_aroll.convert("RGBA")
 
         # ---------------- overlays
         # flash transition hook -> intro
@@ -510,7 +518,7 @@ def main(raw, build, out_path):
         e = env(t, ta - 0.05, ta + 2.1, 0.3, 0.25)
         if e:
             pin, al = e
-            img = lower_third("AMIRUL", "Team Urban Sports")
+            img = lower_third("AMIRUL", "Sports Therapist")
             x = -img.width + (px(0.05) + img.width) * ease_out(pin)
             place(frame, img, x, H * 0.76, 1, al, anchor="left")
 
@@ -555,23 +563,28 @@ def main(raw, build, out_path):
                     place(frame, caption_img(ci, c, act), W / 2, H * 0.635, sc)
                     break
 
-        # end card
+        # end card (white, on-brand with the logo): circular reveal then logo / copy / WhatsApp CTA
         if t >= end_card_t:
-            p = (t - end_card_t)
-            if frame_no < tl["frames"]:  # card slides over the tail of the last shot
-                frame.alpha_composite(Image.new("RGBA", (W, H), NAVY + (int(235 * ease_out(p / 0.25)),)))
-            place(frame, text_block("URBAN SPORTS", FONT_BLACK, 0.11, WHITE), W / 2, H * 0.36, ease_out_back(p / 0.3))
-            place(frame, text_block("PHYSIO", FONT_BLACK, 0.11, CYAN), W / 2, H * 0.425, ease_out_back((p - 0.08) / 0.3))
-            place(frame, text_block("Sakit tumit? Kami boleh bantu.", FONT_BOLD, 0.045, WHITE), W / 2, H * 0.52, 1, ease_out((p - 0.35) / 0.3))
-            pulse = 1 + 0.04 * math.sin(max(p - 0.9, 0) * 6)
-            place(frame, pill("BOOK SESI ANDA", FONT_BLACK, 0.05, NAVY, YELLOW), W / 2, H * 0.62, ease_out_back((p - 0.6) / 0.3) * pulse)
-            place(frame, text_block("Link di bio", FONT_BOLD, 0.036, (200, 215, 230)), W / 2, H * 0.69, 1, ease_out((p - 0.9) / 0.3))
+            p = t - end_card_t
+            rad = math.hypot(W, H) * 0.55 * ease_out(p / 0.4)
+            if rad < math.hypot(W, H) * 0.55:
+                m = Image.new("L", (W, H), 0)
+                ImageDraw.Draw(m).ellipse([W / 2 - rad, H * 0.5 - rad, W / 2 + rad, H * 0.5 + rad], fill=255)
+                frame.paste(Image.new("RGBA", (W, H), LOGO_BG + (255,)), (0, 0), m)
+            else:
+                frame = Image.new("RGBA", (W, H), LOGO_BG + (255,))
+            place(frame, logo_img, W / 2, H * 0.31, 0.85 + 0.15 * ease_out_back((p - 0.15) / 0.4), ease_out((p - 0.15) / 0.25))
+            place(frame, text_block("Sakit tumit?", FONT_BLACK, 0.085, NAVY), W / 2, H * 0.585 + px(0.03) * (1 - ease_out((p - 0.5) / 0.3)), 1, ease_out((p - 0.5) / 0.3))
+            place(frame, text_block("Kami boleh bantu.", FONT_BOLD, 0.05, (60, 80, 100)), W / 2, H * 0.635 + px(0.03) * (1 - ease_out((p - 0.65) / 0.3)), 1, ease_out((p - 0.65) / 0.3))
+            pulse = 1 + 0.035 * math.sin(max(p - 1.3, 0) * 5.5)
+            place(frame, pill("WhatsApp  " + WHATSAPP, FONT_BLACK, 0.056, WHITE, WA_GREEN, pad=(0.05, 0.022)), W / 2, H * 0.735, ease_out_back((p - 0.9) / 0.35) * pulse)
+            place(frame, text_block("Book sesi anda sekarang", FONT_BOLD, 0.036, (90, 105, 120)), W / 2, H * 0.80, 1, ease_out((p - 1.2) / 0.3))
 
         # progress bar + preview watermark
         d = ImageDraw.Draw(frame)
         d.rectangle([0, 0, int(W * t / T_END), max(3, px(0.008))], fill=CYAN + (255,))
         if not FINAL:
-            wm = text_block("PREVIEW", FONT_BLACK, 0.035, (255, 255, 255, 110))
+            wm = text_block("PREVIEW", FONT_BLACK, 0.035, (150, 150, 150, 150))
             place(frame, wm, W - px(0.04) - wm.width, px(0.03), anchor="topleft")
 
         ff.stdin.write(frame.convert("RGB").tobytes())
