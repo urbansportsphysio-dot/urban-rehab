@@ -1,0 +1,114 @@
+{
+ "fps": 30,
+ "aroll": "VID-20261108-WA0003.mp4",
+ "segments": [
+  {
+   "id": "H1",
+   "in": 11.76,
+   "out": 14.22,
+   "note": "HOOK: first time saya datang memang sakit teruk"
+  },
+  {
+   "id": "H2",
+   "in": 60.85,
+   "out": 63.86,
+   "note": "HOOK: sakit saya tu memang banyak beza, banyak dah turun"
+  },
+  {
+   "id": "I1",
+   "in": 1.95,
+   "out": 6.08,
+   "note": "nama saya Vijay, saya datang untuk"
+  },
+  {
+   "id": "I2",
+   "in": 6.46,
+   "out": 7.92,
+   "note": "my heel pain"
+  },
+  {
+   "id": "I3",
+   "in": 8.56,
+   "out": 10.42,
+   "note": "kat Urban Sports"
+  },
+  {
+   "id": "S1",
+   "in": 14.98,
+   "out": 20.27,
+   "note": "dah buat dekat-dekat 5 session, lepas tu boss dia bagi saya extra 2 session"
+  },
+  {
+   "id": "S2",
+   "in": 21.22,
+   "out": 22.2,
+   "note": "I'm very happy (with) that"
+  },
+  {
+   "id": "V1",
+   "in": 28.555,
+   "out": 31.26,
+   "note": "I suka dia punya service"
+  },
+  {
+   "id": "V2b",
+   "in": 34.86,
+   "out": 37.4,
+   "note": "staff tu, nama Amirul tu, dia memang bagus"
+  },
+  {
+   "id": "V3a",
+   "in": 38.26,
+   "out": 40.9,
+   "note": "cara dia ajar exercise"
+  },
+  {
+   "id": "V3b",
+   "in": 41.4,
+   "out": 44.9,
+   "note": "macam mana nak buat, macam mana nak recover tempat tersebut"
+  },
+  {
+   "id": "T1",
+   "in": 64.62,
+   "out": 66.62,
+   "note": "satu lagi kena ikut dia orang"
+  },
+  {
+   "id": "T2",
+   "in": 69.96,
+   "out": 75.62,
+   "note": "cara-cara, macam mana nak rehat, macam mana nak buat, semua kena ikut, then memang boleh dapat"
+  },
+  {
+   "id": "T3",
+   "in": 75.88,
+   "out": 76.9,
+   "note": "nampak perubahan"
+  },
+  {
+   "id": "C1",
+   "in": 45.72,
+   "out": 49.87,
+   "note": "kalau in future saya masih datang kat sini lagi"
+  },
+  {
+   "id": "C2a",
+   "in": 54.8,
+   "out": 56.4,
+   "note": "memang boleh"
+  },
+  {
+   "id": "C2b",
+   "in": 57.22,
+   "out": 59.18,
+   "note": "cakap puas hati lah datang sini"
+  },
+  {
+   "id": "E1",
+   "in": 77.86,
+   "out": 79.4,
+   "note": "thank you very much"
+  }
+ ]
+}
