@@ -1,6 +1,6 @@
 # The Healing Mic: ACL clip, nota edit, PREVIEW v2 (short cut)
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL v2 dirender (1080x1920, 61.2s, -14.6 LUFS, tanpa watermark).
 **v2:** 124s raw → **61.2s** (57.4s cakap + 3.8s end card). v1 (87s) ada di bawah sebagai rujukan.
 **Brand:** The Healing Mic Podcast, by Urban Sports & Rehab Centre (`assets/healing_mic_logo.jpg`)
 
