@@ -60,22 +60,6 @@
    "note": "to strengthen"
   },
   {
-   "id": "B1b.1",
-   "group": "B1b",
-   "spk": "P",
-   "in": 9.452,
-   "out": 12.822,
-   "note": "how we will differentiate what does the rehab means"
-  },
-  {
-   "id": "B1b.2",
-   "group": "B1b",
-   "spk": "P",
-   "in": 13.152,
-   "out": 14.132,
-   "note": "with the exercise"
-  },
-  {
    "id": "B2a.1",
    "group": "B2a",
    "spk": "P",
@@ -143,20 +127,12 @@
    "id": "B4b.1",
    "group": "B4b",
    "spk": "Y",
-   "in": 35.176,
-   "out": 36.926,
-   "note": "each and every time when you go there"
-  },
-  {
-   "id": "B4b.2",
-   "group": "B4b",
-   "spk": "Y",
    "in": 37.256,
    "out": 38.166,
    "note": "they will keep"
   },
   {
-   "id": "B4b.3",
+   "id": "B4b.2",
    "group": "B4b",
    "spk": "Y",
    "in": 38.676,
@@ -164,7 +140,7 @@
    "note": "teaching you"
   },
   {
-   "id": "B4b.4",
+   "id": "B4b.3",
    "group": "B4b",
    "spk": "Y",
    "in": 39.696,
@@ -172,7 +148,7 @@
    "note": "new new exercises"
   },
   {
-   "id": "B4b.5",
+   "id": "B4b.4",
    "group": "B4b",
    "spk": "Y",
    "in": 41.477,
@@ -268,94 +244,6 @@
    "note": "modifying of exercises"
   },
   {
-   "id": "B7a.1",
-   "group": "B7a",
-   "spk": "Y",
-   "in": 76.683,
-   "out": 77.273,
-   "note": "let's say"
-  },
-  {
-   "id": "B7a.2",
-   "group": "B7a",
-   "spk": "Y",
-   "in": 78.143,
-   "out": 79.273,
-   "note": "a person has"
-  },
-  {
-   "id": "B7a.3",
-   "group": "B7a",
-   "spk": "Y",
-   "in": 80.103,
-   "out": 83.614,
-   "note": "some difference of the posture probably on the spine"
-  },
-  {
-   "id": "B7b",
-   "group": "B7b",
-   "spk": "Y",
-   "in": 83.614,
-   "out": 83.924,
-   "note": "maybe"
-  },
-  {
-   "id": "B7c.1",
-   "group": "B7c",
-   "spk": "Y",
-   "in": 85.184,
-   "out": 86.014,
-   "note": "scoliosis"
-  },
-  {
-   "id": "B7c.2",
-   "group": "B7c",
-   "spk": "Y",
-   "in": 86.384,
-   "out": 87.214,
-   "note": "b patient"
-  },
-  {
-   "id": "B7c.3",
-   "group": "B7c",
-   "spk": "Y",
-   "in": 87.404,
-   "out": 87.974,
-   "note": "nothing"
-  },
-  {
-   "id": "B7d.1",
-   "group": "B7d",
-   "spk": "Y",
-   "in": 90.445,
-   "out": 95.136,
-   "note": "when we want to do certain exercises probably will modify a bit for the a because the patient"
-  },
-  {
-   "id": "B7d.2",
-   "group": "B7d",
-   "spk": "Y",
-   "in": 95.306,
-   "out": 97.676,
-   "note": "having scoliosis maybe it's compensating somewhere"
-  },
-  {
-   "id": "B7e.1",
-   "group": "B7e",
-   "spk": "Y",
-   "in": 100.186,
-   "out": 101.497,
-   "note": "but b patient no need"
-  },
-  {
-   "id": "B7e.2",
-   "group": "B7e",
-   "spk": "Y",
-   "in": 102.247,
-   "out": 103.177,
-   "note": "we will teach directly"
-  },
-  {
    "id": "B8a.1",
    "group": "B8a",
    "spk": "Y",
@@ -388,28 +276,12 @@
    "note": "physio"
   },
   {
-   "id": "B8b",
-   "group": "B8b",
-   "spk": "Y",
-   "in": 110.828,
-   "out": 111.398,
-   "note": "to get"
-  },
-  {
-   "id": "B8c.1",
+   "id": "B8c",
    "group": "B8c",
    "spk": "Y",
-   "in": 111.908,
-   "out": 112.558,
-   "note": "this kind of"
-  },
-  {
-   "id": "B8c.2",
-   "group": "B8c",
-   "spk": "Y",
-   "in": 112.848,
+   "in": 114.299,
    "out": 116.36,
-   "note": "rehabilitation proper one but not doing at home watching you"
+   "note": "but not doing at home watching you"
   }
  ]
 }

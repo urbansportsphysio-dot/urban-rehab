@@ -7,17 +7,16 @@ FILLERS = {"uh", "um"}
 MAXGAP, PRE, POST = 0.30, 0.07, 0.10
 
 # (id, speaker, first word@time, last word@time, skip words@time...)
-PLAN = [
+PLAN = [  # v2: short (~60s) cut. v1 (87s) also had B1b question, scoliosis example (B7) and "to get this kind of rehabilitation"
     ("H1", "P", "i@0.28", "myself@3.9"),
     ("H2a", "Y", "i@116.44", "do@117.68"),
     ("H2b", "Y", "ask@120.32", "do@122.08"),
     ("B1a", "P", "people@4.76", "strengthen@7.76"),
-    ("B1b", "P", "how@9.5", "exercise@13.52"),
     ("B2a", "P", "usually@15.02", "misconception@16.7"),
     ("B2b", "Y", "because@19.9", "exercise@22.98"),
     ("B3", "Y", "they'll@25.52", "it@28.8"),
     ("B4a", "Y", "but@29.4", "physio@32.28"),
-    ("B4b", "Y", "each@35.24", "exercises@42.56"),
+    ("B4b", "Y", "they@37.33", "exercises@42.56"),
     ("B5a", "Y", "let's@43.37", "band@49.65"),
     ("B5b", "Y", "then@50.37", "band@52.71"),
     ("B5c", "Y", "probably@53.13", "color@55.07"),
@@ -26,14 +25,8 @@ PLAN = [
     ("B6a", "Y", "there@67.49", "exercises@69.59"),
     ("B6b", "Y", "there's@70.65", "always@70.93"),
     ("B6c", "Y", "modifying@74.65", "exercises@75.45"),
-    ("B7a", "Y", "let's@76.71", "spine@83.11"),
-    ("B7b", "Y", "maybe@83.65", "maybe@83.65"),
-    ("B7c", "Y", "scoliosis@85.21", "nothing@87.47"),
-    ("B7d", "Y", "when@90.49", "somewhere@97.25"),
-    ("B7e", "Y", "but@100.25", "directly@102.79"),
     ("B8a", "Y", "so@103.21", "physio@109.94"),
-    ("B8b", "Y", "to@110.9", "get@111.06"),
-    ("B8c", "Y", "this@111.97", "you@116.04"),
+    ("B8c", "Y", "but@114.3", "you@116.04"),
 ]
 END_OVERRIDE = {"B8c": 116.36}  # "you" = first half of "YouTube"; tail runs to the next word
 
