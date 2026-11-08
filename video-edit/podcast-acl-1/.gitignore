@@ -3,3 +3,4 @@ build/
 *.mp4
 preview/
 __pycache__/
+assets/thumb_photo.jpg
