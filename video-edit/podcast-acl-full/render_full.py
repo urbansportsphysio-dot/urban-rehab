@@ -194,7 +194,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 # ---------------------------------------------------------------- main
 def main(mezz, audio, aligned, edl_path, build, out_path):
     os.makedirs(build, exist_ok=True)
-    words = sorted([w for w in json.load(open(aligned)) if w["s"] is not None], key=lambda w: w["s"])
+    words = [w for w in json.load(open(aligned)) if w["s"] is not None]  # same indexing as auto_plan.py
     segs = json.load(open(edl_path))["segments"]
     cold = [s for s in segs if s["kind"] == "cold"]; mainl = [s for s in segs if s["kind"] == "main"]
 

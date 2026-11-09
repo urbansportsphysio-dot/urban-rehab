@@ -19,8 +19,7 @@ def norm(w):
 
 
 def main(aligned, cuts_path, out_path):
-    W = [w for w in json.load(open(aligned)) if w["s"] is not None]
-    W.sort(key=lambda w: w["s"])
+    W = [w for w in json.load(open(aligned)) if w["s"] is not None]  # keep transcript order (aligned times can overlap)
     cuts = json.load(open(cuts_path))
     n = len(W); drop = [False] * n; why = [""] * n
     for i, w in enumerate(W):
