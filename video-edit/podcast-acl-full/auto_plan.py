@@ -1,0 +1,83 @@
+"""Build edl.json for the full episode from forced-aligned words.
+
+Automatic clean-up: fillers (uh/um/...), immediate stutters ("most of most of" -> "most of"),
+pauses > MAXGAP (compressed). Manual edits live in cuts.json:
+  {"drop": [[src_start, src_end, "why"], ...],            # remove every word inside
+   "cold_open": [[first_word_src_time, last_word_src_time, "why"], ...]}   # teaser, played first
+usage: python auto_plan.py aligned.json cuts.json edl.json
+"""
+import json, sys
+
+FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "hmm", "mm"}
+MAXGAP, PRE, POST, SENT_POST = 0.35, 0.06, 0.09, 0.22
+FPS = 30
+
+
+def norm(w):
+    return w.lower().strip(".,?!\"'")
+
+
+def main(aligned, cuts_path, out_path):
+    W = [w for w in json.load(open(aligned)) if w["s"] is not None]
+    W.sort(key=lambda w: w["s"])
+    cuts = json.load(open(cuts_path))
+    n = len(W); drop = [False] * n; why = [""] * n
+    for i, w in enumerate(W):
+        if norm(w["w"]) in FILLERS:
+            drop[i], why[i] = True, "filler"
+    # stutters: drop the first copy of an immediately repeated 1-3 word sequence
+    for L in (3, 2, 1):
+        for i in range(n - 2 * L + 1):
+            a = [norm(W[i + k]["w"]) for k in range(L)]
+            b = [norm(W[i + L + k]["w"]) for k in range(L)]
+            if a == b and all(a) and not any(drop[i:i + 2 * L]) and W[i + L]["s"] - W[i + L - 1]["e"] < 1.0:
+                if L == 1 and a[0] in {"very", "no", "yes", "new", "bye"}:
+                    continue  # intentional emphasis ("very very", "new new")
+                for k in range(L):
+                    drop[i + k], why[i + k] = True, "stutter"
+    for s0, s1, r in cuts.get("drop", []):
+        for i, w in enumerate(W):
+            if w["s"] >= s0 - 0.02 and w["e"] <= s1 + 0.02:
+                drop[i], why[i] = True, r
+
+    def segments(idx_list, kind):
+        segs, cur = [], []
+        for i in idx_list:
+            if cur and (i != cur[-1] + 1 or W[i]["s"] - W[cur[-1]]["e"] > MAXGAP):
+                segs.append(cur); cur = []
+            cur.append(i)
+        if cur:
+            segs.append(cur)
+        out = []
+        for g in segs:
+            a, b = g[0], g[-1]
+            prev_e = W[a - 1]["e"] if a > 0 else 0
+            nxt_s = W[b + 1]["s"] if b + 1 < n else W[b]["e"] + 1
+            post = SENT_POST if W[b]["w"].endswith((".", "?", "!")) else POST
+            s_in = max(W[a]["s"] - PRE, (prev_e + W[a]["s"]) / 2)
+            s_out = min(W[b]["e"] + post, (W[b]["e"] + nxt_s) / 2)
+            s_in = round(s_in * FPS) / FPS; s_out = max(s_in + 1 / FPS, round(s_out * FPS) / FPS)
+            out.append({"kind": kind, "in": round(s_in, 3), "out": round(s_out, 3), "w0": a, "w1": b,
+                        "text": " ".join(W[i]["w"] for i in g)})
+        return out
+
+    def idx_near(t):
+        return min(range(n), key=lambda i: abs(W[i]["s"] - t))
+
+    cold = []
+    for t0, t1, r in cuts.get("cold_open", []):
+        a, b = idx_near(t0), idx_near(t1)
+        cold += segments([i for i in range(a, b + 1) if norm(W[i]["w"]) not in FILLERS and why[i] != "stutter"], "cold")
+    main_segs = segments([i for i in range(n) if not drop[i]], "main")
+    edl = {"fps": FPS, "segments": cold + main_segs}
+    json.dump(edl, open(out_path, "w"), indent=0)
+    tot = lambda k: sum(s["out"] - s["in"] for s in edl["segments"] if s["kind"] == k)
+    stats = {}
+    for i in range(n):
+        if drop[i]:
+            stats[why[i]] = stats.get(why[i], 0) + 1
+    print(f"cold open {tot('cold'):.1f}s ({len(cold)} segs) | main {tot('main'):.1f}s ({len(main_segs)} segs) | dropped words: {stats}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
