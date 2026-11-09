@@ -1,6 +1,6 @@
-# The Healing Mic: ACL ep.2 ("recovery takes time"), nota edit, PREVIEW v1
+# The Healing Mic: ACL ep.2 ("recovery takes time"), nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 26.9s, -15.3 LUFS, tanpa watermark).
 **Panjang:** 37.3s raw → **26.9s** (22.4s cakap + 0.7s hold + 3.8s end card)
 **Gaya:** sama macam ACL ep.1 v2 (English, kinetic caption, graphics di band atas kepala / beat skrin penuh, badge Healing Mic, end card).
 **Sumber (Drive "Padcast ACL 2"):**
