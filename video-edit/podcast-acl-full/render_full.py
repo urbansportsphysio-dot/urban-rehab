@@ -280,13 +280,15 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
     bank = {}
     for t, name, g in cues:
         s_ = bank.setdefault(name, SFX.BANK[name]()); i0 = max(0, int(t * SR)); mix[i0:i0 + len(s_)] += s_[:len(mix) - i0] * g
-    bed = MUSIC.generate(T, title_t)
-    env_pts = [(0, 0.05), (title_t - 0.6, 0.05), (title_t, 0.17), (main_t - 0.3, 0.15), (main_t + 2.5, 0.0),
-               (end_t - 0.4, 0.0), (end_t + 0.6, 0.15), (T, 0.15)]
-    tt = np.arange(len(bed)) / SR
-    env = np.interp(tt, [p[0] for p in env_pts], [p[1] for p in env_pts]).astype(np.float32)
-    bed = MUSIC.duck(bed, voice[:len(bed)], floor_db=-12.0) * env
-    mix[:len(bed)] += bed
+    # music only where it is heard: intro (cold open + title + 3 s) and outro (end card)
+    for t0, t1, drop, pts in [(0.0, main_t + 3.0, title_t, [(0, 0.05), (title_t - 0.6, 0.05), (title_t, 0.17), (main_t - 0.3, 0.15), (main_t + 2.5, 0.0), (main_t + 3.0, 0.0)]),
+                              (end_t - 1.0, T, end_t - 1.0, [(end_t - 1.0, 0.0), (end_t + 0.6, 0.15), (T, 0.15)])]:
+        bed = MUSIC.generate(t1 - t0, drop - t0)
+        i0 = int(t0 * SR); bed = bed[:len(mix) - i0]
+        tt = t0 + np.arange(len(bed)) / SR
+        env = np.interp(tt, [p[0] for p in pts], [p[1] for p in pts]).astype(np.float32)
+        bed = MUSIC.duck(bed, voice[i0:i0 + len(bed)], floor_db=-12.0) * env
+        mix[i0:i0 + len(bed)] += bed
     mix = mix[:int(T * SR)]
     mix_path = os.path.join(build, "mix.wav"); sf.write(mix_path, np.stack([mix, mix], 1), SR)
 
@@ -327,7 +329,7 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
             fr = punch(fr, z).astype(np.float32)
             fr[:oh] = fr[:oh] * (1 - ov_a) + ov_rgb * ov_a
             if wm is not None:
-                y0, x0 = H - px(0.07), W - px(0.25); hh, ww = wm[0].shape[:2]
+                hh, ww = wm[0].shape[:2]; y0, x0 = H - px(0.07), W - ww - px(0.03)
                 fr[y0:y0 + hh, x0:x0 + ww] = fr[y0:y0 + hh, x0:x0 + ww] * (1 - wm[1]) + wm[0] * wm[1]
             last = fr.astype(np.uint8); ff.stdin.write(last.tobytes())
         if seg["kind"] == "cold":
