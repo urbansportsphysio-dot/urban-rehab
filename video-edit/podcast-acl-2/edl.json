@@ -1,0 +1,87 @@
+{
+ "fps": 30,
+ "lang": "en",
+ "aroll": "VID-20261109-WA0013.mp4",
+ "segments": [
+  {
+   "id": "H1",
+   "group": "H1",
+   "spk": "P",
+   "in": 5.782,
+   "out": 8.272,
+   "note": "ACL recovery doesn't happen in one month or one day."
+  },
+  {
+   "id": "H2a",
+   "group": "H2a",
+   "spk": "P",
+   "in": 8.272,
+   "out": 9.152,
+   "note": "It will take"
+  },
+  {
+   "id": "H2b",
+   "group": "H2b",
+   "spk": "P",
+   "in": 10.283,
+   "out": 13.243,
+   "note": "a prolonged month and even sometimes more than one year."
+  },
+  {
+   "id": "B1a",
+   "group": "B1a",
+   "spk": "P",
+   "in": 13.514,
+   "out": 14.404,
+   "note": "It all depends"
+  },
+  {
+   "id": "B1b",
+   "group": "B1b",
+   "spk": "P",
+   "in": 15.994,
+   "out": 18.555,
+   "note": "what you want to be after that. That's very important."
+  },
+  {
+   "id": "B2a",
+   "group": "B2a",
+   "spk": "P",
+   "in": 21.476,
+   "out": 22.266,
+   "note": "whenever you"
+  },
+  {
+   "id": "B2b",
+   "group": "B2b",
+   "spk": "P",
+   "in": 24.336,
+   "out": 27.017,
+   "note": "have ACL or any of your family members do have ACL,"
+  },
+  {
+   "id": "B3.1",
+   "group": "B3",
+   "spk": "P",
+   "in": 27.017,
+   "out": 30.068,
+   "note": "please advise them to go and seek a professional"
+  },
+  {
+   "id": "B3.2",
+   "group": "B3",
+   "spk": "P",
+   "in": 30.438,
+   "out": 32.168,
+   "note": "to have a better recovery."
+  },
+  {
+   "id": "B4",
+   "group": "B4",
+   "spk": "P",
+   "in": 32.559,
+   "out": 36.87,
+   "note": "Otherwise, they have a complication because even the ACL injury also can cause the scar tissue."
+  }
+ ]
+}
