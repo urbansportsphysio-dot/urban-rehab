@@ -29,12 +29,27 @@ NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (58, 164, 54)
 WORD_FIX = {"i": "I", "i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "acl": "ACL", "acs": "ACL",
             "mcl": "MCL", "bosu": "BOSU", "youtube": "YouTube", "ok": "okay"}
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "hmm", "mm"}
-# phrase-level fixes for Whisper mishearings (applied to each subtitle line, case-insensitive)
+# word-sequence fixes for Whisper mishearings, applied to the word list BEFORE it is split into subtitle lines
+PHRASE_FIX = [("puganish warrior", "Puganesheswary"), ("anti-crucial ligament", "anterior cruciate ligament"),
+              ("minus you know sprain", "minor sprain"), ("complete tap", "complete tear"), ("the tap", "the tear"),
+              ("beat or without", "with or without"), ("resistor bend", "resistance band"), ("resistor band", "resistance band"),
+              ("booster board", "BOSU ball"), ("booster ball", "BOSU ball"), ("curiosis", "scoliosis"), ("cordyceps", "quadriceps"),
+              ("miss yamuna", "Miss Yamuna"), ("missyamura", "Miss Yamuna"), ("miss yamna", "Miss Yamuna"), ("samona", "Miss Yamuna"),
+              ("yamuna", "Yamuna"), ("bennington's", "badminton"), ("partial pain", "partial tear"),
+              ("pendant partial day", "tendon partial tear"), ("spots", "sports"), ("for the gains", "for the games"),
+              ("whole injury", "old injury"), ("mr and", "MRI and"), ("force the scar tissue", "form scar tissue"),
+              ("mu liverpool", "Liverpool,"), ("pahang clubs", "Pahang club"), ("ashley", "actually"),
+              ("from ac itself", "from ACL itself"), ("for easy", "for ACL"), ("sports or nothing", "sports or not"),
+              ("pay or gain", "play again"), ("go for the job", "go for a jog"), ("chat gpt", "ChatGPT"), ("google's", "Google"),
+              ("my ship", "my patients"), ("give yourself a video", "give yourself time"), ("21 things take", "so"),
+              ("urban sports and rehab center", "Urban Sports and Rehab Centre"), ("urban sports", "Urban Sports"),
+              ("mecca", "Mecca"), ("umrah", "Umrah"), ("arsenal", "Arsenal"), ("liverpool", "Liverpool")]
+# (legacy) line-level regex fixes for Whisper mishearings (applied to each subtitle line, case-insensitive)
 SUB_FIX = [(r"\bpuganish warrior\b", "Puganesheswary"), (r"\banti-crucial ligament\b", "anterior cruciate ligament"),
            (r"\bminus you know sprain\b", "minor sprain"), (r"\bcomplete tap\b", "complete tear"), (r"\bthe tap\b", "the tear"),
            (r"\bbeat or without\b", "with or without"), (r"\bresistor (bend|band)\b", "resistance band"),
            (r"\bbooster (board|ball)\b", "BOSU ball"), (r"\bcuriosis\b", "scoliosis"), (r"\bcordyceps\b", "quadriceps"),
-           (r"\bmiss ?yam(u|n)?(r)?a\b", "Miss Yamuna"), (r"\bsamona\b", "Miss Yamuna"), (r"\bbennington'?s\b", "badminton"),
+           (r"\bmiss ?yam\w*\b", "Miss Yamuna"), (r"\byamuna\b", "Yamuna"), (r"\bpuganesh\w*\b", "Puganesheswary"), (r"\bsamona\b", "Miss Yamuna"), (r"\bbennington'?s\b", "badminton"),
            (r"\bpartial pain\b", "partial tear"), (r"\bpendant partial day\b", "tendon partial tear"),
            (r"\bspots\b", "sports"), (r"\bfor the gains\b", "for the games"), (r"\bwhole injury\b", "old injury"),
            (r"\bmr and\b", "MRI and"), (r"\bforce the scar tissue\b", "form scar tissue"), (r"\bmu liverpool\b", "Liverpool,"),
@@ -147,12 +162,32 @@ def build_subs(words, timeline, path):
             txt = w["w"].strip(); key = txt.lower().strip(".,?!")
             if key in WORD_FIX:
                 txt = txt.lower().replace(key, WORD_FIX[key])
-            ow.append({"w": txt, "s": t, "e": seg["out_start"] + w["e"] - seg["src_in"], "kind": seg["kind"]})
-    ow.sort(key=lambda w: w["s"])
-    # drop stutter duplicates that survived inside a kept range
+            ow.append({"w": txt, "s": t, "e": seg["out_start"] + w["e"] - seg["src_in"], "kind": seg["kind"], "src": w["s"]})
+    # merge split hyphenated tokens ("x" "-ray") and apply word-sequence fixes
+    merged = []
+    for w in ow:
+        if merged and w["w"].startswith("-"):
+            merged[-1]["w"] += w["w"]; merged[-1]["e"] = w["e"]
+        else:
+            merged.append(dict(w))
+    ow = merged
+    nz = lambda x: x.lower().strip(".,?!")
+    i = 0
+    while i < len(ow):
+        for frm, to in PHRASE_FIX:
+            f = frm.split()
+            if [nz(x["w"]) for x in ow[i:i + len(f)]] == f:
+                ow[i]["w"] = to; ow[i]["e"] = ow[i + len(f) - 1]["e"]
+                del ow[i + 1:i + len(f)]
+                break
+        i += 1
+    # keep TRANSCRIPT order (aligned times can overlap by a few ms); make times monotonic for display
+    for k in range(1, len(ow)):
+        ow[k]["s"] = max(ow[k]["s"], ow[k - 1]["s"] + 0.01)
+        ow[k]["e"] = max(ow[k]["e"], ow[k]["s"])
     events, cur = [], []
     for i, w in enumerate(ow):
-        if cur and (w["s"] - cur[-1]["e"] > 0.6 or w["kind"] != cur[-1]["kind"] or len(" ".join(x["w"] for x in cur + [w])) > 52
+        if cur and (w["s"] - cur[-1]["e"] > 0.6 or w["kind"] != cur[-1]["kind"] or abs(w["src"] - cur[-1]["src"]) > 3.0 or len(" ".join(x["w"] for x in cur + [w])) > 52
                     or len(cur) >= 10):
             events.append(cur); cur = []
         cur.append(w)
@@ -162,10 +197,12 @@ def build_subs(words, timeline, path):
         events.append(cur)
     lines = []
     for k, ev in enumerate(events):
-        txt = " ".join(x["w"] for x in ev)
+        txt = " ".join(x["w"] for x in ev).replace(" -", "-")  # re-join split hyphenated words ("x -ray")
         for pat, rep in SUB_FIX:
             txt = re.sub(pat, rep, txt, flags=re.I)
-        txt = txt[0].upper() + txt[1:]
+        new_thought = k == 0 or ev[0]["kind"] != events[k - 1][-1]["kind"] or ev[0]["s"] - events[k - 1][-1]["e"] > 0.5
+        if new_thought:  # capitalise only where a new utterance starts, not mid-sentence continuations
+            txt = txt[0].upper() + txt[1:]
         if len(txt) > 28:  # balance into two lines
             words_ = txt.split(); best = min(range(1, len(words_)), key=lambda j: abs(len(" ".join(words_[:j])) - len(" ".join(words_[j:]))))
             txt = " ".join(words_[:best]) + r"\N" + " ".join(words_[best:])

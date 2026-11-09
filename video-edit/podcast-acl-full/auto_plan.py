@@ -25,16 +25,17 @@ def main(aligned, cuts_path, out_path):
     for i, w in enumerate(W):
         if norm(w["w"]) in FILLERS:
             drop[i], why[i] = True, "filler"
-    # stutters: drop the first copy of an immediately repeated 1-3 word sequence
-    for L in (3, 2, 1):
-        for i in range(n - 2 * L + 1):
-            a = [norm(W[i + k]["w"]) for k in range(L)]
-            b = [norm(W[i + L + k]["w"]) for k in range(L)]
-            if a == b and all(a) and not any(drop[i:i + 2 * L]) and W[i + L]["s"] - W[i + L - 1]["e"] < 1.0:
-                if L == 1 and a[0] in {"very", "no", "yes", "new", "bye"}:
-                    continue  # intentional emphasis ("very very", "new new")
-                for k in range(L):
-                    drop[i + k], why[i + k] = True, "stutter"
+    # stutters: drop the first copy of an immediately repeated 1-4 word sequence (fillers in between ignored)
+    idx = [i for i in range(n) if not drop[i]]  # non-filler word indices
+    for L in (4, 3, 2, 1):
+        for j in range(len(idx) - 2 * L + 1):
+            A, B = idx[j:j + L], idx[j + L:j + 2 * L]
+            a = [norm(W[i]["w"]) for i in A]; b = [norm(W[i]["w"]) for i in B]
+            if a == b and all(a) and not any(drop[i] for i in A + B) and W[B[0]]["s"] - W[A[-1]]["e"] < 1.2:
+                if L == 1 and a[0] in {"very", "no", "yes", "new", "bye", "correct", "okay", "recover", "running"}:
+                    continue  # intentional emphasis / back-channel ("very very", "new new", "correct correct")
+                for i in A:
+                    drop[i], why[i] = True, "stutter"
     def find(phrase, near, start=0, win=40):
         p = [norm(x) for x in phrase.split()]
         best = None
