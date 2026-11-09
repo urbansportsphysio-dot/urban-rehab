@@ -1,0 +1,215 @@
+{
+ "fps": 30,
+ "lang": "en",
+ "aroll": "VID-20261109-WA0015.mp4",
+ "segments": [
+  {
+   "id": "H1",
+   "group": "H1",
+   "spk": "P",
+   "in": 17.692,
+   "out": 19.842,
+   "note": "am i able to play sports again or not"
+  },
+  {
+   "id": "H2",
+   "group": "H2",
+   "spk": "Y",
+   "in": 32.273,
+   "out": 33.923,
+   "note": "yeah of course you can"
+  },
+  {
+   "id": "B1.1",
+   "group": "B1",
+   "spk": "P",
+   "in": 1.59,
+   "out": 3.22,
+   "note": "i have this acl injury"
+  },
+  {
+   "id": "B1.2",
+   "group": "B1",
+   "spk": "P",
+   "in": 3.79,
+   "out": 5.821,
+   "note": "how long will it take for my recovery"
+  },
+  {
+   "id": "B2a.1",
+   "group": "B2a",
+   "spk": "P",
+   "in": 6.991,
+   "out": 7.741,
+   "note": "the patient say"
+  },
+  {
+   "id": "B2a.2",
+   "group": "B2a",
+   "spk": "P",
+   "in": 8.011,
+   "out": 8.981,
+   "note": "i'm very scared"
+  },
+  {
+   "id": "B2b",
+   "group": "B2b",
+   "spk": "P",
+   "in": 12.271,
+   "out": 13.861,
+   "note": "i don't want to play any sports again"
+  },
+  {
+   "id": "B3.1",
+   "group": "B3",
+   "spk": "Y",
+   "in": 34.863,
+   "out": 37.723,
+   "note": "not only for easy but many conditions they usually ask"
+  },
+  {
+   "id": "B3.2",
+   "group": "B3",
+   "spk": "Y",
+   "in": 37.873,
+   "out": 38.624,
+   "note": "can i go back"
+  },
+  {
+   "id": "B4.1",
+   "group": "B4",
+   "spk": "Y",
+   "in": 38.754,
+   "out": 39.404,
+   "note": "i say yeah"
+  },
+  {
+   "id": "B4.2",
+   "group": "B4",
+   "spk": "Y",
+   "in": 39.634,
+   "out": 42.944,
+   "note": "just give yourself time then you definitely return back to sports"
+  },
+  {
+   "id": "B5.1",
+   "group": "B5",
+   "spk": "Y",
+   "in": 43.114,
+   "out": 44.204,
+   "note": "then you say no then"
+  },
+  {
+   "id": "B5.2",
+   "group": "B5",
+   "spk": "Y",
+   "in": 44.514,
+   "out": 48.254,
+   "note": "this will happen again i said that's why you came here for recovery"
+  },
+  {
+   "id": "B6a.1",
+   "group": "B6a",
+   "spk": "Y",
+   "in": 50.035,
+   "out": 50.305,
+   "note": "do"
+  },
+  {
+   "id": "B6a.2",
+   "group": "B6a",
+   "spk": "Y",
+   "in": 50.475,
+   "out": 51.705,
+   "note": "your recovery right"
+  },
+  {
+   "id": "B6b",
+   "group": "B6b",
+   "spk": "Y",
+   "in": 52.555,
+   "out": 54.635,
+   "note": "you will definitely go back to sports"
+  },
+  {
+   "id": "B7a.1",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 54.635,
+   "out": 55.205,
+   "note": "because"
+  },
+  {
+   "id": "B7a.2",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 55.395,
+   "out": 56.325,
+   "note": "you look at"
+  },
+  {
+   "id": "B7a.3",
+   "group": "B7a",
+   "spk": "Y",
+   "in": 56.715,
+   "out": 57.915,
+   "note": "football players like"
+  },
+  {
+   "id": "B7b",
+   "group": "B7b",
+   "spk": "Y",
+   "in": 58.225,
+   "out": 59.285,
+   "note": "liverpool arsenal"
+  },
+  {
+   "id": "B7c",
+   "group": "B7c",
+   "spk": "Y",
+   "in": 61.256,
+   "out": 62.766,
+   "note": "don't tell me they don't get injured"
+  },
+  {
+   "id": "B8.1",
+   "group": "B8",
+   "spk": "Y",
+   "in": 63.536,
+   "out": 64.806,
+   "note": "they are aggressive"
+  },
+  {
+   "id": "B8.2",
+   "group": "B8",
+   "spk": "Y",
+   "in": 65.256,
+   "out": 68.396,
+   "note": "they will definitely get injured they'll go into rest for a few months"
+  },
+  {
+   "id": "B9.1",
+   "group": "B9",
+   "spk": "Y",
+   "in": 73.817,
+   "out": 74.127,
+   "note": "when"
+  },
+  {
+   "id": "B9.2",
+   "group": "B9",
+   "spk": "Y",
+   "in": 74.357,
+   "out": 75.727,
+   "note": "they can go back"
+  },
+  {
+   "id": "B9.3",
+   "group": "B9",
+   "spk": "Y",
+   "in": 76.277,
+   "out": 78.75,
+   "note": "obviously you guys can go back as well"
+  }
+ ]
+}
