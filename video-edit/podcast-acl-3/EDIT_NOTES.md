@@ -1,6 +1,6 @@
-# The Healing Mic: ACL ep.3 ("Can I play sports again?"), nota edit, PREVIEW v1
+# The Healing Mic: ACL ep.3 ("Can I play sports again?"), nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 44.9s, -14.4 LUFS, tanpa watermark).
 **Panjang:** 80.1s raw → **44.9s** (40.5s cakap + 0.6s hold + 3.8s end card)
 **Gaya:** sama macam ep.1 v2 & ep.2 (English, kinetic caption, graphics di band atas kepala / beat skrin penuh, badge Healing Mic, end card).
 **Sumber (Drive):**
