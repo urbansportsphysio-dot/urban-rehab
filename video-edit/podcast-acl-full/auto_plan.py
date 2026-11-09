@@ -1,9 +1,10 @@
 """Build edl.json for the full episode from forced-aligned words.
 
 Automatic clean-up: fillers (uh/um/...), immediate stutters ("most of most of" -> "most of"),
-pauses > MAXGAP (compressed). Manual edits live in cuts.json:
-  {"drop": [[src_start, src_end, "why"], ...],            # remove every word inside
-   "cold_open": [[first_word_src_time, last_word_src_time, "why"], ...]}   # teaser, played first
+pauses > MAXGAP (compressed). Manual edits live in cuts.json, addressed by PHRASE near an approximate source time:
+  {"drop":      [{"near": 615, "from": "just out of this topic", "to": "extra cautious on what", "why": "..."}],
+   "cold_open": [{"near": 460, "from": "you don't have", "to": "what's going on", "why": "..."}]}
+  "from" matches the first words of the range, "to" the last words (inclusive).
 usage: python auto_plan.py aligned.json cuts.json edl.json
 """
 import json, sys
@@ -35,10 +36,28 @@ def main(aligned, cuts_path, out_path):
                     continue  # intentional emphasis ("very very", "new new")
                 for k in range(L):
                     drop[i + k], why[i + k] = True, "stutter"
-    for s0, s1, r in cuts.get("drop", []):
-        for i, w in enumerate(W):
-            if w["s"] >= s0 - 0.02 and w["e"] <= s1 + 0.02:
-                drop[i], why[i] = True, r
+    def find(phrase, near, start=0, win=40):
+        p = [norm(x) for x in phrase.split()]
+        best = None
+        for i in range(start, n - len(p) + 1):
+            if abs(W[i]["s"] - near) > win:
+                continue
+            if [norm(W[i + k]["w"]) for k in range(len(p))] == p:
+                if best is None or abs(W[i]["s"] - near) < abs(W[best]["s"] - near):
+                    best = i
+        assert best is not None, f"phrase not found near {near}s: {phrase!r}"
+        return best
+
+    def span(c):
+        a = find(c["from"], c["near"])
+        b = find(c["to"], c["near"], start=a, win=c.get("win", 90)) + len(c["to"].split()) - 1
+        return a, b
+
+    for c in cuts.get("drop", []):
+        a, b = span(c)
+        for i in range(a, b + 1):
+            drop[i], why[i] = True, c.get("why", "manual")
+        print(f"drop {W[a]['s']:.1f}-{W[b]['e']:.1f}s: {c.get('why', '')}")
 
     def segments(idx_list, kind):
         segs, cur = [], []
@@ -65,8 +84,9 @@ def main(aligned, cuts_path, out_path):
         return min(range(n), key=lambda i: abs(W[i]["s"] - t))
 
     cold = []
-    for t0, t1, r in cuts.get("cold_open", []):
-        a, b = idx_near(t0), idx_near(t1)
+    for c in cuts.get("cold_open", []):
+        a, b = span(c)
+        print(f"cold {W[a]['s']:.1f}-{W[b]['e']:.1f}s: " + " ".join(W[i]["w"] for i in range(a, b + 1)))
         cold += segments([i for i in range(a, b + 1) if norm(W[i]["w"]) not in FILLERS and why[i] != "stutter"], "cold")
     main_segs = segments([i for i in range(n) if not drop[i]], "main")
     edl = {"fps": FPS, "segments": cold + main_segs}

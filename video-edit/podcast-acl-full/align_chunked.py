@@ -2,7 +2,7 @@
 usage: python align_chunked.py whisper.json audio16k.wav out_words.json
 Each output word: {"w", "s", "e", "seg"}; s/e = None when a word could not be aligned (kept for text).
 """
-import json, re, sys
+import json, os, re, sys
 import numpy as np, soundfile as sf, torch, torchaudio
 
 NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven",
@@ -12,9 +12,16 @@ wav, sr = sf.read(sys.argv[2], dtype="float32"); assert sr == 16000
 bundle = torchaudio.pipelines.MMS_FA
 model, dic = bundle.get_model(with_star=False), bundle.get_dict(star=None)
 model.eval()
-out = []
+torch.set_num_threads(int(os.environ.get("ALIGN_THREADS", "4")))
+ckpt = sys.argv[3] + ".partial"
+out, done = [], -1
+if os.path.exists(ckpt):  # resume
+    st = json.load(open(ckpt)); out, done = st["out"], st["done"]
+    print("resuming after seg", done, flush=True)
 PAD = 0.4
 for si, sg in enumerate(segs):
+    if si <= done:
+        continue
     words = [w["w"].strip() for w in sg["words"]]
     a0 = max(0.0, sg["start"] - PAD); a1 = min(len(wav) / sr, sg["end"] + PAD)
     chunk = wav[int(a0 * sr):int(a1 * sr)]
@@ -50,7 +57,10 @@ for si, sg in enumerate(segs):
         else:
             s, e = w["s"], w["e"]  # Whisper fallback
         out.append({"w": w["w"].strip(), "s": round(s, 3), "e": round(e, 3), "seg": si})
-    if si % 40 == 0:
+    if si % 20 == 0:
+        json.dump({"out": out, "done": si}, open(ckpt, "w"))
         print(f"seg {si}/{len(segs)} t={sg['start']:.0f}s", flush=True)
 json.dump(out, open(sys.argv[3], "w"), indent=0)
+if os.path.exists(ckpt):
+    os.remove(ckpt)
 print("words", len(out))

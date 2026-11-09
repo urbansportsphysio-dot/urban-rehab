@@ -1,0 +1,15 @@
+{
+ "cold_open": [
+  {"near": 463, "from": "you don't have x", "to": "what's going on", "why": "hook: no X-ray eyes"},
+  {"near": 476, "from": "just because you cannot see", "to": "it's already healed", "why": "hook: feeling fine != healed"},
+  {"near": 1437, "from": "acl recovery doesn't happen", "to": "or one day", "why": "hook: recovery timeline"},
+  {"near": 1445, "from": "even sometimes more than one year", "to": "more than one year", "why": "hook: 1 year+"},
+  {"near": 802, "from": "am i able to play sports again", "to": "or not", "why": "hook: the patient's question"},
+  {"near": 818, "from": "of course you can", "to": "of course you can", "why": "hook: the answer"}
+ ],
+ "drop": [
+  {"near": 616, "from": "just out of this topic", "to": "extra cautious on what you're doing actually yeah correct", "why": "off-topic shoulder story (speaker flags it herself)"},
+  {"near": 664, "from": "because i also have", "to": "so i have", "why": "dangling bridge after the dropped tangent"},
+  {"near": 2015, "from": "and um anything else", "to": "that's all", "why": "trailing outro filler"}
+ ]
+}
