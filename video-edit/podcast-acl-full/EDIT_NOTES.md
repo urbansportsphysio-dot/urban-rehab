@@ -1,4 +1,4 @@
-# The Healing Mic: Full Episode "ACL Injury", nota edit, PREVIEW v1
+# The Healing Mic: Full Episode "ACL Injury", nota edit
 
 **Status:** preview sahaja (540x960, watermark PREVIEW). Final 1080x1920 **belum render**.
 **Sumber:** `IMG_7507.MOV` (Drive), 4K HEVC portrait, 33:42, 8 GB, 1 kamera handheld (pan antara Puganesheswary & Yamuna).
@@ -43,3 +43,6 @@ ffmpeg -i IMG_7507.MOV -vf "scale=1080:1920,fps=30" -c:v libx264 -crf 17 -g 30 -
 python -I auto_plan.py aligned.json cuts.json edl.json               # auto clean-up + cuts.json (cold open, drops)
 python -I render_full.py mezz1080.mp4 a48.wav aligned.json edl.json build out.mp4 [--final]
 ```
+
+## Colour grade (ditambah untuk final, ikut permintaan "lebih contrast")
+S-curve contrast (sigmoid, kekuatan 75%: hitam 32→18, 64→44, putih 192→211, 224→237) + saturation 1.10, **hanya pada footage kamera**. Logo, title card dan end card tak di-grade. Tetapan: `GRADE_STRENGTH`, `GRADE_SAT` dalam `render_full.py`.

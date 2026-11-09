@@ -134,6 +134,23 @@ class SeqReader:
         self.p.stdout.close(); self.p.kill()
 
 
+# ---- colour grade (camera footage only): S-curve contrast + mild saturation
+GRADE_STRENGTH, GRADE_SAT = 0.75, 1.10
+_x = np.arange(256) / 255.0
+_sig = lambda v: 1 / (1 + np.exp(-v))
+_a = 6.0
+_curve = (_sig(_a * (_x - 0.5)) - _sig(-_a / 2)) / (_sig(_a / 2) - _sig(-_a / 2))
+LUT = np.clip(255 * ((1 - GRADE_STRENGTH) * _x + GRADE_STRENGTH * _curve), 0, 255).astype(np.uint8)
+
+
+def grade(fr):
+    g = cv2.LUT(fr, LUT)
+    if GRADE_SAT != 1.0:
+        gray = cv2.cvtColor(g, cv2.COLOR_RGB2GRAY)[..., None].astype(np.float32)
+        g = np.clip(gray + (g.astype(np.float32) - gray) * GRADE_SAT, 0, 255).astype(np.uint8)
+    return g
+
+
 def punch(fr, z):
     if z <= 1.001:
         return fr
@@ -326,12 +343,13 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
             frames = (seq.frame(seg["f0"] + i) for i in range(seg["n"]))
         z = zoom if seg["kind"] == "main" else (1.0 + 0.04 * (len([x for x in timeline if x["kind"] == "cold" and x["start_frame"] < seg["start_frame"]]) % 2))
         for fr in frames:
-            fr = punch(fr, z).astype(np.float32)
-            fr[:oh] = fr[:oh] * (1 - ov_a) + ov_rgb * ov_a
+            fr = np.array(grade(punch(fr, z)))  # uint8, writable; only the overlay bands go through float
+            fr[:oh] = (fr[:oh].astype(np.float32) * (1 - ov_a) + ov_rgb * ov_a).astype(np.uint8)
             if wm is not None:
                 hh, ww = wm[0].shape[:2]; y0, x0 = H - px(0.07), W - ww - px(0.03)
-                fr[y0:y0 + hh, x0:x0 + ww] = fr[y0:y0 + hh, x0:x0 + ww] * (1 - wm[1]) + wm[0] * wm[1]
-            last = fr.astype(np.uint8); ff.stdin.write(last.tobytes())
+                reg = fr[y0:y0 + hh, x0:x0 + ww].astype(np.float32)
+                fr[y0:y0 + hh, x0:x0 + ww] = (reg * (1 - wm[1]) + wm[0] * wm[1]).astype(np.uint8)
+            last = fr; ff.stdin.write(fr.tobytes())
         if seg["kind"] == "cold":
             r.close()
         else:
