@@ -1,6 +1,6 @@
 # The Healing Mic: Full Episode "ACL Injury", nota edit
 
-**Status:** preview sahaja (540x960, watermark PREVIEW). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender. Master H.264 1080x1920 (1.6 GB, tidak dapat dihantar: had 400 MB) → versi hantar HEVC 1080x1920, 1.65 Mbps, 368 MB.
 **Sumber:** `IMG_7507.MOV` (Drive), 4K HEVC portrait, 33:42, 8 GB, 1 kamera handheld (pan antara Puganesheswary & Yamuna).
 **Hasil:** 33:42 → **28:42** (cold open 0:17 + title card 0:03 + perbualan 28:17 + end card 0:05). Audio −14.7 LUFS.
 
