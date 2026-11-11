@@ -1,6 +1,6 @@
-# Reel: "Otot selalu tegang walaupun kerap massage?", nota edit, PREVIEW v2 (dengan B-roll klinik)
+# Reel: "Otot selalu tegang walaupun kerap massage?", nota edit, FINAL (v2, dengan B-roll klinik)
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 27.4s, −15.2 LUFS, tanpa watermark).
 **Sumber (Drive):** 5 take berasingan (VID-20261111-WA0004/6/8/10/12), therapist lelaki bercakap ke kamera di 5 lokasi klinik.
 **Hasil:** 5 klip (38s mentah) → **27.4s** (23.6s cakap + 3.8s end card). Bahasa: BM.
 
