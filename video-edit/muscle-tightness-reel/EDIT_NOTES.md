@@ -1,4 +1,4 @@
-# Reel: "Otot selalu tegang walaupun kerap massage?", nota edit, PREVIEW v1
+# Reel: "Otot selalu tegang walaupun kerap massage?", nota edit, PREVIEW v2 (dengan B-roll klinik)
 
 **Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
 **Sumber (Drive):** 5 take berasingan (VID-20261111-WA0004/6/8/10/12), therapist lelaki bercakap ke kamera di 5 lokasi klinik.
@@ -25,3 +25,13 @@ impact (buka) · pop ("tegang", "massage") · impact ("semestinya") · swoosh se
 python -I align.py <clip>_w.json <clip>.wav <clip>_al.json        # per clip
 python -I render_reel.py <raw_dir> <work_dir> <build_dir> out.mp4 [--final]
 ```
+
+## v2: B-roll klinik (gambar berkaitan)
+Footage klinik sendiri (dari folder sebelum ni), tiada isu copyright. Suara terus berjalan di bawah:
+| Output | Ayat | B-roll |
+|---|---|---|
+| ~8.8–10.6s | "…sebab kita punya otot ni kurang bekerja" | latihan otot bola antara lutut atas gym ball (podcast ACL 2, WA0019) |
+| ~10.6–12.8s | "…ataupun… overuse" | lompat step box (podcast ACL 3, WA0017) |
+| ~15.2–16.6s | "…cari punca masalah" | therapist menilai pesakit atas mat (podcast ACL 1, WA0004) |
+| ~16.6–18.5s | "…tingkatkan pergerakan" | bridge atas foam roller dengan therapist (podcast ACL 3, WA0022) |
+Push-in perlahan pada setiap B-roll; swoosh masuk B-roll. Fail B-roll disalin ke `<raw_dir>/../broll/`.

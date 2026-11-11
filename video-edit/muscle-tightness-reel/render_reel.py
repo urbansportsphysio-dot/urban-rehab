@@ -29,7 +29,7 @@ PLAN = [
     ("WA0008", "tapi@0.54", "pergerakan,@5.65", (0.522, 0.482), (1.28, 1.34)),
     ("WA0010", "so,@9.55", "tightness.@14.1", (0.305, 0.456), (1.1, 1.2)),        # take 2 of the CTA
 ]
-WORD_FIX = {("WA0004", "otak"): "otot", ("WA0006", "berjadi"): "terjadi", ("WA0012", "muscle@2.32"): "massage"}
+WORD_FIX = {("WA0004", "otak"): "otot", ("WA0006", "berjadi"): "terjadi", ("WA0012", "muscle@2.30"): "massage"}
 K.EMPH = {"otot": (RED, WHITE), "tegang": (RED, WHITE), "massage": (YELLOW, NAVY), "semestinya": (YELLOW, NAVY),
           "kurang": (AMBER, WHITE), "bekerja": (AMBER, WHITE), "overuse": (RED, WHITE), "fisioterapi": (URBAN_GREEN, WHITE),
           "punca": (URBAN_GREEN, WHITE), "pergerakan": (URBAN_GREEN, WHITE), "komen": (YELLOW, NAVY), "bawah": (YELLOW, NAVY),
@@ -46,7 +46,7 @@ def load_words(work, clip):
         if t.startswith("-") and out:
             out[-1]["w"] += t; out[-1]["e"] = w["e"]; continue
         key = (clip, t.lower().strip(".,?"))
-        key2 = (clip, f"{t.lower().strip('.,?')}@{w['s']:.2f}")
+        key2 = (clip, f"{t.lower().strip('.,?')}@{round(w['s'], 1):.2f}")
         for k in (key, key2):
             if k in WORD_FIX:
                 t = WORD_FIX[k] + ("." if t.endswith(".") else "")
@@ -91,6 +91,14 @@ def main(raw, work, build, out_path):
     t_kurang, t_over = A("WA0006", "kurang"), A("WA0006", "overuse")
     t_fisio, t_punca, t_gerak = A("WA0008", "fisioterapi"), A("WA0008", "punca"), A("WA0008", "pergerakan")
     t_tegang2, t_komen = A("WA0010", "ketegangan"), A("WA0010", "komen")
+    t_sebab = A("WA0006", "sebab")
+    # clinic B-roll cutaways (output-time windows); voice keeps playing underneath
+    BROLL = [("ball_activation.mp4", t_sebab - 0.05, t_over - 0.15, 4.0, "OTOT KURANG BEKERJA"),
+             ("step_jump.mp4", t_over - 0.15, S["WA0006"]["out_end"], 1.0, "OTOT OVERUSE"),
+             ("assessment.mp4", t_punca - 0.25, t_gerak - 0.35, 1.5, "CARI PUNCA MASALAH"),
+             ("bridge.mp4", t_gerak - 0.35, S["WA0008"]["out_end"], 0.5, "TINGKATKAN PERGERAKAN")]
+    broll_dir = os.path.join(os.path.dirname(raw.rstrip("/")), "broll")
+    brd = {}
     end_card_t = voice_end - 0.05
     body_t = S["WA0012"]["out_start"]
 
@@ -111,6 +119,9 @@ def main(raw, work, build, out_path):
             (t_tegang2, "pop", 0.13), (t_komen, "sparkle", 0.12), (end_card_t - 0.3, "whoosh", 0.18), (end_card_t + 0.35, "ding", 0.10)]
     for s in segs[1:]:
         cues.append((s["out_start"] - 0.2, "swoosh", 0.12))
+    t_sebab_ = [w for w in words_out if w["seg"] == "WA0006" and w["w"].lower() == "sebab"][0]["s"]
+    t_punca_ = [w for w in words_out if w["seg"] == "WA0008" and w["w"].lower() == "punca"][0]["s"]
+    cues += [(t_sebab_ - 0.25, "swoosh", 0.10), (t_punca_ - 0.45, "swoosh", 0.10)]
     bank = {}
     for t, name, g in cues:
         s_ = bank.setdefault(name, SFX.BANK[name]()); i0 = max(0, int(t * SR)); mix[i0:i0 + len(s_)] += s_[:len(mix) - i0] * g
@@ -150,7 +161,15 @@ def main(raw, work, build, out_path):
             fo = s["face"]
             if t < 0.22:
                 a = (1 - t / 0.22) * 0.012; fo = (fo[0] + rng.uniform(-a, a), fo[1] + rng.uniform(-a, a))
-            last = framed(src, z, fo); frame = last.convert("RGBA")
+            last = framed(src, z, fo)
+            for k, (clip, b0, b1, cs, lab) in enumerate(BROLL):
+                if b0 <= t < b1:
+                    if k not in brd:
+                        brd[k] = Reader(os.path.join(broll_dir, clip), cs, int((b1 - b0) * FPS) + 2)
+                    bp = (t - b0) / max(b1 - b0, 0.1)
+                    last = framed(brd[k].next(), 1.04 + 0.05 * bp, (0.5, 0.5), 0.5)  # slow push-in
+                    break
+            frame = last.convert("RGBA")
         else:
             frame = last.convert("RGBA")
 
@@ -216,7 +235,10 @@ def main(raw, work, build, out_path):
             wm = plain("PREVIEW", 0.03, (160, 160, 160, 170), K.FB)
             place(frame, wm, W - px(0.04) - wm.width, H - px(0.06), anchor="topleft")
         ff.stdin.write(frame.convert("RGB").tobytes())
-    rd.close(); ff.stdin.close(); ff.wait()
+    rd.close()
+    for r in brd.values():
+        r.close()
+    ff.stdin.close(); ff.wait()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", mix_path, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k" if FINAL else "128k", "-shortest", "-movflags", "+faststart", out_path], check=True)
     json.dump({"segments": segs, "cues": sorted([(round(t, 2), n) for t, n, g in cues])}, open(os.path.join(build, "timeline.json"), "w"), indent=0)
