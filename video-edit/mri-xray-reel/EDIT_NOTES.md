@@ -1,6 +1,6 @@
-# Reel: "Kena buat MRI / X-ray dulu sebelum jumpa fisio?", nota edit, PREVIEW v1
+# Reel: "Kena buat MRI / X-ray dulu sebelum jumpa fisio?", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 31.3s, −14.7 LUFS, tanpa watermark).
 **Sumber (Drive):** 8 klip (VID-20261112-*). 5 take therapist bercakap (WA0013/14/15/16/17) + 3 B-roll tanpa suara (WA0007 rawatan atas katil, WA0010 assessment leher/bahu atas katil, WA0011 assessment bahu berdiri).
 **Hasil:** **31.3s** (27.5s cakap + 3.8s end card). Bahasa: BM. −14.7 LUFS.
 
