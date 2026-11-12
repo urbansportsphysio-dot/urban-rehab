@@ -1,4 +1,4 @@
-# Funny content 1: "POV: you're teaching a hip hinge", nota edit, PREVIEW v1
+# Funny content 1: "POV: you're teaching a hip hinge", nota edit, PREVIEW v2
 
 **Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
 **Sumber (Drive "Funny content 1"):** WA0030/31/32 = pesakit cuba hip hinge (3 cubaan); WA0033/34/35 = reaksi therapist; WA0036 = therapist datang ambil kamera; **WA0038 = video contoh** (screen recording reel orang lain).
@@ -13,8 +13,8 @@
 | 9.17–13.27 | WA0034 0.20s: therapist pegang dagu/mulut | "try bending your knees just a little bit more" |
 | 13.27–16.97 | WA0032 0.90s: lutut terlampau bengkok, badan ke belakang | – |
 | 16.97–19.87 | WA0035 0.40s: therapist tunjuk / pegang dagu | "can i touch you for one moment" |
-| 19.87–22.47 | WA0036: therapist jalan ke kamera, ambil kamera | – |
-| 22.47–27.07 | end card | logo Urban · "Susah nak buat hip hinge? Physio kami ajar step by step." · WhatsApp 017-800 8083 |
+| 19.87–23.77 | WA0036 **slow motion 0.5x** (sumber 0.6–2.6s): interpolasi licin hingga 1.85s, frame asal untuk saat ambil kamera (elak muka "berganda") | – |
+| 23.77–27.07 | end card | logo Urban · "Susah nak buat hip hinge? Physio kami ajar step by step." · WhatsApp 017-800 8083 |
 
 Overlay text gaya Instagram (putih, outline nipis), sama ayat dengan contoh. Badge logo Urban kecil kiri atas.
 

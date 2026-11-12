@@ -26,9 +26,9 @@ SLOTS = [
     ("WA0034", 0.20, 4.10, 1.12, (0.50, 0.42), "“try bending your knees just a little bit more”"),
     ("WA0032", 0.90, 3.70, 1.18, (0.40, 0.48), None),
     ("WA0035", 0.40, 2.90, 1.12, (0.50, 0.42), "“can i touch you for one moment”"),
-    ("WA0036", 0.00, 2.60, 1.00, (0.50, 0.45), None),
+    ("WA0036_slowmo", 0.00, 3.90, 1.00, (0.50, 0.45), None),  # 0.5x slow mo of WA0036 0.6-2.6 s: interpolated to 1.85 s, plain frames for the fast camera grab
 ]
-END_CARD = 4.6  # makes the total match the reference reel (~27.1 s) so the sound runs to the end
+END_CARD = 3.3  # makes the total match the reference reel (~27.1 s) so the sound runs to the end
 
 
 def overlay_text(text):
