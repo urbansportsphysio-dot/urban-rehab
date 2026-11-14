@@ -1,6 +1,6 @@
-# "Can they guess all the muscles?": Sports Therapist vs Admin, nota edit, PREVIEW v2
+# "Can they guess all the muscles?": Sports Therapist vs Admin, nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 34.1s, −16.5 LUFS, tanpa watermark).
 **Sumber (Drive):** `VID-20261113-WA0017.mp4` (40.2s, satu shot: kiri = Sports Therapist lelaki, kanan = Admin perempuan; suara pemanggil di belakang kamera, BM). `VID-20261114-WA0001.mp4` = **video contoh** (TikTok "Can they guess all of the body parts? Physical therapist vs Personal trainer").
 **Hasil:** 40.2s → **34.1s** (30.3s permainan + 3.8s end card). −16.5 LUFS.
 
