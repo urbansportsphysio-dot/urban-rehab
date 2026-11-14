@@ -28,7 +28,7 @@ ROUNDS = [
     (16.65, 22.30, 16.93, 20.40, "Quadriceps", True, False),
     (22.40, 27.70, 22.65, 26.60, "Gastrocnemius", True, False),
     (29.55, 34.90, 29.79, 33.40, "Upper Trapezius", True, False),
-    (35.25, 40.19, 36.17, 39.00, "Lateral Neck", True, False),
+    (35.25, 40.19, 36.17, 39.00, "Bilateral Neck", True, False),
 ]
 
 
