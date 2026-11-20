@@ -1,6 +1,6 @@
-# Reel: "Dah banyak koyok & minyak angin tapi sakit still sama?", nota edit, PREVIEW v1
+# Reel: "Dah banyak koyok & minyak angin tapi sakit still sama?", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 30.4s, −15.1 LUFS, tanpa watermark). Muzik latar dikuatkan (≈16 dB bawah suara, duck 10 dB) atas permintaan client.
 **Sumber (Drive "Minyak angin & koyok"):** 6 take (VID-20261120-WA0015…0020), therapist pegang mic, BM.
 **Hasil:** **30.4s** (26.6s cakap + 3.8s end card). −15.3 LUFS.
 
