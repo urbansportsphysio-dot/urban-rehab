@@ -1,0 +1,41 @@
+{
+ "title": "No pain = healed? (x-ray eyes)",
+ "hook_groups": 2,
+ "groups": [
+  ["G1", "you@464.6", "on@467.9"],
+  ["G2", "just@473.8", "healed@479.1"],
+  ["G3", "they@444.4", "pain@448.7"],
+  ["G4", "does@455.6", "no@458.0"],
+  ["G5", "when@482.1", "time@484.8"],
+  ["G6", "this@490.8", "no@496.8", ["okay@493.0"]],
+  ["G7", "there's@497.0", "time@503.7", ["go@500.1"]],
+  ["G8", "there's@506.2", "down@512.8"],
+  ["G9", "i@519.2", "rush@523.0", ["you@521.8", "know@521.9"]],
+  ["G10", "even@529.6", "completely@533.0"]
+ ],
+ "chips": [
+  {"at": "you@464.6", "until": "end:G2", "text": "NO PAIN = HEALED?", "color": "yellow", "row": 1, "size": 0.06},
+  {"at": "doesn't@477.1", "until": "end:G2", "text": "NOT ALWAYS", "color": "red", "row": 2, "icon": "x"},
+  {"at": "walk@447.1", "until": "end:G3", "text": "WALKING WITHOUT SUPPORT", "color": "amber", "row": 1},
+  {"at": "pain@448.7", "until": "end:G3", "text": "NO PAIN", "color": "green", "row": 2, "icon": "check"},
+  {"at": "fully@457.2", "until": "+1.6", "text": "FULLY RECOVERED?", "color": "blue", "row": 1},
+  {"at": "no@458.0", "until": "+1.0", "text": "NO", "color": "red", "row": 2, "icon": "x", "size": 0.064},
+  {"at": "cut@482.6", "until": "end:G5", "text": "EVEN A SMALL CUT TAKES TIME", "color": "white", "row": 1, "size": 0.048},
+  {"at": "big@491.7", "until": "end:G6", "text": "ACL = BIG INJURY INSIDE", "color": "red", "row": 1},
+  {"at": "weeks@495.7", "until": "end:G6", "text": "NOT A FEW WEEKS", "color": "yellow", "row": 2, "icon": "x"},
+  {"at": "surgery@500.9", "until": "end:G7", "text": "ESPECIALLY AFTER SURGERY", "color": "amber", "row": 1},
+  {"at": "time@503.7", "until": "+1.2", "text": "GIVE IT TIME", "color": "green", "row": 2, "icon": "check"},
+  {"at": "doctor@507.2", "until": "end:G8", "text": "DOCTOR: DON'T PUT WEIGHT", "color": "blue", "row": 1},
+  {"at": "slows@512.3", "until": "end:G8", "text": "RECOVERY SLOWS DOWN", "color": "red", "row": 2},
+  {"at": "can't@522.7", "until": "end:G9", "text": "YOU CAN'T RUSH IT", "color": "red", "row": 1, "icon": "x"},
+  {"at": "walk@530.9", "until": "end:G10", "text": "CAN WALK", "color": "green", "row": 1, "icon": "check"},
+  {"at": "healed@532.7", "until": "+1.1", "text": "≠ FULLY HEALED", "color": "red", "row": 2}
+ ],
+ "names": [["they@444.4", "both"]],
+ "broll": [["VID-20261109-WA0021.mp4", "then@502.1", "end:G7", 0.3],
+           ["VID-20261109-WA0022.mp4", "i@519.2", "end:G9", 0.5]],
+ "fix": {"acl": "ACL"},
+ "emph": {"x-ray": "red", "eyes": "red", "healed": "green", "pain": "red", "recovered": "green", "cut": "amber", "weeks": "yellow",
+          "surgery": "red", "weight": "amber", "rush": "red", "completely": "green", "inside": "amber"},
+ "end": ["No pain ≠ fully healed.", "Full episode on YouTube"]
+}
