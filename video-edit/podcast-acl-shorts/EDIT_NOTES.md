@@ -1,6 +1,6 @@
-# The Healing Mic: 2 klip pendek baru dari episod penuh ACL (28 min), nota edit, PREVIEW v1
+# The Healing Mic: 2 klip pendek baru dari episod penuh ACL (28 min), nota edit, FINAL (HD)
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL HD dirender. Sumber video = 4K asal (IMG_7507.MOV dimuat turun semula; bahagian 7:20–8:56 dan 27:30–30:06 dipotong ke 1440x2560 CRF 12), skala Lanczos, unsharp ringan, x264 CRF 16 slow (~16–18 Mbps). A: 49.3s −14.7 LUFS · B: 47.5s −15.0 LUFS.
 **Sumber:** episod penuh (IMG_7507, 4K → mezzanine 1080x1920) + transkrip forced-aligned. Topik dipilih yang **belum** jadi klip (ep.1 = rehab vs exercise, ep.2 = tempoh pemulihan, ep.3 = boleh main sukan lagi).
 **Gaya:** sama macam ACL ep.1–3 (English, kinetic caption, chip di atas kepala, badge Healing Mic, end card) + colour grade contrast yang sama dengan episod penuh.
 **Orang:** Yamuna (kiri, rambut lepas, menjawab) · Puganesheswary (kanan, rambut diikat, bertanya).
@@ -38,3 +38,12 @@ Susunan disusun semula (hook dari 29:55 dibawa ke depan). Dibuang: "okay", "um/u
 `render_short.py <spec.json> mezz a48.wav aligned.json broll_dir build out.mp4 [--final]`, spec: `short_a_not_healed.json`, `short_b_jogging.json`.
 Potongan dari julat perkataan (filler/skip/pause >0.3s dibuang automatik), muka dikesan setiap segmen: close-up → muka diturunkan ke 0.47H supaya chip tak kena rambut; two-shot → kekal wide.
 Audio akhir disemak dengan transcribe semula: semua ayat lengkap.
+
+## Render HD
+```bash
+ffmpeg -ss 440 -t 96 -i IMG_7507.MOV -map 0:v:0 -vf "scale=1440:2560:flags=lanczos,fps=30" -c:v libx264 -crf 12 -g 30 -an winA.mp4
+ffmpeg -ss 1650 -t 156 -i IMG_7507.MOV -map 0:v:0 -vf "scale=1440:2560:flags=lanczos,fps=30" -c:v libx264 -crf 12 -g 30 -an winB.mp4
+HQ_WINDOWS='[[440,536,"winA.mp4"]]'  python -I render_short.py short_a_not_healed.json mezz1080.mp4 a48.wav aligned.json broll build out.mp4 --final
+HQ_WINDOWS='[[1650,1806,"winB.mp4"]]' python -I render_short.py short_b_jogging.json  mezz1080.mp4 a48.wav aligned.json broll build out.mp4 --final
+```
+B-roll latihan kekal resolusi asal WhatsApp (464x832 / 720p), jadi kurang tajam berbanding bahagian podcast.
