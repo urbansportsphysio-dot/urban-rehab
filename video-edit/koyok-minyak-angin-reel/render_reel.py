@@ -127,8 +127,8 @@ def main(raw, work, build, out_path):
     bank = {}
     for t, name, g in cues:
         s_ = bank.setdefault(name, SFX.BANK[name]()); i0 = max(0, int(t * SR)); mix[i0:i0 + len(s_)] += s_[:len(mix) - i0] * g
-    bed = MUSIC.duck(MUSIC.generate(T, body_t), voice, floor_db=-15.0)
-    mix[:len(bed)] += bed * 0.11
+    bed = MUSIC.duck(MUSIC.generate(T, 0.0), voice, floor_db=-10.0)  # louder background (client request); beat from the first frame
+    mix[:len(bed)] += bed * 0.17
     mix = mix[:int(T * SR)]
     mix_path = os.path.join(build, "mix.wav"); sf.write(mix_path, np.stack([mix, mix], 1), SR)
 
