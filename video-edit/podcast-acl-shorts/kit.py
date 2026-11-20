@@ -311,7 +311,7 @@ def framed(img, zoom, focus, face_y=FACE_Y):
     cw, ch = cw / zoom, ch / zoom
     x0 = min(max(focus[0] * iw - cw / 2, 0), iw - cw)
     y0 = min(max(focus[1] * ih - face_y * ch, 0), ih - ch)
-    return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    return img.resize((W, H), Image.LANCZOS if FINAL else Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
 
 
 def landscape_framed(img, push=0.0):

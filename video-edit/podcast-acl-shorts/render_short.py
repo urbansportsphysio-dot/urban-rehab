@@ -51,6 +51,8 @@ def norm(w):
 def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
     os.makedirs(build, exist_ok=True)
     spec = json.load(open(spec_path))
+    # optional high-res source windows cut from the 4K original: HQ_WINDOWS='[[start, end, path], ...]' (source seconds)
+    hq = json.loads(os.environ.get("HQ_WINDOWS", "[]"))
     Wd = [w for w in json.load(open(aligned)) if w["s"] is not None]
 
     def idx(ref):
@@ -169,11 +171,14 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
     names = [(T_(a), who) for a, who in spec.get("names", [])]
 
     tmp = os.path.join(build, "video_only.mp4")
-    enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "17" if FINAL else "24", "-pix_fmt", "yuv420p"]
+    enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "16" if FINAL else "24", "-pix_fmt", "yuv420p"]
+    if FINAL:  # mild sharpening + high-quality tuning for the delivery file
+        enc = ["-vf", "unsharp=5:5:0.55:5:5:0.0", "-tune", "film", "-profile:v", "high"] + enc
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"] + enc + [tmp], stdin=subprocess.PIPE)
     brd, last = {}, None
     for s in segs:
-        rd = Reader(mezz, s["in"], s["n"])
+        win = next((w for w in hq if w[0] <= s["in"] and s["in"] + s["n"] / FPS <= w[1]), None)
+        rd = Reader(win[2], s["in"] - win[0], s["n"]) if win else Reader(mezz, s["in"], s["n"])
         for k in range(s["n"]):
             t = s["o0"] + k / FPS
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))  # small punch at every cut
