@@ -1,6 +1,6 @@
-"""Cover for the koyok & minyak angin reel (1080x1920). Frame: WA0015 @ 3.3 s (hook take, looking at camera).
+"""Cover for the stroke golden-period reel (1080x1920). Frame: WA0014 @ 4.6 s (hook take, eyes open).
 Headline above the head, chips beside/below; key text inside the 3:4 grid band (y 240..1680).
-usage: python thumbnail.py <VID-20261120-WA0015.mp4> <out.png>
+usage: python thumbnail.py <VID-20261123-WA0014.mp4> <out.png>
 """
 import os, sys
 import numpy as np
@@ -13,11 +13,11 @@ from thumb_helpers import F, FB, FBOLD, YELLOW, RED, WHITE, NAVY, chip, shadow_t
 W, H = 1080, 1920
 BG = (10, 34, 52)
 URBAN_GREEN = (46, 160, 90)
-FACE = (289, 435)  # face centre in source 720x1280 (Haar 200,346,179)
+FACE = (342, 594)  # face centre in source 720x1280 (Haar 270,522,144) @ 4.6 s, eyes open
 SCALE = 1.5
 
 
-def main(src, out, t=3.3):
+def main(src, out, t=4.6):
     fr = grab(src, t)
     fr = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(fr).enhance(1.1)).enhance(1.08)).enhance(1.04)
     person = fr.resize((int(720 * SCALE), int(1280 * SCALE)), Image.LANCZOS)
@@ -36,12 +36,12 @@ def main(src, out, t=3.3):
     ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=26, fill=(255, 255, 255, 250))
     card.paste(lg, (14, 14)); canvas.alpha_composite(card, ((W - card.width) // 2, 40))
 
-    chip(canvas, W / 2, 330, "DAH BANYAK KOYOK & MINYAK ANGIN?", F(FB, 46), YELLOW, NAVY)
-    shadow_text(canvas, (W / 2, 462), "TAPI SAKIT", F(FB, 118), WHITE, 11)
-    shadow_text(canvas, (W / 2, 590), "MASIH SAMA?", F(FB, 118), RED, 12)
+    chip(canvas, W / 2, 330, "KELUARGA KENA STROK?", F(FB, 56), RED, WHITE)
+    shadow_text(canvas, (W / 2, 462), "6 BULAN PERTAMA", F(FB, 104), YELLOW, 11)
+    shadow_text(canvas, (W / 2, 590), "SANGAT PENTING!", F(FB, 104), WHITE, 11)
 
-    chip(canvas, W / 2, 1450, "LEGA SEMENTARA JE", F(FB, 62), RED, WHITE, icon="x", rot=-3)
-    shadow_text(canvas, (W / 2, 1585), "CARI PUNCA SEBENAR", F(FB, 84), WHITE, 8)
+    chip(canvas, W / 2, 1450, "GOLDEN PERIOD STROK", F(FB, 62), URBAN_GREEN, WHITE, rot=-3)
+    shadow_text(canvas, (W / 2, 1585), "JANGAN TUNGGU, MULA REHAB", F(FB, 62), WHITE, 8)
     d = ImageDraw.Draw(canvas)
     d.text((W / 2, 1800), "Urban Sports & Rehab Centre", font=F(FB, 46), fill=WHITE, anchor="mm")
     d.text((W / 2, 1858), "WhatsApp 017-800 8083", font=F(FBOLD, 34), fill=(190, 210, 225), anchor="mm")
