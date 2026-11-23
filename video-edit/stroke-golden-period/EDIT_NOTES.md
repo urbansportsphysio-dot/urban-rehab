@@ -1,6 +1,6 @@
-# Reel: "Strok: 6 bulan pertama (golden period)", nota edit, PREVIEW v2
+# Reel: "Strok: 6 bulan pertama (golden period)", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 34.8s, −14.7 LUFS, tanpa watermark).
 **Sumber (Drive "Stroke golden period"):** 5 take therapist (VID-20261123-WA0014/15/17/18/19), WA0016 (2s senyap, tak guna), 4 B-roll rehab strok (WA0020 jalan di parallel bar, WA0021 bola di parallel bar, WA0022 latihan tangan di wall bar, WA0023 pesakit kerusi roda di wall bar), **WA0024 = video contoh** (huzeifastudio "Before & After CapCut", sisi EDITED).
 **Hasil:** **34.8s** (31.2s cakap + 3.6s end card), BM, −14.7 LUFS.
 
