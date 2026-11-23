@@ -1,4 +1,4 @@
-# Reel: "Strok: 6 bulan pertama (golden period)", nota edit, PREVIEW v1
+# Reel: "Strok: 6 bulan pertama (golden period)", nota edit, PREVIEW v2
 
 **Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
 **Sumber (Drive "Stroke golden period"):** 5 take therapist (VID-20261123-WA0014/15/17/18/19), WA0016 (2s senyap, tak guna), 4 B-roll rehab strok (WA0020 jalan di parallel bar, WA0021 bola di parallel bar, WA0022 latihan tangan di wall bar, WA0023 pesakit kerusi roda di wall bar), **WA0024 = video contoh** (huzeifastudio "Before & After CapCut", sisi EDITED).
@@ -7,9 +7,10 @@
 ## Gaya (ikut video contoh)
 - Caption **kotak putih kecil, teks hitam bold, huruf kecil**, 2–4 perkataan, paras dada
 - **Zoom jump-cut**: wide ↔ close bertukar setiap ayat
-- **Kad ikon atas kepala** (kotak hitam + emoji + label): 🧠 OTAK CEPAT ADAPT · ⏳ JANGAN TUNGGU · 🔁 KONSISTEN · 📍 MOUNT AUSTIN, JB
+- **Kad ikon atas kepala** (kotak hitam + emoji + label): 🧠 OTAK CEPAT ADAPT · ⏳ JANGAN TUNGGU · 🔁 KONSISTEN
+- **Kad lokasi** (v2, permintaan client): kad putih besar, pin merah, "**Taman Mount Austin, / Johor Bahru**", turun dari atas
 - **Tajuk di belakang orang** (therapist di-segment, background ditukar tekstur gelap): **6 BULAN PERTAMA** + pill GOLDEN PERIOD STROK, macam "5 Teknik" dalam contoh
-- **Bulatan putih di belakang subjek** semasa "lagi cepat buat rehab, lagi cepat recovery", macam contoh
+- **Bulatan putih di belakang subjek** semasa "lagi cepat buat rehab, lagi cepat recovery" + (v2) **graf anak panah hijau naik di belakang badan**, chip ⚡ REHAB AWAL dan 📈 RECOVERY LAGI CEPAT
 - **Insert hijau skrin penuh** macam "SAVE" dalam contoh: 🔔 **FOLLOW** dan 📤 **SHARE** (suara terus berjalan)
 - **Transition blur** antara take + whoosh; B-roll dengan push-in perlahan
 

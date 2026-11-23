@@ -127,6 +127,37 @@ def collage_word(text, size, cols):
     return cache(("collage", text, size), mk)
 
 
+def emoji_chip(ch, text, bg, fg, size=0.05):
+    def mk():
+        f = K.font(FB, px(size)); l, t, r, b = f.getbbox(text); th = b - t
+        e = emoji(ch, int(th * 1.5)); padx, pady, gap = px(0.03), px(0.018), px(0.016)
+        w = padx + e.width + gap + (r - l) + padx; h = max(e.height, th) + 2 * pady
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=bg)
+        im.alpha_composite(e, (padx, (h - e.height) // 2))
+        d.text((padx + e.width + gap - l, (h - th) // 2 - t), text, font=f, fill=fg)
+        return K.shadowed(im, 0.007, 0.45)
+    return cache(("echip", ch, text, bg, fg, size), mk)
+
+
+def location_card():
+    def mk():
+        f1, f2 = K.font(FB, px(0.06)), K.font(FBOLD, px(0.046))
+        l1, t1, r1, b1 = f1.getbbox("Taman Mount Austin,"); l2, t2, r2, b2 = f2.getbbox("Johor Bahru")
+        pin = emoji("\U0001F4CD", px(0.11)); pad, gap, bar = px(0.03), px(0.026), px(0.018)
+        tw = max(r1 - l1, r2 - l2); th = (b1 - t1) + px(0.014) + (b2 - t2)
+        w = bar + pad + pin.width + gap + tw + pad; h = max(pin.height, th) + 2 * pad
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=px(0.03), fill=(255, 255, 255, 250))
+        d.rounded_rectangle([0, 0, bar * 2, h - 1], radius=px(0.03), fill=(226, 50, 50)); d.rectangle([bar, 0, bar * 2, h - 1], fill=(255, 255, 255, 250))
+        x = bar + pad; im.alpha_composite(pin, (x, (h - pin.height) // 2)); x += pin.width + gap
+        y = (h - th) // 2
+        d.text((x - l1, y - t1), "Taman Mount Austin,", font=f1, fill=NAVY)
+        d.text((x - l2, y + (b1 - t1) + px(0.014) - t2), "Johor Bahru", font=f2, fill=(90, 105, 120))
+        return K.shadowed(im, 0.009, 0.5)
+    return cache(("loc",), mk)
+
+
 def grunge_bg():
     def mk():
         rng = np.random.default_rng(5)
@@ -210,7 +241,9 @@ def main(raw, work, model, build, out_path):
     ICONS = [("\U0001F9E0", "OTAK CEPAT ADAPT", t_otak, t_lebih),
              ("⏳", "JANGAN TUNGGU", t_jangan, t_dapat - 0.1),
              ("\U0001F501", "KONSISTEN", t_kons, t_supaya),
-             ("\U0001F4CD", "MOUNT AUSTIN, JB", t_kita, gend["G5"])]
+             ]
+    LOC = (t_kita - 0.05, gend["G5"])
+    t_rehab3, t_recov3 = A("WA0015", "rehab"), A("WA0015", "recovery")
     BROLL = [("WA0020", t_lebih - 0.05, gend["G2"], 1.0), ("WA0022", t_dapat - 0.05, t_dan, 0.5),
              ("WA0023", t_supaya - 0.05, gend["G4"], 0.5), ("WA0021", t_hantar - 0.05, A("WA0018", "boleh", 2) - 0.05, 0.2)]
     INSERTS = [("FOLLOW", "\U0001F514", t_follow - 0.05, t_follow + 1.15), ("SHARE", "\U0001F4E4", t_share - 0.05, t_share + 1.0)]
@@ -230,6 +263,7 @@ def main(raw, work, model, build, out_path):
     mix = voice.copy()
     cues = [(0.0, "impact", 0.3), (BEHIND[0], "impact", 0.22), (CIRCLE[0] - 0.05, "sparkle", 0.12)]
     cues += [(t0, "pop", 0.16) for _, _, t0, _ in ICONS]
+    cues += [(t_rehab3 - 0.1, "pop", 0.15), (t_recov3 - 0.15, "ding", 0.12), (t_rehab3 - 0.2, "riser", 0.08), (LOC[0], "swoosh", 0.12), (LOC[0] + 0.2, "pop", 0.15)]
     cues += [(b0 - 0.15, "swoosh", 0.1) for _, b0, _, _ in BROLL]
     cues += [(t0 - 0.2, "whoosh", 0.16) for t0 in BLURS]
     cues += [(t0, "ding", 0.13) for _, _, t0, _ in INSERTS]
@@ -273,6 +307,28 @@ def main(raw, work, model, build, out_path):
                     bg = Image.new("RGB", (W, H), (205, 208, 212)); d = ImageDraw.Draw(bg)
                     r = W * 0.42 * ease_out(p / 0.3)
                     d.ellipse([W / 2 - r, H * 0.42 - r, W / 2 + r, H * 0.42 + r], fill=(252, 252, 252))
+                    # rising "recovery" chart drawn BEHIND the person: grid + growing green arrow
+                    for gx in range(1, 6):
+                        x = W * (0.08 + 0.168 * gx) - W * 0.084
+                        d.line([(x, H * 0.24), (x, H * 0.6)], fill=(228, 232, 236), width=max(1, px(0.003)))
+                    pts = [(0.06, 0.58), (0.28, 0.5), (0.42, 0.53), (0.62, 0.4), (0.78, 0.42), (0.94, 0.26)]
+                    prog = ease_out((t - t_rehab3 + 0.3) / 1.6)
+                    if prog > 0:
+                        segs_ = []; total_len = 0
+                        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                            L = math.hypot((bx - ax) * W, (by - ay) * H); segs_.append(((ax * W, ay * H), (bx * W, by * H), L)); total_len += L
+                        left = prog * total_len; path = [segs_[0][0]]
+                        for a_, b_, L in segs_:
+                            if left >= L:
+                                path.append(b_); left -= L
+                            else:
+                                f_ = left / L; path.append((a_[0] + (b_[0] - a_[0]) * f_, a_[1] + (b_[1] - a_[1]) * f_)); break
+                        lw = px(0.022)
+                        d.line(path, fill=(40, 185, 95), width=lw, joint="curve")
+                        hx, hy = path[-1]; px_, py_ = path[-2]; ang = math.atan2(hy - py_, hx - px_); s_ = px(0.05)
+                        d.polygon([(hx + s_ * math.cos(ang), hy + s_ * math.sin(ang)),
+                                   (hx + s_ * math.cos(ang + 2.5), hy + s_ * math.sin(ang + 2.5)),
+                                   (hx + s_ * math.cos(ang - 2.5), hy + s_ * math.sin(ang - 2.5))], fill=(40, 185, 95))
                 img = Image.composite(img, bg, m)
             for j, (clip, b0, b1, si) in enumerate(BROLL):
                 if b0 <= t < b1:
@@ -287,6 +343,15 @@ def main(raw, work, model, build, out_path):
             last = img; frame = img.convert("RGBA")
             if BEHIND[0] <= t < BEHIND[1]:
                 place(frame, tg, W / 2, H * 0.085, pop(t, BEHIND[0] + 0.2), 1 if t >= BEHIND[0] + 0.2 else 0)
+            if CIRCLE[0] <= t < CIRCLE[1]:
+                e1 = min(1, (CIRCLE[1] - t) / 0.12)
+                if t >= t_rehab3 - 0.1:
+                    place(frame, emoji_chip("\u26A1", "REHAB AWAL", NAVY, WHITE), W / 2, H * 0.1, pop(t, t_rehab3 - 0.1), e1)
+                if t >= t_recov3 - 0.15:
+                    place(frame, emoji_chip("\U0001F4C8", "RECOVERY LAGI CEPAT", (40, 170, 90), WHITE, 0.046), W / 2, H * 0.175, pop(t, t_recov3 - 0.15), e1)
+            if LOC[0] <= t < LOC[1]:
+                p = t - LOC[0]
+                place(frame, location_card(), W / 2, H * 0.07 + H * 0.105 * ease_out_back(p / 0.35), 1, min(1, p / 0.12, (LOC[1] - t) / 0.12))
             for ch, label, t0, t1 in ICONS:
                 if t0 <= t < t1:
                     place(frame, icon_card(ch, label), W / 2, H * 0.16, pop(t, t0, 0.2), min(1, (t1 - t) / 0.1))
