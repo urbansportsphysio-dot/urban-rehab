@@ -1,6 +1,6 @@
-# Reel: "Tidur atas sofa = sakit leher & belakang?", nota edit, PREVIEW v1
+# Reel: "Tidur atas sofa = sakit leher & belakang?", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark). Final 1080x1920 **belum render**.
+**Status:** FINAL dirender (1080x1920, 29.3s, −15.5 LUFS, tanpa watermark).
 **Sumber (Drive "Tidur di sofa"):** WA0017 (pesakit tidur posisi salah atas "sofa" 0–6s, kemudian therapist bercakap), WA0018 (pesakit bangun pegang leher/belakang, tiada suara), WA0019 (therapist soalan + demo tidur betul), WA0020 (CTA).
 **Contoh video:** folder ni tiada video contoh, jadi gaya ikut contoh sebelum ni (huzeifastudio "Before & After CapCut", sama macam reel strok).
 **Hasil:** **29.3s** (25.7s + 3.6s end card), BM, −15.5 LUFS.
