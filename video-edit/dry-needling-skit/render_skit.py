@@ -117,7 +117,8 @@ def main(raw, work, build, out_path):
     add(A("L5", "bukan") - 0.05, LS["L5"][1], 1, ("chip", "BUKAN SUNTIK UBAT", RED, WHITE, "x"))
     steps = [("halus", "1  JARUM HALUS"), ("cucuk", "2  CUCUK DI OTOT"), ("merangsang", "3  RANGSANG OTOT"), ("kurangkan", "4  KURANG KETEGANGAN")]
     for k, (w, txt) in enumerate(steps):
-        add(A("L5", w) - 0.08, LS["L5"][1], 2 + k * 0.75, ("chip", txt, WHITE, NAVY, None))
+        add(A("L5", w) - 0.08, LS["L5"][1], 0.475 + k * 0.044,  # below the therapist's chin
+            ("chip", txt, WHITE, NAVY, None))
     add(A("L6", "sembuh") - 0.1, LS["L6"][1], 1, ("emoji", "\U0001F914", "TERUS SEMBUH?", YELLOW, NAVY))
     add(A("L7", "bukan") - 0.05, LS["L7"][1], 1, ("chip", "BUKAN TERUS SEMBUH", RED, WHITE, "x"))
     add(A("L7", "kenal") - 0.08, LS["L7"][1], 2, ("chip", "KENAL PASTI PUNCA", GREEN, WHITE, "check"))
@@ -134,7 +135,7 @@ def main(raw, work, build, out_path):
             return chip(spec[1], 0.05, spec[2], spec[3], icon=spec[4])
         if kind == "title":
             return title(spec[1], 0.1, YELLOW, 0.011)
-    ROWY = lambda r: H * (0.09 + 0.075 * (r - 1))
+    ROWY = lambda r: H * (r if r < 1 else 0.09 + 0.075 * (r - 1))  # r < 1: absolute y fraction
 
     # ---- audio
     voice = np.zeros(int(T * SR) + SR, np.float32); fade = int(0.012 * SR); ramp = np.linspace(0, 1, fade, dtype=np.float32)

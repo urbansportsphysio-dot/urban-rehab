@@ -22,7 +22,7 @@ the stutter "dah kira-kira"; the false start "iron" in L8; all pauses over 0.35 
 ## Graphics / SFX
 - Hook chips: SAKIT BAHU → DAH URUT MACAM-MACAM → TAPI DATANG BALIK?
 - TRIGGER POINT DALAM OTOT; big "DRY NEEDLING?" title; JARUM?! → JARUM CUCUK… / MASUK UBAT?
-- ✕ BUKAN SUNTIK UBAT + 4 steps (jarum halus, cucuk di otot, rangsang otot, kurang ketegangan)
+- ✕ BUKAN SUNTIK UBAT + 4 steps (jarum halus, cucuk di otot, rangsang otot, kurang ketegangan), stacked below the therapist's chin (v3: step 4 was on her face)
 - TERUS SEMBUH? → ✕ BUKAN TERUS SEMBUH, ✓ KENAL PASTI PUNCA, ✓ DRY NEEDLING DULU
 - JADI IRON MAN? (riser) → IRON WOMAN title + 💪😂, punch-in + shake, impact + sparkle
 - Music (v2, skit_music.py): playful comedy bed, 118 BPM swung, marimba + pizzicato bass + snaps + shaker; stops after
