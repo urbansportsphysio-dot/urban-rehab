@@ -42,8 +42,8 @@ def main(src, out):
     def logo(p, h):
         w, hh = PI.open(p).size
         return Image(p, width=h * w / hh, height=h)
-    head = Table([[logo(MIC, 20 * mm), "", logo(URBAN, 20 * mm)]], colWidths=[40 * mm, None, 40 * mm])
-    head.setStyle(TableStyle([("ALIGN", (0, 0), (0, 0), "LEFT"), ("ALIGN", (2, 0), (2, 0), "RIGHT"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    head = Table([[logo(MIC, 20 * mm), logo(URBAN, 18 * mm), ""]], colWidths=[26 * mm, 26 * mm, 118 * mm])
+    head.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "LEFT"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                               ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
     story = [head, Spacer(1, 6 * mm), Paragraph(d["title"], st["title"]), Spacer(1, 1.5 * mm), Paragraph(d["subtitle"], st["sub"]),
              Spacer(1, 4 * mm)]
@@ -59,7 +59,7 @@ def main(src, out):
                      Paragraph(ln["text"], st["body"])])
         if i % 2 == 0:
             styles.append(("BACKGROUND", (0, i), (-1, i), colors.HexColor("#F3F6F9")))
-    tbl = Table(rows, colWidths=[13 * mm, 32 * mm, None], repeatRows=0)
+    tbl = Table(rows, colWidths=[13 * mm, 40 * mm, None], repeatRows=0)
     tbl.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
                              ("LEFTPADDING", (0, 0), (-1, -1), 5)] + styles))
     story += [tbl, Spacer(1, 6 * mm),
