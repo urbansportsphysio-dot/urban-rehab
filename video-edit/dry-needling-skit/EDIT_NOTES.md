@@ -25,7 +25,9 @@ the stutter "dah kira-kira"; the false start "iron" in L8; all pauses over 0.35 
 - ✕ BUKAN SUNTIK UBAT + 4 steps (jarum halus, cucuk di otot, rangsang otot, kurang ketegangan)
 - TERUS SEMBUH? → ✕ BUKAN TERUS SEMBUH, ✓ KENAL PASTI PUNCA, ✓ DRY NEEDLING DULU
 - JADI IRON MAN? (riser) → IRON WOMAN title + 💪😂, punch-in + shake, impact + sparkle
-- Pop on each chip, swoosh at clip changes, ducked music bed, Urban end card (WhatsApp, Taman Mount Austin, Johor Bahru)
+- Music (v2, skit_music.py): playful comedy bed, 118 BPM swung, marimba + pizzicato bass + snaps + shaker; stops after
+  "Iron Man" (clock ticks only), "ta-da" stab on "Iron Woman", groove returns for the end card. Ducked under the voice.
+- Pop on each chip, swoosh at clip changes, Urban end card (WhatsApp, Taman Mount Austin, Johor Bahru)
 - Framing: zoom toward whoever speaks (face positions measured by hand; profile faces defeat the detector).
 
 ## To confirm

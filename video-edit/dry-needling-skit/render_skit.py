@@ -14,7 +14,8 @@ from kit import (W, H, FPS, FINAL, px, chip, title, plain, place, pop, env, chun
                  ease_out, ease_out_back, NAVY, YELLOW, RED, WHITE, WA_GREEN, WHATSAPP, URBAN_LOGO, URBAN_CROP)
 import render_ref as R  # noqa: E402
 import sfx as SFX  # noqa: E402
-import music as MUSIC  # noqa: E402
+import music as MUSIC  # noqa: E402  (duck only)
+import skit_music as SKM  # noqa: E402
 
 SR = 48000
 PREFIX = "VID-20261125-"
@@ -155,8 +156,9 @@ def main(raw, work, build, out_path):
     bank = {}
     for t, name, g in cues:
         s_ = bank.setdefault(name, SFX.BANK[name]()); i0 = max(0, int(t * SR)); mix[i0:i0 + len(s_)] += s_[:len(mix) - i0] * g
-    bed = MUSIC.duck(MUSIC.generate(T, 0.0), voice, floor_db=-12.0)
-    mix[:len(bed)] += bed * 0.13
+    bed = MUSIC.duck(SKM.generate(T, LS["L9"][0], t_punch), voice, floor_db=-12.0)
+    mix[:len(bed)] += bed * 0.15
+    st = SKM.stab(); i0 = int(t_punch * SR); mix[i0:i0 + len(st)] += st[:len(mix) - i0] * 0.16  # "ta-da" on the punchline
     mix = mix[:int(T * SR)]
     mix_path = os.path.join(build, "mix.wav"); sf.write(mix_path, np.stack([mix, mix], 1), SR)
 
