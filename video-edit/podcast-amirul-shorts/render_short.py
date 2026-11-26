@@ -116,27 +116,32 @@ class HeadSeg:
         return np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(img.size, Image.NEAREST)) > 0
 
 
-def chip_rows(heads):
-    """Two chip rows (row2 = row1 + 0.072H). Default 0.135H (above the heads); otherwise the highest position whose band
-    touches no head, kept above the captions (row1 <= 0.555H). If nothing is clear, the position with the least overlap."""
-    hs = [b for b in heads if b[2] > 0.06 and b[0] < 0.94]
+def _cost(m, y0, y1, x0, x1):
+    h, w = m.shape
+    r = m[max(0, int(y0 * h)):max(1, int(y1 * h)), int(x0 * w):int(x1 * w)]
+    return float(r.mean()) if r.size else 0.0
 
-    def cost(r1):
-        y0, y1 = r1 - 0.045, r1 + 0.072 + 0.045
-        return sum(max(0.0, min(y1, b[3]) - max(y0, b[1])) * (min(b[2], 0.94) - max(b[0], 0.06)) for b in hs)
+
+def chip_rows(m):
+    """m: union of head masks (hair + face) over the shot. Two chip rows (row2 = row1 + 0.072H) stay at 0.135H when that
+    band is clear of heads; otherwise the highest clear band (row1 <= 0.555H, above the captions); else the least covered."""
     cands = [0.135] + [round(0.15 + 0.01 * i, 3) for i in range(41)]
-    r1 = min(cands, key=lambda r: (cost(r) > 1e-6, cost(r), r))
+    cost = {r: _cost(m, r - 0.034, r + 0.072 + 0.034, 0.08, 0.92) for r in cands}
+    clear = [r for r in cands if cost[r] < 0.002]
+    r1 = clear[0] if clear else min(cands, key=lambda r: cost[r])
     return {1: r1, 2: r1 + 0.072}
 
 
-def tag_y(heads):
-    """Name tags sit at 0.565H unless a head comes down that far: then just under the lowest one (max 0.62H)."""
-    low = [b[3] for b in heads if b[3] > 0.5]
-    return min(max([0.565] + [y + 0.06 for y in low]), 0.62)
+def tag_y(m):
+    """Name tags (Yamuna left, Amirul right): 0.565H unless a head is there, then the next clear height up to 0.62H."""
+    cands = [round(0.565 + 0.005 * i, 3) for i in range(12)]
+    cost = {y: _cost(m, y - 0.035, y + 0.035, 0.03, 0.46) + _cost(m, y - 0.035, y + 0.035, 0.54, 0.97) for y in cands}
+    clear = [y for y in cands if cost[y] < 0.002]
+    return clear[0] if clear else min(cands, key=lambda y: cost[y])
 
 
-def badge_clear(heads):
-    return not any(b[0] < 0.2 and b[1] < 0.115 for b in heads)  # Healing Mic badge area (top-left)
+def badge_clear(m):
+    return _cost(m, 0.015, 0.115, 0.03, 0.19) < 0.002  # Healing Mic badge area (top-left)
 
 
 class FaceAudit:
@@ -344,19 +349,21 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
     # head positions per shot (3 sampled frames, framed exactly like the render) -> chip rows per shot
     for s in segs:
         win = next((w for w in hq if w[0] <= s["in"] and s["in"] + s["n"] / FPS <= w[1]), None)
-        heads = []
+        m = None
         for k in sorted({0, s["n"] // 2, max(s["n"] - 2, 0)}):
             src = grab(win[2], s["in"] - win[0] + k / FPS) if win else grab(mezz, s["in"] + k / FPS)
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))
-            heads += hs.boxes(framed(src, z, s["focus"], s.get("fy", 0.40)))
-        s["rows"], s["heads"], s["badge"], s["tag_y"] = chip_rows(heads), heads, badge_clear(heads), tag_y(heads)
+            hm = hs.head_mask(framed(src, z, s["focus"], s.get("fy", 0.40)))[::4, ::4]
+            m = hm if m is None else (m | hm)
+        s["rows"], s["badge"], s["tag_y"] = chip_rows(m), badge_clear(m), tag_y(m)
     broll_rows = {}
     for j, (fn, b0, b1, si) in enumerate(brolls):
-        heads = []
+        m = None
         for q in (0.0, 0.5, 0.97):
             src = grab(os.path.join(broll_dir, fn), si + q * (b1 - b0))
-            heads += hs.boxes(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))
-        broll_rows[j] = (chip_rows(heads), badge_clear(heads))
+            hm = hs.head_mask(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))[::4, ::4]
+            m = hm if m is None else (m | hm)
+        broll_rows[j] = (chip_rows(m), badge_clear(m))
     tmp = os.path.join(build, "video_only.mp4")
     enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "16" if FINAL else "24", "-pix_fmt", "yuv420p"]
     if FINAL:  # mild sharpening + high-quality tuning for the delivery file
