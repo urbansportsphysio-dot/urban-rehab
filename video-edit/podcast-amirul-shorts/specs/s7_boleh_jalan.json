@@ -25,7 +25,7 @@
   {"at": "muscle@1457.9", "until": "end:G8", "text": "OTOT MASIH TAK KUAT", "color": "red", "row": 1},
   {"at": "compensate@1460.0", "until": "end:G8", "text": "TEMPAT LAIN COMPENSATE", "color": "amber", "row": 2}
  ],
- "names": [["kalau@1446.3", "both"]],
+ "names": [["this@1339.3", "Y"], ["mungkin@1455.8", "A"]],
  "emph": {"jalan": "green", "tangga": "green", "wrong": "red", "weak": "red", "12-13": "yellow", "surgery": "amber",
           "basic": "blue", "compensate": "red", "dull": "amber"},
  "end": ["Boleh jalan ≠ dah pulih.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]

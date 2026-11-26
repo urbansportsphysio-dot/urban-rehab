@@ -408,6 +408,8 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                     if who in ("both", "A"):
                         tp = name_tag(*PEOPLE["A"]); xr = W - px(0.03) - tp.width * sc
                         place(frame, tp, W + (xr - W) * ease_out(e[0]), H * s["tag_y"], sc, e[1], anchor="left")
+            if not card and any(env(t, t0, t0 + 2.6) for t0, _ in names):  # name tags up: captions sit below them
+                cap_y = max(cap_y, s["tag_y"] + 0.115)
             for c in caps:
                 if c["s"] <= t < c["e"]:
                     imgs, pos = layout_chunk(c)
