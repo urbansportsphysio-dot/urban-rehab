@@ -1,8 +1,8 @@
-"""Cover for the "5 tanda warga emas berisiko jatuh" reel (1080x1920). Frame: WA0029 @ 4.5 s
-(Amirul getting up from the chair holding his back, pained face = sign no. 3).
+"""Cover for the "5 tanda warga emas berisiko jatuh" reel (1080x1920). Frame: WA0031 @ 0.1 s
+(Amirul smiling, just before the CTA take; v1 used the pained stand-up frame WA0029 @ 4.5 s).
 Logo top, pill + 2-line headline above the head, chip + line below, centre name + WhatsApp at the bottom;
 key text inside the 3:4 grid band (y 240..1680).
-usage: python thumbnail_balance.py <VID-20261126-WA0029.mp4> <out.png>
+usage: python thumbnail_balance.py <VID-20261126-WA0031.mp4> <out.png>
 """
 import os, sys
 import numpy as np
@@ -15,11 +15,11 @@ from thumb_helpers import F, FB, FBOLD, YELLOW, RED, WHITE, chip, shadow_text, g
 W, H = 1080, 1920
 BG = (10, 34, 52)
 URBAN_GREEN = (46, 160, 90)
-FACE = (475, 500)  # face centre in the 720x1280 source @ 4.5 s
-SCALE = 1.7
+FACE = (276, 334)  # face centre in the 720x1280 source @ 0.1 s (Haar)
+SCALE = 1.9
 
 
-def main(src, out, t=4.5):
+def main(src, out, t=0.1):
     fr = grab(src, t)
     fr = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(fr).enhance(1.1)).enhance(1.08)).enhance(1.03)
     person = fr.resize((int(fr.width * SCALE), int(fr.height * SCALE)), Image.LANCZOS)
