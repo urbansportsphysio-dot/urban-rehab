@@ -1,4 +1,4 @@
-"""The Healing Mic, full ACL episode: podcast-style render (subtitles + logos only, no motion graphics).
+"""The Healing Mic, ACL episode with Yamuna & Amirul (BM/English): podcast-style render (subtitles + logos only, no motion graphics).
 
 usage: python render_full.py <mezz.mp4> <audio48k.wav> <aligned.json> <edl.json> <build_dir> <out.mp4> [--final]
   mezz.mp4 = 1080x1920 30fps mezzanine made from the 4K original (see EDIT_NOTES.md)
@@ -22,7 +22,7 @@ FPS, SR = 30, 48000
 TITLE, END = 3.4, 5.0
 JUMP_GAP, PUNCH = 0.45, 1.08  # source gap that counts as a visible jump cut, punch-in factor
 WHATSAPP = "017-800 8083"
-EPISODE = ["ACL Injury:", "Recovery, Rehab &", "Return to Sport"]
+EPISODE = ["ACL Injury:", "Why Recovery", "Takes 1 Year"]
 FB = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FBOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (58, 164, 54), (37, 211, 102)
@@ -99,7 +99,7 @@ def card(kind):
         d.text((W / 2, H * 0.43), "EPISODE", font=F(FBOLD, px(0.035)), fill=(110, 125, 140), anchor="mm")
         for k, line in enumerate(EPISODE):
             d.text((W / 2, H * (0.48 + 0.045 * k)), line, font=F(FB, px(0.07)), fill=NAVY if k else MIC_BLUE, anchor="mm")
-        d.text((W / 2, H * 0.64), "with Yamuna & Puganesheswary", font=F(FBOLD, px(0.036)), fill=(70, 90, 110), anchor="mm")
+        d.text((W / 2, H * 0.64), "with Yamuna & Amirul", font=F(FBOLD, px(0.036)), fill=(70, 90, 110), anchor="mm")
         d.text((W / 2, H * 0.715), "presented by", font=F(FBOLD, px(0.03)), fill=(120, 130, 145), anchor="mm")
         urb = rgba("badge_urban.png", px(0.34)); im.paste(urb, ((W - urb.width) // 2, int(H * 0.735)), urb)
     else:
