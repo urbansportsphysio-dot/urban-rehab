@@ -100,11 +100,12 @@ class HeadSeg:
     def boxes(self, img, p=None):
         p = self.probs(img) if p is None else p
         n, lab, st, _ = cv2.connectedComponentsWithStats((p[..., 3] > 0.5).astype(np.uint8))
+        big = max([st[k][4] for k in range(1, n)], default=0)
         out = []
         for k in range(1, n):
             x, y, w, h, a = st[k]
-            if a >= 80:  # ignore tiny face-like blobs (photos on the banners behind them)
-                out.append(((x - 0.3 * w) / 256, (y - 0.75 * h) / 256, (x + 1.3 * w) / 256, (y + h + 3) / 256))
+            if a >= max(80, 0.25 * big):  # real faces only: skips the small photos of people on the banners behind them
+                out.append(((x - 0.3 * w) / 256, (y - 0.75 * h) / 256, (x + 1.3 * w) / 256, (y + 1.2 * h + 3) / 256))
         return out
 
     def head_mask(self, img):
@@ -121,11 +122,17 @@ def chip_rows(heads):
     hs = [b for b in heads if b[2] > 0.06 and b[0] < 0.94]
 
     def cost(r1):
-        y0, y1 = r1 - 0.036, r1 + 0.072 + 0.036
+        y0, y1 = r1 - 0.045, r1 + 0.072 + 0.045
         return sum(max(0.0, min(y1, b[3]) - max(y0, b[1])) * (min(b[2], 0.94) - max(b[0], 0.06)) for b in hs)
     cands = [0.135] + [round(0.15 + 0.01 * i, 3) for i in range(41)]
     r1 = min(cands, key=lambda r: (cost(r) > 1e-6, cost(r), r))
     return {1: r1, 2: r1 + 0.072}
+
+
+def tag_y(heads):
+    """Name tags sit at 0.565H unless a head comes down that far: then just under the lowest one (max 0.62H)."""
+    low = [b[3] for b in heads if b[3] > 0.5]
+    return min(max([0.565] + [y + 0.06 for y in low]), 0.62)
 
 
 def badge_clear(heads):
@@ -342,7 +349,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             src = grab(win[2], s["in"] - win[0] + k / FPS) if win else grab(mezz, s["in"] + k / FPS)
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))
             heads += hs.boxes(framed(src, z, s["focus"], s.get("fy", 0.40)))
-        s["rows"], s["heads"], s["badge"] = chip_rows(heads), heads, badge_clear(heads)
+        s["rows"], s["heads"], s["badge"], s["tag_y"] = chip_rows(heads), heads, badge_clear(heads), tag_y(heads)
     broll_rows = {}
     for j, (fn, b0, b1, si) in enumerate(brolls):
         heads = []
@@ -385,10 +392,10 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                     sc = 0.82
                     if who in ("both", "Y"):
                         ty = name_tag(*PEOPLE["Y"])
-                        place(frame, ty, -ty.width + (px(0.03) + ty.width) * ease_out(e[0]), H * 0.565, sc, e[1], anchor="left")
+                        place(frame, ty, -ty.width + (px(0.03) + ty.width) * ease_out(e[0]), H * s["tag_y"], sc, e[1], anchor="left")
                     if who in ("both", "A"):
                         tp = name_tag(*PEOPLE["A"]); xr = W - px(0.03) - tp.width * sc
-                        place(frame, tp, W + (xr - W) * ease_out(e[0]), H * (0.565 if who == "both" else 0.565), sc, e[1], anchor="left")
+                        place(frame, tp, W + (xr - W) * ease_out(e[0]), H * s["tag_y"], sc, e[1], anchor="left")
             for c in caps:
                 if c["s"] <= t < c["e"]:
                     imgs, pos = layout_chunk(c)
