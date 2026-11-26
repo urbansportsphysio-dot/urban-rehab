@@ -123,18 +123,20 @@ def _cost(m, y0, y1, x0, x1):
 
 
 def chip_rows(m):
-    """m: union of head masks (hair + face) over the shot. Two chip rows (row2 = row1 + 0.072H) stay at 0.135H when that
-    band is clear of heads; otherwise the highest clear band (row1 <= 0.555H, above the captions); else the least covered."""
-    cands = [0.135] + [round(0.15 + 0.01 * i, 3) for i in range(41)]
-    cost = {r: _cost(m, r - 0.034, r + 0.072 + 0.034, 0.08, 0.92) for r in cands}
-    clear = [r for r in cands if cost[r] < 0.002]
-    r1 = clear[0] if clear else min(cands, key=lambda r: cost[r])
-    return {1: r1, 2: r1 + 0.072}
+    """m: union of head masks (hair + face) over the shot. Returns ({row: y}, caption_y).
+    Two chip rows (row2 = row1 + 0.072H) stay at 0.135H when that band is clear of heads; otherwise the highest clear band
+    above the captions (row1 <= 0.555H). Camera close-ups (face fills the middle): chips go on the chest (row1 0.56-0.68H)
+    and the captions drop to 0.845H. If nothing is clear at all, the least covered option."""
+    opts = [(0.135, 0.70)] + [(round(0.15 + 0.01 * i, 3), 0.70) for i in range(41)] + [(round(0.56 + 0.01 * i, 3), 0.845) for i in range(13)]
+    cost = {o: _cost(m, o[0] - 0.034, o[0] + 0.072 + 0.034, 0.08, 0.92) + _cost(m, o[1] - 0.06, o[1] + 0.06, 0.07, 0.93) for o in opts}
+    clear = [o for o in opts if cost[o] < 0.002]
+    r1, cap = clear[0] if clear else min(opts, key=lambda o: cost[o])
+    return {1: r1, 2: r1 + 0.072}, cap
 
 
 def tag_y(m):
     """Name tags (Yamuna left, Amirul right): 0.565H unless a head is there, then the next clear height up to 0.62H."""
-    cands = [round(0.565 + 0.005 * i, 3) for i in range(12)]
+    cands = [round(0.565 + 0.005 * i, 3) for i in range(16)]  # up to 0.64H
     cost = {y: _cost(m, y - 0.035, y + 0.035, 0.03, 0.46) + _cost(m, y - 0.035, y + 0.035, 0.54, 0.97) for y in cands}
     clear = [y for y in cands if cost[y] < 0.002]
     return clear[0] if clear else min(cands, key=lambda y: cost[y])
@@ -355,7 +357,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))
             hm = hs.head_mask(framed(src, z, s["focus"], s.get("fy", 0.40)))[::4, ::4]
             m = hm if m is None else (m | hm)
-        s["rows"], s["badge"], s["tag_y"] = chip_rows(m), badge_clear(m), tag_y(m)
+        (s["rows"], s["cap_y"]), s["badge"], s["tag_y"] = chip_rows(m), badge_clear(m), tag_y(m)
     broll_rows = {}
     for j, (fn, b0, b1, si) in enumerate(brolls):
         m = None
@@ -363,7 +365,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             src = grab(os.path.join(broll_dir, fn), si + q * (b1 - b0))
             hm = hs.head_mask(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))[::4, ::4]
             m = hm if m is None else (m | hm)
-        broll_rows[j] = (chip_rows(m), badge_clear(m))
+        broll_rows[j] = (*chip_rows(m), badge_clear(m))
     tmp = os.path.join(build, "video_only.mp4")
     enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "16" if FINAL else "24", "-pix_fmt", "yuv420p"]
     if FINAL:  # mild sharpening + high-quality tuning for the delivery file
@@ -376,12 +378,12 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
         for k in range(s["n"]):
             t = s["o0"] + k / FPS
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))  # small punch at every cut
-            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40)); rows, badge = s["rows"], s["badge"]
+            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40)); rows, cap_y, badge = s["rows"], s["cap_y"], s["badge"]
             for j, (fn, b0, b1, si) in enumerate(brolls):
                 if b0 <= t < b1:
                     if j not in brd:
                         brd[j] = Reader(os.path.join(broll_dir, fn), si, int((b1 - b0) * FPS) + 2)
-                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows, badge = broll_rows[j]
+                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows, cap_y, badge = broll_rows[j]
                     break
             last = grade(img); frame = last.convert("RGBA")
             card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)
@@ -408,7 +410,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                     imgs, pos = layout_chunk(c)
                     for kk, w in enumerate(c["words"]):
                         if w["s"] <= t + 0.02:
-                            place(frame, imgs[kk], pos[kk][0], pos[kk][1], 0.6 + 0.4 * ease_out_back((t - w["s"]) / 0.12))
+                            place(frame, imgs[kk], pos[kk][0], pos[kk][1] + (cap_y - 0.70) * H, 0.6 + 0.4 * ease_out_back((t - w["s"]) / 0.12))
                     break
             if badge or card:
                 place(frame, mic_badge(0.15), px(0.035), px(0.035), 1, 1, anchor="topleft")
