@@ -1,6 +1,6 @@
 # The Healing Mic: "ACL Injury: Why Recovery Takes 1 Year" (Yamuna & Amirul), nota edit
 
-**Status:** PREVIEW sahaja (540x960, watermark "PREVIEW"). Final belum dirender: tunggu pengesahan klien.
+**Status:** FINAL dirender (26 Nov 2026). Master H.264 1080x1920, 30:05, -14.8 LUFS (1.57 GB, terlalu besar untuk dihantar) → versi hantar HEVC 1080x1920 ~1.55 Mbps (<400 MB). Tajuk & nama dikekalkan seperti preview.
 **Sumber:** `IMG_9012.MOV` (6:32) + `IMG_9013.MOV` (29:54) dari Drive, 4K HEVC portrait, 1 kamera (zoom ke Amirul di fail pertama, dua orang di fail kedua). Jumlah 36:26.
 **Bahasa:** BM + English bercampur (code-switching).
 **Hasil:** 36:26 → **~30:05** (cold open 0:20 + title card 0:03 + perbualan 29:36 + end card 0:05).
