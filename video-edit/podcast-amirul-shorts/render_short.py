@@ -31,7 +31,6 @@ COLORS = {"red": RED, "yellow": YELLOW, "green": MIC_GREEN, "blue": MIC_BLUE, "w
 FG = {"yellow": NAVY, "white": NAVY}
 PEOPLE = {"A": ("AMIRUL", "Senior Sports Therapist"), "Y": ("YAMUNA", "Principal Physiotherapist")}
 MUSIC_GAIN, MUSIC_FLOOR_DB = 0.18, -12.0  # client wants the music bed louder than the earlier shorts (0.13 / -14)
-ROWS = {1: 0.135, 2: 0.208}
 SPEAKER_DEFAULT = {"A": (0.69, 0.31), "Y": (0.26, 0.40)}  # speakers who get a tight crop (Amirul right, Yamuna left)
 SPEAKER_ZOOM = {"A": 1.75, "Y": 1.75}  # Yamuna's face is smaller in the two-shot
 
@@ -82,6 +81,81 @@ def draw_card(c, t, shot):
                 hot = MIC_GREEN if j == 0 else (RED if v >= 60 else (245, 150, 30))  # bar 0 = muscle (good), others = load
                 d.rounded_rectangle([x0, y - bh / 2, x0 + bw * v / 100, y + bh / 2], radius=bh // 2, fill=hot + (int(255 * a),))
     return frame
+
+
+class HeadSeg:
+    """MediaPipe selfie_multiclass (LiteRT). Heads = face-skin blobs grown by a hair margin (0.75h above, 0.3w each side),
+    so long hair resting on the shoulders does not count as 'face'. Used to keep chips off heads and by --audit."""
+    def __init__(self, model):
+        from ai_edge_litert.interpreter import Interpreter
+        self.it = Interpreter(model_path=model); self.it.allocate_tensors()
+        self.i, self.o = self.it.get_input_details()[0], self.it.get_output_details()[0]
+
+    def probs(self, img):
+        x = np.asarray(img.convert("RGB").resize((256, 256), Image.BILINEAR), np.float32)[None] / 255.0
+        self.it.set_tensor(self.i["index"], x); self.it.invoke()
+        y = self.it.get_tensor(self.o["index"])[0]
+        e = np.exp(y - y.max(-1, keepdims=True)); return e / e.sum(-1, keepdims=True)  # 0 bg 1 hair 2 body 3 face 4 clothes 5 other
+
+    def boxes(self, img, p=None):
+        p = self.probs(img) if p is None else p
+        n, lab, st, _ = cv2.connectedComponentsWithStats((p[..., 3] > 0.5).astype(np.uint8))
+        out = []
+        for k in range(1, n):
+            x, y, w, h, a = st[k]
+            if a >= 12:
+                out.append(((x - 0.3 * w) / 256, (y - 0.75 * h) / 256, (x + 1.3 * w) / 256, (y + h + 3) / 256))
+        return out
+
+    def head_mask(self, img):
+        p = self.probs(img); m = np.zeros((256, 256), bool); fh = (p[..., 1] + p[..., 3]) > 0.5
+        for x0, y0, x1, y1 in self.boxes(img, p):
+            ys, xs = slice(max(0, int(y0 * 256)), int(y1 * 256) + 1), slice(max(0, int(x0 * 256)), int(x1 * 256) + 1)
+            m[ys, xs] |= fh[ys, xs]
+        return np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(img.size, Image.NEAREST)) > 0
+
+
+def chip_rows(heads):
+    """Chip rows sit above the heads (0.135H / 0.208H). If a head reaches into that band, both rows drop below the
+    lowest such head (chin + margin), staying above the caption band (~0.64H)."""
+    hit = [b for b in heads if b[1] < 0.25 and b[3] > 0.09 and b[2] > 0.06 and b[0] < 0.94]
+    if not hit:
+        return {1: 0.135, 2: 0.208}
+    r1 = max(b[3] for b in hit) + 0.05
+    r1 = min(r1, 0.545)
+    return {1: r1, 2: r1 + 0.072}
+
+
+class FaceAudit:
+    """--audit: on every 3rd shot frame flag any overlay pixel (captions, chips, tags, badge, bar, watermark) on a head."""
+    def __init__(self, seg, build):
+        self.seg, self.hits, self.checked = seg, [], 0
+        self.dir = os.path.join(build, "audit"); os.makedirs(self.dir, exist_ok=True)
+        for f in os.listdir(self.dir):
+            os.remove(os.path.join(self.dir, f))
+
+    def check(self, t, clean, frame):
+        self.checked += 1
+        hm = self.seg.head_mask(clean)
+        ov = np.abs(np.asarray(frame.convert("RGB"), np.int16) - np.asarray(clean, np.int16)).max(-1) > 40
+        inter = hm & ov; n = int(inter.sum())
+        if n > 0.0002 * W * H:  # ~100 px at 540x960
+            ys, xs = np.nonzero(inter)
+            self.hits.append((t, n, int(n * 100 / max(hm.sum(), 1)), round(ys.min() / H, 3), round(ys.max() / H, 3)))
+            vis = np.asarray(frame.convert("RGB")).copy(); vis[hm] = (vis[hm] * 0.6 + np.array([0, 90, 255]) * 0.4).astype(np.uint8)
+            vis[inter] = (255, 0, 0)
+            Image.fromarray(vis).save(os.path.join(self.dir, f"t{t:06.2f}.png"))
+
+    def report(self):
+        runs = []
+        for h in self.hits:  # merge consecutive sampled frames into ranges
+            if runs and h[0] - runs[-1][1] < 0.15:
+                runs[-1][1] = h[0]; runs[-1][2] = max(runs[-1][2], h[2]); runs[-1][3] = min(runs[-1][3], h[3]); runs[-1][4] = max(runs[-1][4], h[4])
+            else:
+                runs.append([h[0], h[0], h[2], h[3], h[4]])
+        print(f"AUDIT {self.checked} frames checked, {len(self.hits)} with overlay on a head")
+        for a, b, pct, y0, y1 in runs:
+            print(f"  {a:6.2f}-{b:6.2f}s  up to {pct}% of head covered, rows y={y0:.2f}H..{y1:.2f}H")
 
 
 def norm(w):
@@ -246,6 +320,30 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
     urban_img = ul.resize((px(0.30), int(px(0.30) * ul.height / ul.width)), Image.LANCZOS).convert("RGBA")
     names = [(T_(a), who) for a, who in spec.get("names", [])]
 
+    seg_model = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--seg=")), None)
+    assert seg_model, "--seg=<selfie_multiclass.tflite> is required (keeps chips off faces)"
+    hs = HeadSeg(seg_model)
+    audit = FaceAudit(hs, build) if "--audit" in sys.argv else None
+
+    def grab(path, t0):
+        r = Reader(path, max(t0, 0), 1); im = r.next(); r.close(); return im
+
+    # head positions per shot (3 sampled frames, framed exactly like the render) -> chip rows per shot
+    for s in segs:
+        win = next((w for w in hq if w[0] <= s["in"] and s["in"] + s["n"] / FPS <= w[1]), None)
+        heads = []
+        for k in sorted({0, s["n"] // 2, max(s["n"] - 2, 0)}):
+            src = grab(win[2], s["in"] - win[0] + k / FPS) if win else grab(mezz, s["in"] + k / FPS)
+            z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))
+            heads += hs.boxes(framed(src, z, s["focus"], s.get("fy", 0.40)))
+        s["rows"], s["heads"] = chip_rows(heads), heads
+    broll_rows = {}
+    for j, (fn, b0, b1, si) in enumerate(brolls):
+        heads = []
+        for q in (0.0, 0.5, 0.97):
+            src = grab(os.path.join(broll_dir, fn), si + q * (b1 - b0))
+            heads += hs.boxes(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))
+        broll_rows[j] = chip_rows(heads)
     tmp = os.path.join(build, "video_only.mp4")
     enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "16" if FINAL else "24", "-pix_fmt", "yuv420p"]
     if FINAL:  # mild sharpening + high-quality tuning for the delivery file
@@ -258,12 +356,12 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
         for k in range(s["n"]):
             t = s["o0"] + k / FPS
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))  # small punch at every cut
-            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40))
+            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40)); rows = s["rows"]
             for j, (fn, b0, b1, si) in enumerate(brolls):
                 if b0 <= t < b1:
                     if j not in brd:
                         brd[j] = Reader(os.path.join(broll_dir, fn), si, int((b1 - b0) * FPS) + 2)
-                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5)
+                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows = broll_rows[j]
                     break
             last = grade(img); frame = last.convert("RGBA")
             card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)
@@ -274,7 +372,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                     e = env(t, c["t0"], c["t1"], 0.15, 0.12)
                     col = c.get("color", "white")
                     im = chip(c["text"], c.get("size", 0.054), COLORS[col], FG.get(col, WHITE), icon=c.get("icon"))
-                    place(frame, im, W / 2, H * ROWS[c.get("row", 1)], pop(t, c["t0"]), e[1])
+                    place(frame, im, W / 2, H * rows[c.get("row", 1)], pop(t, c["t0"]), e[1])
             for t0, who in ([] if card else names):
                 e = env(t, t0, t0 + 2.6, 0.3, 0.25)
                 if e:
@@ -296,6 +394,8 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             d = ImageDraw.Draw(frame); d.rectangle([0, 0, int(W * t / T), max(3, px(0.007))], fill=MIC_GREEN + (255,))
             if not FINAL:
                 wm = plain("PREVIEW", 0.03, (160, 160, 160, 170), K.FB); place(frame, wm, W - px(0.04) - wm.width, H - px(0.05), anchor="topleft")
+            if audit and not card and k % 3 == 0:
+                audit.check(t, last, frame)
             ff.stdin.write(frame.convert("RGB").tobytes())
         rd.close()
     for r in brd.values():
@@ -326,6 +426,8 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k" if FINAL else "128k", "-shortest", "-movflags", "+faststart", out_path], check=True)
     json.dump({"segments": [{k: v for k, v in s.items() if k != "w"} for s in segs], "captions": [" ".join(w["w"] for w in c["words"]) for c in caps]},
               open(os.path.join(build, "timeline.json"), "w"), indent=0, default=float)
+    if audit:
+        audit.report()
     print("wrote", out_path, f"{T:.2f}s", f"{W}x{H}", "| groups:", [(g, round(t, 2)) for g, t in gend.items()])
 
 
