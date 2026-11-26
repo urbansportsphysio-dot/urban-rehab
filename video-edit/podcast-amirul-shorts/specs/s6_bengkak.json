@@ -28,7 +28,7 @@
    "states": [["kuat@1894.4", "OTOT KUAT", [85, 25], "green"], ["sekarang@1900.0", "OTOT LEMAH", [25, 90], "red"]],
    "note": "Otot lemah = sendi kerja lebih = bengkak"}
  ],
- "names": [["ada@1845.8", "both"]],
+ "names": [["sebab@1890.4", "Y"], ["ada@1845.8", "A"]],
  "emph": {"bengkak": "red", "otot": "green", "joint": "amber", "kuatkan": "green", "6-7": "yellow", "ketat": "amber",
           "basikal": "amber"},
  "end": ["Lutut selalu bengkak? Kuatkan otot.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]

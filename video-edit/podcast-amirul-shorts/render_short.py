@@ -247,6 +247,9 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             elif txt.lower() == "i":
                 txt = "I"
             words.append({"w": txt, "s": out_t[i], "e": s["o0"] + Wd[i]["e"] - s["in"], "seg": s["g"]})
+    for i, w in enumerate(words):  # a new group or a new sentence starts with a capital (cuts often drop a leading "so")
+        if i == 0 or words[i - 1]["seg"] != w["seg"] or words[i - 1]["w"].endswith((".", "?", "!")):
+            w["w"] = w["w"][:1].upper() + w["w"][1:]
     K.EMPH = {k: (COLORS[v], FG.get(v, WHITE)) for k, v in spec.get("emph", {}).items()}
     caps = chunk_captions(words)
 

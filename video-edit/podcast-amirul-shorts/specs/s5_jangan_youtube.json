@@ -28,6 +28,7 @@
   {"at": "lambat@1815.4", "until": "end:G9", "text": "RECOVERY LAGI LAMBAT", "color": "red", "row": 2}
  ],
  "names": [["dapatkan@1802.3", "both"]],
+ "fix": {"tidak": "tidak"},
  "emph": {"youtube": "red", "tiktok": "red", "jangan": "red", "right": "green", "proper": "green", "sesuai": "amber",
           "bengkok": "amber", "assessment": "green", "fisioterapi": "green", "sakit": "red", "lambat": "red"},
  "end": ["Jangan ikut YouTube. Buat assessment dulu.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
