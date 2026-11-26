@@ -7,6 +7,9 @@
 - Crop ikut penutur (`"who": "A"|"Y"`): Amirul kanan / Yamuna kiri dalam two-shot, zoom ~1.75x. Kalau muka penutur tak dijumpai (kamera dah zoom / orang luar frame), auto guna wide.
 - Kad "beat" atas latar blur: senarai (`type: list`) dan graf bar animasi (`type: bars`).
 - Muzik lebih kuat (gain 0.18, duck ke -12 dB; dulu 0.13 / -14 dB).
+- **Grafik tak halang muka** (permintaan klien): model segmentasi MediaPipe selfie_multiclass (`--seg=`) cari rambut + muka pada 3 frame setiap potongan. Chip kekal di atas kepala (0.135H) bila kawasan tu kosong; kalau tak, turun ke ruang kosong tertinggi; close-up kamera (muka penuh tengah frame) → chip di dada + caption turun ke 0.845H. Name tag turun di bawah dagu bila perlu (caption ikut turun masa tag keluar). Badge Healing Mic disembunyi kalau kepala sampai penjuru kiri atas. Gambar orang kecil dalam banner diabaikan.
+- **Audit** (`--audit`): setiap frame ke-3 dibandingkan piksel grafik vs piksel kepala; laporan + gambar di `build/audit/`. Keputusan akhir: s2, s3, s5 = 0 frame; selebihnya hanya 1–9 frame terpencil dengan liputan 0–2% (rambut terjuntai di bahu / progress bar di hujung rambut), tiada pada muka.
+- Caption: ayat baru (termasuk selepas potongan) mula dengan huruf besar.
 
 ## Klip
 | # | Fail | Tajuk / hook | Panjang | Sumber |
@@ -34,7 +37,7 @@ Masa sumber = masa dalam audio gabungan (IMG_9012 + IMG_9013). Butiran setiap po
 ```bash
 python fix_transcript.py aligned.json aligned_fixed.json words.txt
 python -I render_short.py specs/s1_tiga_kali.json mezz1080.mp4 a48.wav aligned_fixed.json broll build out.mp4 --check   # semak potongan sahaja
-python -I render_short.py specs/s1_tiga_kali.json mezz1080.mp4 a48.wav aligned_fixed.json broll build out.mp4 [--final]
+python -I render_short.py specs/s1_tiga_kali.json mezz1080.mp4 a48.wav aligned_fixed.json broll build out.mp4 --seg=selfie_multiclass.tflite [--audit] [--final]
 ```
 B-roll latihan: `VID-20261109-WA0002.mp4` (step-up dengan band, dari klip ACL terdahulu).
 Final HD: guna `HQ_WINDOWS` dari 4K asal IMG_9013 (crop penutur 1.75x perlukan sumber lebih besar dari 1080 supaya tajam).
