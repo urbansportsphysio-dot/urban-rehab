@@ -1,6 +1,11 @@
 # The Healing Mic: "ACL Injury: Why Recovery Takes 1 Year" (Yamuna & Amirul), nota edit
 
 **Status:** FINAL dirender (26 Nov 2026). Master H.264 1080x1920, 30:05, -14.8 LUFS (1.57 GB, terlalu besar untuk dihantar) → versi hantar HEVC 1080x1920 ~1.55 Mbps (<400 MB). Tajuk & nama dikekalkan seperti preview.
+
+## Penajaman video pertama (IMG_9012)
+Klien minta bahagian 6 minit pertama lebih jelas macam video kedua. Sumber IMG_9012 memang lebih lembut (fokus lembut, noise reduction iPhone, kontras pudar; ketajaman Laplacian ~51 vs ~212 untuk IMG_9013).
+`--enhance-until=11648` (frame mezzanine pertama IMG_9013, dicari dari scene cut pada 388.27s) guna `enhance()` pada frame sebelum itu sahaja:
+bilateral denoise ringan → unsharp mask 2 jejari (σ1.1 ×1.0 untuk detail, σ3 ×0.35 untuk kontras tempatan) → regang black/white point (8..245). Ketajaman jadi ~246, setara IMG_9013.
 **Sumber:** `IMG_9012.MOV` (6:32) + `IMG_9013.MOV` (29:54) dari Drive, 4K HEVC portrait, 1 kamera (zoom ke Amirul di fail pertama, dua orang di fail kedua). Jumlah 36:26.
 **Bahasa:** BM + English bercampur (code-switching).
 **Hasil:** 36:26 → **~30:05** (cold open 0:20 + title card 0:03 + perbualan 29:36 + end card 0:05).
@@ -44,6 +49,6 @@ python -I tools/mixed_lang2.py a.wav auto_large-v3-turbo.json mixed.json     # L
 python -I tools/merge_cs.py auto_large-v3-turbo.json mixed.json merged.json
 python -I align_chunked.py merged.json a.wav aligned.json                    # MMS forced alignment (resumable)
 python -I auto_plan.py aligned.json cuts.json edl.json
-python -I render_full.py mezz1080.mp4 a48.wav aligned.json edl.json build out.mp4 [--final] [--subs-only]
+python -I render_full.py mezz1080.mp4 a48.wav aligned.json edl.json build out.mp4 [--final] [--subs-only] [--enhance-until=11648]
 ```
 `--subs-only` tulis `build/subs.ass` sahaja (semak teks subtitle sebelum render).

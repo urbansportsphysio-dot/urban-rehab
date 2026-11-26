@@ -17,6 +17,8 @@ import sfx as SFX  # noqa: E402
 import music as MUSIC  # noqa: E402
 
 FINAL = "--final" in sys.argv
+# --enhance-until=N: sharpen + lift contrast on mezzanine frames < N (a softer source clip, e.g. the first camera file)
+ENH_UNTIL = next((int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--enhance-until=")), 0)
 W, H = (1080, 1920) if FINAL else (540, 960)
 FPS, SR = 30, 48000
 TITLE, END = 3.4, 5.0
@@ -174,6 +176,19 @@ def grade(fr):
         gray = cv2.cvtColor(g, cv2.COLOR_RGB2GRAY)[..., None].astype(np.float32)
         g = np.clip(gray + (g.astype(np.float32) - gray) * GRADE_SAT, 0, 255).astype(np.uint8)
     return g
+
+
+def _usm(im, sigma, amt):
+    return cv2.addWeighted(im, 1 + amt, cv2.GaussianBlur(im, (0, 0), sigma), -amt, 0)
+
+
+_ENH_LUT = np.clip((np.arange(256) - 8) * 255.0 / 237, 0, 255).astype(np.uint8)
+
+
+def enhance(fr):
+    """Light edge-preserving denoise, two-radius unsharp mask (detail + local contrast), black/white point stretch."""
+    x = cv2.bilateralFilter(fr, 5, 18, 3)
+    return cv2.LUT(_usm(_usm(x, 1.1, 1.0), 3.0, 0.35), _ENH_LUT)
 
 
 def punch(fr, z):
@@ -365,7 +380,7 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
                 ff.stdin.write(fr.tobytes())
             continue
         if seg["kind"] == "cold":
-            r = SeqReader(mezz, seg["f0"]); frames = (r.frame(seg["f0"] + i) for i in range(seg["n"]))
+            r = SeqReader(mezz, seg["f0"]); frames = ((seg["f0"] + i, r.frame(seg["f0"] + i)) for i in range(seg["n"]))
         else:
             if seq is None or seg["f0"] < seq.i:
                 if seq:
@@ -373,9 +388,11 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
                 seq = SeqReader(mezz, seg["f0"])
             if prev_out is not None and seg["src_in"] - prev_out > JUMP_GAP:
                 zoom = PUNCH if zoom == 1.0 else 1.0
-            frames = (seq.frame(seg["f0"] + i) for i in range(seg["n"]))
+            frames = ((seg["f0"] + i, seq.frame(seg["f0"] + i)) for i in range(seg["n"]))
         z = zoom if seg["kind"] == "main" else (1.0 + 0.04 * (len([x for x in timeline if x["kind"] == "cold" and x["start_frame"] < seg["start_frame"]]) % 2))
-        for fr in frames:
+        for fi, fr in frames:
+            if fi < ENH_UNTIL:
+                fr = enhance(fr)
             fr = np.array(grade(punch(fr, z)))  # uint8, writable; only the overlay bands go through float
             fr[:oh] = (fr[:oh].astype(np.float32) * (1 - ov_a) + ov_rgb * ov_a).astype(np.uint8)
             if wm is not None:
