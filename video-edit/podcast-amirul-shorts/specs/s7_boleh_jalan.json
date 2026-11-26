@@ -12,7 +12,7 @@
   ["G8", "mungkin@1455.8", "lain@1460.6", {"who": "A"}]
  ],
  "chips": [
-  {"at": "jalan@1446.9", "until": "wrong@1452.7", "text": "DAH BOLEH JALAN", "color": "green", "row": 1, "icon": "check"},
+  {"at": "ramai@1445.4", "until": "wrong@1452.7", "text": "DAH BOLEH JALAN", "color": "green", "row": 1, "icon": "check"},
   {"at": "naik@1448.2", "until": "wrong@1452.7", "text": "NAIK TURUN TANGGA", "color": "green", "row": 2, "icon": "check"},
   {"at": "wrong@1452.7", "until": "end:G1", "text": "= DAH PULIH? SALAH!", "color": "red", "row": 1, "icon": "x", "size": 0.06},
   {"at": "12-13@1342.6", "until": "end:G2", "text": "ACL 12-13 TAHUN LEPAS", "color": "yellow", "row": 1},

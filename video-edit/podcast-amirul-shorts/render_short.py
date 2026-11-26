@@ -33,7 +33,7 @@ PEOPLE = {"A": ("AMIRUL", "Senior Sports Therapist"), "Y": ("YAMUNA", "Principal
 MUSIC_GAIN, MUSIC_FLOOR_DB = 0.18, -12.0  # client wants the music bed louder than the earlier shorts (0.13 / -14)
 ROWS = {1: 0.135, 2: 0.208}
 SPEAKER_DEFAULT = {"A": (0.69, 0.31), "Y": (0.26, 0.40)}  # speakers who get a tight crop (Amirul right, Yamuna left)
-SPEAKER_ZOOM = {"A": 1.75, "Y": 1.9}  # Yamuna's face is smaller in the two-shot
+SPEAKER_ZOOM = {"A": 1.75, "Y": 1.75}  # Yamuna's face is smaller in the two-shot
 
 # same contrast grade as the full episode
 _x = np.arange(256) / 255.0
@@ -55,9 +55,11 @@ def draw_card(c, t, shot):
           (bars: [label, ...], states: [[at_word, label, [v, ...], color], ...], values in %)."""
     e = env(t, c["t0"], c["t1"], 0.2, 0.2); a = min(e)
     frame = Image.blend(shot, blur_bg(shot, 0.6), a).convert("RGBA")
-    place(frame, title(c["title"], c.get("title_size", 0.062), YELLOW), W / 2, H * 0.2, pop(t, c["t0"], 0.3), a)
+    place(frame, title(c["title"], c.get("title_size", 0.062), YELLOW), W / 2, H * 0.17, pop(t, c["t0"], 0.3), a)
+    if c.get("note"):
+        place(frame, plain(c["note"], 0.03, (215, 225, 236)), W / 2, H * 0.225, 1, a * ease_out((t - c["t0"] - 0.3) / 0.3))
     if c.get("type", "list") == "list":
-        n = len(c["items"]); step = min(0.085, 0.42 / max(n, 1)); y0 = H * (0.3 + step / 2)
+        n = len(c["items"]); step = min(0.08, 0.34 / max(n, 1)); y0 = H * (0.29 + step / 2)  # last row stays above the captions
         for k, it in enumerate(c["items"]):
             if t >= it["t"] - 0.05:
                 col = it["color"]
@@ -77,10 +79,8 @@ def draw_card(c, t, shot):
             place(frame, plain(lab, 0.04, WHITE, K.FB), W * 0.05, y, 1, a, anchor="left")
             d.rounded_rectangle([x0, y - bh / 2, x0 + bw, y + bh / 2], radius=bh // 2, fill=(255, 255, 255, int(60 * a)))
             if v > 1:
-                hot = RED if v >= 60 else (MIC_GREEN if j == 0 else (245, 150, 30))
+                hot = MIC_GREEN if j == 0 else (RED if v >= 60 else (245, 150, 30))  # bar 0 = muscle (good), others = load
                 d.rounded_rectangle([x0, y - bh / 2, x0 + bw * v / 100, y + bh / 2], radius=bh // 2, fill=hot + (int(255 * a),))
-        if c.get("note"):
-            place(frame, plain(c["note"], 0.032, (210, 220, 232)), W / 2, H * 0.62, 1, a)
     return frame
 
 

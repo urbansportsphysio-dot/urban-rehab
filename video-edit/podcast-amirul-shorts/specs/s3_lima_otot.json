@@ -16,7 +16,7 @@
   ["G12", "kita@1075.3", "recovery@1080.6", ["so@1079.5"], {"who": "A"}]
  ],
  "chips": [
-  {"at": "quads@933.5", "until": "end:G1", "text": "FOKUS QUADS JE?", "color": "yellow", "row": 1},
+  {"at": "ramai@929.9", "until": "end:G1", "text": "FOKUS QUADS JE?", "color": "yellow", "row": 1},
   {"at": "calf@941.1", "until": "end:G2", "text": "CALF & GLUTES", "color": "white", "row": 1},
   {"at": "abaikan@944.5", "until": "end:G2", "text": "SELALU DIABAIKAN", "color": "red", "row": 2, "icon": "x"},
   {"at": "5@1002.8", "until": "end:G3", "text": "5 OTOT WAJIB KUAT", "color": "green", "row": 1, "size": 0.064},

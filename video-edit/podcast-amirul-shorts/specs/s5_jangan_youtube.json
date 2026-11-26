@@ -13,7 +13,7 @@
   ["G9", "sebab@1808.9", "lambat@1815.4", ["betul@1813.2"], {"who": "A"}]
  ],
  "chips": [
-  {"at": "jangan@1797.9", "until": "end:G1", "text": "JANGAN IKUT YOUTUBE / TIKTOK", "color": "red", "row": 1, "icon": "x", "size": 0.046},
+  {"at": "untuk@1796.6", "until": "end:G1", "text": "JANGAN IKUT YOUTUBE / TIKTOK", "color": "red", "row": 1, "icon": "x", "size": 0.046},
   {"at": "right@1736.7", "until": "end:G2", "text": "RIGHT EXERCISE", "color": "green", "row": 1, "icon": "check"},
   {"at": "right@1738.3", "until": "end:G2", "text": "RIGHT TIME", "color": "green", "row": 2, "icon": "check"},
   {"at": "youtube@1756.1", "until": "end:G3", "text": "\"SAYA TENGOK YOUTUBE...\"", "color": "white", "row": 1},

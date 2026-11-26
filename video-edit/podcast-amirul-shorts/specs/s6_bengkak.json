@@ -12,7 +12,7 @@
   ["G8", "paling@1905.6", "otot@1907.1", {"who": "Y"}]
  ],
  "chips": [
-  {"at": "bengkak@1889.4", "until": "end:G1", "text": "KENAPA LUTUT BENGKAK?", "color": "yellow", "row": 1},
+  {"at": "sebenarnya@1887.2", "until": "end:G1", "text": "KENAPA LUTUT BENGKAK?", "color": "yellow", "row": 1},
   {"at": "otot@1891.2", "until": "end:G1", "text": "OTOT TAK KUAT", "color": "red", "row": 2},
   {"at": "6-7@1858.7", "until": "end:G3", "text": "DAH 6-7 BULAN", "color": "blue", "row": 1},
   {"at": "bengkak@1860.7", "until": "tak@1861.3", "text": "MASIH BENGKAK", "color": "red", "row": 2},

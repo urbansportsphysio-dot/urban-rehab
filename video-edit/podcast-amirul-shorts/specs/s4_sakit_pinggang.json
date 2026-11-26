@@ -12,6 +12,7 @@
   ["G8", "datang@871.0", "pinggang@872.7", {"who": "A"}]
  ],
  "chips": [
+  {"at": "ramai@850.2", "until": "bukan@854.0", "text": "SAKIT PINGGANG?", "color": "yellow", "row": 1, "size": 0.062},
   {"at": "bukan@854.0", "until": "end:G1", "text": "BUKAN SAKIT ACL...", "color": "white", "row": 1},
   {"at": "pinggang@855.6", "until": "end:G1", "text": "SAKIT PINGGANG", "color": "red", "row": 2},
   {"at": "10@860.9", "until": "end:G2", "text": "ACL SURGERY 10 TAHUN LEPAS", "color": "yellow", "row": 1, "size": 0.046},
