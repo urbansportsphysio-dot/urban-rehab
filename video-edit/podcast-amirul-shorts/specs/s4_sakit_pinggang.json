@@ -1,0 +1,31 @@
+{
+ "title": "Sakit pinggang? Rupanya ACL 10 tahun lepas",
+ "hook_groups": 2,
+ "groups": [
+  ["G1", "ramai@850.2", "pinggang@855.6", ["datang@851.0", "tapi@851.4", "dia@851.9", "tak@852.0", "ada@852.1", "dia@852.7", "first@853.3"], {"who": "A"}],
+  ["G2", "bila@856.9", "acl@863.7", ["berapa@861.8", "tahun@862.0", "lepas@862.2"], {"who": "A"}],
+  ["G3", "bila@865.6", "weakness@868.5", {"who": "A"}],
+  ["G4", "kalau@746.6", "lain@754.1", ["macam@746.8", "contoh@747.1"], {"who": "both"}],
+  ["G5", "bila@754.9", "sakit@758.1", ["kadang@756.7"], {"who": "A"}],
+  ["G6", "sebelum@759.2", "pinggang@765.7", ["dah@760.7", "lepas@760.9", "tahun@761.8", "2@762.0", "tahun@762.2", "lepas@762.8", "3@763.0", "tahun@763.2", "jatuhnya@763.4", "lepas@763.9"], {"who": "A"}],
+  ["G7", "usually@816.4", "juga@826.7", {"who": "both"}],
+  ["G8", "datang@871.0", "pinggang@872.7", {"who": "A"}]
+ ],
+ "chips": [
+  {"at": "bukan@854.0", "until": "end:G1", "text": "BUKAN SAKIT ACL...", "color": "white", "row": 1},
+  {"at": "pinggang@855.6", "until": "end:G1", "text": "SAKIT PINGGANG", "color": "red", "row": 2},
+  {"at": "10@860.9", "until": "end:G2", "text": "ACL SURGERY 10 TAHUN LEPAS", "color": "yellow", "row": 1, "size": 0.046},
+  {"at": "weakness@868.5", "until": "end:G3", "text": "OTOT LUTUT MASIH LEMAH", "color": "red", "row": 1},
+  {"at": "compensate@753.3", "until": "end:G4", "text": "OTOT LAIN COMPENSATE", "color": "amber", "row": 1},
+  {"at": "sakit@758.1", "until": "end:G5", "text": "TEMPAT LAIN PULA SAKIT", "color": "red", "row": 1},
+  {"at": "lutut@759.6", "until": "end:G6", "text": "DULU: SAKIT LUTUT", "color": "amber", "row": 1},
+  {"at": "pinggang@765.7", "until": "end:G6", "text": "LAMA-LAMA: SAKIT PINGGANG", "color": "red", "row": 2, "size": 0.048},
+  {"at": "5@817.7", "until": "end:G7", "text": "5-10 TAHUN KEMUDIAN", "color": "yellow", "row": 1},
+  {"at": "pinggang@823.4", "until": "end:G7", "text": "PINGGANG · ANKLE · LEHER", "color": "red", "row": 2, "size": 0.048},
+  {"at": "datang@871.0", "until": "end:G8", "text": "PUNCA: REHAB ACL TAK CUKUP", "color": "red", "row": 1, "size": 0.048}
+ ],
+ "names": [["kalau@746.6", "both"]],
+ "emph": {"pinggang": "red", "acl": "red", "weakness": "red", "compensate": "amber", "lutut": "amber", "10": "yellow",
+          "leher": "red", "ankle": "red", "operation": "amber"},
+ "end": ["ACL lama? Kuatkan otot sebelum melarat.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}

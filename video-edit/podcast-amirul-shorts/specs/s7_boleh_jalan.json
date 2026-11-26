@@ -1,0 +1,32 @@
+{
+ "title": "Dah boleh jalan & naik tangga = dah pulih? Salah",
+ "hook_groups": 1,
+ "groups": [
+  ["G1", "ramai@1445.4", "actually@1453.1", ["actually@1450.0", "it's@1450.4", "haa@1451.5"], {"who": "both"}],
+  ["G2", "this@1339.3", "tau@1344.7", ["saya@1341.8", "rasa@1342.0"], {"who": "Y"}],
+  ["G3", "dia@1358.4", "months@1366.1", {"who": "Y"}],
+  ["G4", "tapi@1366.7", "lah@1372.4", ["saya@1367.9", "rasa@1368.0", "dia@1368.3", "buat@1368.5", "dua@1369.4", "kali@1369.6", "atau@1369.9", "tiga@1370.1"], {"who": "Y"}],
+  ["G5", "dia@1402.9", "achy@1413.0", ["sebab@1406.7", "dia@1407.1", "tak@1407.2", "kuat@1407.4"], {"who": "Y"}],
+  ["G6", "when@1416.2", "weak@1422.2", {"who": "Y"}],
+  ["G7", "so@1434.4", "first@1439.7", ["macam@1437.6"], {"who": "Y"}],
+  ["G8", "mungkin@1455.8", "lain@1460.6", {"who": "A"}]
+ ],
+ "chips": [
+  {"at": "jalan@1446.9", "until": "wrong@1452.7", "text": "DAH BOLEH JALAN", "color": "green", "row": 1, "icon": "check"},
+  {"at": "naik@1448.2", "until": "wrong@1452.7", "text": "NAIK TURUN TANGGA", "color": "green", "row": 2, "icon": "check"},
+  {"at": "wrong@1452.7", "until": "end:G1", "text": "= DAH PULIH? SALAH!", "color": "red", "row": 1, "icon": "x", "size": 0.06},
+  {"at": "12-13@1342.6", "until": "end:G2", "text": "ACL 12-13 TAHUN LEPAS", "color": "yellow", "row": 1},
+  {"at": "surgery@1358.7", "until": "end:G3", "text": "DAH BUAT SURGERY", "color": "blue", "row": 1},
+  {"at": "3@1365.9", "until": "end:G3", "text": "REHAB ~3 BULAN JE", "color": "amber", "row": 2},
+  {"at": "tiga@1371.0", "until": "end:G4", "text": "< 3 KALI SEMINGGU", "color": "red", "row": 1, "icon": "x"},
+  {"at": "dull@1412.9", "until": "end:G5", "text": "SAKIT 'DULL ACHY'", "color": "amber", "row": 1},
+  {"at": "weak@1422.2", "until": "end:G6", "text": "SUPER WEAK!", "color": "red", "row": 1, "size": 0.07},
+  {"at": "basic@1439.2", "until": "end:G7", "text": "MULA SEMULA DARI BASIC", "color": "blue", "row": 1},
+  {"at": "muscle@1457.9", "until": "end:G8", "text": "OTOT MASIH TAK KUAT", "color": "red", "row": 1},
+  {"at": "compensate@1460.0", "until": "end:G8", "text": "TEMPAT LAIN COMPENSATE", "color": "amber", "row": 2}
+ ],
+ "names": [["this@1339.3", "both"]],
+ "emph": {"jalan": "green", "tangga": "green", "wrong": "red", "weak": "red", "12-13": "yellow", "surgery": "amber",
+          "basic": "blue", "compensate": "red", "dull": "amber"},
+ "end": ["Boleh jalan ≠ dah pulih.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}

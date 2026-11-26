@@ -1,0 +1,43 @@
+{
+ "title": "5 otot paling penting lepas ACL",
+ "hook_groups": 3,
+ "groups": [
+  ["G1", "ramai@929.9", "saja@933.7", ["part@931.3"], {"who": "A"}],
+  ["G2", "calf@941.1", "juga@944.9", ["jarang@942.7"], {"who": "A"}],
+  ["G3", "for@1000.3", "ni@1003.4", {"who": "Y"}],
+  ["G4", "first@1005.0", "muscles@1007.7", {"who": "A"}],
+  ["G5", "paling@1008.6", "berlompat@1014.0", {"who": "A"}],
+  ["G6", "quads@1021.3", "lah@1029.0", ["so@1026.2"], {"who": "A"}],
+  ["G7", "kita@1031.1", "sini@1033.1", {"who": "A"}],
+  ["G8", "lagi@1039.4", "maximus@1042.3", {"who": "A"}],
+  ["G9", "glutes@1045.0", "pun@1049.3", {"who": "both"}],
+  ["G10", "kalau@1054.0", "glutes@1057.4", ["fokus@1056.8"], {"who": "A"}],
+  ["G11", "sebabnya@1063.9", "fiber@1066.5", {"who": "A"}],
+  ["G12", "kita@1075.3", "recovery@1080.6", ["so@1079.5"], {"who": "A"}]
+ ],
+ "chips": [
+  {"at": "quads@933.5", "until": "end:G1", "text": "FOKUS QUADS JE?", "color": "yellow", "row": 1},
+  {"at": "calf@941.1", "until": "end:G2", "text": "CALF & GLUTES", "color": "white", "row": 1},
+  {"at": "abaikan@944.5", "until": "end:G2", "text": "SELALU DIABAIKAN", "color": "red", "row": 2, "icon": "x"},
+  {"at": "5@1002.8", "until": "end:G3", "text": "5 OTOT WAJIB KUAT", "color": "green", "row": 1, "size": 0.064},
+  {"at": "gastrocnemius@1005.9", "until": "end:G5", "text": "#1 CALF (GASTROCNEMIUS)", "color": "green", "row": 1, "size": 0.048},
+  {"at": "absorb@1009.6", "until": "end:G5", "text": "SERAP HENTAKAN", "color": "white", "row": 2},
+  {"at": "vmo@1022.9", "until": "end:G6", "text": "#2 VMO", "color": "green", "row": 1, "size": 0.06},
+  {"at": "support@1028.0", "until": "end:G6", "text": "SOKONG LUTUT", "color": "white", "row": 2},
+  {"at": "vastus@1031.6", "until": "end:G7", "text": "#3 VASTUS LATERALIS", "color": "green", "row": 1, "size": 0.05},
+  {"at": "medius@1041.3", "until": "end:G8", "text": "#4 GLUTEUS MEDIUS", "color": "green", "row": 1, "size": 0.05},
+  {"at": "maximus@1042.3", "until": "end:G8", "text": "#5 GLUTEUS MAXIMUS", "color": "green", "row": 2, "size": 0.05},
+  {"at": "ramai@1046.6", "until": "end:G9", "text": "GLUTES? RAMAI TAK KISAH", "color": "red", "row": 1},
+  {"at": "mesin@1055.8", "until": "end:G10", "text": "GYM: MESIN GLUTES SIKIT", "color": "amber", "row": 1}
+ ],
+ "cards": [
+  {"type": "list", "from": "sebabnya@1063.9", "until": "end:G12", "title": "5 OTOT PALING PENTING", "items": [
+    ["1  CALF (GASTROCNEMIUS)", "sebabnya@1063.9", "green", "check"], ["2  VMO", "lima@1064.8", "green", "check"],
+    ["3  VASTUS LATERALIS", "muscle@1065.0", "green", "check"], ["4  GLUTEUS MEDIUS", "adalah@1065.3", "green", "check"],
+    ["5  GLUTEUS MAXIMUS", "fast-twitch@1065.7", "green", "check"]], "note": "Aktifkan 5 otot ni dulu: recovery lagi cepat"}
+ ],
+ "names": [["glutes@1045.0", "both"]],
+ "emph": {"quads": "yellow", "calf": "green", "glutes": "green", "abaikan": "red", "5": "yellow", "gastrocnemius": "green",
+          "vmo": "green", "vastus": "green", "gluteus": "green", "fast-twitch": "amber", "recovery": "green"},
+ "end": ["Kuatkan 5 otot ni lepas ACL.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}

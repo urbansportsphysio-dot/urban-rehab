@@ -1,0 +1,37 @@
+{
+ "title": "3 kali kena ACL sebab jatuh bilik air",
+ "hook_groups": 3,
+ "groups": [
+  ["G1", "saya@578.3", "acl@580.6", {"who": "A"}],
+  ["G2", "tiga@581.8", "kali@582.3", {"who": "Y"}],
+  ["G3", "tiga@584.8", "air@587.5", {"who": "A"}],
+  ["G4", "dia@588.4", "pun@595.3", ["so@590.8"], {"who": "both"}],
+  ["G5", "first@596.3", "tu@599.9", {"who": "A"}],
+  ["G6", "selepas@603.3", "balik@604.5", {"who": "A"}],
+  ["G7", "lepas@605.6", "buat@610.3", {"who": "A"}],
+  ["G8", "kena@613.6", "juga@614.6", {"who": "A"}],
+  ["G9", "kali@618.4", "lah@621.8", {"who": "A"}],
+  ["G10", "orang@624.1", "lah@629.2", {"who": "A"}]
+ ],
+ "chips": [
+  {"at": "saya@578.3", "until": "end:G3", "text": "3 KALI KENA ACL!", "color": "red", "row": 1, "size": 0.062},
+  {"at": "bukan@585.3", "until": "jatuh@587.0", "text": "BUKAN SEBAB SUKAN", "color": "white", "row": 2, "icon": "x"},
+  {"at": "jatuh@587.0", "until": "end:G3", "text": "JATUH BILIK AIR", "color": "amber", "row": 2},
+  {"at": "atlet@591.9", "until": "end:G4", "text": "\"SAYA BUKAN ATLET\"", "color": "yellow", "row": 1},
+  {"at": "tak@594.9", "until": "end:G4", "text": "TAK PERLU REHAB?", "color": "red", "row": 2},
+  {"at": "selepas@603.3", "until": "end:G7", "text": "KALI KE-2", "color": "blue", "row": 1},
+  {"at": "konsisten@608.3", "until": "end:G7", "text": "TAK KONSISTEN, < 3 BULAN", "color": "red", "row": 2, "icon": "x"},
+  {"at": "kena@613.6", "until": "end:G9", "text": "KALI KE-3", "color": "red", "row": 1},
+  {"at": "proper@619.8", "until": "end:G9", "text": "BARU BUAT PROPER REHAB", "color": "green", "row": 2, "icon": "check"},
+  {"at": "orang@624.1", "until": "end:G10", "text": "KENA ACL KALI KEDUA?", "color": "yellow", "row": 1},
+  {"at": "proper@628.6", "until": "end:G10", "text": "SEBAB TAK BUAT PROPER REHAB", "color": "red", "row": 2, "size": 0.046}
+ ],
+ "cards": [
+  {"type": "list", "from": "first@596.3", "until": "end:G5", "title": "KALI PERTAMA", "items": [["REHAB DI HOSPITAL SAHAJA", "hospital@597.9", "blue"], ["KURANG 10 SESI", "10@599.1", "red", "x"]]}
+ ],
+ "names": [["dia@588.4", "both"]],
+ "broll": [["VID-20261109-WA0002.mp4", "proper@619.8", "end:G9", 0.5]],
+ "emph": {"acl": "red", "tiga": "yellow", "3": "yellow", "air": "amber", "atlet": "yellow", "rehab": "green", "10": "yellow",
+          "konsisten": "red", "proper": "green", "kedua": "yellow"},
+ "end": ["Kena ACL? Buat rehab sampai habis.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}

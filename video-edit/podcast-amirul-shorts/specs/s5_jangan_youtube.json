@@ -1,0 +1,34 @@
+{
+ "title": "Jangan ikut exercise ACL dari YouTube / TikTok",
+ "hook_groups": 2,
+ "groups": [
+  ["G1", "untuk@1796.6", "apa-apa@1801.2", {"who": "A"}],
+  ["G2", "it's@1733.2", "one@1740.5", {"who": "Y"}],
+  ["G3", "dia@1753.7", "tu@1761.1", {"who": "A"}],
+  ["G4", "exercise@1763.2", "kita@1769.9", ["usually@1765.4"], {"who": "A"}],
+  ["G5", "kadang-kadang@1774.2", "berjalan@1778.2", ["week@1777.1", "2@1777.2", "exercise@1777.4"], {"who": "A"}],
+  ["G6", "tapi@1782.2", "bengkok@1784.2", {"who": "A"}],
+  ["G7", "takkan@1785.4", "kan@1786.3", {"who": "A"}],
+  ["G8", "dapatkan@1802.3", "buat@1808.7", {"who": "A"}],
+  ["G9", "sebab@1808.9", "lambat@1815.4", ["betul@1813.2"], {"who": "A"}]
+ ],
+ "chips": [
+  {"at": "jangan@1797.9", "until": "end:G1", "text": "JANGAN IKUT YOUTUBE / TIKTOK", "color": "red", "row": 1, "icon": "x", "size": 0.046},
+  {"at": "right@1736.7", "until": "end:G2", "text": "RIGHT EXERCISE", "color": "green", "row": 1, "icon": "check"},
+  {"at": "right@1738.3", "until": "end:G2", "text": "RIGHT TIME", "color": "green", "row": 2, "icon": "check"},
+  {"at": "youtube@1756.1", "until": "end:G3", "text": "\"SAYA TENGOK YOUTUBE...\"", "color": "white", "row": 1},
+  {"at": "keempat@1757.9", "until": "end:G3", "text": "WEEK 4 KENA BUAT NI?", "color": "yellow", "row": 2},
+  {"at": "sesuai@1769.4", "until": "end:G4", "text": "TAK SESUAI UNTUK SEMUA", "color": "red", "row": 1, "icon": "x"},
+  {"at": "2@1775.9", "until": "end:G6", "text": "VIDEO: WEEK 2 DAH JALAN", "color": "blue", "row": 1},
+  {"at": "week@1782.6", "until": "end:G6", "text": "PESAKIT: WEEK 4 BELUM BENGKOK", "color": "red", "row": 2, "size": 0.044},
+  {"at": "takkan@1785.4", "until": "end:G7", "text": "NAK IKUT?", "color": "yellow", "row": 1},
+  {"at": "assessment@1803.1", "until": "end:G8", "text": "BUAT ASSESSMENT DULU", "color": "green", "row": 1, "icon": "check"},
+  {"at": "sports@1806.7", "until": "end:G8", "text": "SPORTS THERAPIST / FISIOTERAPI", "color": "blue", "row": 2, "size": 0.044},
+  {"at": "sakit@1812.7", "until": "end:G9", "text": "SALAH EXERCISE = LAGI SAKIT", "color": "red", "row": 1, "size": 0.048},
+  {"at": "lambat@1815.4", "until": "end:G9", "text": "RECOVERY LAGI LAMBAT", "color": "red", "row": 2}
+ ],
+ "names": [["it's@1733.2", "both"]],
+ "emph": {"youtube": "red", "tiktok": "red", "jangan": "red", "right": "green", "proper": "green", "sesuai": "amber",
+          "bengkok": "amber", "assessment": "green", "fisioterapi": "green", "sakit": "red", "lambat": "red"},
+ "end": ["Jangan ikut YouTube. Buat assessment dulu.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}

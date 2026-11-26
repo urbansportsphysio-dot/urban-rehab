@@ -1,0 +1,35 @@
+{
+ "title": "Lutut bengkak 6 bulan lepas ACL? Otot tak kuat",
+ "hook_groups": 1,
+ "groups": [
+  ["G1", "sebenarnya@1887.2", "kuat@1892.1", {"who": "Y"}],
+  ["G2", "ada@1845.8", "lama@1851.3", ["tahap@1847.9", "kesakitan@1848.2"], {"who": "both"}],
+  ["G3", "saya@1856.8", "sakit@1861.5", {"who": "A"}],
+  ["G4", "cuma@1861.7", "bengkak@1867.4", {"who": "A"}],
+  ["G5", "lepas@1874.3", "lagi@1880.4", ["lepas@1877.0", "tu@1877.2"], {"who": "A"}],
+  ["G6", "sebab@1893.2", "banyak@1897.5", {"who": "Y"}],
+  ["G7", "tapi@1899.8", "banyak@1904.6", {"who": "Y"}],
+  ["G8", "paling@1905.6", "otot@1907.1", {"who": "Y"}]
+ ],
+ "chips": [
+  {"at": "bengkak@1889.4", "until": "end:G1", "text": "KENAPA LUTUT BENGKAK?", "color": "yellow", "row": 1},
+  {"at": "otot@1891.2", "until": "end:G1", "text": "OTOT TAK KUAT", "color": "red", "row": 2},
+  {"at": "6-7@1858.7", "until": "end:G3", "text": "DAH 6-7 BULAN", "color": "blue", "row": 1},
+  {"at": "bengkak@1860.7", "until": "tak@1861.3", "text": "MASIH BENGKAK", "color": "red", "row": 2},
+  {"at": "tak@1861.3", "until": "end:G3", "text": "TAPI TAK SAKIT", "color": "white", "row": 2},
+  {"at": "basikal@1864.5", "until": "end:G4", "text": "NAIK BASIKAL / JALAN LAMA", "color": "amber", "row": 1, "size": 0.048},
+  {"at": "bengkak@1867.4", "until": "end:G4", "text": "LUTUT BENGKAK", "color": "red", "row": 2},
+  {"at": "ketat@1875.0", "until": "end:G5", "text": "RASA KETAT", "color": "amber", "row": 1},
+  {"at": "kuat@1880.3", "until": "end:G5", "text": "OTOT MASIH LEMAH", "color": "red", "row": 2},
+  {"at": "kuatkan@1906.6", "until": "end:G8", "text": "KUATKAN OTOT!", "color": "green", "row": 1, "icon": "check", "size": 0.064}
+ ],
+ "cards": [
+  {"type": "bars", "from": "sebab@1893.2", "until": "end:G7", "title": "SIAPA TANGGUNG BEBAN?", "bars": ["OTOT", "SENDI"],
+   "states": [["kuat@1894.4", "OTOT KUAT", [85, 25], "green"], ["sekarang@1900.0", "OTOT LEMAH", [25, 90], "red"]],
+   "note": "Otot lemah = sendi kerja lebih = bengkak"}
+ ],
+ "names": [["ada@1845.8", "both"]],
+ "emph": {"bengkak": "red", "otot": "green", "joint": "amber", "kuatkan": "green", "6-7": "yellow", "ketat": "amber",
+          "basikal": "amber"},
+ "end": ["Lutut selalu bengkak? Kuatkan otot.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]
+}
