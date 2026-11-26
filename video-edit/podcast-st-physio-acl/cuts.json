@@ -1,11 +1,11 @@
 {
  "cold_open": [
-  {"near": 576, "from": "saya ada pasien seorang", "to": "sebab jatuh bilah air", "why": "hook: patient tore his ACL 3 times, all from falls in the bathroom"},
+  {"near": 576, "from": "saya ada pasien seorang", "to": "sebab jatuh bilah air", "keep_repeats": true, "why": "hook: patient tore his ACL 3 times, all from falls in the bathroom"},
   {"near": 632, "from": "untuk acl ni untuk kita", "to": "tak boleh kurang lah", "why": "hook: 1 year to return to sport, no less"},
   {"near": 1733, "from": "so it's not about doing", "to": "and the proper one", "why": "hook: right exercise, right time"}
  ],
  "drop": [
-  {"near": 33, "from": "recovery yes okay so", "to": "let's talk about acl recovery", "why": "intro repeats the topic"},
+  {"near": 33, "from": "yes okay so let's", "to": "let's talk about acl recovery", "why": "intro repeats the topic"},
   {"near": 45, "from": "macam mana awak tengok", "to": "tengok macam mana", "why": "repeated question"},
   {"near": 384, "from": "ada tak passion untuk", "to": "tak tanya pun boleh lah", "why": "fumbled question + off-camera chat; Yamuna re-asks it cleanly at 6:32"},
   {"near": 888, "from": "sebab ankle dengan", "to": "really sebab ankle", "why": "false start"},

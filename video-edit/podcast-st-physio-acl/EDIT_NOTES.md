@@ -1,48 +1,49 @@
-# The Healing Mic: Full Episode "ACL Injury", nota edit
+# The Healing Mic: "ACL Injury: Why Recovery Takes 1 Year" (Yamuna & Amirul), nota edit
 
-**Status:** FINAL dirender. Master H.264 1080x1920 (1.6 GB, tidak dapat dihantar: had 400 MB) → versi hantar HEVC 1080x1920, 1.65 Mbps, 368 MB.
-**Sumber:** `IMG_7507.MOV` (Drive), 4K HEVC portrait, 33:42, 8 GB, 1 kamera handheld (pan antara Puganesheswary & Yamuna).
-**Hasil:** 33:42 → **28:42** (cold open 0:17 + title card 0:03 + perbualan 28:17 + end card 0:05). Audio −14.7 LUFS.
+**Status:** PREVIEW sahaja (540x960, watermark "PREVIEW"). Final belum dirender: tunggu pengesahan klien.
+**Sumber:** `IMG_9012.MOV` (6:32) + `IMG_9013.MOV` (29:54) dari Drive, 4K HEVC portrait, 1 kamera (zoom ke Amirul di fail pertama, dua orang di fail kedua). Jumlah 36:26.
+**Bahasa:** BM + English bercampur (code-switching).
+**Hasil:** 36:26 → **~30:05** (cold open 0:20 + title card 0:03 + perbualan 29:36 + end card 0:05).
 
-## Gaya (ikut brief)
-- Gaya podcast: **subtitle sahaja, tiada motion graphics / animasi**.
-- Sepanjang video: logo **The Healing Mic** (kiri atas), logo **Urban Sports & Rehab Centre** (kanan atas), teks "THE HEALING MIC / Urban Sports & Rehab Centre" di tengah.
-- Subtitle: putih, outline hitam, 2 baris max, di bahagian bawah (bukan atas muka), ikut perkataan sebenar.
-- Title card statik: logo Healing Mic, "EPISODE: ACL Injury: Recovery, Rehab & Return to Sport", "with Yamuna & Puganesheswary", "presented by" logo Urban.
-- End card statik: "Thank you for listening", logo Urban, nama centre, WhatsApp 017-800 8083.
-- Punch-in halus (1.08x) selang-seli pada jump cut yang ketara (bukan animasi).
+## Gaya (sama macam episod podcast sebelum ni)
+- Subtitle sahaja, tiada motion graphics. Logo Healing Mic kiri atas, logo Urban kanan atas, teks "THE HEALING MIC / Urban Sports & Rehab Centre" di tengah.
+- Subtitle putih + outline hitam, max 2 baris, di paras riba (bukan atas muka). Subtitle ikut bahasa asal yang dicakap (BM/English).
+- Title card: "EPISODE: ACL Injury: Why Recovery Takes 1 Year", "with Yamuna & Amirul", "presented by" logo Urban.
+- End card: "Thank you for listening", logo Urban, WhatsApp 017-800 8083.
+- Punch-in halus 1.08x pada jump cut, SFX sedikit (swoosh antara hook, riser + impact ke title card, whoosh, ding), muzik hanya intro & outro. Colour grade contrast (sama macam final episod lepas).
 
-## Hook (cold open, 16.6s)
-1. Yamuna (7:44): *"You don't have x-ray eyes to see what's going on… just because you cannot see and you don't feel anything, that doesn't mean inside it's already healed."*
-2. Puganesheswary (24:01): *"ACL recovery doesn't happen in one month or one day… even sometimes more than one year."*
-3. Puganesheswary (13:24): *"Am I able to play sports again or not?"* → Yamuna (13:39): *"Of course you can."*
+## Hook (cold open, 20s)
+1. Amirul (9:38): *"Saya ada pasien seorang yang dah tiga kali kena ACL."* · Yamuna: *"Tiga kali?"* · Amirul: *"…bukan sebab main sukan, semua sebab jatuh bilik air."*
+2. Amirul (10:35): *"Untuk ACL ni untuk kita get back main sukan balik, ambil masa satu tahun. Tak boleh kurang lah."*
+3. Yamuna (28:53): *"It's not about doing exercise. It's about doing right exercise, right time, and the proper one."*
 
 ## Apa yang dibuang
-| Jenis | Jumlah | Contoh |
+| Jenis | Masa sumber | Catatan |
 |---|---|---|
-| Filler | 87 perkataan | uh, um |
-| Stutter / ulangan serta-merta | 49 | "most of most of", "some some", "surgery surgery", "an anterior cruciate ligament, uh, an anterior cruciate ligament" |
-| Pause panjang | semua > 0.35s | dimampatkan ke ~0.15–0.3s |
-| Terkeluar topik | 10:19–11:04 | cerita pesakit **bahu** ("just out of this topic ACL a bit…") + ayat penyambung tergantung |
-| Outro filler | 33:36 | "and um anything else, that's all" |
+| Stutter / ulangan serta-merta | 88 perkataan | "tak boleh dah buat" x4, "betul tak" x4, "thank you" x7 di hujung |
+| Pause panjang | semua > 0.35s | dimampatkan |
+| Ulangan intro | 0:34–0:39, 0:47–0:50 | "Recovery. Yes. Okay. So let's talk about ACL recovery", "Macam mana awak tengok? Macam mana?" |
+| Soalan tersangkut + sembang luar kamera | 6:22–6:32 | "Ada tak pesakit untuk Amirul datang… Tanya soalan kan? Tak tanya pun boleh lah". Yamuna tanya semula dengan lengkap di fail kedua (6:32), itu yang disimpan |
+| False start | 14:49, 20:28 | "sebab ankle dengan… really sebab ankle", "Usually I'm among…" |
+| Back-channel tak jelas | 32:15 | |
 
-## SFX & muzik (sederhana, sesuai podcast)
-- Swoosh antara klip cold open · riser + impact masuk title card · whoosh masuk perbualan · whoosh + ding masuk end card.
-- Muzik (track original, tiada isu copyright) **hanya** di cold open (perlahan), title card, 2.5s pertama perbualan, dan end card. Tiada muzik di bawah perbualan.
-
-## Pembetulan subtitle (Whisper salah dengar)
-"puganish warrior" → Puganesheswary · "anti-crucial ligament" → anterior cruciate ligament · "minus… sprain" → minor sprain · "tap" → tear · "resistor bend" → resistance band · "booster board/ball" → BOSU ball · "curiosis" → scoliosis · "cordyceps" → quadriceps · "bennington's" → badminton · "missyamura / samona" → Miss Yamuna · "spots" → sports · "whole injury" → old injury · "force the scar tissue" → form scar tissue · "pahang clubs" → Pahang club · dll. (lihat `PHRASE_FIX` dalam `render_full.py`).
-Subtitle huruf kecil kecuali permulaan ayat baru, "I", nama & singkatan (ACL, MRI, PCL, MCL).
+## Transkripsi BM/English
+Whisper paksa satu bahasa akan **terjemah** bahagian bahasa lain (cth. "What is your opinion?" jadi "Apa pendapat awak?"). Jadi:
+1. Pass pertama: segmen pendek (`language=ms`), kekalkan code-switching dalam ayat bercampur.
+2. `tools/mixed_lang2.py`: kesan bahasa setiap ~9s, transkripsi semula setiap run dalam bahasanya (English runs tak diterjemah).
+3. `tools/merge_cs.py`: untuk setiap ayat, ambil versi yang ada lebih banyak perkataan English (paksa BM tak pernah reka English, jadi lebih English = kurang terjemahan).
+4. 3 jurang yang ada suara tapi tak ditranskripsi diisi semula (17:25, 25:45, 6:32).
+5. Pembetulan salah dengar dalam `PHRASE_FIX` (`render_full.py`): SEL/SCL → ACL, bilah air → bilik air, sungang → sukan, miniskel → meniscus, entry deroworkan → anterior drawer test, vestus → vastus, blues/glues → glutes, fast twist → fast-twitch, cuff muscle → calf muscle, cordyceps → quadriceps, SSI/SI → exercise, poster → posture, pinggan → pinggang, menggigit → menggigil, dll.
 
 ## Pipeline
 ```bash
-ffmpeg -i IMG_7507.MOV -vn -ac 1 -ar 16000 a.wav ; ffmpeg -i IMG_7507.MOV -vn -c:a pcm_s16le -ar 48000 a48.wav
-python transcribe.py large-v3-turbo auto a.wav                       # Whisper turbo
-python -I align_chunked.py whisper.json a.wav aligned.json           # MMS forced alignment, resumable
-ffmpeg -i IMG_7507.MOV -vf "scale=1080:1920,fps=30" -c:v libx264 -crf 17 -g 30 -an mezz1080.mp4   # decode 4K once
-python -I auto_plan.py aligned.json cuts.json edl.json               # auto clean-up + cuts.json (cold open, drops)
-python -I render_full.py mezz1080.mp4 a48.wav aligned.json edl.json build out.mp4 [--final]
+ffmpeg -f concat -safe 0 -i cat.txt -vn -ac 1 -ar 16000 a.wav ; ... -c:a pcm_s16le -ar 48000 a48.wav
+ffmpeg -f concat -safe 0 -i cat.txt -vf "scale=1080:1920:flags=lanczos,fps=30" -c:v libx264 -crf 17 -g 30 -an mezz1080.mp4
+python transcribe.py large-v3-turbo ms a.wav                                 # pass pertama (segmen pendek)
+python -I tools/mixed_lang2.py a.wav auto_large-v3-turbo.json mixed.json     # LID + transkripsi ikut bahasa (resumable)
+python -I tools/merge_cs.py auto_large-v3-turbo.json mixed.json merged.json
+python -I align_chunked.py merged.json a.wav aligned.json                    # MMS forced alignment (resumable)
+python -I auto_plan.py aligned.json cuts.json edl.json
+python -I render_full.py mezz1080.mp4 a48.wav aligned.json edl.json build out.mp4 [--final] [--subs-only]
 ```
-
-## Colour grade (ditambah untuk final, ikut permintaan "lebih contrast")
-S-curve contrast (sigmoid, kekuatan 75%: hitam 32→18, 64→44, putih 192→211, 224→237) + saturation 1.10, **hanya pada footage kamera**. Logo, title card dan end card tak di-grade. Tetapan: `GRADE_STRENGTH`, `GRADE_SAT` dalam `render_full.py`.
+`--subs-only` tulis `build/subs.ass` sahaja (semak teks subtitle sebelum render).

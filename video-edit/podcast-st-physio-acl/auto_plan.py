@@ -3,7 +3,7 @@
 Automatic clean-up: fillers (uh/um/...), immediate stutters ("most of most of" -> "most of"),
 pauses > MAXGAP (compressed). Manual edits live in cuts.json, addressed by PHRASE near an approximate source time:
   {"drop":      [{"near": 615, "from": "just out of this topic", "to": "extra cautious on what", "why": "..."}],
-   "cold_open": [{"near": 460, "from": "you don't have", "to": "what's going on", "why": "..."}]}
+   "cold_open": [{"near": 460, "from": "you don't have", "to": "what's going on", "why": "...", "keep_repeats": false}]}
   "from" matches the first words of the range, "to" the last words (inclusive).
 usage: python auto_plan.py aligned.json cuts.json edl.json
 """
@@ -87,7 +87,8 @@ def main(aligned, cuts_path, out_path):
     for c in cuts.get("cold_open", []):
         a, b = span(c)
         print(f"cold {W[a]['s']:.1f}-{W[b]['e']:.1f}s: " + " ".join(W[i]["w"] for i in range(a, b + 1)))
-        cold += segments([i for i in range(a, b + 1) if norm(W[i]["w"]) not in FILLERS and why[i] != "stutter"], "cold")
+        keep_rep = c.get("keep_repeats", False)  # e.g. a deliberate echo ("tiga kali?" "tiga kali")
+        cold += segments([i for i in range(a, b + 1) if norm(W[i]["w"]) not in FILLERS and (keep_rep or why[i] != "stutter")], "cold")
     main_segs = segments([i for i in range(n) if not drop[i]], "main")
     edl = {"fps": FPS, "segments": cold + main_segs}
     json.dump(edl, open(out_path, "w"), indent=0)

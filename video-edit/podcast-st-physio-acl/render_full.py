@@ -1,6 +1,6 @@
 """The Healing Mic, ACL episode with Yamuna & Amirul (BM/English): podcast-style render (subtitles + logos only, no motion graphics).
 
-usage: python render_full.py <mezz.mp4> <audio48k.wav> <aligned.json> <edl.json> <build_dir> <out.mp4> [--final]
+usage: python render_full.py <mezz.mp4> <audio48k.wav> <aligned.json> <edl.json> <build_dir> <out.mp4> [--final] [--subs-only]
   mezz.mp4 = 1080x1920 30fps mezzanine made from the 4K original (see EDIT_NOTES.md)
   default = PREVIEW 540x960 (watermark), --final = 1080x1920
 
@@ -32,6 +32,9 @@ FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "hmm", "mm"}
 # word-sequence fixes for Whisper mishearings (this episode: BM/English, Yamuna & Amirul), applied to the word list
 # BEFORE it is split into subtitle lines. Keys are lower-case words without .,?! (the last word's punctuation is kept).
 PHRASE_FIX = [
+    # (rules are tried in order at each word, so longer phrases that overlap shorter ones come first)
+    ("ni semua dua masa yang paling", "Ni semua dua muscle yang paling penting."), ("blues memang zuzili", "Glutes memang usually,"),
+    ("untuk mahasiskan", "untuk main~"),
     # names, titles, terms
     ("it's rampalgi", "good morning"), ("sports terapis", "sports therapist"), ("sport terapis", "sports therapist"),
     ("sport terapi", "sports therapist"), ("spots therapist", "sports therapist"), ("physio ss dulu", "physio assess dulu"),
@@ -60,18 +63,28 @@ PHRASE_FIX = [
     ("lagi dua masa", "lagi dua muscle"), ("dua masa yang", "dua muscle yang"), ("punya masa", "punya muscle"),
     ("masa-masa yang lain", "muscle-muscle yang lain"), ("tapi masa tak kuat", "tapi muscle tak kuat"),
     ("masa lain bekerja", "muscle lain bekerja"),
+    ("kisah penat", "kisah pun"),
+    ("hamstring cord", "hamstring, quads"), ("lima ni loose", "lima ni dulu"), ("unto", "untuk"), ("speed punya acl", "speed punya exercise"),
+    ("do beg with him", "do exercise with him"), ("boleh full back", "boleh full bend"), ("ucap full band", "full bend"),
+    ("strengthenkan masa", "strengthenkan muscle"), ("turun tangan tetangga", "turun tangga,"), ("menggigit", "menggigil"),
+    ("bingkul", "bengkok"), ("masa ketua", "masa tua"), ("jangan tolong nasihat", "tolong nasihat"),
+    ("sports doctors who don't advise people", "sports doctors don't advise."),
+    ("legs must to recover", "legs need to recover"), ("so those are viewers so", "so for our viewers,"), ("sebagian", "bahagian"),
+    ("seberikan", "berikan"), ("ke 3 lebih tahun", "ke 30 lebih tahun"), ("overstresh", "overstress"), ("dekat sila", "dekat sini"),
+    ("pasional", "patient"), ("kepada balik ribes", "So,"),
     # Whisper heard "exercise" as SSI / SI / ASI / ACL in the exercise-prescription talk
     ("ssi", "exercise"), ("si", "exercise"), ("asi", "exercise"), ("follow acl tu", "follow exercise tu"),
     ("ambil acl tu", "ambil exercise tu"), ("buat acl tu", "buat exercise tu"), ("prescribe acl tu", "prescribe exercise tu"),
     ("tahu acl apa", "tahu exercise apa"), ("ada acl pun", "ada exercise pun"), ("cakap acl lebih", "cakap exercise lebih"),
     ("saya buat acl sini", "saya buat exercise sini"), ("adjust balik acl tu", "adjust balik exercise tu"),
     ("untuk buat acl", "untuk buat exercise"),
-    ("urban sports and rehab center", "Urban Sports and Rehab Centre"), ("youtube", "YouTube"), ("tiktok", "TikTok"),
+    ("urban sports and rehab center", "Urban Sports and Rehab Centre"), ("urban sports and rehab centre", "Urban Sports and Rehab Centre"),
+    ("rehab", "rehab"), ("recovery", "recovery"), ("youtube", "YouTube"), ("tiktok", "TikTok"),
 ]
 # line-level regex fixes (applied to each subtitle line, case-insensitive)
 SUB_FIX = [(r"\bmri\b", "MRI"), (r"\bpcl\b", "PCL"), (r"\bmcl\b", "MCL"), (r"\blcl\b", "LCL"), (r"\bacl\b", "ACL"),
            (r"\bprp\b", "PRP"), (r"\bvmo\b", "VMO"), (r"\bmssd\b", "MSSD"), (r"\byamuna\b", "Yamuna"), (r"\bamirul\b", "Amirul"),
-           (r"\bencik amirul\b", "Encik Amirul"), (r"\brehab\b", "rehab"), (r"\bsome some\b", "some")]
+           (r"\bencik amirul\b", "Encik Amirul"), (r"\bsome some\b", "some")]
 
 
 def px(v):
@@ -207,7 +220,10 @@ def build_subs(words, timeline, path):
             f = frm.split()
             if [nz(x["w"]) for x in ow[i:i + len(f)]] == f:
                 tail = re.search(r"[.,?!]+$", ow[i + len(f) - 1]["w"])
-                ow[i]["w"] = to + (tail.group(0) if tail and not to.endswith((".", ",", "?", "!")) else "")
+                if to.endswith("~"):  # "~" = drop the matched words' punctuation (sentence continues)
+                    ow[i]["w"] = to[:-1]
+                else:
+                    ow[i]["w"] = to + (tail.group(0) if tail and not to.endswith((".", ",", "?", "!")) else "")
                 ow[i]["e"] = ow[i + len(f) - 1]["e"]
                 del ow[i + 1:i + len(f)]
                 break
@@ -283,6 +299,9 @@ def main(mezz, audio, aligned, edl_path, build, out_path):
     end_f0 = f; total = f + int(END * FPS); T = total / FPS
     json.dump(timeline, open(os.path.join(build, "timeline.json"), "w"), indent=0)
     nsubs = build_subs(words, timeline, os.path.join(build, "subs.ass"))
+    if "--subs-only" in sys.argv:  # quick check of the subtitle text before a full render
+        print(f"{nsubs} subtitle events -> {os.path.join(build, 'subs.ass')}")
+        return
 
     # ---- audio: voice with de-click fades, sparse SFX, music only around intro/outro
     import soundfile as sf
