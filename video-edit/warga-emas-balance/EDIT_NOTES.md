@@ -1,6 +1,6 @@
 # Reel: "5 tanda awal warga emas berisiko jatuh" (Amirul), nota edit
 
-**Status:** PREVIEW (540x960, watermark). Final belum dirender.
+**Status:** FINAL dirender (1080x1920, 52.0s, −14.9 LUFS, tanpa watermark).
 **Sumber (Drive "Tanda warga emas hilang balance"):** 10 take Amirul (VID-20261126-WA0020/21/23/25/27/28/29/30/31/32), B-roll WA0034 (pakcik berjalan, luar, tiada audio), WA0037 & WA0038 (pesakit latihan balance di parallel bar, Urban).
 **Hasil:** **52.0s** (48.4s + 3.6s end card), BM.
 
