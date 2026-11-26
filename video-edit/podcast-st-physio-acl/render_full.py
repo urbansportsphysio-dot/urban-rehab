@@ -29,37 +29,49 @@ NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (58, 164, 54)
 WORD_FIX = {"i": "I", "i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "acl": "ACL", "acs": "ACL",
             "mcl": "MCL", "bosu": "BOSU", "youtube": "YouTube", "ok": "okay"}
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "hmm", "mm"}
-# word-sequence fixes for Whisper mishearings, applied to the word list BEFORE it is split into subtitle lines
-PHRASE_FIX = [("puganish warrior", "Puganesheswary"), ("anti-crucial ligament", "anterior cruciate ligament"),
-              ("minus you know sprain", "minor sprain"), ("complete tap", "complete tear"), ("the tap", "the tear"),
-              ("beat or without", "with or without"), ("resistor bend", "resistance band"), ("resistor band", "resistance band"),
-              ("booster board", "BOSU ball"), ("booster ball", "BOSU ball"), ("curiosis", "scoliosis"), ("cordyceps", "quadriceps"),
-              ("miss yamuna", "Miss Yamuna"), ("missyamura", "Miss Yamuna"), ("miss yamna", "Miss Yamuna"), ("samona", "Miss Yamuna"),
-              ("yamuna", "Yamuna"), ("bennington's", "badminton"), ("partial pain", "partial tear"),
-              ("pendant partial day", "tendon partial tear"), ("spots", "sports"), ("for the gains", "for the games"),
-              ("whole injury", "old injury"), ("mr and", "MRI and"), ("force the scar tissue", "form scar tissue"),
-              ("mu liverpool", "Liverpool,"), ("pahang clubs", "Pahang club"), ("ashley", "actually"),
-              ("from ac itself", "from ACL itself"), ("for easy", "for ACL"), ("sports or nothing", "sports or not"),
-              ("pay or gain", "play again"), ("go for the job", "go for a jog"), ("chat gpt", "ChatGPT"), ("google's", "Google"),
-              ("my ship", "my patients"), ("give yourself a video", "give yourself time"), ("21 things take", "so"),
-              ("urban sports and rehab center", "Urban Sports and Rehab Centre"), ("urban sports", "Urban Sports"),
-              ("mecca", "Mecca"), ("umrah", "Umrah"), ("arsenal", "Arsenal"), ("liverpool", "Liverpool")]
-# (legacy) line-level regex fixes for Whisper mishearings (applied to each subtitle line, case-insensitive)
-SUB_FIX = [(r"\bpuganish warrior\b", "Puganesheswary"), (r"\banti-crucial ligament\b", "anterior cruciate ligament"),
-           (r"\bminus you know sprain\b", "minor sprain"), (r"\bcomplete tap\b", "complete tear"), (r"\bthe tap\b", "the tear"),
-           (r"\bbeat or without\b", "with or without"), (r"\bresistor (bend|band)\b", "resistance band"),
-           (r"\bbooster (board|ball)\b", "BOSU ball"), (r"\bcuriosis\b", "scoliosis"), (r"\bcordyceps\b", "quadriceps"),
-           (r"\bmiss ?yam\w*\b", "Miss Yamuna"), (r"\byamuna\b", "Yamuna"), (r"\bpuganesh\w*\b", "Puganesheswary"), (r"\bsamona\b", "Miss Yamuna"), (r"\bbennington'?s\b", "badminton"),
-           (r"\bpartial pain\b", "partial tear"), (r"\bpendant partial day\b", "tendon partial tear"),
-           (r"\bspots\b", "sports"), (r"\bfor the gains\b", "for the games"), (r"\bwhole injury\b", "old injury"),
-           (r"\bmr and\b", "MRI and"), (r"\bforce the scar tissue\b", "form scar tissue"), (r"\bmu liverpool\b", "Liverpool,"),
-           (r"\bpahang clubs\b", "Pahang club"), (r"\bashley\b", "actually"), (r"\bfrom ac itself\b", "from ACL itself"),
-           (r"\bfor easy\b", "for ACL"), (r"\bsports or nothing\b", "sports or not"), (r"\bpay or gain\b", "play again"),
-           (r"\bgo for the job\b", "go for a jog"), (r"\burban sports and rehab center\b", "Urban Sports and Rehab Centre"),
-           (r"\burban sports\b", "Urban Sports"), (r"\bchat gpt\b", "ChatGPT"), (r"\bgoogle'?s\b", "Google"),
-           (r"\bmecca\b", "Mecca"), (r"\bumrah\b", "Umrah"), (r"\barsenal\b", "Arsenal"), (r"\bmri\b", "MRI"),
-           (r"\bpcl\b", "PCL"), (r"\bmcl\b", "MCL"), (r"\bacl\b", "ACL"), (r"\bmy ship\b", "my patients"),
-           (r"\bgive yourself a video\b", "give yourself time"), (r"\bsome some\b", "some")]
+# word-sequence fixes for Whisper mishearings (this episode: BM/English, Yamuna & Amirul), applied to the word list
+# BEFORE it is split into subtitle lines. Keys are lower-case words without .,?! (the last word's punctuation is kept).
+PHRASE_FIX = [
+    # names, titles, terms
+    ("it's rampalgi", "good morning"), ("sports terapis", "sports therapist"), ("sport terapis", "sports therapist"),
+    ("sport terapi", "sports therapist"), ("spots therapist", "sports therapist"), ("physio ss dulu", "physio assess dulu"),
+    ("sel", "ACL"), ("scl", "ACL"), ("full-track", "full tear"), ("full test", "full tear"), ("miniskel", "meniscus"),
+    ("kerja miniskel", "kena meniscus"), ("pemerintahan", "kecederaan"), ("passion", "patient"), ("regali", "recovery"),
+    ("entry deroworkan sekarang", "anterior drawer test,"), ("mak rai", "MRI"), ("haimak rai", "MRI"), ("segeri", "surgery"),
+    ("dia can lose lah kongkar", "dia loose lah, longgar"), ("conservation", "consultation"), ("ligament care", "ligament tear"),
+    ("vestus", "vastus"), ("glues", "glutes"), ("blues", "glutes"), ("glutes medius", "gluteus medius"),
+    ("glutes maximus", "gluteus maximus"), ("fast twist", "fast-twitch"), ("fast-witch", "fast-twitch"),
+    ("slow twist", "slow-twitch"), ("faster muscle fiber", "fast-twitch muscle fiber"), ("mussel", "muscle"),
+    ("cuff muscle", "calf muscle"), ("cordyceps", "quadriceps"), ("koncentrate", "concentrate"), ("konsentrate", "concentrate"),
+    ("staff dengan lulus", "calf dengan glutes"), ("tidak ada dengan hamstring", "quads dengan hamstring"),
+    ("sport of rehab", "sports rehab"), ("poster", "posture"), ("badminton hutch", "badan hunch"),
+    ("pinggir tuan", "pinggang"), ("pinggan", "pinggang"), ("pinggak", "pinggang"), ("linemen", "line"),
+    ("bagian", "bahagian"), ("kumpensasi", "compensate"), ("kompensi", "compensate"), ("dikompensi", "dia compensate"),
+    ("injil", "injured"), ("tongkar", "tongkat"), ("kejur tak", "terkejut tak"), ("handle physicians", "handle patient macam tu"),
+    ("paling busuk", "paling buruk"), ("mahasiskan", "main sukan"), ("menisukan", "main sukan"), ("main sungang", "main sukan"),
+    ("buah sepak", "bola sepak"), ("bilah air", "bilik air"), ("bila air", "bilik air"), ("chain direction", "change direction"),
+    ("after sendiri", "after surgery"), ("at face card", "upgrade"), ("bengkuk", "bengkok"), ("bengkau", "bengkok"),
+    ("bengkul", "bengkok"), ("jogi", "jogging"), ("berat 15 tahun", "budak 15 tahun"), ("dia berumur cepat", "dia recover cepat"),
+    ("tak kursi", "tak konsisten"), ("datang keluarga", "datang"), ("orang yang takut", "orang yang"),
+    ("lari-raju", "lari laju"), ("space", "pace"), ("squad", "squat"), ("teradang", "kadang-kadang"), ("abang lagi", "lagi-lagi"),
+    ("seorang systemic patient", "seorang patient"), ("tak corporate", "tak cooperate"), ("tak kopek", "tak cooperate"),
+    ("boleh access", "boleh assess"), ("dia access bila", "dia exercise bila"), ("dia malang tak dapat", "dia malas nak buat"),
+    ("kursi", "kerusi"), ("doda", "roda,"), ("terbading", "terbaring"), ("lututut", "lutut"), ("berada agiliti", "ada agility"),
+    ("lagi dua masa", "lagi dua muscle"), ("dua masa yang", "dua muscle yang"), ("punya masa", "punya muscle"),
+    ("masa-masa yang lain", "muscle-muscle yang lain"), ("tapi masa tak kuat", "tapi muscle tak kuat"),
+    ("masa lain bekerja", "muscle lain bekerja"),
+    # Whisper heard "exercise" as SSI / SI / ASI / ACL in the exercise-prescription talk
+    ("ssi", "exercise"), ("si", "exercise"), ("asi", "exercise"), ("follow acl tu", "follow exercise tu"),
+    ("ambil acl tu", "ambil exercise tu"), ("buat acl tu", "buat exercise tu"), ("prescribe acl tu", "prescribe exercise tu"),
+    ("tahu acl apa", "tahu exercise apa"), ("ada acl pun", "ada exercise pun"), ("cakap acl lebih", "cakap exercise lebih"),
+    ("saya buat acl sini", "saya buat exercise sini"), ("adjust balik acl tu", "adjust balik exercise tu"),
+    ("untuk buat acl", "untuk buat exercise"),
+    ("urban sports and rehab center", "Urban Sports and Rehab Centre"), ("youtube", "YouTube"), ("tiktok", "TikTok"),
+]
+# line-level regex fixes (applied to each subtitle line, case-insensitive)
+SUB_FIX = [(r"\bmri\b", "MRI"), (r"\bpcl\b", "PCL"), (r"\bmcl\b", "MCL"), (r"\blcl\b", "LCL"), (r"\bacl\b", "ACL"),
+           (r"\bprp\b", "PRP"), (r"\bvmo\b", "VMO"), (r"\bmssd\b", "MSSD"), (r"\byamuna\b", "Yamuna"), (r"\bamirul\b", "Amirul"),
+           (r"\bencik amirul\b", "Encik Amirul"), (r"\brehab\b", "rehab"), (r"\bsome some\b", "some")]
 
 
 def px(v):
@@ -194,7 +206,9 @@ def build_subs(words, timeline, path):
         for frm, to in PHRASE_FIX:
             f = frm.split()
             if [nz(x["w"]) for x in ow[i:i + len(f)]] == f:
-                ow[i]["w"] = to; ow[i]["e"] = ow[i + len(f) - 1]["e"]
+                tail = re.search(r"[.,?!]+$", ow[i + len(f) - 1]["w"])
+                ow[i]["w"] = to + (tail.group(0) if tail and not to.endswith((".", ",", "?", "!")) else "")
+                ow[i]["e"] = ow[i + len(f) - 1]["e"]
                 del ow[i + 1:i + len(f)]
                 break
         i += 1
