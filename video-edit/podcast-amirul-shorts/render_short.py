@@ -103,7 +103,7 @@ class HeadSeg:
         out = []
         for k in range(1, n):
             x, y, w, h, a = st[k]
-            if a >= 12:
+            if a >= 80:  # ignore tiny face-like blobs (photos on the banners behind them)
                 out.append(((x - 0.3 * w) / 256, (y - 0.75 * h) / 256, (x + 1.3 * w) / 256, (y + h + 3) / 256))
         return out
 
@@ -116,14 +116,20 @@ class HeadSeg:
 
 
 def chip_rows(heads):
-    """Chip rows sit above the heads (0.135H / 0.208H). If a head reaches into that band, both rows drop below the
-    lowest such head (chin + margin), staying above the caption band (~0.64H)."""
-    hit = [b for b in heads if b[1] < 0.25 and b[3] > 0.09 and b[2] > 0.06 and b[0] < 0.94]
-    if not hit:
-        return {1: 0.135, 2: 0.208}
-    r1 = max(b[3] for b in hit) + 0.05
-    r1 = min(r1, 0.545)
+    """Two chip rows (row2 = row1 + 0.072H). Default 0.135H (above the heads); otherwise the highest position whose band
+    touches no head, kept above the captions (row1 <= 0.555H). If nothing is clear, the position with the least overlap."""
+    hs = [b for b in heads if b[2] > 0.06 and b[0] < 0.94]
+
+    def cost(r1):
+        y0, y1 = r1 - 0.036, r1 + 0.072 + 0.036
+        return sum(max(0.0, min(y1, b[3]) - max(y0, b[1])) * (min(b[2], 0.94) - max(b[0], 0.06)) for b in hs)
+    cands = [0.135] + [round(0.15 + 0.01 * i, 3) for i in range(41)]
+    r1 = min(cands, key=lambda r: (cost(r) > 1e-6, cost(r), r))
     return {1: r1, 2: r1 + 0.072}
+
+
+def badge_clear(heads):
+    return not any(b[0] < 0.2 and b[1] < 0.115 for b in heads)  # Healing Mic badge area (top-left)
 
 
 class FaceAudit:
@@ -336,14 +342,14 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
             src = grab(win[2], s["in"] - win[0] + k / FPS) if win else grab(mezz, s["in"] + k / FPS)
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))
             heads += hs.boxes(framed(src, z, s["focus"], s.get("fy", 0.40)))
-        s["rows"], s["heads"] = chip_rows(heads), heads
+        s["rows"], s["heads"], s["badge"] = chip_rows(heads), heads, badge_clear(heads)
     broll_rows = {}
     for j, (fn, b0, b1, si) in enumerate(brolls):
         heads = []
         for q in (0.0, 0.5, 0.97):
             src = grab(os.path.join(broll_dir, fn), si + q * (b1 - b0))
             heads += hs.boxes(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))
-        broll_rows[j] = chip_rows(heads)
+        broll_rows[j] = (chip_rows(heads), badge_clear(heads))
     tmp = os.path.join(build, "video_only.mp4")
     enc = ["-c:v", "libx264", "-preset", "slow" if FINAL else "veryfast", "-crf", "16" if FINAL else "24", "-pix_fmt", "yuv420p"]
     if FINAL:  # mild sharpening + high-quality tuning for the delivery file
@@ -356,12 +362,12 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
         for k in range(s["n"]):
             t = s["o0"] + k / FPS
             z = s["zoom"] * (1 + 0.02 * k / s["n"]) * (1 + 0.06 * max(0, 1 - k / 6))  # small punch at every cut
-            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40)); rows = s["rows"]
+            img = framed(rd.next(), z, s["focus"], s.get("fy", 0.40)); rows, badge = s["rows"], s["badge"]
             for j, (fn, b0, b1, si) in enumerate(brolls):
                 if b0 <= t < b1:
                     if j not in brd:
                         brd[j] = Reader(os.path.join(broll_dir, fn), si, int((b1 - b0) * FPS) + 2)
-                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows = broll_rows[j]
+                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows, badge = broll_rows[j]
                     break
             last = grade(img); frame = last.convert("RGBA")
             card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)
@@ -390,7 +396,8 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                         if w["s"] <= t + 0.02:
                             place(frame, imgs[kk], pos[kk][0], pos[kk][1], 0.6 + 0.4 * ease_out_back((t - w["s"]) / 0.12))
                     break
-            place(frame, mic_badge(0.15), px(0.035), px(0.035), 1, 1, anchor="topleft")
+            if badge or card:
+                place(frame, mic_badge(0.15), px(0.035), px(0.035), 1, 1, anchor="topleft")
             d = ImageDraw.Draw(frame); d.rectangle([0, 0, int(W * t / T), max(3, px(0.007))], fill=MIC_GREEN + (255,))
             if not FINAL:
                 wm = plain("PREVIEW", 0.03, (160, 160, 160, 170), K.FB); place(frame, wm, W - px(0.04) - wm.width, H - px(0.05), anchor="topleft")
