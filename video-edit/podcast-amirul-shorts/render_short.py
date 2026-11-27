@@ -178,6 +178,13 @@ class FaceAudit:
             print(f"  {a:6.2f}-{b:6.2f}s  up to {pct}% of head covered, rows y={y0:.2f}H..{y1:.2f}H")
 
 
+def broll_frame(img, q):
+    """q = 0..1 through the b-roll span: slow push-in. Landscape clips are shown whole over a blurred cover background."""
+    if img.width > img.height:
+        return K.landscape_framed(img, 0.04 * q)
+    return framed(img, 1.04 + 0.05 * q, (0.5, 0.5), 0.5)
+
+
 def norm(w):
     return w.lower().strip(".,?!\"'")
 
@@ -366,7 +373,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
         m = None
         for q in (0.0, 0.5, 0.97):
             src = grab(os.path.join(broll_dir, fn), si + q * (b1 - b0))
-            hm = hs.head_mask(framed(src, 1.04 + 0.05 * q, (0.5, 0.5), 0.5))[::4, ::4]
+            hm = hs.head_mask(broll_frame(src, q))[::4, ::4]
             m = hm if m is None else (m | hm)
         broll_rows[j] = (*chip_rows(m), badge_clear(m))
     tmp = os.path.join(build, "video_only.mp4")
@@ -386,7 +393,7 @@ def main(spec_path, mezz, audio, aligned, broll_dir, build, out_path):
                 if b0 <= t < b1:
                     if j not in brd:
                         brd[j] = Reader(os.path.join(broll_dir, fn), si, int((b1 - b0) * FPS) + 2)
-                    img = framed(brd[j].next(), 1.04 + 0.05 * (t - b0) / max(b1 - b0, 0.1), (0.5, 0.5), 0.5); rows, cap_y, badge = broll_rows[j]
+                    img = broll_frame(brd[j].next(), (t - b0) / max(b1 - b0, 0.1)); rows, cap_y, badge = broll_rows[j]
                     break
             last = grade(img); frame = last.convert("RGBA")
             card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)

@@ -25,8 +25,8 @@
 Masa sumber = masa dalam audio gabungan (IMG_9012 + IMG_9013). Butiran setiap potongan, chip dan kad dalam `specs/*.json`.
 
 ## Grafik utama
-- **1:** 3 KALI KENA ACL! · ✗ BUKAN SEBAB SUKAN → JATUH BILIK AIR · "SAYA BUKAN ATLET" / TAK PERLU REHAB? · kad KALI PERTAMA (rehab hospital sahaja, < 10 sesi) · KALI KE-2 (tak konsisten, < 3 bulan) · KALI KE-3 ✓ proper rehab + B-roll latihan · KENA ACL KALI KEDUA? → SEBAB TAK BUAT PROPER REHAB.
-- **2:** ACL = 1 TAHUN / TAK BOLEH KURANG! · 1 TAHUN?! TERKEJUT · 6 BULAN: DAH BOLEH JALAN / DAH OKAY? · "SAYA MAIN FUN JE" / 1 TAHUN UNTUK ATLET JE? · ✗ TAK JUGA! · LUTUT KENA TAHAN SAMPAI TUA · KEKUATAN ≥ 90% berbanding kaki sihat · ✓ SEMINGGU 3 KALI, SAMPAI 1 TAHUN + B-roll.
+- **1:** 3 KALI KENA ACL! · ✗ BUKAN SEBAB SUKAN → JATUH BILIK AIR · "SAYA BUKAN ATLET" / TAK PERLU REHAB? · kad KALI PERTAMA (rehab hospital sahaja, < 10 sesi) · KALI KE-2 (tak konsisten, < 3 bulan) · KALI KE-3 ✓ proper rehab + B-roll hamstring atas bola · KENA ACL KALI KEDUA? → SEBAB TAK BUAT PROPER REHAB.
+- **2:** ACL = 1 TAHUN / TAK BOLEH KURANG! · 1 TAHUN?! TERKEJUT · 6 BULAN: DAH BOLEH JALAN / DAH OKAY? · "SAYA MAIN FUN JE" / 1 TAHUN UNTUK ATLET JE? · ✗ TAK JUGA! · LUTUT KENA TAHAN SAMPAI TUA · KEKUATAN ≥ 90% berbanding kaki sihat · ✓ SEMINGGU 3 KALI, SAMPAI 1 TAHUN + montaj B-roll (ROM → step → lunge → agility).
 - **3:** FOKUS QUADS JE? · CALF & GLUTES ✗ SELALU DIABAIKAN · 5 OTOT WAJIB KUAT · #1 CALF (GASTROCNEMIUS)/SERAP HENTAKAN · #2 VMO/SOKONG LUTUT · #3 VASTUS LATERALIS · #4 GLUTEUS MEDIUS · #5 GLUTEUS MAXIMUS · kad senarai 5 otot.
 - **4:** SAKIT PINGGANG? · BUKAN SAKIT ACL... · ACL SURGERY 10 TAHUN LEPAS · OTOT LUTUT MASIH LEMAH · OTOT LAIN COMPENSATE · DULU: SAKIT LUTUT → LAMA-LAMA: SAKIT PINGGANG · 5-10 TAHUN KEMUDIAN: PINGGANG · ANKLE · LEHER.
 - **5:** ✗ JANGAN IKUT YOUTUBE / TIKTOK · ✓ RIGHT EXERCISE ✓ RIGHT TIME (Yamuna) · "SAYA TENGOK YOUTUBE..." · TAK SESUAI UNTUK SEMUA · VIDEO: WEEK 2 DAH JALAN vs PESAKIT: WEEK 4 BELUM BENGKOK · ✓ BUAT ASSESSMENT DULU · SALAH EXERCISE = LAGI SAKIT / RECOVERY LAGI LAMBAT.
@@ -39,5 +39,8 @@ python fix_transcript.py aligned.json aligned_fixed.json words.txt
 python -I render_short.py specs/s1_tiga_kali.json mezz1080.mp4 a48.wav aligned_fixed.json broll build out.mp4 --check   # semak potongan sahaja
 python -I render_short.py specs/s1_tiga_kali.json mezz1080.mp4 a48.wav aligned_fixed.json broll build out.mp4 --seg=selfie_multiclass.tflite [--audit] [--final]
 ```
-B-roll latihan: `VID-20261109-WA0002.mp4` (step-up dengan band, dari klip ACL terdahulu).
+B-roll latihan (klip baru dari klien 27 Nov, WA0002 lama dah pernah guna dalam content lain, jadi diganti):
+- Klip 1, "baru buat proper rehab": `VID-20261127-WA0003.mp4` (hamstring curl atas bola dengan therapist).
+- Klip 2, montaj perjalanan 1 tahun: `WA0005` ROM lutut awal ("Itu setahun tu untuk orang yang konsisten") → `WA0004` step/balance ("Selepas operasi") → `WA0006` lunge dengan bola berat ("sampailah satu tahun") → `WA0007` agility cone ("seminggu tiga kali kena datang").
+- Belum diguna: tiada (semua 5 klip baru dipakai). Klip landskap dipapar penuh atas latar blur (`broll_frame`).
 Final HD: guna `HQ_WINDOWS` dari 4K asal IMG_9013 (crop penutur 1.75x perlukan sumber lebih besar dari 1080 supaya tajam).

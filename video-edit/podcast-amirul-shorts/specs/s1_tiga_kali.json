@@ -30,7 +30,7 @@
   {"type": "list", "from": "first@596.3", "until": "end:G5", "title": "KALI PERTAMA", "items": [["REHAB DI HOSPITAL SAHAJA", "hospital@597.9", "blue"], ["KURANG 10 SESI", "10@599.1", "red", "x"]]}
  ],
  "names": [["dia@588.4", "both"]],
- "broll": [["VID-20261109-WA0002.mp4", "proper@619.8", "end:G9", 0.5]],
+ "broll": [["VID-20261127-WA0003.mp4", "proper@619.8", "end:G9", 1.0]],
  "emph": {"acl": "red", "tiga": "yellow", "3": "yellow", "air": "amber", "atlet": "yellow", "rehab": "green", "10": "yellow",
           "konsisten": "red", "proper": "green", "kedua": "yellow"},
  "end": ["Kena ACL? Buat rehab sampai habis.", "Video penuh di YouTube", "WhatsApp untuk temujanji"]

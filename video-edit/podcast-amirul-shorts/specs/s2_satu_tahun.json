@@ -31,7 +31,10 @@
   {"at": "tiga@654.4", "until": "end:G11", "text": "SAMPAI 1 TAHUN", "color": "yellow", "row": 2}
  ],
  "names": [["usually@1232.2", "both"]],
- "broll": [["VID-20261109-WA0002.mp4", "selepas@651.9", "end:G11", 0.3]],
+ "broll": [["VID-20261127-WA0005.mp4", "itu@640.1", "end:G10", 1.5],
+           ["VID-20261127-WA0004.mp4", "selepas@651.9", "sampailah@652.9", 0.3],
+           ["VID-20261127-WA0006.mp4", "sampailah@652.9", "seminggu@654.0", 3.0],
+           ["VID-20261127-WA0007.mp4", "seminggu@654.0", "end:G11", 0.2]],
  "fix": {"90": "90%"},
  "emph": {"tahun": "yellow", "kurang": "red", "terkejut": "amber", "jogging": "amber", "fun": "amber", "atlet": "red",
           "80": "green", "70": "green", "tua": "amber", "90": "green", "konsisten": "green", "tiga": "green"},
