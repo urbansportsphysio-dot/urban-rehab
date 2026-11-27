@@ -1,6 +1,6 @@
 # TikTok: caption & cover untuk 7 klip The Healing Mic (ACL, Yamuna & Amirul)
 
-Cover: `HealingMic_ACL_<klip>_cover.jpg`, 1080x1920, dibuat dengan `covers.py` dari frame 4K IMG_9013. Tajuk utama dalam jalur tengah 3:4, jadi tak terpotong dalam grid profil TikTok. Tiada teks atas muka (disemak dengan mask kepala, 0 piksel bertindih).
+Cover: `HealingMic_ACL_<klip>_cover.jpg`, 1080x1440 (3:4, saiz sama dengan cover TikTok klinik sebelum ni), dibuat dengan `covers.py` dari frame 4K IMG_9013. Tiada teks atas muka (disemak dengan mask kepala, 0 piksel bertindih).
 Cara pasang: masa upload, tekan **Edit cover / Pilih cover**, kemudian upload gambar cover dari galeri. Kalau app tak bagi pilihan tu, upload melalui TikTok Studio di web.
 Cadangan susunan posting: 1 → 2 → 7 → 3 → 6 → 4 → 5 (cerita dulu, kemudian tips).
 

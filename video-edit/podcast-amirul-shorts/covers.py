@@ -1,6 +1,6 @@
-"""TikTok covers (1080x1920) for the 7 Amirul/Yamuna ACL shorts, from 4K frames of IMG_9013.
-Face found with the MediaPipe face-skin blobs and placed under the headline; key text stays in the centre 3:4 band
-(y 240..1680) so the TikTok profile grid keeps it. After drawing, the MediaPipe head mask of the photo is compared
+"""TikTok covers (1080x1440, 3:4) for the 7 Amirul/Yamuna ACL shorts, from 4K frames of IMG_9013.
+Face found with the MediaPipe face-skin blobs and placed under the headline.
+ After drawing, the MediaPipe head mask of the photo is compared
 with the text pixels and any overlap is reported (must be 0 on the face).
 usage: python -I covers.py IMG_9013.MOV selfie_multiclass.tflite out_dir [s1 s2 ...]
 """
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "podcast-st-physio-acl"))
 from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, MIC_BLUE, MIC_GREEN, chip, shadow_text, mic_badge  # noqa: E402
 from render_short import HeadSeg  # noqa: E402
 
-W, H = 1080, 1920
+W, H = 1080, 1440  # 3:4, same size as the clinic's earlier TikTok covers
 OFF = 388.2667  # IMG_9013 starts here in the joined timeline
 PEOPLE = {"A": ("AMIRUL", "Senior Sports Therapist"), "Y": ("YAMUNA", "Principal Physiotherapist")}
 
@@ -22,7 +22,7 @@ PEOPLE = {"A": ("AMIRUL", "Senior Sports Therapist"), "Y": ("YAMUNA", "Principal
 COVERS = {
     "s1_tiga_kali": dict(t=584.0, who="A", pill=("PESAKIT ACL", RED), l1=("3 KALI", YELLOW), l2=("KENA ACL!", WHITE),
                          bottom=("BUKAN SEBAB SUKAN", RED, "x"), sub="Sebab apa? Tengok sampai habis"),
-    "s2_satu_tahun": dict(t=1223.5, who="Y", fw=250, fy=1020, pill=("LEPAS KENA ACL", RED), l1=("1 TAHUN", YELLOW), l2=("BARU PULIH?", WHITE),
+    "s2_satu_tahun": dict(t=1223.5, who="Y", fw=250, fy=850, pill=("LEPAS KENA ACL", RED), l1=("1 TAHUN", YELLOW), l2=("BARU PULIH?", WHITE),
                           bottom=("TAK BOLEH KURANG!", RED, None), sub="Walaupun bukan atlet"),
     "s3_lima_otot": dict(t=1040.0, who="A", pill=("LEPAS KENA ACL", RED), l1=("5 OTOT", YELLOW), l2=("WAJIB KUAT", WHITE),
                          bottom=("FOKUS QUADS JE?", RED, "x"), sub="Calf & glutes selalu diabaikan"),
@@ -35,8 +35,7 @@ COVERS = {
     "s7_boleh_jalan": dict(t=1342.0, who="Y", pill=("LEPAS KENA ACL", RED), l1=("BOLEH JALAN", WHITE), l2=("= DAH PULIH?", YELLOW),
                            bottom=("SALAH!", RED, "x"), sub="Ramai orang silap faham"),
 }
-FACE_Y = 960  # face centre on the cover
-HEAD_TOP_MIN = 760  # hair must start below the headline block
+FACE_Y = 790  # face centre on the cover
 
 
 def grab4k(src, t):
@@ -72,30 +71,28 @@ def compose(src, seg, key, v):
     canvas = Image.new("RGB", (W, H), BG); canvas.paste(ph, (ox, oy))
     photo = canvas.copy()
     ys = np.arange(H)[:, None] * np.ones((1, W))
-    top = np.clip(1 - (ys - 560) / 190, 0, 1) * 0.86  # dark band behind the headline (photo still faintly visible)
+    top = np.clip(1 - (ys - 440) / 170, 0, 1) * 0.86  # dark band behind the headline (photo still faintly visible)
     edge = np.clip(1 - (ys - oy) / 80, 0, 1) if oy > 0 else 0  # hide the photo's top edge when it starts inside the frame
-    bot = np.clip((ys - 1330) / 260, 0, 1) * 0.88
+    bot = np.clip((ys - 1090) / 200, 0, 1) * 0.88
     m = np.clip(np.maximum(np.maximum(top, edge), bot), 0, 1)
     canvas = Image.composite(Image.new("RGB", (W, H), BG), canvas, Image.fromarray((m * 255).astype(np.uint8))).convert("RGBA")
 
     over = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # all graphics drawn here, so they can be audited against the head mask
-    b = mic_badge(112); over.alpha_composite(b, ((W - b.width) // 2, 80))
-    chip(over, W / 2, 268, v["pill"][0], F(FB, 40), v["pill"][1], WHITE)
-    for (txt, col), y, size in ((v["l1"], 370, 118), (v["l2"], 482, 118)):
-        while F(FB, size).getlength(txt) > W * 0.82:
+    bd = mic_badge(104); over.alpha_composite(bd, (22, 22))
+    chip(over, W / 2, 92, v["pill"][0], F(FB, 54), v["pill"][1], WHITE)
+    for (txt, col), y in ((v["l1"], 228), (v["l2"], 352)):
+        size = 140
+        while F(FB, size).getlength(txt) > W * 0.92:
             size -= 4
-        shadow_text(over, (W / 2, y), txt, F(FB, size), col, 10)
+        shadow_text(over, (W / 2, y), txt, F(FB, size), col, 11)
     bt, bc, bi = v["bottom"]
-    chip(over, W / 2, 1470, bt, F(FB, 52), bc, WHITE, icon=bi, rot=-3)
-    fsz = 38
-    while F(FBOLD, fsz).getlength(v["sub"]) > W * 0.8:
+    chip(over, W / 2, 1205, bt, F(FB, 64), bc, WHITE, icon=bi, rot=-3)
+    fsz = 50
+    while F(FB, fsz).getlength(v["sub"].upper()) > W * 0.9:
         fsz -= 2
-    shadow_text(over, (W / 2, 1565), v["sub"], F(FBOLD, fsz), WHITE, 4)
+    shadow_text(over, (W / 2, 1318), v["sub"].upper(), F(FB, fsz), WHITE, 7)
     name, role = PEOPLE[v["who"]]
-    chip(over, W / 2, 1645, f"{name}  ·  {role}", F(FBOLD, 27), WHITE, MIC_BLUE, padx=24, pady=10)
-    d = ImageDraw.Draw(over)
-    d.text((W / 2, 1790), "THE HEALING MIC PODCAST", font=F(FB, 34), fill=WHITE, anchor="mm")
-    d.text((W / 2, 1838), "by Urban Sports & Rehab Centre", font=F(FBOLD, 27), fill=(190, 205, 220), anchor="mm")
+    chip(over, W / 2, 1396, f"{name}  ·  {role}", F(FBOLD, 30), WHITE, MIC_BLUE, padx=26, pady=10)
     canvas.alpha_composite(over)
 
     head = seg.head_mask(photo)
