@@ -1,6 +1,6 @@
 # The Healing Mic: 7 klip TikTok dari episod "ACL Injury: Why Recovery Takes 1 Year" (Yamuna & Amirul), nota edit
 
-**Status:** PREVIEW sahaja (540x960, watermark "PREVIEW"). Final belum dirender: tunggu pengesahan klien.
+**Status:** FINAL (27 Nov 2026). 7 fail `HealingMic_ACL_<nama>.mp4`, 1080x1920 30fps, x264 CRF 16, audio loudnorm (-15 hingga -16 LUFS), 55–100 MB setiap satu.
 **Sumber:** episod penuh (IMG_9012 + IMG_9013, mezzanine 1080x1920) + transkrip forced-aligned (`aligned.json` dari `podcast-st-physio-acl`), dibetulkan dengan `fix_transcript.py` (PHRASE_FIX / SUB_FIX yang sama dengan subtitle episod penuh).
 **Gaya:** sama macam shorts ACL sebelum ni: kinetic caption perkataan demi perkataan (perkataan penting dalam kotak berwarna), chip di atas kepala, badge Healing Mic, progress bar, name tag, SFX, muzik, end card + WhatsApp. Grafik & end card dalam BM (perbualan BM/English).
 **Baru untuk episod ni:**
@@ -44,3 +44,6 @@ B-roll latihan (klip baru dari klien 27 Nov, WA0002 lama dah pernah guna dalam c
 - Klip 2, montaj perjalanan 1 tahun: `WA0005` ROM lutut awal ("Itu setahun tu untuk orang yang konsisten") → `WA0004` step/balance ("Selepas operasi") → `WA0006` lunge dengan bola berat ("sampailah satu tahun") → `WA0007` agility cone ("seminggu tiga kali kena datang").
 - Belum diguna: tiada (semua 5 klip baru dipakai). Klip landskap dipapar penuh atas latar blur (`broll_frame`).
 Final HD: guna `HQ_WINDOWS` dari 4K asal IMG_9013 (crop penutur 1.75x perlukan sumber lebih besar dari 1080 supaya tajam).
+- Offset IMG_9013 dalam timeline gabungan = 388.2667 s (disahkan dengan padanan frame).
+- Setiap short: potongan dengan jarak < 4 s digabung jadi satu window [a-0.6, b+0.8], dipotong dari 4K (libx264 CRF 14, 30fps), diberi kepada render melalui env `HQ_WINDOWS='[[a,b,path],...]'`, kemudian dipadam.
+- Audit final: s3, s5 = 0 frame; s1 = 5 frame (0%); s2, s4 = 1 frame (0%); s7 = 2 frame (≤1%); s6 = 10 frame (≤2%, chip/tag kena hujung rambut di bahu atau bawah dagu). Tiada grafik atas mata/hidung/mulut.
