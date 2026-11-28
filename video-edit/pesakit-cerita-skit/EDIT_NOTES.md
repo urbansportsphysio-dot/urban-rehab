@@ -1,6 +1,6 @@
-# Funny content: "Bila pesakit cerita kisah hidup dia...", nota edit, PREVIEW
+# Funny content: "Bila pesakit cerita kisah hidup dia...", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (28 Nov 2026): `UrbanRehab_Pesakit_Cerita_FINAL.mp4`, 1080x1920 30fps, 17.1 s, x264 CRF 16, -14.7 LUFS, 15 MB. Audit muka final = 0 frame.
 **Sumber (Drive 28 Nov):**
 - WA0018: therapist pegang resistance band.
 - WA0023: salinan WA0018 resolusi rendah, tak diguna.
