@@ -1,7 +1,7 @@
-"""TikTok cover (1080x1440, 3:4, same layout as the clinic's earlier covers) for the "pesakit cerita" skit.
+"""TikTok covers: 1080x1440 (3:4, same layout as the clinic's earlier covers) and 1080x1920 (9:16, same as the video) for the "pesakit cerita" skit.
 Photo: WA0020 @ 2.0 s (therapist frozen half-bent with the kettlebell, looking at the camera).
 Face found with the MediaPipe face-skin blob; graphics checked against the head mask (overlap must be 0).
-usage: python -I thumbnail.py VID-20261128-WA0020.mp4 selfie_multiclass.tflite out.jpg
+usage: python -I thumbnail.py VID-20261128-WA0020.mp4 selfie_multiclass.tflite out.jpg [34|916]
 """
 import os, subprocess, sys
 import numpy as np, cv2
@@ -13,9 +13,13 @@ sys.path.insert(0, os.path.join(HERE, "..", "podcast-amirul-shorts"))
 from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, NAVY, chip, shadow_text  # noqa: E402
 from render_short import HeadSeg  # noqa: E402
 
-W, H = 1080, 1440
+W = 1080
 T = 2.0
-FACE_X, FACE_Y, FACE_W = 690, 760, 210  # where the face lands on the cover
+# 3:4 cover (TikTok grid) and 9:16 cover (same shape as the video; key text kept inside the centre 3:4 band y 240..1680)
+LAYOUTS = {
+    "34": dict(H=1440, face=(690, 760, 210), top=430, bot=1100, pill=92, l1=228, l2=352, bub=(290, 640), chip=1210, more=1335, footer=None),
+    "916": dict(H=1920, face=(690, 1010, 220), top=680, bot=1350, pill=330, l1=466, l2=590, bub=(290, 880), chip=1460, more=1585, footer=1800),
+}
 
 
 def grab(src, t):
@@ -63,7 +67,8 @@ def clock_chip(canvas, cx, cy, text, size=58):
     canvas.alpha_composite(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
 
 
-def main(src, model, out):
+def main(src, model, out, fmt="34"):
+    L = LAYOUTS[fmt]; H = L["H"]; FACE_X, FACE_Y, FACE_W = L["face"]
     seg = HeadSeg(model)
     fr = grab(src, T)
     fx, fy, fw = face(seg, fr)
@@ -74,19 +79,28 @@ def main(src, model, out):
     ox = int(min(0, max(W - ph.width, FACE_X - fx * s))); oy = int(min(0, max(H - ph.height, FACE_Y - fy * s)))
     canvas = Image.new("RGB", (W, H), BG); canvas.paste(ph, (ox, oy)); photo = canvas.copy()
     ys = np.arange(H)[:, None] * np.ones((1, W))
-    m = np.maximum(np.clip(1 - (ys - 430) / 170, 0, 1) * 0.88, np.clip((ys - 1100) / 200, 0, 1) * 0.85)
+    m = np.maximum(np.clip(1 - (ys - L["top"]) / 170, 0, 1) * 0.88, np.clip((ys - L["bot"]) / 200, 0, 1) * 0.85)
     canvas = Image.composite(Image.new("RGB", (W, H), BG), canvas, Image.fromarray((m * 255).astype(np.uint8))).convert("RGBA")
 
     over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    chip(over, W / 2, 92, "BILA PESAKIT CERITA KISAH HIDUP...", F(FB, 46), RED, WHITE, padx=34, pady=18)
-    for txt, col, y in (("1 JAM KEMUDIAN", WHITE, 228), ("BELUM EXERCISE!", YELLOW, 352)):
+    chip(over, W / 2, L["pill"], "BILA PESAKIT CERITA KISAH HIDUP...", F(FB, 46), RED, WHITE, padx=34, pady=18)
+    for txt, col, y in (("1 JAM KEMUDIAN", WHITE, L["l1"]), ("BELUM EXERCISE!", YELLOW, L["l2"])):
         size = 140
         while F(FB, size).getlength(txt) > W * 0.92:
             size -= 4
         shadow_text(over, (W / 2, y), txt, F(FB, size), col, 11)
-    bubble(over, 290, 640, "Dulu masa saya\nkecil kan...")
-    clock_chip(over, W / 2, 1210, "THERAPIST KENA SABAR")
-    shadow_text(over, (W / 2, 1335), "TENGOK SAMPAI HABIS", F(FB, 66), WHITE, 8)
+    bubble(over, *L["bub"], "Dulu masa saya\nkecil kan...")
+    clock_chip(over, W / 2, L["chip"], "THERAPIST KENA SABAR")
+    shadow_text(over, (W / 2, L["more"]), "TENGOK SAMPAI HABIS", F(FB, 66), WHITE, 8)
+    if L["footer"]:
+        lg = Image.open(os.path.join(HERE, "assets", "logo_src.jpg")).convert("RGB").crop((145, 155, 1070, 1030))
+        lg = lg.resize((170, int(170 * lg.height / lg.width)), Image.LANCZOS)
+        card = Image.new("RGBA", (lg.width + 26, lg.height + 26), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=24, fill=(255, 255, 255, 250))
+        card.paste(lg, (13, 13)); over.alpha_composite(card, ((W - card.width) // 2, 50))
+        d = ImageDraw.Draw(over)
+        d.text((W / 2, L["footer"]), "Urban Sports & Rehab Centre", font=F(FB, 46), fill=WHITE, anchor="mm")
+        d.text((W / 2, L["footer"] + 58), "WhatsApp 017-800 8083", font=F(FBOLD, 34), fill=(190, 210, 225), anchor="mm")
     canvas.alpha_composite(over)
 
     head = seg.head_mask(photo)
@@ -97,4 +111,4 @@ def main(src, model, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

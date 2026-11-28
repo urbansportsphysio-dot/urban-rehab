@@ -1,7 +1,7 @@
 # Captions: "Bila pesakit cerita kisah hidup dia..." (skit)
 
 Video: `UrbanRehab_Pesakit_Cerita_FINAL.mp4` (1080x1920, 17 s)
-Cover: `UrbanRehab_Pesakit_Cerita_cover.jpg` (1080x1440, 3:4, `thumbnail.py`, frame WA0020 @ 2.0 s). Masa upload, tekan Edit cover dan pilih gambar dari galeri, atau upload melalui TikTok Studio di web.
+Cover: `UrbanRehab_Pesakit_Cerita_cover.jpg` (1080x1440, 3:4) dan `UrbanRehab_Pesakit_Cerita_cover_916.jpg` (1080x1920, sama format dengan video; tulisan utama dalam jalur tengah 3:4). Dibuat dengan `thumbnail.py` dari frame WA0020 @ 2.0 s. Masa upload, tekan Edit cover dan pilih gambar dari galeri, atau upload melalui TikTok Studio di web.
 
 ## TikTok
 ```
