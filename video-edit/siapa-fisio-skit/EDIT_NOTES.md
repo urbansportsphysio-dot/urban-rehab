@@ -1,6 +1,6 @@
-# Funny content: "Wah, cepatnya awak pulih! Siapa fisioterapi awak?", nota edit, PREVIEW
+# Funny content: "Wah, cepatnya awak pulih! Siapa fisioterapi awak?", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (30 Nov 2026): `UrbanRehab_Siapa_Fisio_FINAL.mp4`, 1080x1920 30fps, 12.0 s, x264 CRF 16, -14.5 LUFS, 10 MB. Audit muka final = 0 frame.
 **Sumber (Drive 30 Nov):**
 - WA0022: therapist duduk, lip-sync soalan.
 - WA0023: duduk, pakai cermin mata, kemudian bangun.
