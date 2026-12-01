@@ -1,6 +1,6 @@
-# Funny content: "POV: Bila kena tunjuk exercise susah kat pesakit", nota edit, PREVIEW
+# Funny content: "POV: Bila kena tunjuk exercise susah kat pesakit", nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (1 Dis 2026): `UrbanRehab_Demo_Penat_FINAL.mp4`, 1080x1920 30fps, 29.5 s, x264 CRF 16, SFX sahaja (tiada muzik latar), -15.3 LUFS, puncak -3.2 dBFS, 32 MB. Audit muka final = 0 frame.
 **Sumber (Drive 1 Dis):**
 - WA0015 (55 s): pesakit buat BOSU step, therapist terang, pesakit cuba semula dan hilang imbangan, therapist demo, lepas tu penat.
 - WA0016: therapist jalan ke dispenser, minum air, tercungap.
