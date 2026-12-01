@@ -1,7 +1,8 @@
 """TikTok covers: 1080x1440 (3:4, same layout as the clinic's earlier covers) and 1080x1920 (9:16, same as the video) for the "POV: tunjuk exercise susah" skit.
-Photo: WA0015 @ 51.6 s (therapist panting, hand on chest, after the demo; patient laughing behind).
+Photo: WA0016 @ 8.8 s (therapist catching his breath with a cup of water; sharp, face clear).
+(First version used WA0015 @ 51.6 s; client asked for a more proper photo.)
 Face found with the MediaPipe face-skin blob; graphics checked against the head mask (overlap must be 0).
-usage: python -I thumbnail.py VID-20261201-WA0015.mp4 selfie_multiclass.tflite out.jpg [34|916]
+usage: python -I thumbnail.py VID-20261201-WA0016.mp4 selfie_multiclass.tflite out.jpg [34|916]
 """
 import os, subprocess, sys
 import numpy as np, cv2
@@ -14,12 +15,12 @@ from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, NAVY, MIC_GREEN, chi
 from render_short import HeadSeg  # noqa: E402
 
 W = 1080
-T = 51.6
-PICK_X = 0.4  # therapist is the face nearest this x (patient stands on the right)
+T = 8.8
+PICK_X = 0.6  # only the therapist is in this shot
 # 3:4 cover (TikTok grid) and 9:16 cover (same shape as the video; key text kept inside the centre 3:4 band y 240..1680)
 LAYOUTS = {
-    "34": dict(H=1440, face=(540, 800, 150), top=430, bot=1100, pill=92, l1=228, l2=352, bub=(175, 760), chip=1210, more=1335, footer=None),
-    "916": dict(H=1920, face=(540, 1050, 150), top=680, bot=1350, pill=330, l1=466, l2=590, bub=(175, 1010), chip=1460, more=1585, footer=1800),
+    "34": dict(H=1440, face=(640, 800, 175), top=430, bot=1100, pill=92, l1=228, l2=352, bub=(255, 690), chip=1210, more=1335, footer=None),
+    "916": dict(H=1920, face=(640, 1050, 175), top=680, bot=1350, pill=330, l1=466, l2=590, bub=(255, 940), chip=1460, more=1585, footer=1800),
 }
 
 
@@ -108,7 +109,7 @@ def main(src, model, out, fmt="34"):
         while F(FB, size).getlength(txt) > W * 0.92:
             size -= 4
         shadow_text(over, (W / 2, y), txt, F(FB, size), col, 11)
-    bubble(over, *L["bub"], "Faham...?")
+    bubble(over, *L["bub"], "Sekejap...\nnak minum air...")
     battery(over, W / 2, L["chip"], 1)
     shadow_text(over, (W / 2, L["more"]), "TENGOK SAMPAI HABIS", F(FB, 66), WHITE, 8)
     if L["footer"]:

@@ -2,7 +2,7 @@
 
 **Video:** `UrbanRehab_Demo_Penat_FINAL.mp4` (1080x1920, 30 s, SFX sahaja; letak lagu sendiri dalam app)
 
-**Cover:** dibuat dengan `thumbnail.py`, frame WA0015 @ 51.6 s.
+**Cover:** dibuat dengan `thumbnail.py`, frame WA0016 @ 8.8 s (therapist minum air; ditukar dari WA0015 @ 51.6 s atas permintaan klien supaya gambar lebih kemas).
 - `UrbanRehab_Demo_Penat_cover_34.jpg`: 1080x1440, 3:4.
 - `UrbanRehab_Demo_Penat_cover_916.jpg`: 1080x1920, sama format dengan video.
 
