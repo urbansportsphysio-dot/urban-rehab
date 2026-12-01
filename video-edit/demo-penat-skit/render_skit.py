@@ -6,9 +6,9 @@ patient gets it wrong -> "That wasn't it. No, no, no. Let me demonstrate." -> th
 Our raw clips have no usable speech (mouthing + background chatter), so the dialogue is overlay text.
 Added: step words on the demo, a draining "TENAGA THERAPIST" battery, K.O. stamp, SFX, music, end card.
 
-usage: python render_skit.py <raw_dir> <build_dir> <out.mp4> [--final] [--seg=selfie_multiclass.tflite] [--audit]
+usage: python render_skit.py <raw_dir> <build_dir> <out.mp4> [--final] [--music] [--seg=selfie_multiclass.tflite] [--audit]
 """
-import math, os, subprocess, sys
+import math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -23,6 +23,7 @@ import skit_music as MUS  # noqa: E402
 PREFIX = "VID-20261201-"
 FBD = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 SR = 48000
+WITH_MUSIC = "--music" in sys.argv  # default: SFX only, client adds their own background music
 CAPTION = "POV: Bila kena tunjuk exercise susah kat pesakit"
 # (clip, src_in, src_out, speed, zoom, focus(x, y), [(t0, t1, text, style)], battery (from, to) or None)
 #   style "say" = dialogue (white, outline), "step" = demo cue (big yellow pop)
@@ -220,15 +221,27 @@ def main(raw, build, out_path, seg_model=None, audit=False):
     mus = MUS.groove(n_s, 0.0, collapse_t, 0.0)
     i0 = int(collapse_t * SR); g = int(0.05 * SR); mus[i0 - g:i0] *= np.linspace(1, 0, g); mus[i0:] = 0
     mus2 = MUS.groove(n_s, e0 / FPS + 0.3, T, e0 / FPS + 0.3)
-    mix = 0.42 * (mus + 0.8 * mus2) / (np.max(np.abs(mus)) + 1e-9)
+    music = 0.42 * (mus + 0.8 * mus2) / (np.max(np.abs(mus)) + 1e-9)
+    fx = np.zeros(n_s)
     for t0, name, gain in events:
-        x = bank[name](); a = int(max(t0, 0) * SR); mix[a:a + len(x)] += gain * x[:max(0, n_s - a)]
-    mix = mix[:int(T * SR)]
-    fo = int(0.8 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
-    wav = os.path.join(build, "mix.wav")
+        x = bank[name](); a = int(max(t0, 0) * SR); fx[a:a + len(x)] += gain * x[:max(0, n_s - a)]
+    music, fx = music[:int(T * SR)], fx[:int(T * SR)]
+    fo = int(0.8 * SR); music[-fo:] *= np.linspace(1, 0, fo)
     import soundfile as sf
+    full = os.path.join(build, "mix_full.wav")
+    sf.write(full, np.stack([music + fx] * 2, 1).astype(np.float32), SR)
+    if WITH_MUSIC:
+        mix, af = music + fx, "loudnorm=I=-14:TP=-1.5:LRA=11"
+    else:
+        # SFX only (client adds their own music in-app). Keep the SFX at exactly the level they had in the
+        # music mix: apply the same gain loudnorm would have given the full mix, then a peak limiter.
+        meas = subprocess.run(["ffmpeg", "-i", full, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", meas)[-1])
+        mix = fx * 10 ** ((-14 - lufs) / 20)
+        mix, af = 0.7 * np.tanh(mix / 0.7), "anull"  # soft-clip the two impacts so peaks stay under -3 dBFS
+    wav = os.path.join(build, "mix.wav")
     sf.write(wav, np.stack([mix, mix], 1).astype(np.float32), SR)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", wav, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", wav, "-c:v", "copy", "-af", af,
                     "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out_path], check=True)
     print("wrote", out_path, f"{T:.2f}s", f"{W}x{H}", "cuts at", [round(p[9] / FPS, 2) for p in plan] + [round(body / FPS, 2), round(e0 / FPS, 2)])
     if seg is not None and audit:

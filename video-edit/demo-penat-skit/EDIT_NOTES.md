@@ -19,7 +19,7 @@
 | 13.37–15.17 | WA0015 50.0–51.8: pegang dada, penat | bateri **TENAGA THERAPIST** 100% → 15% | riser, bip menurun |
 | 15.17–18.73 | WA0016 0.3–2.6 (1.3x) + 3.4–6.3 (1.6x): jalan ke dispenser | bateri 15% → 5% | bip |
 | 18.73–21.73 | WA0016 6.4–9.4: minum air, tercungap | "Sekejap... nak minum air..." · bateri 5% → 3% | pop, bip |
-| 21.73–25.43 | WA0020 0.3–4.0: masuk bilik, rebah atas katil | bateri 3% → 1% | impact (rebah), muzik berhenti |
+| 21.73–25.43 | WA0020 0.3–4.0: masuk bilik, rebah atas katil | bateri 3% → 1% | impact (rebah) |
 | 25.43–26.53 | freeze | cop **K.O.** · bateri 0% | impact |
 | 26.53–29.53 | end card | logo Urban · "Exercise susah? Kami tunjuk step by step sampai anda faham." · WhatsApp 017-800 8083 | whoosh, ding, pop |
 
@@ -29,12 +29,13 @@
 - WA0016: jeda semasa ambil cawan.
 - WA0020: hujung klip baring kaku.
 
-**Muzik:** groove marimba ringan (sintesis sendiri), berhenti tepat bila therapist rebah. Loudness -14.3 LUFS.
+**Muzik:** **tiada muzik latar** (permintaan klien 1 Dis: klien letak background sound sendiri dalam app). SFX kekal pada level yang sama macam dalam mix asal (gain loudnorm mix penuh, soft-clip pada 2 impact), puncak -3.2 dBFS. Versi dengan muzik marimba masih boleh dirender dengan `--music`.
 **Muka:** audit MediaPipe setiap frame ke-3 = 0 frame teks/grafik atas kepala.
 **Trending sound:** kalau nak guna sound reel asal, mute audio video ni dalam app dan pilih "Use audio" dari reel contoh.
 
 ## Render
 ```bash
 python render_skit.py <raw_dir> build out_PREVIEW.mp4 --seg=selfie_multiclass.tflite --audit
-python render_skit.py <raw_dir> build out_FINAL.mp4 --final
+python render_skit.py <raw_dir> build out_FINAL.mp4 --final            # SFX sahaja
+python render_skit.py <raw_dir> build out_FINAL.mp4 --final --music    # dengan muzik marimba
 ```
