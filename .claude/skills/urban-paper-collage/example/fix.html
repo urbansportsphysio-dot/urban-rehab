@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Special Elite"; src: url("assets/fonts/specialelite.woff2") format("woff2"); }
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanentmarker.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tw { position: absolute; left: 120px; font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.15; }
+    .tw .t { position: relative; display: inline-block; }
+    .hl { position: relative; display: inline-block; z-index: 0; isolation: isolate; }
+    .hl::before { content: ""; position: absolute; left: -8px; right: -8px; top: 12%; bottom: 4%; background: var(--hlw, #f7d417); z-index: -1;
+      transform-origin: 0% 50%; transform: scaleX(var(--hx, 1)); }
+    .slip { position: absolute; padding: 12px 24px 10px; background: #f3ebd8; box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+      font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.1; }
+    .slip::after { content: ""; position: absolute; left: 50%; top: -16px; width: 96px; height: 30px; margin-left: -48px;
+      background: rgba(236, 226, 190, 0.78); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .brush { position: absolute; font-family: "Permanent Marker", cursive; text-transform: uppercase; white-space: nowrap; line-height: 0.92;
+      -webkit-text-stroke: 9px #17140f; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,0.45); }
+    #fx-b1 { left: 150px; top: 330px; font-size: 76px; color: #ffffff; }
+    #fx-b2 { left: 130px; top: 410px; font-size: 104px; color: #ff7a1a; }
+    #fx-c { left: 130px; top: 360px; font-size: 54px; }
+    #fx-d { left: 190px; top: 470px; font-size: 54px; }
+  </style>
+  <div id="root" data-composition-id="fix" data-width="1080" data-height="1920">
+    <div id="fx-b1" class="brush">Jumpa</div>
+    <div id="fx-b2" class="brush">Fisioterapi</div>
+    <div id="fx-c" class="slip">cari <span id="fx-hlc" class="hl">punca masalah</span></div>
+    <div id="fx-d" class="slip">tingkatkan <span id="fx-hld" class="hl">pergerakan</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slap = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, scale: 1.3, rotation: rot * 3 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: "expo.out" }, t);
+    tl.fromTo("#fx-b1", { opacity: 0, scale: 1.25, rotation: -12 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.22, ease: "expo.out" }, 0.76);
+    tl.fromTo("#fx-b2", { opacity: 0, scale: 1.25, rotation: -12 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.22, ease: "expo.out" }, 1.0);
+    tl.to(["#fx-b1", "#fx-b2"], { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, 2.4);
+    slap("#fx-c", 2.62, -2);
+    tl.fromTo("#fx-hlc", { "--hx": 0 }, { "--hx": 1, duration: 0.3, ease: "power2.out" }, 2.92);
+    slap("#fx-d", 4.48, 1.5);
+    tl.fromTo("#fx-hld", { "--hx": 0 }, { "--hx": 1, duration: 0.3, ease: "power2.out" }, 5.12);
+    tl.to(["#fx-c", "#fx-d"], { opacity: 0, duration: 0.12, ease: "power2.in" }, 6.1);
+    window.__timelines["fix"] = tl;
+  </script>
+</template>

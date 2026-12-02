@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Special Elite"; src: url("assets/fonts/specialelite.woff2") format("woff2"); }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #cap-box {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      top: 1110px;
+      height: 130px;
+      overflow: visible;
+    }
+    .cg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      overflow: visible;
+    }
+    .cg-pill {
+      display: inline-block;
+      max-width: 660px;
+      padding: 10px 24px 8px;
+      background: #f3ebd8;
+      border-radius: 2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: #8f8a80;
+      transform-origin: 50% 60%;
+    }
+    .w {
+      display: inline;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box">
+%%MARKUP%%
+    </div>
+  </div>
+  <script>
+    const groups = %%DATA%%;
+    const tl = gsap.timeline({ paused: true });
+    groups.forEach((g) => {
+      const el = "#" + g.id;
+      const pill = el + " .cg-pill";
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, g.s);
+      const rot = groups.indexOf(g) % 2 ? 1 : -1.2;
+      tl.fromTo(pill, { scale: 1.1, rotation: rot * 2 }, { scale: 1, rotation: rot, duration: 0.14, ease: "expo.out" }, g.s);
+      // each word is inked in as it is said
+      g.w.forEach((w) => {
+        tl.fromTo("#" + w.id, { color: "#8f8a80" }, { color: "#17140f", duration: 0.05, ease: "none" }, w.s);
+      });
+      tl.to(el, { opacity: 0, duration: 0.06, ease: "power2.in" }, g.e - 0.06);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, g.e);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

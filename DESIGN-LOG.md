@@ -1,6 +1,7 @@
 # Design log — Urban Rehab videos
 
-Every new video must use a design that is different from the ones below.
+House format from 2026-12-02: #3 (paper collage + typewriter) — see `.claude/skills/urban-paper-collage/`.
+Every new video keeps that format but must differ from the ones below in its details (illustration, collage photos, beat layout, music).
 Read this before designing; add a row when a video is done.
 
 | # | Project | Date | Look | Palette | Type | Graphic device | Transitions | Captions |
