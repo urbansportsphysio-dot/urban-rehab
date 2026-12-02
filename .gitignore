@@ -17,3 +17,8 @@ physio-otot-tegang/.hyperframes/
 physio-otot-tegang/renders/
 # project media is kept with the project
 !physio-otot-tegang/assets/**
+.media-ref/
+physio-otot-tegang-v2/.hyperframes/
+physio-otot-tegang-v2/renders/
+!physio-otot-tegang-v2/assets/**
+!physio-otot-tegang-v2/thumbnail/**

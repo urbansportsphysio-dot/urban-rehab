@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: var(--h); overflow: hidden; background: #14213a; }
+  :root { --h: 1920px; }
+  body.r34 { --h: 1440px; }
+  #c { position: relative; width: 1080px; height: var(--h); overflow: hidden; font-family: "Montserrat", sans-serif; }
+  #bg { position: absolute; left: 0; width: 1080px; height: 1920px; background: url(frame.jpg) center / cover;
+        transform-origin: 555px 880px; transform: scale(1.16); }
+  /* navy wash: heavy at the top behind the headline, clear over the speaker, back at the bottom */
+  #wash { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,33,58,0.96) 0%, rgba(20,33,58,0.93) 33%, rgba(20,33,58,0.0) 46%, rgba(20,33,58,0.0) 66%, rgba(20,33,58,0.82) 84%, rgba(20,33,58,0.95) 100%),
+                linear-gradient(0deg, rgba(20,33,58,0.18), rgba(20,33,58,0.18)); }
+  .stroke { -webkit-text-stroke: 12px #0b0b0b; paint-order: stroke fill; }
+  #logo { position: absolute; left: 442px; top: 50px; width: 196px; height: 186px; background: #fff; border-radius: 26px;
+          box-shadow: 0 10px 26px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; }
+  #logo img { width: 168px; height: auto; }
+  #kicker { position: absolute; left: 0; right: 0; text-align: center; }
+  #kicker span { display: inline-block; background: #e53935; color: #fff; font-weight: 900; font-size: 46px; letter-spacing: -0.01em;
+                 padding: 10px 34px 12px; border-radius: 26px; box-shadow: 0 8px 0 rgba(0,0,0,0.25); }
+  .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+  #h1 { color: #ffffff; font-size: 112px; }
+  #h2 { color: #ffd233; font-size: 112px; }
+  #bubble { position: absolute; left: 668px; width: 392px; padding: 22px 26px 24px; background: #fff; border: 5px solid #14213a; border-radius: 34px;
+            color: #14213a; font-weight: 700; font-size: 40px; line-height: 1.14; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+  #bubble::after { content: ""; position: absolute; left: 60px; bottom: -44px; width: 0; height: 0;
+                   border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 44px solid #14213a; transform: skewX(-18deg); }
+  #bubble::before { content: ""; position: absolute; left: 66px; bottom: -32px; width: 0; height: 0; z-index: 1;
+                   border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 34px solid #fff; transform: skewX(-18deg); }
+  #banner { position: absolute; left: 110px; width: 860px; height: 128px; background: #e53935; border-radius: 18px; transform: rotate(2.2deg);
+            box-shadow: 0 10px 0 rgba(0,0,0,0.28); color: #fff; font-weight: 900; font-size: 70px; letter-spacing: -0.03em;
+            line-height: 128px; text-align: center; white-space: nowrap; }
+  #watch { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 900; font-size: 80px; letter-spacing: -0.045em; white-space: nowrap; }
+  #foot { position: absolute; left: 0; right: 0; text-align: center; }
+  #foot b { display: block; color: #fff; font-weight: 800; font-size: 50px; letter-spacing: -0.02em; }
+  #foot i { display: block; font-style: normal; color: #c3cde0; font-weight: 700; font-size: 40px; margin-top: 6px; }
+  /* 9:16 layout */
+  body.r916 #kicker { top: 296px; } body.r916 #h1 { top: 398px; } body.r916 #h2 { top: 512px; }
+  body.r916 #bubble { top: 690px; } body.r916 #banner { top: 1356px; } body.r916 #watch { top: 1520px; } body.r916 #foot { top: 1760px; }
+  /* 3:4 layout: no logo, no footer, speaker moved up */
+  body.r34 #logo, body.r34 #foot { display: none; }
+  body.r34 #bg { top: -250px; }
+  body.r34 #kicker { top: 58px; } body.r34 #h1 { top: 160px; } body.r34 #h2 { top: 274px; }
+  body.r34 #bubble { top: 450px; } body.r34 #banner { top: 1110px; } body.r34 #watch { top: 1276px; }
+  body.r34 #wash { background: linear-gradient(180deg, rgba(20,33,58,0.96) 0%, rgba(20,33,58,0.92) 26%, rgba(20,33,58,0) 38%, rgba(20,33,58,0) 70%, rgba(20,33,58,0.85) 90%, rgba(20,33,58,0.95) 100%); }
+</style>
+</head>
+<body>
+<div id="c">
+  <div id="bg"></div>
+  <div id="wash"></div>
+  <div id="logo"><img src="logo.png" alt="Urban Sports &amp; Rehab Centre" /></div>
+  <div id="kicker"><span>OTOT SELALU TEGANG...</span></div>
+  <div id="h1" class="h stroke">KERAP MASSAGE,</div>
+  <div id="h2" class="h stroke">MASIH TEGANG?</div>
+  <div id="bubble">Tak semestinya<br />massage boleh<br />bantu...</div>
+  <div id="banner">INI PUNCA SEBENAR!</div>
+  <div id="watch" class="stroke">TENGOK SAMPAI HABIS</div>
+  <div id="foot"><b>Urban Sports &amp; Rehab Centre</b><i>WhatsApp 017-800 8083</i></div>
+</div>
+</body>
+</html>

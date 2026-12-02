@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tt { position: absolute; left: 130px; font-family: "Montserrat", sans-serif; font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; transform-origin: 0% 100%;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+    #title-a { top: 352px; font-size: 84px; color: #ffffff; }
+    #title-b { top: 438px; font-size: 132px; color: #ffc928; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="title-a" class="tt">Kenapa otot</div>
+    <div id="title-b" class="tt">Tegang?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 is the thumbnail: both lines already on screen, the hero word still landing
+    tl.fromTo("#title-a", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+    tl.fromTo("#title-b", { scale: 1.1, opacity: 1 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    window.__timelines["title"] = tl;
+  </script>
+</template>
