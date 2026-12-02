@@ -10,3 +10,10 @@ node_modules/
 
 # keep sound effects bundled with the skills
 !.claude/**
+.media-in/
+.work/
+previews/
+physio-otot-tegang/.hyperframes/
+physio-otot-tegang/renders/
+# project media is kept with the project
+!physio-otot-tegang/assets/**

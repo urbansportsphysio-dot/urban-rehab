@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #111214;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      /* the speaker; punch-ins move this wrapper, never the video */
+      #cam {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 1;
+      }
+      #talk,
+      #still {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #hook,
+      #myth,
+      #cause,
+      #fix,
+      #cta {
+        z-index: 3;
+      }
+      #captions {
+        z-index: 4;
+      }
+      #seams {
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="25.3"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="cam">
+        <video
+          id="talk"
+          class="clip"
+          src="assets/talk.mp4"
+          data-start="0"
+          data-duration="23.8"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="1"
+          playsinline
+        ></video>
+        <img
+          id="still"
+          class="clip"
+          src="assets/end-still.jpg"
+          data-start="23.8"
+          data-duration="1.5"
+          data-track-index="0"
+          alt=""
+        />
+      </div>
+
+      <!-- graphics: one scene per beat -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="myth" data-composition-id="myth" data-composition-src="compositions/myth.html" data-start="3.6" data-duration="4.46" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cause" data-composition-id="cause" data-composition-src="compositions/cause.html" data-start="8.06" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fix" data-composition-id="fix" data-composition-src="compositions/fix.html" data-start="12.56" data-duration="6.36" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="18.92" data-duration="6.38" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- captions -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="23.8" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- transitions over the cuts -->
+      <div id="seams" data-composition-id="seams" data-composition-src="compositions/seams.html" data-start="0" data-duration="25.3" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- music bed: under the voice, opens up on the end hold -->
+      <audio
+        id="bgm"
+        src="assets/bgm.mp3"
+        data-start="0"
+        data-duration="25.3"
+        data-track-index="4"
+        data-volume="1"
+        data-fade-out="1.2"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.14},{&quot;t&quot;:23.7,&quot;v&quot;:0.14},{&quot;t&quot;:24.1,&quot;v&quot;:0.38}]}]}"
+      ></audio>
+
+      <!-- sound effects: one lane, each peak lands a frame after its picture -->
+      <audio id="sfx-hook-tape" src="assets/sfx/tape-a.mp3" data-start="0.01" data-duration="0.36" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-cut1" src="assets/sfx/swish.mp3" data-start="3.58" data-duration="0.36" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-x" src="assets/sfx/tape-b.mp3" data-start="4.19" data-duration="0.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-note" src="assets/sfx/tape-a.mp3" data-start="5.46" data-duration="0.36" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-wipe1" src="assets/sfx/whoosh.mp3" data-start="7.93" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-low" src="assets/sfx/pop.mp3" data-start="9.89" data-duration="0.72" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="sfx-over" src="assets/sfx/tape-b.mp3" data-start="11.72" data-duration="0.5" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-dip" src="assets/sfx/whoosh.mp3" data-start="12.43" data-duration="0.57" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-physio" src="assets/sfx/tape-a.mp3" data-start="13.41" data-duration="0.36" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-tick1" src="assets/sfx/pop.mp3" data-start="15.23" data-duration="0.72" data-track-index="5" data-volume="0.6"></audio>
+      <audio id="sfx-tick2" src="assets/sfx/tape-b.mp3" data-start="16.85" data-duration="0.5" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="sfx-wipe2" src="assets/sfx/swish.mp3" data-start="18.9" data-duration="0.36" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-bubble" src="assets/sfx/pop.mp3" data-start="20.75" data-duration="0.72" data-track-index="5" data-volume="0.75"></audio>
+      <audio id="sfx-end" src="assets/sfx/impact.mp3" data-start="23.8" data-duration="1.5" data-track-index="5" data-volume="0.8"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // punch-ins: hard scale jumps centred on the speaker's face (measured per take)
+      const shot = (t, ox, oy) => tl.set("#cam", { transformOrigin: ox + "px " + oy + "px", scale: 1 }, t);
+      const punch = (t, s) => tl.set("#cam", { scale: s }, t);
+      shot(0, 495, 820);
+      punch(3.12, 1.12); // "massage"
+      shot(3.6, 555, 825);
+      tl.fromTo("#cam", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "expo.out", immediateRender: false }, 3.6);
+      punch(7.2, 1.1); // "ketegangan"
+      shot(8.06, 540, 830);
+      punch(11.9, 1.14); // "overuse"
+      shot(12.56, 555, 880);
+      punch(15.18, 1.1); // "cari punca"
+      punch(17.04, 1); // "tingkatkan"
+      shot(18.92, 315, 800);
+      punch(20.76, 1.1); // "komen"
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .wipe {
+      position: absolute; left: -210px; top: -440px; width: 1500px; height: 2800px; border-radius: 40px;
+      background-image: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 10px);
+    }
+    #seam-wa { background-color: #ff4d5e; }
+    #seam-wb { background-color: #15161a; }
+    #seam-dip { position: absolute; inset: 0; background: #000; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="seams" data-width="1080" data-height="1920">
+    <div id="seam-wa" class="wipe" data-layout-ignore></div>
+    <div id="seam-wb" class="wipe" data-layout-ignore></div>
+    <div id="seam-dip" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 8.06: a coral strip of tape sweeps across and carries the cut
+    tl.fromTo("#seam-wa", { x: -1800, rotation: 12 }, { x: 0, duration: 0.2, ease: "power3.in" }, 7.86);
+    tl.to("#seam-wa", { x: 1800, duration: 0.24, ease: "power3.out" }, 8.06);
+    // 12.56: dip cut
+    tl.fromTo("#seam-dip", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 12.46);
+    tl.set("#seam-dip", { opacity: 0 }, 12.56);
+    // 18.92: an ink strip sweeps back the other way
+    tl.fromTo("#seam-wb", { x: 1800, rotation: -12 }, { x: 0, duration: 0.2, ease: "power3.in" }, 18.72);
+    tl.to("#seam-wb", { x: -1800, duration: 0.24, ease: "power3.out" }, 18.92);
+    window.__timelines["seams"] = tl;
+  </script>
+</template>

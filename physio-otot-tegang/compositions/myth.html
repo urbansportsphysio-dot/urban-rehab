@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tape {
+      position: absolute;
+      left: 120px;
+      display: block;
+      width: max-content;
+      max-width: 768px;
+      padding: 16px 30px 12px;
+      font-family: "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.02;
+      white-space: nowrap;
+      color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      background-image: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.1));
+      transform-origin: 0% 50%;
+    }
+    .coral { background-color: #ff4d5e; }
+    .ink { background-color: #15161a; }
+    .paper { background-color: #f4f1ea; color: #15161a; }
+    #myth-word { top: 352px; font-size: 104px; padding: 14px 34px 8px; }
+    .myth-x {
+      position: absolute; left: 112px; top: 406px; width: 640px; height: 20px;
+      border-radius: 10px; transform-origin: 50% 50%;
+      background-color: #ff4d5e;
+      background-image: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 7px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+    #myth-note { top: 542px; font-size: 48px; }
+  </style>
+  <div id="root" data-composition-id="myth" data-width="1080" data-height="1920">
+    <div id="myth-word" class="tape ink">Massage</div>
+    <div id="myth-x1" class="myth-x"></div>
+    <div id="myth-x2" class="myth-x"></div>
+    <div id="myth-note" class="tape paper">Tak semestinya bantu</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const SHUT = "inset(-40px 100% -40px -40px)";
+    const OPEN = "inset(-40px -40px -40px -40px)";
+    // a strip of tape is laid down left to right and settles onto its angle
+    const apply = (sel, t, rot) =>
+      tl.fromTo(sel, { clipPath: SHUT, rotation: rot - 3, opacity: 1, y: 0 },
+        { clipPath: OPEN, rotation: rot, duration: 0.4, ease: "power4.out" }, t);
+    // and peeled off again
+    const peel = (sel, t, rot) =>
+      tl.to(sel, { rotation: rot + 7, y: -36, opacity: 0, duration: 0.2, ease: "power3.in" }, t);
+    apply("#myth-word", 0.1, -2);
+    // "semestinya": two strips of tape slapped across the word
+    tl.fromTo("#myth-x1", { rotation: 13, scale: 1.35, opacity: 0 }, { rotation: 11, scale: 1, opacity: 1, duration: 0.14, ease: "expo.out" }, 0.8);
+    tl.fromTo("#myth-x2", { rotation: -13, scale: 1.35, opacity: 0 }, { rotation: -11, scale: 1, opacity: 1, duration: 0.14, ease: "expo.out" }, 0.92);
+    apply("#myth-note", 2.0, 1.5);
+    peel("#myth-word", 4.12, -2);
+    peel("#myth-x1", 4.12, 11);
+    peel("#myth-x2", 4.15, -11);
+    peel("#myth-note", 4.18, 1.5);
+    window.__timelines["myth"] = tl;
+  </script>
+</template>

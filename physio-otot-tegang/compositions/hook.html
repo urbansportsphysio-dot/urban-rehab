@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tape {
+      position: absolute;
+      left: 120px;
+      display: block;
+      width: max-content;
+      max-width: 768px;
+      padding: 16px 30px 12px;
+      font-family: "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.02;
+      white-space: nowrap;
+      color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      background-image: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.1));
+      transform-origin: 0% 50%;
+    }
+    .coral { background-color: #ff4d5e; }
+    .ink { background-color: #15161a; }
+    .paper { background-color: #f4f1ea; color: #15161a; }
+    #hook-l1 { top: 340px; font-size: 50px; }
+    #hook-l2 { top: 422px; font-size: 50px; }
+    #hook-l3 { top: 522px; font-size: 112px; padding: 14px 34px 8px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-l1" class="tape ink">Dah kerap massage…</div>
+    <div id="hook-l2" class="tape paper" data-layout-allow-overlap>tapi otot masih</div>
+    <div id="hook-l3" class="tape coral">Tegang?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const SHUT = "inset(-40px 100% -40px -40px)";
+    const OPEN = "inset(-40px -40px -40px -40px)";
+    // a strip of tape is laid down left to right and settles onto its angle
+    const apply = (sel, t, rot) =>
+      tl.fromTo(sel, { clipPath: SHUT, rotation: rot - 3, opacity: 1, y: 0 },
+        { clipPath: OPEN, rotation: rot, duration: 0.4, ease: "power4.out" }, t);
+    // and peeled off again
+    const peel = (sel, t, rot) =>
+      tl.to(sel, { rotation: rot + 7, y: -36, opacity: 0, duration: 0.2, ease: "power3.in" }, t);
+    // frame 0 is the thumbnail: every strip is already down, the hero strip still settling
+    tl.fromTo("#hook-l1", { rotation: -2, opacity: 1 }, { rotation: -2, duration: 0.01 }, 0);
+    tl.fromTo("#hook-l2", { rotation: 1.5, opacity: 1 }, { rotation: 1.5, duration: 0.01 }, 0);
+    tl.fromTo("#hook-l3", { rotation: -2.5, opacity: 1 }, { rotation: -1, duration: 0.6, ease: "power4.out" }, 0);
+    // "tegang": the coral strip is pulled tight and shudders
+    tl.to("#hook-l3", { keyframes: { x: [0, -11, 10, -7, 4, 0], scaleX: [1, 1.07, 1.04, 1.06, 1.02, 1] }, duration: 0.36, ease: "none" }, 1.72);
+    peel("#hook-l1", 3.28, -2);
+    peel("#hook-l2", 3.33, 1.5);
+    peel("#hook-l3", 3.38, -1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

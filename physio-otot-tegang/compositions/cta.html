@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tape {
+      position: absolute;
+      left: 120px;
+      display: block;
+      width: max-content;
+      max-width: 768px;
+      padding: 16px 30px 12px;
+      font-family: "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.02;
+      white-space: nowrap;
+      color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      background-image: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.1));
+      transform-origin: 0% 50%;
+    }
+    .coral { background-color: #ff4d5e; }
+    .ink { background-color: #15161a; }
+    .paper { background-color: #f4f1ea; color: #15161a; }
+    #cta-q { top: 340px; font-size: 64px; }
+    #cta-bubble {
+      position: absolute; left: 120px; top: 454px; padding: 22px 34px 18px;
+      background: #ffffff; border-radius: 30px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      font-family: "Archivo Black", sans-serif; font-size: 50px; line-height: 1; color: #15161a;
+      text-transform: uppercase; white-space: nowrap; transform-origin: 8% 100%;
+    }
+    #cta-bubble::after {
+      content: ""; position: absolute; left: 46px; bottom: -26px; width: 0; height: 0;
+      border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 30px solid #ffffff;
+    }
+    #cta-arrow { position: absolute; left: 786px; top: 454px; width: 84px; height: 150px; overflow: visible; }
+    #cta-arrow path { fill: none; stroke: #ff4d5e; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+    #cta-end { top: 340px; font-size: 60px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-q" class="tape ink">Otot tegang?</div>
+    <div id="cta-bubble">Komen kat bawah</div>
+    <svg id="cta-arrow" data-layout-ignore viewBox="0 0 84 150"><path id="cta-arrow-p" d="M42 8 L42 132 M10 100 L42 136 L74 100" pathLength="1" /></svg>
+    <div id="cta-end" class="tape coral">Kami bantu anda</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const SHUT = "inset(-40px 100% -40px -40px)";
+    const OPEN = "inset(-40px -40px -40px -40px)";
+    // a strip of tape is laid down left to right and settles onto its angle
+    const apply = (sel, t, rot) =>
+      tl.fromTo(sel, { clipPath: SHUT, rotation: rot - 3, opacity: 1, y: 0 },
+        { clipPath: OPEN, rotation: rot, duration: 0.4, ease: "power4.out" }, t);
+    // and peeled off again
+    const peel = (sel, t, rot) =>
+      tl.to(sel, { rotation: rot + 7, y: -36, opacity: 0, duration: 0.2, ease: "power3.in" }, t);
+    apply("#cta-q", 0.2, -2);
+    // "komen": the comment bubble pops in, the arrow draws towards the comments
+    tl.fromTo("#cta-bubble", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.6)" }, 1.84);
+    tl.fromTo("#cta-arrow-p", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, 2.02);
+    tl.to("#cta-arrow", { keyframes: { y: [0, 18, 0] }, duration: 0.5, ease: "power1.inOut" }, 2.7);
+    // end hold: the question is peeled off and the promise goes down in coral
+    peel("#cta-q", 4.66, -2);
+    apply("#cta-end", 4.88, -2);
+    tl.to("#cta-arrow", { keyframes: { y: [0, 18, 0] }, duration: 0.5, ease: "power1.inOut" }, 5.3);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
