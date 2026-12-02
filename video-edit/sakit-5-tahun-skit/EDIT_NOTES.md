@@ -1,6 +1,6 @@
-# Skit: "Sakit 5 tahun, nak sembuh sekali datang?" (sakit bahu), nota edit, PREVIEW
+# Skit: "Sakit 5 tahun, nak sembuh sekali datang?" (sakit bahu), nota edit, FINAL
 
-**Status:** preview sahaja (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (2 Dis 2026, v2): `UrbanRehab_Sakit_5_Tahun_FINAL.mp4`, 1080x1920 30fps, 21.2 s, x264 CRF 16, dialog + SFX (tiada muzik latar), -14.0 LUFS, puncak -1.2 dBFS, 13 MB. Audit muka final = 0 frame.
 **Sumber (Drive 2 Dis):** WA0003 dan WA0004 (12 s setiap satu): therapist (scrub hitam, kiri) rawat bahu pesakit atas katil. Tiada video contoh untuk projek ni.
 
 ## Transkrip (faster-whisper large-v3, `words.json`)
