@@ -1,0 +1,12 @@
+node_modules/
+.hyperframes/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+.DS_Store
+
+# keep sound effects bundled with the skills
+!.claude/**
