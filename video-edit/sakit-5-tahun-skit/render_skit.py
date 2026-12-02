@@ -5,7 +5,7 @@ Transcript: words.json (faster-whisper large-v3, word timestamps). Pauses > ~0.3
 each line are cut; each line is one segment. Original dialogue audio is kept (cleaned), with a light music bed
 ducked under speech and SFX on the beats.
 
-usage: python render_skit.py <raw_dir> <build_dir> <out.mp4> [--final] [--nomusic] [--seg=selfie_multiclass.tflite] [--audit]
+usage: python render_skit.py <raw_dir> <build_dir> <out.mp4> [--final] [--music] [--seg=selfie_multiclass.tflite] [--audit]
 """
 import json, math, os, re, subprocess, sys
 import numpy as np
@@ -22,7 +22,7 @@ import skit_music as MUS  # noqa: E402
 PREFIX = "VID-20261202-"
 FBD = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 SR = 48000
-NO_MUSIC = "--nomusic" in sys.argv
+NO_MUSIC = "--music" not in sys.argv  # default: no background music (client, 2 Dis); --music adds the marimba bed
 HOOK = ["SAKIT 5 TAHUN,", "NAK SEMBUH SEKALI DATANG?"]
 # caption text fixes (whisper -> what is said / readable)
 DROP = {("WA0004", 2.96)}            # "Kau" (filler before the answer)
@@ -35,7 +35,7 @@ SEGS = [
     ("WA0003", 5.82, 6.60, 1.18, (0.45, 0.55), {"big": "5 TAHUN?!"}),
     ("WA0003", 6.62, 8.08, 1.00, (0.5, 0.5), {}),
     ("WA0003", 8.30, 10.45, 1.00, (0.5, 0.5), {"chip": ("TAHAN SAKIT: 5 TAHUN", RED)}),
-    ("WA0003", 10.95, 12.45, 1.55, (0.24, 0.47), {"break": True}),     # therapist turns to camera: "Okay jap. Stop jap."
+    # ("WA0003", 10.95, 12.45, 1.55, (0.24, 0.47), {"break": True}),  # "Okay jap. Stop jap." to camera: removed (client, 2 Dis)
     ("WA0004", 0.50, 2.60, 1.00, (0.5, 0.5), {}),
     ("WA0004", 2.90, 5.45, 1.00, (0.5, 0.5), {}),
     ("WA0004", 6.10, 7.75, 1.00, (0.5, 0.5), {"chip": ("SEMBUH DALAM 1 SESI?", NAVY)}),
@@ -257,8 +257,8 @@ def main(raw, build, out_path, seg_model=None, audit=False):
         for s0, s1 in speech:
             duck[int(max(0, s0 - 0.1) * SR):int((s1 + 0.15) * SR)] = 0.09
         k = int(0.08 * SR); duck = np.convolve(duck, np.ones(k) / k, mode="same")
-        brk = [p for p in plan if "break" in p[5]][0]; b0, b1 = brk[7] / FPS + 0.2, (brk[7] + brk[6]) / FPS
-        duck[int(b0 * SR):int(b1 * SR)] = 0  # music cuts on the fourth-wall break
+        for brk in [p for p in plan if "break" in p[5]]:  # music cuts on the fourth-wall break
+            duck[int((brk[7] / FPS + 0.2) * SR):int((brk[7] + brk[6]) / FPS * SR)] = 0
         mix += duck * mus
     mix = mix[:int(T * SR)]
     fo = int(0.8 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
