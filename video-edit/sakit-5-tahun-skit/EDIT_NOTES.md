@@ -1,0 +1,49 @@
+# Skit: "Sakit 5 tahun, nak sembuh sekali datang?" (sakit bahu), nota edit, PREVIEW
+
+**Status:** preview sahaja (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Sumber (Drive 2 Dis):** WA0003 dan WA0004 (12 s setiap satu): therapist (scrub hitam, kiri) rawat bahu pesakit atas katil. Tiada video contoh untuk projek ni.
+
+## Transkrip (faster-whisper large-v3, `words.json`)
+**WA0003**
+- 1.70 T: "Abang, bahu ni dah berapa lama sakit?"
+- 4.00 P: "Dah 5 tahun dah sakit."
+- 5.84 T: "5 tahun?"
+- 6.70 T: "Itu kenapa hari ni **baru** nak datang?" (perkataan "baru" Whisper kurang yakin; sila semak)
+- 8.40 P: "Sebelum ni boleh tahan lagi sakit je."
+- 11.26 T (pandang kamera): "Okay, jap. Stop jap."
+
+**WA0004**
+- 0.66 P: "Abang, berapa lama nak sembuh ni?"
+- 2.96 T: "(Kau) kena tengok abang ni condition tu macam mana." Perkataan "Kau" dibuang dari caption, audio kekal.
+- 6.22 P: "Kalau hari ni tak boleh?"
+- 8.08 T: "Hari ni memang tak boleh lah abang. Baru sekali."
+
+## Struktur (22.7 s)
+| Output | Sumber | Grafik | SFX |
+|---|---|---|---|
+| 0.00 | WA0003 1.55–3.80 | **HOOK** tetap di atas: "SAKIT 5 TAHUN, / NAK SEMBUH SEKALI DATANG?" · kinetic caption (perkataan semasa dalam kotak kuning) | – |
+| 2.27 | WA0003 3.92–5.82 | caption | swoosh halus |
+| 4.17 | WA0003 5.82–6.60 | punch-in zoom · **5 TAHUN?!** merah bergegar | impact + pop |
+| 4.93 | WA0003 6.62–8.08 | caption | swoosh halus |
+| 6.40 | WA0003 8.30–10.45 | chip **TAHAN SAKIT: 5 TAHUN** | pop |
+| 8.53 | WA0003 10.95–12.45 | therapist pandang kamera: snap zoom + hitam-putih, muzik putus · "Okay, jap. Stop jap." | record scratch |
+| 10.03 | WA0004 0.50–2.60 | caption | swoosh |
+| 12.13 | WA0004 2.90–5.45 | caption | swoosh halus |
+| 14.70 | WA0004 6.10–7.75 | chip **SEMBUH DALAM 1 SESI?** | pop |
+| 16.37 | WA0004 7.95–11.10 | cop **BARU SEKALI DATANG!** tepat pada "Baru sekali" | impact |
+| 19.50 | end card | logo Urban · "Sakit dah lama? Jangan tunggu lagi." · "Lagi lama tunggu, lagi lama nak pulih." · WhatsApp 017-800 8083 | whoosh, ding, pop |
+
+**Bahagian dibuang:**
+- 1.5 s senyap di awal setiap klip.
+- Jeda antara ayat yang lebih 0.3 s.
+- Hujung WA0003 selepas "Stop jap".
+- Hujung WA0004.
+
+**Audio:** dialog asal (highpass 90 Hz, denoise, loudnorm). Muzik marimba ringan di-duck bawah percakapan dan putus masa therapist pandang kamera. Mix -14.1 LUFS. Versi tanpa muzik: `--nomusic`.
+**Muka:** audit MediaPipe setiap frame ke-3 = 0 frame teks/grafik atas kepala. Frame hitam-putih dikecualikan sebab itu efek, bukan grafik. Caption duduk atas badan pesakit, hook di dinding/langsir.
+
+## Render
+```bash
+python render_skit.py <raw_dir> build out_PREVIEW.mp4 --seg=selfie_multiclass.tflite --audit
+python render_skit.py <raw_dir> build out_FINAL.mp4 --final [--nomusic]
+```
