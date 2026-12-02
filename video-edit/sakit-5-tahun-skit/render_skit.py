@@ -44,9 +44,8 @@ SEGS = [
 END_CARD = 3.2
 # TikTok safe zone (client screenshot, 2 Dis): phones taller than 9:16 crop ~9% off each side; the status bar + tabs
 # cover the top ~12%, the username / caption / location cover the bottom ~28%, the like/share column the right ~14%.
-SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1 = 0.10, 0.86, 0.12, 0.72
-CX = (SAFE_X0 + SAFE_X1) / 2          # graphics centre (slightly left of the frame centre)
-SAFE_W = SAFE_X1 - SAFE_X0
+sys.path.insert(0, os.path.join(HERE, ".."))
+from tiktok_safe import SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1, CX, SAFE_W  # noqa: E402  shared house format
 TOP_Y = 0.195     # hook, under the logo
 # heads (MediaPipe, every shot): therapist x 0.00-0.35 / y 0.41-0.60, patient x 0.68-1.00 / y 0.59-0.76.
 # Free space inside the safe zone: the band between the hook and the therapist's hair (y 0.33-0.40) and the

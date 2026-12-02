@@ -56,4 +56,5 @@ Semua grafik kini dalam zon x 0.10–0.86, y 0.12–0.72 (`SAFE_*` dalam `render
 - **Hook:** 3 baris pada 0.195H, dipusatkan pada x 0.48.
 - **Chip / "5 TAHUN?!" / cop:** pada 0.365H, antara hook dan rambut therapist.
 - **Caption:** dipindah ke kawasan langsir/katil di kanan-tengah (x 0.61, y 0.495, lebar 0.46W). Kawasan bawah dah ditutup UI TikTok, dan kepala ada di 0.41–0.76H.
-- **Semakan:** `tiktok_safe.py` (scratch) lukis zon UI TikTok atas frame. Audit muka = 0 frame.
+- **Semakan:** `../tiktok_safe.py` lukis zon UI TikTok atas frame. Audit muka = 0 frame.
+- Format ini kini standard untuk semua video. Lihat `CLAUDE.md` di root repo.
