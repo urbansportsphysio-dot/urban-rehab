@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Special Elite"; src: url("assets/fonts/specialelite.woff2") format("woff2"); }
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanentmarker.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tw { position: absolute; left: 120px; font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.15; }
+    .tw .t { position: relative; display: inline-block; }
+    .hl { position: relative; display: inline-block; z-index: 0; isolation: isolate; }
+    .hl::before { content: ""; position: absolute; left: -8px; right: -8px; top: 12%; bottom: 4%; background: var(--hlw, #f7d417); z-index: -1;
+      transform-origin: 0% 50%; transform: scaleX(var(--hx, 1)); }
+    .slip { position: absolute; padding: 12px 24px 10px; background: #f3ebd8; box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+      font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.1; }
+    .slip::after { content: ""; position: absolute; left: 50%; top: -16px; width: 96px; height: 30px; margin-left: -48px;
+      background: rgba(236, 226, 190, 0.78); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .brush { position: absolute; font-family: "Permanent Marker", cursive; text-transform: uppercase; white-space: nowrap; line-height: 0.92;
+      -webkit-text-stroke: 9px #17140f; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,0.45); }
+    #hk-l1 { top: 300px; font-size: 72px; }
+    #hk-l2 { top: 386px; font-size: 72px; }
+    #hk-muscle { position: absolute; left: 200px; top: 490px; width: 680px; height: 387px; overflow: visible; transform-origin: 50% 50%; }
+    #hk-zz { position: absolute; left: 150px; top: 470px; width: 780px; height: 425px; overflow: visible; }
+    #hk-zz path { fill: none; stroke: #17140f; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-l1" class="tw">kenapa otot kita</div>
+    <div id="hk-l2" class="tw">selalu <span id="hk-hl" class="hl">tegang?</span></div>
+    <svg id="hk-muscle" viewBox="0 0 580 330" data-layout-ignore>
+      <defs><clipPath id="hk-clip"><path d="M70 165 C150 40, 430 40, 510 165 C430 290, 150 290, 70 165 Z" /></clipPath></defs>
+      <rect x="2" y="146" width="80" height="40" rx="20" fill="#17140f" transform="translate(9 11)" />
+      <rect x="498" y="146" width="80" height="40" rx="20" fill="#17140f" transform="translate(9 11)" />
+      <path d="M70 165 C150 40, 430 40, 510 165 C430 290, 150 290, 70 165 Z" fill="#17140f" transform="translate(11 13)" />
+      <rect x="2" y="146" width="80" height="40" rx="20" fill="#f3ebd8" stroke="#17140f" stroke-width="5" />
+      <rect x="498" y="146" width="80" height="40" rx="20" fill="#f3ebd8" stroke="#17140f" stroke-width="5" />
+      <path d="M70 165 C150 40, 430 40, 510 165 C430 290, 150 290, 70 165 Z" fill="#f5a9c2" stroke="#ffd84a" stroke-width="7" />
+      <g clip-path="url(#hk-clip)" fill="none" stroke-linecap="round" stroke-width="13">
+        <path d="M60 95 q35 -22 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#8597ee" />
+        <path d="M60 135 q35 22 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#ffd84a" />
+        <path d="M60 175 q35 -22 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#8597ee" />
+        <path d="M60 215 q35 22 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#ffd84a" />
+        <path d="M60 255 q35 -22 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#8597ee" />
+      </g>
+      <path d="M290 165 m-34 0 a34 34 0 1 1 34 34 a22 22 0 1 1 -18 -22 a10 10 0 1 1 10 10" fill="none" stroke="#e0342b" stroke-width="9" stroke-linecap="round" />
+    </svg>
+    <svg id="hk-zz" viewBox="0 0 680 370" data-layout-ignore>
+      <path id="hk-z1" d="M18 120 l22 -14 l-6 28 l22 -14" />
+      <path id="hk-z2" d="M640 110 l22 14 l-28 6 l22 14" />
+      <path id="hk-z3" d="M40 290 l26 4 l-18 20 l26 4" />
+      <path id="hk-z4" d="M620 280 l-22 18 l28 2 l-22 18" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // frame 0 already carries the question (thumbnail); the highlight lands on "tegang"
+    tl.fromTo("#hk-hl", { "--hx": 0 }, { "--hx": 1, duration: 0.22, ease: "power2.out" }, 1.72);
+    tl.fromTo("#hk-zz", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    // the muscle tightens: squeezed in, tension marks crackle around it
+    tl.fromTo("#hk-muscle", { scaleX: 1, scaleY: 1, rotation: -2 }, { scaleX: 0.86, scaleY: 1.1, rotation: 0, duration: 0.18, ease: "power3.out" }, 1.72);
+    tl.to("#hk-muscle", { keyframes: { x: [0, -7, 6, -4, 3, 0] }, duration: 0.42, ease: "none" }, 1.9);
+    tl.to("#hk-zz", { opacity: 1, duration: 0.05, ease: "none" }, 1.76);
+    tl.fromTo("#hk-zz", { scale: 0.85 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.76);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

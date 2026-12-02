@@ -22,3 +22,7 @@ physio-otot-tegang-v2/.hyperframes/
 physio-otot-tegang-v2/renders/
 !physio-otot-tegang-v2/assets/**
 !physio-otot-tegang-v2/thumbnail/**
+.media-in3/
+physio-otot-tegang-v3/.hyperframes/
+physio-otot-tegang-v3/renders/
+!physio-otot-tegang-v3/assets/**

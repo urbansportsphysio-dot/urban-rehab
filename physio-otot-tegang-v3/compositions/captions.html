@@ -1,0 +1,101 @@
+<template>
+  <style>
+    @font-face { font-family: "Special Elite"; src: url("assets/fonts/specialelite.woff2") format("woff2"); }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #cap-box {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      top: 1110px;
+      height: 130px;
+      overflow: visible;
+    }
+    .cg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      overflow: visible;
+    }
+    .cg-pill {
+      display: inline-block;
+      max-width: 660px;
+      padding: 10px 24px 8px;
+      background: #f3ebd8;
+      border-radius: 2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      font-family: "Special Elite", monospace;
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: #8f8a80;
+      transform-origin: 50% 60%;
+    }
+    .w {
+      display: inline;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box">
+      <div id="cg0" class="cg" data-s="0.1" data-e="0.8"><span class="cg-pill"><span id="cw0" class="w" data-s="0.1" data-e="0.26">Perasan</span> <span id="cw1" class="w" data-s="0.26" data-e="0.4">tak</span> <span id="cw2" class="w" data-s="0.4" data-e="0.82">kenapa</span></span></div>
+      <div id="cg1" class="cg" data-s="0.82" data-e="1.36"><span class="cg-pill"><span id="cw3" class="w" data-s="0.82" data-e="0.98">kita</span> <span id="cw4" class="w" data-s="0.98" data-e="1.08">punya</span> <span id="cw5" class="w" data-s="1.08" data-e="1.3">otot</span> <span id="cw6" class="w" data-s="1.3" data-e="1.38">ni</span></span></div>
+      <div id="cg2" class="cg" data-s="1.38" data-e="1.98"><span class="cg-pill"><span id="cw7" class="w" data-s="1.38" data-e="1.72">selalu</span> <span id="cw8" class="w emph" data-s="1.72" data-e="2.0">tegang</span></span></div>
+      <div id="cg3" class="cg" data-s="2.0" data-e="2.72"><span class="cg-pill"><span id="cw9" class="w" data-s="2.0" data-e="2.4">walaupun</span> <span id="cw10" class="w" data-s="2.4" data-e="2.62">kita</span> <span id="cw11" class="w" data-s="2.62" data-e="2.74">dah</span></span></div>
+      <div id="cg4" class="cg" data-s="2.74" data-e="3.58"><span class="cg-pill"><span id="cw12" class="w" data-s="2.74" data-e="2.92">kerap</span> <span id="cw13" class="w" data-s="2.92" data-e="3.12">pergi</span> <span id="cw14" class="w emph" data-s="3.12" data-e="3.5">massage?</span></span></div>
+      <div id="cg5" class="cg" data-s="3.64" data-e="4.06"><span class="cg-pill"><span id="cw15" class="w" data-s="3.64" data-e="4.08">Sebenarnya</span></span></div>
+      <div id="cg6" class="cg" data-s="4.08" data-e="5.02"><span class="cg-pill"><span id="cw16" class="w emph" data-s="4.08" data-e="4.4">tak</span> <span id="cw17" class="w emph" data-s="4.4" data-e="5.04">semestinya</span></span></div>
+      <div id="cg7" class="cg" data-s="5.04" data-e="5.74"><span class="cg-pill"><span id="cw18" class="w" data-s="5.04" data-e="5.52">massage</span> <span id="cw19" class="w" data-s="5.52" data-e="5.62">ni</span> <span id="cw20" class="w" data-s="5.62" data-e="5.76">boleh</span></span></div>
+      <div id="cg8" class="cg" data-s="5.76" data-e="6.84"><span class="cg-pill"><span id="cw21" class="w" data-s="5.76" data-e="6.16">bantu</span> <span id="cw22" class="w" data-s="6.16" data-e="6.46">untuk</span> <span id="cw23" class="w" data-s="6.46" data-e="6.86">kurangkan</span></span></div>
+      <div id="cg9" class="cg" data-s="6.86" data-e="7.18"><span class="cg-pill"><span id="cw24" class="w" data-s="6.86" data-e="7.0">kita</span> <span id="cw25" class="w" data-s="7.0" data-e="7.2">punya</span></span></div>
+      <div id="cg10" class="cg" data-s="7.2" data-e="8.08"><span class="cg-pill"><span id="cw26" class="w emph" data-s="7.2" data-e="7.6">ketegangan</span> <span id="cw27" class="w" data-s="7.6" data-e="8.0">muscle.</span></span></div>
+      <div id="cg11" class="cg" data-s="8.1" data-e="8.66"><span class="cg-pill"><span id="cw28" class="w" data-s="8.1" data-e="8.56">Kadang-kadang</span> <span id="cw29" class="w" data-s="8.56" data-e="8.68">dia</span></span></div>
+      <div id="cg12" class="cg" data-s="8.68" data-e="9.3"><span class="cg-pill"><span id="cw30" class="w" data-s="8.68" data-e="8.8">boleh</span> <span id="cw31" class="w" data-s="8.8" data-e="9.04">jadi</span> <span id="cw32" class="w" data-s="9.04" data-e="9.32">sebab</span></span></div>
+      <div id="cg13" class="cg" data-s="9.32" data-e="9.96"><span class="cg-pill"><span id="cw33" class="w" data-s="9.32" data-e="9.52">kita</span> <span id="cw34" class="w" data-s="9.52" data-e="9.64">punya</span> <span id="cw35" class="w" data-s="9.64" data-e="9.9">otot</span> <span id="cw36" class="w" data-s="9.9" data-e="9.98">ni</span></span></div>
+      <div id="cg14" class="cg" data-s="9.98" data-e="10.74"><span class="cg-pill"><span id="cw37" class="w emph" data-s="9.98" data-e="10.32">kurang</span> <span id="cw38" class="w emph" data-s="10.32" data-e="10.76">bekerja</span></span></div>
+      <div id="cg15" class="cg" data-s="10.76" data-e="11.68"><span class="cg-pill"><span id="cw39" class="w" data-s="10.76" data-e="11.22">ataupun</span> <span id="cw40" class="w" data-s="11.5" data-e="11.62">kita</span> <span id="cw41" class="w" data-s="11.62" data-e="11.7">punya</span></span></div>
+      <div id="cg16" class="cg" data-s="11.7" data-e="12.52"><span class="cg-pill"><span id="cw42" class="w" data-s="11.7" data-e="11.82">otot</span> <span id="cw43" class="w" data-s="11.82" data-e="11.9">ni</span> <span id="cw44" class="w emph" data-s="11.9" data-e="12.44">overuse.</span></span></div>
+      <div id="cg17" class="cg" data-s="12.6" data-e="13.54"><span class="cg-pill"><span id="cw45" class="w" data-s="12.6" data-e="12.88">Tapi</span> <span id="cw46" class="w" data-s="12.88" data-e="13.16">kalau</span> <span id="cw47" class="w" data-s="13.16" data-e="13.32">anda</span> <span id="cw48" class="w" data-s="13.32" data-e="13.56">jumpa</span></span></div>
+      <div id="cg18" class="cg" data-s="13.56" data-e="14.18"><span class="cg-pill"><span id="cw49" class="w emph" data-s="13.56" data-e="14.14">fisioterapi,</span></span></div>
+      <div id="cg19" class="cg" data-s="14.2" data-e="14.96"><span class="cg-pill"><span id="cw50" class="w" data-s="14.2" data-e="14.36">kami</span> <span id="cw51" class="w" data-s="14.36" data-e="14.48">akan</span> <span id="cw52" class="w" data-s="14.48" data-e="14.84">bantu</span> <span id="cw53" class="w" data-s="14.84" data-e="14.98">anda</span></span></div>
+      <div id="cg20" class="cg" data-s="14.98" data-e="15.46"><span class="cg-pill"><span id="cw54" class="w" data-s="14.98" data-e="15.18">untuk</span> <span id="cw55" class="w emph" data-s="15.18" data-e="15.48">cari</span></span></div>
+      <div id="cg21" class="cg" data-s="15.48" data-e="16.18"><span class="cg-pill"><span id="cw56" class="w emph" data-s="15.48" data-e="15.76">punca</span> <span id="cw57" class="w emph" data-s="15.76" data-e="16.2">masalah</span></span></div>
+      <div id="cg22" class="cg" data-s="16.2" data-e="17.02"><span class="cg-pill"><span id="cw58" class="w" data-s="16.2" data-e="16.36">dan</span> <span id="cw59" class="w" data-s="16.36" data-e="16.66">bantu</span> <span id="cw60" class="w" data-s="16.66" data-e="16.8">anda</span> <span id="cw61" class="w" data-s="16.8" data-e="17.04">untuk</span></span></div>
+      <div id="cg23" class="cg" data-s="17.04" data-e="17.66"><span class="cg-pill"><span id="cw62" class="w" data-s="17.04" data-e="17.42">tingkatkan</span> <span id="cw63" class="w" data-s="17.42" data-e="17.56">anda</span> <span id="cw64" class="w" data-s="17.56" data-e="17.68">punya</span></span></div>
+      <div id="cg24" class="cg" data-s="17.68" data-e="18.14"><span class="cg-pill"><span id="cw65" class="w emph" data-s="17.68" data-e="18.16">pergerakan</span></span></div>
+      <div id="cg25" class="cg" data-s="18.16" data-e="18.98"><span class="cg-pill"><span id="cw66" class="w" data-s="18.16" data-e="18.42">anda</span> <span id="cw67" class="w" data-s="18.42" data-e="18.58">punya</span> <span id="cw68" class="w" data-s="18.58" data-e="18.9">muscle.</span></span></div>
+      <div id="cg26" class="cg" data-s="19.0" data-e="19.64"><span class="cg-pill"><span id="cw69" class="w" data-s="19.0" data-e="19.14">So</span> <span id="cw70" class="w" data-s="19.14" data-e="19.36">kalau</span> <span id="cw71" class="w" data-s="19.36" data-e="19.54">anda</span> <span id="cw72" class="w" data-s="19.54" data-e="19.66">ada</span></span></div>
+      <div id="cg27" class="cg" data-s="19.66" data-e="20.26"><span class="cg-pill"><span id="cw73" class="w" data-s="19.66" data-e="19.96">masalah</span> <span id="cw74" class="w" data-s="19.96" data-e="20.28">ketegangan</span></span></div>
+      <div id="cg28" class="cg" data-s="20.28" data-e="20.62"><span class="cg-pill"><span id="cw75" class="w" data-s="20.28" data-e="20.56">otot,</span></span></div>
+      <div id="cg29" class="cg" data-s="20.64" data-e="21.52"><span class="cg-pill"><span id="cw76" class="w" data-s="20.64" data-e="20.76">boleh</span> <span id="cw77" class="w emph" data-s="20.76" data-e="21.04">komen</span> <span id="cw78" class="w" data-s="21.04" data-e="21.16">kat</span> <span id="cw79" class="w emph" data-s="21.16" data-e="21.44">bawah.</span></span></div>
+      <div id="cg30" class="cg" data-s="21.54" data-e="22.22"><span class="cg-pill"><span id="cw80" class="w" data-s="21.54" data-e="21.68">Kita</span> <span id="cw81" class="w" data-s="21.68" data-e="21.82">akan</span> <span id="cw82" class="w" data-s="21.82" data-e="22.12">bantu</span> <span id="cw83" class="w" data-s="22.12" data-e="22.24">anda</span></span></div>
+      <div id="cg31" class="cg" data-s="22.24" data-e="22.84"><span class="cg-pill"><span id="cw84" class="w" data-s="22.24" data-e="22.46">untuk</span> <span id="cw85" class="w" data-s="22.46" data-e="22.86">hilangkan</span></span></div>
+      <div id="cg32" class="cg" data-s="22.86" data-e="23.2"><span class="cg-pill"><span id="cw86" class="w" data-s="22.86" data-e="22.98">anda</span> <span id="cw87" class="w" data-s="22.98" data-e="23.22">punya</span></span></div>
+      <div id="cg33" class="cg" data-s="23.22" data-e="23.76"><span class="cg-pill"><span id="cw88" class="w emph" data-s="23.22" data-e="23.5">muscle</span> <span id="cw89" class="w emph" data-s="23.5" data-e="23.72">tightness.</span></span></div>
+    </div>
+  </div>
+  <script>
+    const groups = [{"id": "cg0", "s": 0.1, "e": 0.8, "w": [{"id": "cw0", "s": 0.1, "e": 0.26, "x": false}, {"id": "cw1", "s": 0.26, "e": 0.4, "x": false}, {"id": "cw2", "s": 0.4, "e": 0.82, "x": false}]}, {"id": "cg1", "s": 0.82, "e": 1.36, "w": [{"id": "cw3", "s": 0.82, "e": 0.98, "x": false}, {"id": "cw4", "s": 0.98, "e": 1.08, "x": false}, {"id": "cw5", "s": 1.08, "e": 1.3, "x": false}, {"id": "cw6", "s": 1.3, "e": 1.38, "x": false}]}, {"id": "cg2", "s": 1.38, "e": 1.98, "w": [{"id": "cw7", "s": 1.38, "e": 1.72, "x": false}, {"id": "cw8", "s": 1.72, "e": 2.0, "x": true}]}, {"id": "cg3", "s": 2.0, "e": 2.72, "w": [{"id": "cw9", "s": 2.0, "e": 2.4, "x": false}, {"id": "cw10", "s": 2.4, "e": 2.62, "x": false}, {"id": "cw11", "s": 2.62, "e": 2.74, "x": false}]}, {"id": "cg4", "s": 2.74, "e": 3.58, "w": [{"id": "cw12", "s": 2.74, "e": 2.92, "x": false}, {"id": "cw13", "s": 2.92, "e": 3.12, "x": false}, {"id": "cw14", "s": 3.12, "e": 3.5, "x": true}]}, {"id": "cg5", "s": 3.64, "e": 4.06, "w": [{"id": "cw15", "s": 3.64, "e": 4.08, "x": false}]}, {"id": "cg6", "s": 4.08, "e": 5.02, "w": [{"id": "cw16", "s": 4.08, "e": 4.4, "x": true}, {"id": "cw17", "s": 4.4, "e": 5.04, "x": true}]}, {"id": "cg7", "s": 5.04, "e": 5.74, "w": [{"id": "cw18", "s": 5.04, "e": 5.52, "x": false}, {"id": "cw19", "s": 5.52, "e": 5.62, "x": false}, {"id": "cw20", "s": 5.62, "e": 5.76, "x": false}]}, {"id": "cg8", "s": 5.76, "e": 6.84, "w": [{"id": "cw21", "s": 5.76, "e": 6.16, "x": false}, {"id": "cw22", "s": 6.16, "e": 6.46, "x": false}, {"id": "cw23", "s": 6.46, "e": 6.86, "x": false}]}, {"id": "cg9", "s": 6.86, "e": 7.18, "w": [{"id": "cw24", "s": 6.86, "e": 7.0, "x": false}, {"id": "cw25", "s": 7.0, "e": 7.2, "x": false}]}, {"id": "cg10", "s": 7.2, "e": 8.08, "w": [{"id": "cw26", "s": 7.2, "e": 7.6, "x": true}, {"id": "cw27", "s": 7.6, "e": 8.0, "x": false}]}, {"id": "cg11", "s": 8.1, "e": 8.66, "w": [{"id": "cw28", "s": 8.1, "e": 8.56, "x": false}, {"id": "cw29", "s": 8.56, "e": 8.68, "x": false}]}, {"id": "cg12", "s": 8.68, "e": 9.3, "w": [{"id": "cw30", "s": 8.68, "e": 8.8, "x": false}, {"id": "cw31", "s": 8.8, "e": 9.04, "x": false}, {"id": "cw32", "s": 9.04, "e": 9.32, "x": false}]}, {"id": "cg13", "s": 9.32, "e": 9.96, "w": [{"id": "cw33", "s": 9.32, "e": 9.52, "x": false}, {"id": "cw34", "s": 9.52, "e": 9.64, "x": false}, {"id": "cw35", "s": 9.64, "e": 9.9, "x": false}, {"id": "cw36", "s": 9.9, "e": 9.98, "x": false}]}, {"id": "cg14", "s": 9.98, "e": 10.74, "w": [{"id": "cw37", "s": 9.98, "e": 10.32, "x": true}, {"id": "cw38", "s": 10.32, "e": 10.76, "x": true}]}, {"id": "cg15", "s": 10.76, "e": 11.68, "w": [{"id": "cw39", "s": 10.76, "e": 11.22, "x": false}, {"id": "cw40", "s": 11.5, "e": 11.62, "x": false}, {"id": "cw41", "s": 11.62, "e": 11.7, "x": false}]}, {"id": "cg16", "s": 11.7, "e": 12.52, "w": [{"id": "cw42", "s": 11.7, "e": 11.82, "x": false}, {"id": "cw43", "s": 11.82, "e": 11.9, "x": false}, {"id": "cw44", "s": 11.9, "e": 12.44, "x": true}]}, {"id": "cg17", "s": 12.6, "e": 13.54, "w": [{"id": "cw45", "s": 12.6, "e": 12.88, "x": false}, {"id": "cw46", "s": 12.88, "e": 13.16, "x": false}, {"id": "cw47", "s": 13.16, "e": 13.32, "x": false}, {"id": "cw48", "s": 13.32, "e": 13.56, "x": false}]}, {"id": "cg18", "s": 13.56, "e": 14.18, "w": [{"id": "cw49", "s": 13.56, "e": 14.14, "x": true}]}, {"id": "cg19", "s": 14.2, "e": 14.96, "w": [{"id": "cw50", "s": 14.2, "e": 14.36, "x": false}, {"id": "cw51", "s": 14.36, "e": 14.48, "x": false}, {"id": "cw52", "s": 14.48, "e": 14.84, "x": false}, {"id": "cw53", "s": 14.84, "e": 14.98, "x": false}]}, {"id": "cg20", "s": 14.98, "e": 15.46, "w": [{"id": "cw54", "s": 14.98, "e": 15.18, "x": false}, {"id": "cw55", "s": 15.18, "e": 15.48, "x": true}]}, {"id": "cg21", "s": 15.48, "e": 16.18, "w": [{"id": "cw56", "s": 15.48, "e": 15.76, "x": true}, {"id": "cw57", "s": 15.76, "e": 16.2, "x": true}]}, {"id": "cg22", "s": 16.2, "e": 17.02, "w": [{"id": "cw58", "s": 16.2, "e": 16.36, "x": false}, {"id": "cw59", "s": 16.36, "e": 16.66, "x": false}, {"id": "cw60", "s": 16.66, "e": 16.8, "x": false}, {"id": "cw61", "s": 16.8, "e": 17.04, "x": false}]}, {"id": "cg23", "s": 17.04, "e": 17.66, "w": [{"id": "cw62", "s": 17.04, "e": 17.42, "x": false}, {"id": "cw63", "s": 17.42, "e": 17.56, "x": false}, {"id": "cw64", "s": 17.56, "e": 17.68, "x": false}]}, {"id": "cg24", "s": 17.68, "e": 18.14, "w": [{"id": "cw65", "s": 17.68, "e": 18.16, "x": true}]}, {"id": "cg25", "s": 18.16, "e": 18.98, "w": [{"id": "cw66", "s": 18.16, "e": 18.42, "x": false}, {"id": "cw67", "s": 18.42, "e": 18.58, "x": false}, {"id": "cw68", "s": 18.58, "e": 18.9, "x": false}]}, {"id": "cg26", "s": 19.0, "e": 19.64, "w": [{"id": "cw69", "s": 19.0, "e": 19.14, "x": false}, {"id": "cw70", "s": 19.14, "e": 19.36, "x": false}, {"id": "cw71", "s": 19.36, "e": 19.54, "x": false}, {"id": "cw72", "s": 19.54, "e": 19.66, "x": false}]}, {"id": "cg27", "s": 19.66, "e": 20.26, "w": [{"id": "cw73", "s": 19.66, "e": 19.96, "x": false}, {"id": "cw74", "s": 19.96, "e": 20.28, "x": false}]}, {"id": "cg28", "s": 20.28, "e": 20.62, "w": [{"id": "cw75", "s": 20.28, "e": 20.56, "x": false}]}, {"id": "cg29", "s": 20.64, "e": 21.52, "w": [{"id": "cw76", "s": 20.64, "e": 20.76, "x": false}, {"id": "cw77", "s": 20.76, "e": 21.04, "x": true}, {"id": "cw78", "s": 21.04, "e": 21.16, "x": false}, {"id": "cw79", "s": 21.16, "e": 21.44, "x": true}]}, {"id": "cg30", "s": 21.54, "e": 22.22, "w": [{"id": "cw80", "s": 21.54, "e": 21.68, "x": false}, {"id": "cw81", "s": 21.68, "e": 21.82, "x": false}, {"id": "cw82", "s": 21.82, "e": 22.12, "x": false}, {"id": "cw83", "s": 22.12, "e": 22.24, "x": false}]}, {"id": "cg31", "s": 22.24, "e": 22.84, "w": [{"id": "cw84", "s": 22.24, "e": 22.46, "x": false}, {"id": "cw85", "s": 22.46, "e": 22.86, "x": false}]}, {"id": "cg32", "s": 22.86, "e": 23.2, "w": [{"id": "cw86", "s": 22.86, "e": 22.98, "x": false}, {"id": "cw87", "s": 22.98, "e": 23.22, "x": false}]}, {"id": "cg33", "s": 23.22, "e": 23.76, "w": [{"id": "cw88", "s": 23.22, "e": 23.5, "x": true}, {"id": "cw89", "s": 23.5, "e": 23.72, "x": true}]}];
+    const tl = gsap.timeline({ paused: true });
+    groups.forEach((g) => {
+      const el = "#" + g.id;
+      const pill = el + " .cg-pill";
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, g.s);
+      const rot = groups.indexOf(g) % 2 ? 1 : -1.2;
+      tl.fromTo(pill, { scale: 1.1, rotation: rot * 2 }, { scale: 1, rotation: rot, duration: 0.14, ease: "expo.out" }, g.s);
+      // each word is inked in as it is said
+      g.w.forEach((w) => {
+        tl.fromTo("#" + w.id, { color: "#8f8a80" }, { color: "#17140f", duration: 0.05, ease: "none" }, w.s);
+      });
+      tl.to(el, { opacity: 0, duration: 0.06, ease: "power2.in" }, g.e - 0.06);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, g.e);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
