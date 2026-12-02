@@ -23,7 +23,7 @@ PREFIX = "VID-20261202-"
 FBD = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 SR = 48000
 NO_MUSIC = "--music" not in sys.argv  # default: no background music (client, 2 Dis); --music adds the marimba bed
-HOOK = ["SAKIT 5 TAHUN,", "NAK SEMBUH SEKALI DATANG?"]
+HOOK = [("SAKIT 5 TAHUN,", "w"), ("NAK SEMBUH", "y"), ("SEKALI DATANG?", "y")]
 # caption text fixes (whisper -> what is said / readable)
 DROP = {("WA0004", 2.96)}            # "Kau" (filler before the answer)
 FIX = {"Ok,": "Okay,"}
@@ -42,9 +42,17 @@ SEGS = [
     ("WA0004", 7.95, 11.10, 1.00, (0.5, 0.5), {"stamp": ("BARU SEKALI DATANG!", 1.8)}),
 ]
 END_CARD = 3.2
-TOP_Y = 0.075
-CAP_Y = 0.83
-BIG_Y = 0.30
+# TikTok safe zone (client screenshot, 2 Dis): phones taller than 9:16 crop ~9% off each side; the status bar + tabs
+# cover the top ~12%, the username / caption / location cover the bottom ~28%, the like/share column the right ~14%.
+SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1 = 0.10, 0.86, 0.12, 0.72
+CX = (SAFE_X0 + SAFE_X1) / 2          # graphics centre (slightly left of the frame centre)
+SAFE_W = SAFE_X1 - SAFE_X0
+TOP_Y = 0.195     # hook, under the logo
+# heads (MediaPipe, every shot): therapist x 0.00-0.35 / y 0.41-0.60, patient x 0.68-1.00 / y 0.59-0.76.
+# Free space inside the safe zone: the band between the hook and the therapist's hair (y 0.33-0.40) and the
+# curtain/bed area right of the therapist and above the patient (x 0.37-0.85, y 0.42-0.57).
+CAP_CX, CAP_Y, CAP_W = 0.61, 0.495, 0.46   # captions in that right-middle area
+BIG_Y = 0.365                              # chips / big word / stamp, between hook and heads
 
 
 def lines_for(words, clip, a, b):
@@ -57,18 +65,18 @@ def lines_for(words, clip, a, b):
 
 def caption_img(ws, t):
     """Kinetic caption: spoken words white, current word on a yellow box, upcoming words faint."""
-    f = K.font(K.FB, px(0.06)); sw = max(2, px(0.005)); gap = f.getlength(" ")
+    f = K.font(K.FB, px(0.052)); sw = max(2, px(0.005)); gap = f.getlength(" ")
     rows, cur, wsum = [], [], 0
     for w in ws:
         lw = f.getlength(w["w"])
-        if cur and wsum + gap + lw > W * 0.86:
+        if cur and wsum + gap + lw > W * CAP_W:
             rows.append(cur); cur, wsum = [], 0
         cur.append((w, lw)); wsum += (gap if wsum else 0) + lw
     rows.append(cur)
-    lh = int(px(0.06) * 1.35)
+    lh = int(px(0.052) * 1.35)
     img = Image.new("RGBA", (W, lh * len(rows) + 2 * sw + 10), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     for r, row in enumerate(rows):
-        tot = sum(l for _, l in row) + gap * (len(row) - 1); x = (W - tot) / 2; y = sw + 5 + r * lh + lh / 2
+        tot = sum(l for _, l in row) + gap * (len(row) - 1); x = W * CAP_CX - tot / 2; y = sw + 5 + r * lh + lh / 2
         for w, lw in row:
             if w["s"] <= t < w["e"]:
                 d.rounded_rectangle([x - px(0.012), y - lh * 0.42, x + lw + px(0.012), y + lh * 0.42], radius=px(0.014), fill=YELLOW)
@@ -80,28 +88,35 @@ def caption_img(ws, t):
     return img
 
 
+def fit_font(texts, size, maxw):
+    while size > 0.02 and max(K.font(K.FB, px(size)).getlength(t) for t in texts) > maxw:
+        size -= 0.002
+    return size
+
+
 def hook_img():
-    f1, f2 = K.font(K.FB, px(0.062)), K.font(K.FB, px(0.062)); sw = max(3, px(0.007))
-    img = Image.new("RGBA", (W, int(px(0.062) * 2.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    d.text((W / 2, px(0.062) * 0.65), HOOK[0], font=f1, fill=WHITE, anchor="mm", stroke_width=sw, stroke_fill=(0, 0, 0))
-    d.text((W / 2, px(0.062) * 1.9), HOOK[1], font=f2, fill=YELLOW, anchor="mm", stroke_width=sw, stroke_fill=(0, 0, 0))
+    size = fit_font([t for t, _ in HOOK], 0.066, W * SAFE_W * 0.96); f = K.font(K.FB, px(size)); sw = max(3, px(0.007))
+    lh = px(size) * 1.18
+    img = Image.new("RGBA", (W, int(lh * len(HOOK) + px(0.02))), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    for i, (t, c) in enumerate(HOOK):
+        d.text((W * CX, lh * (i + 0.55)), t, font=f, fill=WHITE if c == "w" else YELLOW, anchor="mm", stroke_width=sw, stroke_fill=(0, 0, 0))
     return img
 
 
 def big_word(text, col=RED):
-    f = K.font(K.FB, px(0.15)); sw = max(4, px(0.012)); l, t, r, b = f.getbbox(text, stroke_width=sw)
+    f = K.font(K.FB, px(fit_font([text], 0.10, W * SAFE_W * 0.9))); sw = max(4, px(0.01)); l, t, r, b = f.getbbox(text, stroke_width=sw)
     img = Image.new("RGBA", (r - l + 10, b - t + 10), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     d.text((5 - l, 5 - t), text, font=f, fill=col, stroke_width=sw, stroke_fill=WHITE)
     return K.shadowed(img)
 
 
 def stamp(text):
-    f = K.font(K.FB, px(0.075)); l, t, r, b = f.getbbox(text); pw, ph = px(0.04), px(0.025); lw = max(3, px(0.009))
+    f = K.font(K.FB, px(fit_font([text], 0.058, W * SAFE_W * 0.8))); l, t, r, b = f.getbbox(text); pw, ph = px(0.035), px(0.018); lw = max(3, px(0.008))
     w, h = r - l + 2 * pw, b - t + 2 * ph
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=px(0.02), fill=(232, 52, 52, 240), outline=WHITE, width=lw)
     d.text((pw - l, ph - t), text, font=f, fill=WHITE)
-    return K.shadowed(img.rotate(-5, expand=True, resample=Image.BICUBIC))
+    return K.shadowed(img.rotate(-3, expand=True, resample=Image.BICUBIC))
 
 
 def record_scratch():
@@ -134,9 +149,9 @@ def main(raw, build, out_path, seg_model=None, audit=False):
 
     ul = Image.open(URBAN_LOGO).convert("RGB"); logo_bg = ul.getpixel((40, 40)); ul = ul.crop(URBAN_CROP)
     big_logo = ul.resize((px(0.55), int(px(0.55) * ul.height / ul.width)), Image.LANCZOS).convert("RGBA")
-    badge = Image.new("RGBA", (px(0.15), int(px(0.13) * ul.height / ul.width) + px(0.02)), (0, 0, 0, 0))
+    badge = Image.new("RGBA", (px(0.12), int(px(0.10) * ul.height / ul.width) + px(0.02)), (0, 0, 0, 0))
     ImageDraw.Draw(badge).rounded_rectangle([0, 0, badge.width - 1, badge.height - 1], radius=px(0.018), fill=(255, 255, 255, 235))
-    badge.alpha_composite(ul.resize((px(0.13), int(px(0.13) * ul.height / ul.width)), Image.LANCZOS).convert("RGBA"), (px(0.01), px(0.01)))
+    badge.alpha_composite(ul.resize((px(0.10), int(px(0.10) * ul.height / ul.width)), Image.LANCZOS).convert("RGBA"), (px(0.01), px(0.01)))
 
     seg = None
     if seg_model:
@@ -201,16 +216,16 @@ def main(raw, build, out_path, seg_model=None, audit=False):
             ta = a + t
             cap = [w for w in ws]
             if cap:
-                place(fr, caption_img(cap, ta), W / 2, H * CAP_Y, 1, 1)
+                place(fr, caption_img(cap, ta), W / 2, H * CAP_Y, 1, 1)  # caption_img centres rows on CAP_CX
             if "big" in ex:
-                place(fr, big_word(ex["big"]), W / 2, H * BIG_Y, 0.5 + 0.5 * ease_out_back(t / 0.22) + 0.03 * math.sin(t * 40) * max(0, 1 - t / 0.4), 1)
+                place(fr, big_word(ex["big"]), W * CX, H * BIG_Y, 0.5 + 0.5 * ease_out_back(t / 0.22) + 0.03 * math.sin(t * 40) * max(0, 1 - t / 0.4), 1)
             if "chip" in ex:
                 txt, col = ex["chip"]
-                place(fr, chip(txt, 0.052, col, WHITE), W / 2, H * BIG_Y, pop(t, 0.25, 0.3), 1)
+                place(fr, chip(txt, 0.05, col, WHITE), W * CX, H * BIG_Y, pop(t, 0.25, 0.3), 1)
             if "stamp" in ex and t >= ex["stamp"][1]:
                 tt = t - ex["stamp"][1]
-                place(fr, stamp(ex["stamp"][0]), W / 2, H * BIG_Y, 1.6 - 0.6 * ease_out(tt / 0.16), ease_out(tt / 0.06))
-            place(fr, badge, px(0.03), px(0.03), 1, 1, anchor="topleft")
+                place(fr, stamp(ex["stamp"][0]), W * CX, H * BIG_Y, 1.6 - 0.6 * ease_out(tt / 0.16), ease_out(tt / 0.06))
+            place(fr, badge, int(W * (SAFE_X0 + 0.01)), int(H * (SAFE_Y0 + 0.005)), 1, 1, anchor="topleft")
             write(fr, last, start + k, "break" in ex and t > 0.2)
         rd.close()
         if i:
@@ -227,10 +242,10 @@ def main(raw, build, out_path, seg_model=None, audit=False):
             fr.paste(Image.new("RGBA", (W, H), logo_bg + (255,)), (0, 0), m)
         else:
             fr = Image.new("RGBA", (W, H), logo_bg + (255,))
-        place(fr, big_logo, W / 2, H * 0.28, 0.85 + 0.15 * ease_out_back((p - 0.12) / 0.4), ease_out((p - 0.12) / 0.25))
-        place(fr, plain("Sakit dah lama? Jangan tunggu lagi.", 0.05, NAVY, K.FB), W / 2, H * 0.52, 1, ease_out((p - 0.45) / 0.3))
-        place(fr, plain("Lagi lama tunggu, lagi lama nak pulih.", 0.044, (70, 90, 110)), W / 2, H * 0.565, 1, ease_out((p - 0.65) / 0.3))
-        place(fr, chip("WhatsApp  " + WHATSAPP, 0.052, WA_GREEN, WHITE), W / 2, H * 0.66, pop(p, 1.1, 0.35) * (1 + 0.035 * math.sin(max(p - 1.5, 0) * 5.5)))
+        place(fr, big_logo, W * CX, H * 0.3, 0.85 + 0.15 * ease_out_back((p - 0.12) / 0.4), ease_out((p - 0.12) / 0.25))
+        place(fr, plain("Sakit dah lama? Jangan tunggu lagi.", 0.043, NAVY, K.FB), W * CX, H * 0.52, 1, ease_out((p - 0.45) / 0.3))
+        place(fr, plain("Lagi lama tunggu, lagi lama nak pulih.", 0.038, (70, 90, 110)), W * CX, H * 0.56, 1, ease_out((p - 0.65) / 0.3))
+        place(fr, chip("WhatsApp  " + WHATSAPP, 0.05, WA_GREEN, WHITE), W * CX, H * 0.64, pop(p, 1.1, 0.35) * (1 + 0.035 * math.sin(max(p - 1.5, 0) * 5.5)))
         wm(fr)
         ff.stdin.write(fr.convert("RGB").tobytes())
     ff.stdin.close(); ff.wait()

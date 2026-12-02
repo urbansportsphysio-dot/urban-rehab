@@ -1,6 +1,6 @@
 # Skit: "Sakit 5 tahun, nak sembuh sekali datang?" (sakit bahu), nota edit, FINAL
 
-**Status:** FINAL (2 Dis 2026, v2): `UrbanRehab_Sakit_5_Tahun_FINAL.mp4`, 1080x1920 30fps, 21.2 s, x264 CRF 16, dialog + SFX (tiada muzik latar), -14.0 LUFS, puncak -1.2 dBFS, 13 MB. Audit muka final = 0 frame.
+**Status:** FINAL v2 (2 Dis 2026): `UrbanRehab_Sakit_5_Tahun_FINAL_v2.mp4` (layout zon selamat TikTok). Versi lama: `UrbanRehab_Sakit_5_Tahun_FINAL.mp4`, 1080x1920 30fps, 21.2 s, x264 CRF 16, dialog + SFX (tiada muzik latar), -14.0 LUFS, puncak -1.2 dBFS, 13 MB. Audit muka final = 0 frame.
 **Sumber (Drive 2 Dis):** WA0003 dan WA0004 (12 s setiap satu): therapist (scrub hitam, kiri) rawat bahu pesakit atas katil. Tiada video contoh untuk projek ni.
 
 ## Transkrip (faster-whisper large-v3, `words.json`)
@@ -48,3 +48,12 @@ v2 (2 Dis, permintaan klien): klip "Okay, jap. Stop jap." dibuang dan muzik lata
 python render_skit.py <raw_dir> build out_PREVIEW.mp4 --seg=selfie_multiclass.tflite --audit
 python render_skit.py <raw_dir> build out_FINAL.mp4 --final [--music]
 ```
+
+## Zon selamat TikTok (v2 layout, 2 Dis)
+Klien post di TikTok dan dapati hook atas terpotong serta logo tertutup. Sebabnya: skrin telefon lebih tinggi dari 9:16, jadi TikTok potong ~9% kiri dan kanan. Status bar + tab "For You" pula tutup ~12% atas, nama/caption/lokasi tutup ~28% bawah, dan butang like/share tutup ~14% kanan.
+Semua grafik kini dalam zon x 0.10–0.86, y 0.12–0.72 (`SAFE_*` dalam `render_skit.py`):
+- **Logo:** kecil, kiri atas pada 0.125H.
+- **Hook:** 3 baris pada 0.195H, dipusatkan pada x 0.48.
+- **Chip / "5 TAHUN?!" / cop:** pada 0.365H, antara hook dan rambut therapist.
+- **Caption:** dipindah ke kawasan langsir/katil di kanan-tengah (x 0.61, y 0.495, lebar 0.46W). Kawasan bawah dah ditutup UI TikTok, dan kepala ada di 0.41–0.76H.
+- **Semakan:** `tiktok_safe.py` (scratch) lukis zon UI TikTok atas frame. Audit muka = 0 frame.
