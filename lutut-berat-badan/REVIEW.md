@@ -26,3 +26,6 @@ Topic: berat badan & sakit lutut. 4 takes → 26.6 s talk + 3.9 s brand end card
   "slow-slow" + staircase and "BMI normal" + tick (below the chin).
 - Voice re-normalised from -16 to -13 LUFS; every sound effect at 60 % of its old level (~ -4.4 dB);
   music bed 0.14 → 0.12. Mix now -13.5 LUFS, peak -1.0 dB; voice ~ -15 dB mean, music ~ -32.5 dB.
+
+## Delivered
+- renders/lutut-berat-badan-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 30.5 s, -13.5 LUFS, peak -1.0 dB (render --quality delivery).
