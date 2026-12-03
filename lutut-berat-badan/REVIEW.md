@@ -18,3 +18,11 @@ Topic: berat badan & sakit lutut. 4 takes → 26.6 s talk + 3.9 s brand end card
   remnants may show for a frame or two.
 - Whisper wrote "perisian" for "pressure" and "artis" for "tips"; captions corrected by hand.
 - Music: MusicGen "warm jazzy lo-fi … rhodes … brushed snare … 82 bpm", seed 37, looped with a crossfade to 34 s.
+
+## Revision 1 (owner: keep graphics off the therapist's face, louder voice, softer effects)
+- Face measured on every 3rd frame of the draft (OpenCV face detector) per beat, plus ~90 px for hair and
+  ~50 px for the chin. Moved clear of it: hook knee drawing (now beside/above with the speaker lowered
+  80 px), "= 3-4 KG" block (speaker lowered 60 px), chest slips and "JAGA BERAT BADAN" (below the chin),
+  "slow-slow" + staircase and "BMI normal" + tick (below the chin).
+- Voice re-normalised from -16 to -13 LUFS; every sound effect at 60 % of its old level (~ -4.4 dB);
+  music bed 0.14 → 0.12. Mix now -13.5 LUFS, peak -1.0 dB; voice ~ -15 dB mean, music ~ -32.5 dB.
