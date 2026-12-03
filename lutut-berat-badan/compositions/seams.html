@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #sm-flash { position: absolute; inset: 0; background: #fffdf6; opacity: 0; }
+    .sm-page { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .sm-half { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="seams" data-width="1080" data-height="1920">
+    <div id="sm-flash" data-layout-ignore></div>
+    <img id="sm-p1" class="sm-page" src="assets/plate-paper.jpg" alt="" data-layout-ignore />
+    <img id="sm-p2" class="sm-page" src="assets/plate-paper.jpg" alt="" data-layout-ignore />
+    <img id="sm-l" class="sm-half" src="assets/rip-left.png" alt="" data-layout-ignore />
+    <img id="sm-r" class="sm-half" src="assets/rip-right.png" alt="" data-layout-ignore />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 4.10: a page is flicked across from the left
+    tl.fromTo("#sm-p1", { x: -1160, rotation: -6 }, { x: 0, rotation: 0, duration: 0.15, ease: "power3.in" }, 3.95);
+    tl.to("#sm-p1", { x: 1160, rotation: 5, duration: 0.2, ease: "power3.out" }, 4.1);
+    // 7.55: a photo is taken — paper-white flash into the collage
+    tl.fromTo("#sm-flash", { opacity: 0 }, { opacity: 0.9, duration: 0.03, ease: "none" }, 7.52);
+    tl.to("#sm-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 7.56);
+    // 12.33: the collage page is torn in two
+    tl.fromTo(["#sm-l", "#sm-r"], { y: -1960 }, { y: 0, duration: 0.16, ease: "power3.in" }, 12.17);
+    tl.to("#sm-l", { x: -1150, rotation: -8, duration: 0.32, ease: "power3.out" }, 12.33);
+    tl.to("#sm-r", { x: 1150, rotation: 8, duration: 0.32, ease: "power3.out" }, 12.33);
+    // 21.33: a page is flicked back the other way into the call to action
+    tl.fromTo("#sm-p2", { x: 1160, rotation: 6 }, { x: 0, rotation: 0, duration: 0.15, ease: "power3.in" }, 21.18);
+    tl.to("#sm-p2", { x: -1160, rotation: -5, duration: 0.2, ease: "power3.out" }, 21.33);
+    window.__timelines["seams"] = tl;
+  </script>
+</template>

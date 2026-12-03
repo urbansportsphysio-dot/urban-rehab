@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Special Elite"; src: url("assets/fonts/specialelite.woff2") format("woff2"); }
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanentmarker.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .tw { position: absolute; left: 120px; font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.15; }
+    .tw .t { position: relative; display: inline-block; }
+    .hl { position: relative; display: inline-block; z-index: 0; isolation: isolate; }
+    .hl::before { content: ""; position: absolute; left: -8px; right: -8px; top: 12%; bottom: 4%; background: var(--hlw, #f7d417); z-index: -1;
+      transform-origin: 0% 50%; transform: scaleX(var(--hx, 1)); }
+    .slip { position: absolute; padding: 12px 24px 10px; background: #f3ebd8; box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+      font-family: "Special Elite", monospace; color: #17140f; white-space: nowrap; line-height: 1.1; }
+    .slip::after { content: ""; position: absolute; left: 50%; top: -16px; width: 96px; height: 30px; margin-left: -48px;
+      background: rgba(236, 226, 190, 0.78); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .brush { position: absolute; font-family: "Permanent Marker", cursive; text-transform: uppercase; white-space: nowrap; line-height: 0.92;
+      -webkit-text-stroke: 9px #17140f; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,0.45); }
+    .mk path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #hk-l1 { top: 300px; font-size: 62px; }
+    #hk-l2 { top: 384px; font-size: 56px; }
+    #hk-ill { position: absolute; left: 170px; top: 472px; width: 740px; height: 275px; overflow: visible; }
+    #hk-kb { transform-box: fill-box; transform-origin: 50% 100%; }
+    #hk-knee { transform-box: fill-box; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-l1" class="tw">selalu <span id="hk-h1" class="hl">sakit lutut?</span></div>
+    <div id="hk-l2" class="tw"><span class="t"><span id="hk-h2" class="hl" style="--hlw: #ff7a1a">berat badan</span> puncanya?</span></div>
+    <svg id="hk-ill" viewBox="0 0 740 275" data-layout-ignore>
+      <g id="hk-kb">
+        <path d="M95 92 C95 40, 185 40, 185 92" fill="none" stroke="#17140f" stroke-width="22" transform="translate(8 10)" />
+        <circle cx="140" cy="180" r="82" fill="#17140f" transform="translate(8 10)" />
+        <path d="M95 92 C95 40, 185 40, 185 92" fill="none" stroke="#8597ee" stroke-width="16" />
+        <path d="M95 92 C95 40, 185 40, 185 92" fill="none" stroke="#17140f" stroke-width="4" />
+        <circle cx="140" cy="180" r="82" fill="#8597ee" stroke="#17140f" stroke-width="6" />
+        <path d="M84 150 q28 -22 56 0 t56 0" fill="none" stroke="#ffd84a" stroke-width="10" stroke-linecap="round" />
+        <text x="140" y="212" text-anchor="middle" font-family="Special Elite, monospace" font-size="54" fill="#17140f">KG</text>
+      </g>
+      <g class="mk"><path id="hk-arr" d="M248 150 C300 110, 360 110, 410 140 M386 120 L412 141 L384 156" stroke="#17140f" stroke-width="7" pathLength="1" /></g>
+      <g id="hk-knee">
+        <g transform="translate(9 11)" fill="#17140f">
+          <path d="M495 0 h50 v70 c34 8 62 24 62 46 c0 22 -40 30 -87 30 c-47 0 -87 -8 -87 -30 c0 -22 28 -38 62 -46 z" />
+          <path d="M458 160 h124 v26 c0 10 -12 14 -30 16 v73 h-64 v-73 c-18 -2 -30 -6 -30 -16 z" />
+        </g>
+        <path d="M495 0 h50 v70 c34 8 62 24 62 46 c0 22 -40 30 -87 30 c-47 0 -87 -8 -87 -30 c0 -22 28 -38 62 -46 z" fill="#f3ebd8" stroke="#17140f" stroke-width="6" />
+        <path d="M458 160 h124 v26 c0 10 -12 14 -30 16 v73 h-64 v-73 c-18 -2 -30 -6 -30 -16 z" fill="#f3ebd8" stroke="#17140f" stroke-width="6" />
+        <path d="M462 152 h116" stroke="#ffd84a" stroke-width="10" stroke-linecap="round" />
+        <ellipse cx="626" cy="128" rx="20" ry="30" fill="#f5a9c2" stroke="#17140f" stroke-width="6" />
+      </g>
+      <g id="hk-tag"><rect x="604" y="214" width="118" height="44" fill="#f3ebd8" stroke="#17140f" stroke-width="3" transform="rotate(-4 663 236)" />
+        <text x="663" y="246" text-anchor="middle" font-family="Special Elite, monospace" font-size="30" fill="#17140f" transform="rotate(-4 663 236)">lutut</text></g>
+      <g class="mk" id="hk-pain">
+        <path id="hk-p1" d="M420 110 l-22 -10 l10 20 l-24 -6" stroke="#e0342b" stroke-width="8" pathLength="1" />
+        <path id="hk-p2" d="M660 70 l22 -14 l-4 24 l22 -10" stroke="#e0342b" stroke-width="8" pathLength="1" />
+        <path id="hk-p3" d="M418 200 l-24 6 l16 14 l-22 8" stroke="#e0342b" stroke-width="8" pathLength="1" />
+        <path id="hk-p4" d="M664 196 l24 2 l-14 18 l24 2" stroke="#e0342b" stroke-width="8" pathLength="1" />
+      </g>
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const type = (sel, t, n, d) => tl.fromTo(sel, { clipPath: "inset(-20px 100% -20px -20px)" }, { clipPath: "inset(-20px -20px -20px -20px)", duration: d, ease: "steps(" + n + ")" }, t);
+    const slap = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, scale: 1.3, rotation: rot * 3 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: "expo.out" }, t);
+    const mark = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, scale: 1.25, rotation: rot - 5 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.22, ease: "expo.out" }, t);
+    const hl = (sel, t) => tl.fromTo(sel, { "--hx": 0 }, { "--hx": 1, duration: 0.26, ease: "power2.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.32, ease: "power2.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, duration: 0.12, ease: "power2.in" }, t);
+    // frame 0 is the thumbnail: the question is already on the page
+    hl("#hk-h1", 0.7);
+    type("#hk-l2 .t", 1.74, 21, 0.9);
+    hl("#hk-h2", 2.05);
+    // "berat badan": the kettlebell drops in beside the knee
+    tl.fromTo("#hk-kb", { y: -1100, rotation: -8 }, { y: 0, rotation: 0, duration: 0.3, ease: "power3.in" }, 1.6);
+    tl.to("#hk-kb", { keyframes: { scaleY: [1, 0.9, 1], scaleX: [1, 1.06, 1] }, duration: 0.2, ease: "none" }, 1.9);
+    // "punca": an arrow ties the weight to the knee
+    draw("#hk-arr", 2.86, 0.3);
+    // "sakit lutut": the knee is squeezed and pain cracks around it
+    tl.to("#hk-knee", { keyframes: { scaleY: [1, 0.9, 0.94], x: [0, -5, 4, -2, 0] }, duration: 0.36, ease: "none" }, 3.58);
+    ["#hk-p1", "#hk-p2", "#hk-p3", "#hk-p4"].forEach((s, i) => draw(s, 3.6 + i * 0.04, 0.16));
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
