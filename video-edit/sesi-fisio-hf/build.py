@@ -126,7 +126,7 @@ hook = scene("hook", SEGS[0][2], """
     #hk-l2 { color: var(--mint); position: relative; }
     #hk-swash, #hk-strike { position: absolute; left: 0; overflow: visible; }
     #hk-swash { top: 564px; left: 122px; }
-    #hk-strike { top: 466px; left: 112px; }
+    #hk-strike { top: 458px; left: 112px; }
 """, """
     <div id="hk-row">
       <div id="hk-pill" class="glass mono">SESI 01</div>
@@ -135,7 +135,7 @@ hook = scene("hook", SEGS[0][2], """
     <div id="hk-title"><span id="hk-l1" class="hk-l">SEKALI FISIO,</span><span id="hk-l2" class="hk-l">TERUS SEMBUH?</span></div>
     <svg id="hk-swash" width="600" height="40" viewBox="0 0 640 40"><path id="hk-swash-p" d="M4 26 C 160 6, 420 6, 636 22"
          fill="none" stroke="#7FE0C2" stroke-width="10" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700"/></svg>
-    <svg id="hk-strike" width="720" height="110" viewBox="0 0 720 110"><path id="hk-strike-p"
+    <svg id="hk-strike" width="720" height="96" viewBox="0 0 720 110" preserveAspectRatio="none"><path id="hk-strike-p"
          d="M10 62 C 120 40, 240 78, 360 52 S 600 40, 708 58 M 30 82 C 200 60, 420 92, 690 70" fill="none" stroke="#FF7A5C"
          stroke-width="11" stroke-linecap="round" stroke-dasharray="1600" stroke-dashoffset="1600"/></svg>
 """, f"""
@@ -198,16 +198,16 @@ compare = scene("compare", SEGS[1][2], """
 # ================================================================= BERBEZA (seg 2)
 bz_word = rel(2, 17.85)
 berbeza = scene("berbeza", SEGS[2][2], """
-    #bz-card { position: absolute; left: 120px; top: 336px; width: 768px; height: 256px; padding: 20px 32px; opacity: 0; }
+    #bz-card { position: absolute; left: 120px; top: 334px; width: 768px; height: 238px; padding: 20px 32px; opacity: 0; }
     #bz-title { font-size: 34px; font-weight: 700; color: var(--muted); }
     #bz-svg { position: absolute; left: 32px; top: 70px; overflow: visible; }
-    #bz-word { position: absolute; right: 32px; top: 150px; font-size: 72px; font-weight: 900; color: var(--coral); opacity: 0;
+    #bz-word { position: absolute; right: 32px; top: 140px; font-size: 68px; font-weight: 900; color: var(--coral); opacity: 0;
                letter-spacing: -0.02em; text-shadow: 0 8px 28px rgba(255,122,92,0.35); }
-    .bz-lab { font-family: 'Space Mono', monospace; font-size: 30px; font-weight: 700; }
+    .bz-lab { font-family: 'Space Mono', monospace; font-size: 38px; font-weight: 700; }
 """, """
     <div id="bz-card" class="glass">
       <div id="bz-title">Proses pemulihan setiap badan</div>
-      <svg id="bz-svg" width="700" height="160" viewBox="0 0 700 190" preserveAspectRatio="none">
+      <svg id="bz-svg" width="700" height="148" viewBox="0 0 700 190" preserveAspectRatio="none">
         <line x1="0" y1="180" x2="700" y2="180" stroke="rgba(255,246,234,0.25)" stroke-width="2"/>
         <path id="bz-p1" d="M0 178 C 80 170, 150 40, 300 22" fill="none" stroke="#7FE0C2" stroke-width="7" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/>
         <path id="bz-p2" d="M0 178 C 60 150, 90 120, 140 140 S 230 70, 290 110 S 390 40, 450 52" fill="none" stroke="#FFF6EA" stroke-width="7" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
@@ -407,7 +407,7 @@ cap_html, cap_js = [], []
 for k, g in enumerate(groups):
     y = CAP_Y[g["seg"]]
     spans = " ".join(f'<span id="cw{k}_{j}" class="cw">{w["w"]}</span>' for j, w in enumerate(g["words"]))
-    cap_html.append(f'    <div id="cg{k}" class="cg" style="top: {y - 46}px;">{spans}</div>')
+    cap_html.append(f'    <div id="cg{k}" class="cg" style="top: {y - 46}px;"><span class="cb">{spans}</span></div>')
     cap_js.append(f'tl.fromTo("#cg{k}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }}, {g["start"]});')
     for j, w in enumerate(g["words"]):
         cap_js.append(f'tl.fromTo("#cw{k}_{j}", {{ color: "rgba(255,246,234,0.62)", scale: 1 }}, {{ color: "#7FE0C2", scale: 1.08, duration: 0.08 }}, {w["s"]});')
@@ -416,6 +416,7 @@ for k, g in enumerate(groups):
     cap_js.append(f'tl.set("#cg{k}", {{ opacity: 0, visibility: "hidden" }}, {g["end"]});')
 captions = scene("captions", BODY, f"""
     .cg {{ position: absolute; left: {CAP_X0}px; width: {CAP_W}px; text-align: center; opacity: 0; line-height: 1.12; overflow: visible; }}
+    .cb {{ background: rgba(8, 30, 28, 0.46); border-radius: 20px; padding: 4px 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
     .cw {{ display: inline-block; margin: 0 0.11em; font-size: 62px; font-weight: 800; color: rgba(255,246,234,0.62); letter-spacing: -0.01em;
            text-shadow: 0 3px 14px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9); }}
 """, "\n".join(cap_html), "\n".join("    " + j for j in cap_js))
@@ -474,10 +475,13 @@ vids.append(f'''      <div id="wb" class="vw" style="transform-origin: 560px 560
                data-track-index="1" muted playsinline></video>
       </div>''')
 punch.append(f'tl.fromTo("#wb", {{ scale: 1.0 }}, {{ scale: 1.08, duration: {bdur}, ease: "none" }}, {round(bstart, 3)});')
+# the top shade only backs the logo / cards: off while the B-roll (its head sits high in frame) is up
+punch.append(f'tl.to("#shade", {{ opacity: 0, duration: 0.15 }}, {round(bstart, 3)});')
+punch.append(f'tl.to("#shade", {{ opacity: 1, duration: 0.15 }}, {round(bstart + bdur, 3)});')
 
 # music: full groove from the downbeat at 7.525 s; voice on top almost the whole time
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
-    {"t": 0, "v": 0.17}, {"t": round(BODY - 0.1, 2), "v": 0.17}, {"t": round(BODY + 0.4, 2), "v": 0.55},
+    {"t": 0, "v": 0.13}, {"t": round(BODY - 0.1, 2), "v": 0.13}, {"t": round(BODY + 0.4, 2), "v": 0.55},
     {"t": round(TOTAL - 1.2, 2), "v": 0.55}, {"t": round(TOTAL - 0.05, 2), "v": 0.0}]}]}
 hosts = []
 for name, st, du in [("hook", STARTS[0], SEGS[0][2]), ("compare", STARTS[1], SEGS[1][2]), ("berbeza", STARTS[2], SEGS[2][2]),
@@ -496,7 +500,7 @@ OVER = "" if CLEAN else f"""      <div id="shade"></div>
              data-automation="{json.dumps(mus_auto).replace('"', '&quot;')}"></audio>
 {chr(10).join(sfx_tags)}"""
 if PREVIEW and not CLEAN:
-    OVER += f'\n      <div id="wm" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="4">PREVIEW</div>'
+    OVER += f'\n      <div id="wm" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="4" data-layout-ignore>PREVIEW</div>'
 
 index = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
@@ -511,7 +515,7 @@ index = f"""<!doctype html>
       .vw {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 1; }}
       .vw video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
       #shade {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 3; pointer-events: none;
-                background: linear-gradient(180deg, rgba(5,20,19,0.66) 0%, rgba(5,20,19,0.48) 22%, rgba(5,20,19,0.0) 36%, rgba(5,20,19,0.0) 50%, rgba(5,20,19,0.42) 66%, rgba(5,20,19,0.0) 82%); }}
+                background: linear-gradient(180deg, rgba(5,20,19,0.7) 0%, rgba(5,20,19,0.58) 20%, rgba(5,20,19,0.34) 27%, rgba(5,20,19,0.0) 31%); }}
       #logo {{ position: absolute; left: 120px; top: 232px; width: 96px; height: 91px; z-index: 5; }}
       #wm {{ position: absolute; left: 560px; top: 1700px; z-index: 9; font: 700 44px Outfit, sans-serif; color: rgba(255,255,255,0.45); letter-spacing: 0.2em; }}
     </style>
