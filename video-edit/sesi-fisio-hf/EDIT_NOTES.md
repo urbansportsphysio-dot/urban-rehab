@@ -1,6 +1,6 @@
-# "Sekali fisio, terus sembuh?" (HyperFrames), nota edit, PREVIEW
+# "Sekali fisio, terus sembuh?" (HyperFrames), nota edit, FINAL
 
-**Status:** PREVIEW (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (4 Dis 2026): `UrbanRehab_SekaliFisio_FINAL.mp4`, 1080x1920 30fps, 37.2 s, HyperFrames render `-q delivery` (12 Mbps), audio loudnorm 2-pass + limiter: -14.3 LUFS, puncak -1.3 dBFS, 56 MB. Audit muka final: 339 frame, **0** dengan grafik atas kepala. Check HyperFrames: ok (0 error).
 **Alat:** [HyperFrames](https://hyperframes.heygen.com) 0.10.11 (HTML + GSAP dirender jadi MP4), atas permintaan klien.
 **Sumber (Drive 4 Dis):**
 - WA0007: gym.
