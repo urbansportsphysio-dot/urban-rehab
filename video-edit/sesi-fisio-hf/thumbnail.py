@@ -1,7 +1,7 @@
 """TikTok covers: 1080x1440 (3:4, same layout as the clinic's earlier covers) and 1080x1920 (9:16, same as the video) for "Sekali fisio, terus sembuh?".
-Photo: WA0009 @ 4.4 s (treatment room, calm face looking into the lens). Same format as the clinic's earlier covers.
+Photo: WA0011 @ 7.7 s (closed-mouth smile, in front of the Urban Sports & Rehab Centre shopfront). Earlier picks: WA0009 @ 4.4 s, WA0012 @ 0.05 s (not smiling enough). Same format as the clinic's earlier covers.
 Face found with the MediaPipe face-skin blob; graphics checked against the head mask (overlap must be 0).
-usage: python -I thumbnail.py VID-20261204-WA0009.mp4 selfie_multiclass.tflite out.jpg [34|916]
+usage: python -I thumbnail.py VID-20261204-WA0011.mp4 selfie_multiclass.tflite out.jpg [34|916]
 """
 import os, subprocess, sys
 import numpy as np, cv2
@@ -14,7 +14,7 @@ from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, NAVY, MIC_GREEN, chi
 from render_short import HeadSeg  # noqa: E402
 
 W = 1080
-T = 4.4
+T = 7.7
 PICK_X = 0.5  # one person
 # 3:4 cover (TikTok grid) and 9:16 cover (same shape as the video; key text kept inside the centre 3:4 band y 240..1680)
 LAYOUTS = {
