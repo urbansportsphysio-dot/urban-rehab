@@ -2,7 +2,7 @@
 
 **Video:** `UrbanRehab_SekaliFisio_FINAL.mp4` (1080x1920, 37 s, HyperFrames)
 
-**Cover:** `cover.py`, frame WA0007 @ 3.3 s, gaya sama dengan video (teal, mint, coral, Outfit).
+**Cover:** `thumbnail.py`, frame WA0009 @ 4.4 s (bilik rawatan, muka tenang), format sama dengan cover klinik sebelum ni (pill merah, tajuk putih/kuning, gelembung, chip hijau). Versi pertama `cover.py` (gaya teal video, WA0007) diganti atas permintaan klien.
 - `UrbanRehab_SekaliFisio_cover_34.jpg`: 1080x1440, 3:4.
 - `UrbanRehab_SekaliFisio_cover_916.jpg`: 1080x1920.
 
