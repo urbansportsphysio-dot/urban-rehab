@@ -1,7 +1,8 @@
 """Face audit for a HyperFrames render: compares the full render with a clean render (footage + punch-ins only)
 every 3rd frame and reports graphics pixels on a head (MediaPipe selfie_multiclass head mask from the clean frame).
 
-usage: python face_audit.py full.mp4 clean.mp4 selfie_multiclass.tflite out_dir [--skip a-b,...]
+usage: python face_audit.py full.mp4 clean.mp4 selfie_multiclass.tflite out_dir [--skip a-b,...] [--crop x0,y0,x1,y1]
+  --crop: run the head model on this box (1080x1920 coords) for small faces in a wide shot.
   --skip: time ranges (s) to ignore, e.g. the end card where no face is shown.
 """
 import os, subprocess, sys
@@ -28,10 +29,12 @@ def frames(path, w=540, h=960, step=3):
 
 def main(full, clean, model, out, *opts):
     os.makedirs(out, exist_ok=True)
-    skip = []
+    skip, crop = [], None
     for o in opts:
         if o.startswith("--skip="):
             skip = [tuple(map(float, r.split("-"))) for r in o.split("=", 1)[1].split(",")]
+        if o.startswith("--crop="):
+            crop = [int(int(v) / 2) for v in o.split("=", 1)[1].split(",")]  # frames are read at 540x960
     seg = HeadSeg(model)
     hits, n = [], 0
     for (i, a), (_, b) in zip(frames(full), frames(clean)):
@@ -39,7 +42,12 @@ def main(full, clean, model, out, *opts):
         if any(s0 <= t <= s1 for s0, s1 in skip):
             continue
         n += 1
-        m = seg.head_mask(Image.fromarray(b))
+        if crop:
+            x0, y0, x1, y1 = crop
+            m = np.zeros(b.shape[:2], bool)
+            m[y0:y1, x0:x1] = seg.head_mask(Image.fromarray(b[y0:y1, x0:x1]))
+        else:
+            m = seg.head_mask(Image.fromarray(b))
         area = int(m.sum())
         if area == 0:
             continue
