@@ -1,6 +1,6 @@
-# "Sakit kepala? Mungkin punca dari leher" (HyperFrames), nota edit, PREVIEW
+# "Sakit kepala? Mungkin punca dari leher" (HyperFrames), nota edit, FINAL
 
-**Status:** PREVIEW (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (7 Dis 2026): `UrbanRehab_SakitKepala_FINAL.mp4`, 1080x1920 30fps, 26.7 s, HyperFrames `-q delivery`, loudnorm 2-pass + limiter: -14.3 LUFS, puncak -1.1 dBFS, 35 MB. Audit muka final: 232 frame, **0**. Check HyperFrames: ok.
 **Alat:** HyperFrames 0.10.11 (HTML + GSAP dirender jadi MP4). `build.py` menulis projek; footage, muzik dan SFX dalam folder projek scratch.
 **Sumber (Drive 7 Dis):**
 - WA0005: pesakit (baju hijau, topi) pegang kepala, suara therapist di luar kamera.
