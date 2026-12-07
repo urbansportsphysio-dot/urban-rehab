@@ -27,8 +27,8 @@ CARD_TOP, CARD_BOTTOM = 300, 740       # card band above the head (head top at 1
 
 
 # ------------------------------------------------------------------ captions from the assembled-voice alignment
-FIX = {"U.": "Urban.", "setika": "sila", "terapi": "terapis", "mengagalkan": "menggagalkan"}
-DROP = {"Disini", "Then"}
+FIX = {"U.": "Urban.", "setika": "sila", "terapi": "terapis", "mengagalkan": "menggagalkan", "Mas": "Maswati."}  # name confirmed by client
+DROP = {"Disini", "Then", "Mati."}
 words = []
 for w in json.load(open(WORDS)):
     if w["w"] in DROP:

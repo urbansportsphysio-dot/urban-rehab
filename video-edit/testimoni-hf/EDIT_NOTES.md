@@ -1,16 +1,16 @@
 # Testimoni pesakit (sakit belakang, 22 sesi), HyperFrames, nota edit, FINAL
 
-**Status:** FINAL (7 Dis 2026): `UrbanRehab_Testimoni_FINAL.mp4`, 1080x1920 30fps, 53.6 s, HyperFrames `-q delivery`, loudnorm 2-pass + limiter: -14.0 LUFS, puncak -1.4 dBFS, 78 MB. Audit muka final: 433 frame, **0**. Caption dirender seperti preview (nama "Mas Mati" dan perkataan yang ditanda belum disahkan klien).
+**Status:** FINAL (7 Dis 2026): `UrbanRehab_Testimoni_FINAL.mp4`, 1080x1920 30fps, 53.6 s, HyperFrames `-q delivery`, loudnorm 2-pass + limiter: -14.0 LUFS, puncak -1.4 dBFS, 78 MB. Audit muka final: 433 frame, **0**. Nama pesakit dibetulkan kepada **Maswati** (klien, 7 Dis). Perkataan lain yang ditanda kekal seperti preview.
 **Panjang:** 53.5 s (< 1 minit, permintaan klien): 49.9 s cakap + 3.6 s end card.
 **Sumber (Drive 7 Dis):**
 - WA0039: 83 s, satu kamera statik, pesakit duduk di gym.
 - WA0041: 6.8 s, B-roll pesakit buat latihan band di wall bar (dari belakang).
 
 ## Transkrip penuh (faster-whisper large-v3)
-"Saya [Mas Mati?], saya adalah pesakit Urban Sports dan saya dah mula buat rawatan mulai daripada bulan Oktober hari tu. Masa tu saya datang dalam keadaan yang amat sakit sebab saya susah untuk tidur, duduk dan semua aktiviti memang [menggagalkan?] lah bagi saya. So bila saya dapat rekomen daripada anak saudara, dia suruh datang sini, saya pun buat rawatan dari sini. Saya ambil 22 sesi dan dari sekarang mulai Disember saya dah merasa selesa. Saya rasa segala aktiviti yang dulu saya [tak?] boleh buat, sekarang saya dah boleh lakukan. Saya rasa berterima kasih lah dengan Urban, dengan dia punya terapis... So saya rekomen lah untuk sesiapa yang ada masalah back pain, [sila?] datang lah kemari. Sebab terapis yang ni ada terapis yang terlatih. So mereka akan guide you sampai you betul-betul sihat, and then you boleh repeat juga untuk masa yang akan datang. Kalau you dah habis session, you boleh datang walk-in lagi. Just call je ataupun buat appointment ataupun walk-in pun boleh, mereka terima. Ok, terima kasih."
+"Saya Maswati, saya adalah pesakit Urban Sports dan saya dah mula buat rawatan mulai daripada bulan Oktober hari tu. Masa tu saya datang dalam keadaan yang amat sakit sebab saya susah untuk tidur, duduk dan semua aktiviti memang [menggagalkan?] lah bagi saya. So bila saya dapat rekomen daripada anak saudara, dia suruh datang sini, saya pun buat rawatan dari sini. Saya ambil 22 sesi dan dari sekarang mulai Disember saya dah merasa selesa. Saya rasa segala aktiviti yang dulu saya [tak?] boleh buat, sekarang saya dah boleh lakukan. Saya rasa berterima kasih lah dengan Urban, dengan dia punya terapis... So saya rekomen lah untuk sesiapa yang ada masalah back pain, [sila?] datang lah kemari. Sebab terapis yang ni ada terapis yang terlatih. So mereka akan guide you sampai you betul-betul sihat, and then you boleh repeat juga untuk masa yang akan datang. Kalau you dah habis session, you boleh datang walk-in lagi. Just call je ataupun buat appointment ataupun walk-in pun boleh, mereka terima. Ok, terima kasih."
 
 **Untuk klien semak:**
-- **Nama pesakit:** Whisper dengar "Mas Mati". Caption tunjuk "Mas Mati", sila betulkan ejaan.
+- **Nama pesakit:** Whisper dengar "Mas Mati". Klien sahkan: **Maswati**.
 - **"menggagalkan":** mungkin "menyusahkan" / "mengganggu".
 - **"sila datang":** Whisper dengar "setika".
 - **"yang dulu saya boleh buat":** kemungkinan "tak boleh".
