@@ -1,6 +1,6 @@
-# Testimoni pesakit (sakit belakang, 22 sesi), HyperFrames, nota edit, PREVIEW
+# Testimoni pesakit (sakit belakang, 22 sesi), HyperFrames, nota edit, FINAL
 
-**Status:** PREVIEW (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (7 Dis 2026): `UrbanRehab_Testimoni_FINAL.mp4`, 1080x1920 30fps, 53.6 s, HyperFrames `-q delivery`, loudnorm 2-pass + limiter: -14.0 LUFS, puncak -1.4 dBFS, 78 MB. Audit muka final: 433 frame, **0**. Caption dirender seperti preview (nama "Mas Mati" dan perkataan yang ditanda belum disahkan klien).
 **Panjang:** 53.5 s (< 1 minit, permintaan klien): 49.9 s cakap + 3.6 s end card.
 **Sumber (Drive 7 Dis):**
 - WA0039: 83 s, satu kamera statik, pesakit duduk di gym.
