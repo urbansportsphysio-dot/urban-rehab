@@ -1,6 +1,6 @@
 # Punca sakit belakang tak pergi-pergi (Yamuna Ganesan), HyperFrames, nota edit
 
-**Status:** PREVIEW (8 Dis 2026). Klien perlu kata "Render final".
+**Status:** PREVIEW (8 Dis 2026). Klien perlu kata "Render final". Audit muka (MediaPipe): 535 frame dan 152 frame syot lebar (crop) = **0**. QA zon TikTok lulus.
 - Spec preview: 540x960 dengan tera air "PREVIEW".
 - Spec final: 1080x1920 30fps, CRF 16, kira-kira -14 LUFS.
 
@@ -90,7 +90,7 @@ Fail `edl.json` disnap ke 20 ms paling senyap dengan `snap_edl.py`, menjadi `edl
 
 ## Audio
 - **Muzik:** "Lofy" oleh macouno (CC BY 3.0, https://www.jamendo.com/track/317391).
-  - Paras 0.12 bawah suara dan di-carve (duck) pada suara. Naik ke 0.5 pada end card.
+  - Paras 0.22 bawah suara (kira-kira 15 dB di bawah suara) dan di-carve (duck) pada suara. Naik ke 0.7 pada end card.
   - **Kredit wajib dalam caption post.**
 - **SFX (45):** impact bass (hook, LEGA, TERKELUAR, TERSEPIT), whoosh pada setiap babak, pop pada setiap stem/cip, tick pada kaunter, click pada setiap cincin dan tanda semak, ping, sparkle, scribble, success.
 
