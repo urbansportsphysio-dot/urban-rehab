@@ -1,5 +1,5 @@
 """TikTok covers: 1080x1440 (3:4, same layout as the clinic's earlier covers) and 1080x1920 (9:16, same as the video) for the
-Yamuna "sakit belakang tak pergi-pergi" video. Photo: WA0043 @ 43.3 s (smiling, facing the camera, sharpest frame of the smile).
+Yamuna "sakit belakang tak pergi-pergi" video. Photo: WA0043 @ 47.05 s (closed-mouth smile, eyes to camera, Urban logo behind; client asked for a more "proper" photo than 43.3 s).
 Face found with the MediaPipe face-skin blob; graphics checked against the head mask (overlap must be 0).
 usage: python -I thumbnail.py VID-20261208-WA0043.mp4 selfie_multiclass.tflite out.jpg [34|916]
 """
@@ -14,8 +14,8 @@ from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, NAVY, MIC_GREEN, chi
 from render_short import HeadSeg  # noqa: E402
 
 W = 1080
-T = 43.3
-CROP = (160, 200, 560, 700)  # around the face in the 720x1280 source
+T = 47.05
+CROP = (240, 300, 640, 800)  # around the face in the 720x1280 source
 PICK_X = 0.5  # one person
 # 3:4 cover (TikTok grid) and 9:16 cover (same shape as the video; key text kept inside the centre 3:4 band y 240..1680)
 LAYOUTS = {
