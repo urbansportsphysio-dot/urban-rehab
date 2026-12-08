@@ -1,6 +1,6 @@
-# Punca sakit belakang tak pergi-pergi (Yamuna Ganesan), HyperFrames, nota edit
+# Punca sakit belakang tak pergi-pergi (Yamuna Ganesan), HyperFrames, nota edit, FINAL
 
-**Status:** PREVIEW (8 Dis 2026). Klien perlu kata "Render final". Audit muka (MediaPipe): 535 frame dan 152 frame syot lebar (crop) = **0**. QA zon TikTok lulus.
+**Status:** FINAL (8 Dis 2026): `UrbanRehab_PuncaSakit_FINAL.mp4`, 1080x1920 30fps, 58.1 s, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter: -14.1 LUFS, puncak -1.5 dBFS, 70 MB. Audit muka final (MediaPipe): 535 frame + 152 frame syot lebar (crop) = **0**. QA zon TikTok lulus.
 - Spec preview: 540x960 dengan tera air "PREVIEW".
 - Spec final: 1080x1920 30fps, CRF 16, kira-kira -14 LUFS.
 
