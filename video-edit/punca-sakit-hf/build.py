@@ -502,8 +502,8 @@ for k, (clip, s0, s1, m0, (ox, oy)) in enumerate(BROLL):
     js.append(f'tl.fromTo("#wb{k}", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {r(s1 - s0)}, ease: "none" }}, {r(s0)});')
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
-    {"t": 0, "v": 0.22}, {"t": round(BODY - 0.1, 2), "v": 0.22}, {"t": round(BODY + 0.4, 2), "v": 0.7},
-    {"t": round(TOTAL - 1.0, 2), "v": 0.7}, {"t": round(TOTAL - 0.05, 2), "v": 0.0}]}]}
+    {"t": 0, "v": 0.55}, {"t": round(BODY - 0.1, 2), "v": 0.55}, {"t": round(BODY + 0.4, 2), "v": 1.0},
+    {"t": round(TOTAL - 1.0, 2), "v": 1.0}, {"t": round(TOTAL - 0.05, 2), "v": 0.0}]}]}
 hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '
          f'data-track-index="{5 if n == "endcard" else 4}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {8 if n == "endcard" else 5};"></div>'
          for n, s, d in SC]

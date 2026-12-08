@@ -90,7 +90,7 @@ Fail `edl.json` disnap ke 20 ms paling senyap dengan `snap_edl.py`, menjadi `edl
 
 ## Audio
 - **Muzik:** "Lofy" oleh macouno (CC BY 3.0, https://www.jamendo.com/track/317391).
-  - Paras 0.22 bawah suara (kira-kira 15 dB di bawah suara) dan di-carve (duck) pada suara. Naik ke 0.7 pada end card.
+  - Paras 0.55 bawah suara (bed kira-kira 14–15 dB di bawah suara selepas mix renderer) dan di-carve (duck) pada suara. Naik ke 1.0 pada end card.
   - **Kredit wajib dalam caption post.**
 - **SFX (45):** impact bass (hook, LEGA, TERKELUAR, TERSEPIT), whoosh pada setiap babak, pop pada setiap stem/cip, tick pada kaunter, click pada setiap cincin dan tanda semak, ping, sparkle, scribble, success.
 
