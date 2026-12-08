@@ -1,6 +1,6 @@
-# "Bila jadi villain tapi mobiliti pinggul teruk" (HyperFrames, skit meme BM), nota edit, PREVIEW
+# "Bila jadi villain tapi mobiliti pinggul teruk" (HyperFrames, skit meme BM), nota edit, FINAL
 
-**Status:** PREVIEW (540x960, watermark "PREVIEW"). Final 1080x1920 **belum render**.
+**Status:** FINAL (8 Dis 2026): `UrbanRehab_Villain_FINAL.mp4`, 1080x1920 30fps, 17.9 s, HyperFrames `-q delivery`, loudnorm 2-pass + limiter: -14.2 LUFS, puncak -1.3 dBFS, 19 MB. Audit muka final: 134 frame, **0**. Check HyperFrames: ok.
 **Sumber (Drive 8 Dis):**
 - **WA0025 = video contoh** (screen recording reel stretch_pad, "When you're a villain but have poor hip mobility").
 - **WA0027:** footage kita, 17.8 s. Lelaki berbaju jersi berpusing dengan kerusi, cuba silang kaki, susah, tarik kaki dengan tangan, akhirnya berjaya, kemudian pose villain.
