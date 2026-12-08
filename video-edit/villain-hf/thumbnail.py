@@ -1,5 +1,5 @@
 """TikTok covers: 1080x1440 (3:4, same layout as the clinic's earlier covers) and 1080x1920 (9:16, same as the video) for the villain hip-mobility meme.
-Photo: WA0027 @ 15.0 s (smug villain pose, chin up, leg finally crossed). Same format as the clinic's earlier covers.
+Photo: WA0027 @ 4.55 s (villain stare straight into the lens, sharp). First pick @ 15.0 s replaced: head tilted. Same format as the clinic's earlier covers.
 Face found with the MediaPipe face-skin blob; graphics checked against the head mask (overlap must be 0).
 usage: python -I thumbnail.py VID-20261208-WA0027.mp4 selfie_multiclass.tflite out.jpg [34|916]
 """
@@ -14,7 +14,7 @@ from thumbnail import F, FB, FBOLD, BG, YELLOW, RED, WHITE, NAVY, MIC_GREEN, chi
 from render_short import HeadSeg  # noqa: E402
 
 W = 1080
-T = 15.0
+T = 4.55
 CROP = (230, 330, 600, 700)  # around the face in the 720x1280 source
 PICK_X = 0.5  # one person
 # 3:4 cover (TikTok grid) and 9:16 cover (same shape as the video; key text kept inside the centre 3:4 band y 240..1680)

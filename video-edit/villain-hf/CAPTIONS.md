@@ -2,7 +2,7 @@
 
 **Video:** `UrbanRehab_Villain_FINAL.mp4` (1080x1920, 18 s, HyperFrames)
 
-**Cover:** `thumbnail.py`, frame WA0027 @ 15.0 s (pose villain), format sama dengan cover klinik sebelum ni.
+**Cover:** `thumbnail.py`, frame WA0027 @ 4.55 s (pandangan villain terus ke kamera; ganti frame 15.0 s yang kepala senget), format sama dengan cover klinik sebelum ni.
 - `UrbanRehab_Villain_cover_34.jpg`: 1080x1440, 3:4.
 - `UrbanRehab_Villain_cover_916.jpg`: 1080x1920.
 
