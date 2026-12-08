@@ -2,7 +2,7 @@
 
 **Video:** `UrbanRehab_PuncaSakit_FINAL.mp4` (1080x1920, 58 s, HyperFrames)
 
-**Cover:** dibuat dengan `thumbnail.py`, frame WA0043 @ 47.05 s (senyum mulut tertutup, mata ke kamera, logo Urban di belakang; ditukar atas permintaan klien supaya lebih proper). Format sama dengan cover klinik sebelum ni. Audit kepala: grafik bertindih 0 px.
+**Cover:** dibuat dengan `thumbnail.py`, frame WA0043 @ 43.0 s (senyum jelas, mata ke kamera, frame paling tajam; klien minta gambar tengah senyum). Format sama dengan cover klinik sebelum ni. Audit kepala: grafik bertindih 0 px.
 
 | Fail | Saiz |
 |---|---|
