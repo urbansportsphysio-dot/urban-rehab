@@ -512,8 +512,8 @@ for i, (clip, m0, d) in enumerate(SEGS):
 js.append(f'tl.to("#w3", {{ x: 9, duration: 0.045, yoyo: true, repeat: 7, ease: "none" }}, {r(T_OP + 0.05)});')   # panic shake on "operation"
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
-    {"t": 0, "v": 0.4}, {"t": round(BODY - 0.1, 2), "v": 0.4}, {"t": round(BODY + 0.4, 2), "v": 1.0},
-    {"t": round(TOTAL - 1.0, 2), "v": 1.0}, {"t": round(TOTAL - 0.05, 2), "v": 0.0}]}]}
+    {"t": 0, "v": 0.15}, {"t": round(BODY - 0.1, 2), "v": 0.15}, {"t": round(BODY + 0.4, 2), "v": 0.8},
+    {"t": round(TOTAL - 1.0, 2), "v": 0.8}, {"t": round(TOTAL - 0.05, 2), "v": 0.0}]}]}
 hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '
          f'data-track-index="{5 if n == "endcard" else 4}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {8 if n == "endcard" else 5};"></div>'
          for n, s, d in SC]

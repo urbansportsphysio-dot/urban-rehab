@@ -71,7 +71,7 @@ Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can g
 ## Audio
 - **Suara:** highpass, afftdn, compressor, loudnorm -16 per klip.
 - **Muzik:** "Wallpaper" oleh Kevin MacLeod (incompetech.com), CC BY 4.0.
-  - Paras 0.4 di bawah suara, kira-kira 13 dB di bawah suara selepas mix renderer. Naik ke 1.0 pada end card, fade keluar.
+  - Paras 0.15 bawah suara. Diukur pada render: muzik kira-kira 12 dB di bawah suara (renderer ini tidak kurangkan muzik, jadi paras 0.4 asal terlalu kuat, cuma ~4 dB di bawah suara). Naik ke 0.8 pada end card, fade keluar.
   - **Kredit wajib dalam caption post:** "Music: Wallpaper by Kevin MacLeod (incompetech.com), CC BY 4.0".
 - **SFX premium (54):** Sonniss GDC Game Audio Bundle (2020/2023/2026). Royalty-free, boleh guna komersial, tiada kredit diperlukan. Sumber fail ada di scratch `p33/sfx_raw/sources.json`.
   - Impact/boom/punch pada "slip disk", "operation", "treatment", "tanda bahaya" dan "jumpa doktor".
