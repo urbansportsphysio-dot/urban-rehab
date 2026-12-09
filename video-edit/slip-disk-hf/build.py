@@ -260,7 +260,7 @@ add("balance", a, b, """
     #b-hd { position: absolute; left: 0; top: 260px; width: 780px; text-align: center; }
     #b-hd .tag { background: var(--navy); color: #fff; font-size: 30px; }
     #f-card { position: absolute; left: 132px; top: 300px; width: 780px; padding: 24px 30px 28px; opacity: 0; }
-    #f-card .tag { background: var(--paper); color: var(--mint); }
+    #f-card .tag { background: var(--paper); color: #067A56; }
     #f-card .disp { margin-top: 12px; font-size: 70px; color: var(--navy); }
     #f-card .disp b { color: var(--blue); font-weight: 800; }
     .f-ic { position: absolute; top: 546px; width: 170px; height: 128px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px rgba(11,30,63,0.28); opacity: 0;
@@ -366,17 +366,17 @@ add("fisio", a, b, f"""
     [f'    tl.to(["#h-card", ".h-ch"], {{ opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }}, {r(b - a - 0.2)});']))
 T_TAPI, T_S = wt("Tapi,"), [x + STARTS[19] for x in t_s]
 
-# ================================================================== I CTA (seg 23-28): PEMBEDAHAN? vs RECOVER? / NAK TAHU? PERLU DATANG / URBAN
+# ================================================================== I CTA (seg 23-27): BOLEH RECOVER DGN RAWATAN? / NAK TAHU? PERLU DATANG / URBAN
+# ("Perlukah pembedahan atau" was cut on the client's request: misspoken, preview v1 45-47 s)
 a, b = STARTS[23], BODY
-t_pb, t_rec, t_nak, t_dtg, t_kami = wt("pembedahan") - a, wt("recover?") - a, wt("Nak", after=STARTS[23]) - a, wt("datang.") - a, wt("Kami") - a
+t_trt2, t_rec, t_nak, t_dtg, t_kami = (wt("treatment", after=STARTS[23]) - a, wt("recover?") - a, wt("Nak", after=STARTS[23]) - a,
+                                       wt("datang.") - a, wt("Kami") - a)
 add("cta", a, b, """
-    #i-poll { position: absolute; left: 132px; top: 296px; width: 780px; padding: 20px 26px 22px; }
-    #i-poll .tag { background: var(--paper); color: var(--blue); }
-    .i-opt { position: relative; margin-top: 14px; height: 76px; border-radius: 18px; background: var(--paper); overflow: hidden; }
-    .i-fill { position: absolute; left: 0; top: 0; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); border-radius: 18px; }
-    #i-f0 { background: rgba(255,59,59,0.22); } #i-f1 { background: rgba(16,201,143,0.3); }
-    .i-tx { position: absolute; left: 22px; top: 0; line-height: 76px; font-size: 40px; }
-    .i-q { position: absolute; right: 22px; top: 0; line-height: 76px; font-size: 40px; color: var(--mute); }
+    #i-q { position: absolute; left: 132px; top: 300px; width: 780px; padding: 22px 30px 26px; }
+    #i-q .tag { background: var(--paper); color: var(--blue); }
+    #i-q .disp { margin-top: 12px; font-size: 68px; color: var(--navy); }
+    #i-q .disp b { font-weight: 800; }
+    #i-ok { position: absolute; right: 28px; top: 26px; width: 96px; height: 96px; opacity: 0; }
     #i-go { position: absolute; left: 132px; top: 300px; width: 780px; padding: 22px 30px 26px; opacity: 0; }
     #i-go .disp { font-size: 88px; color: var(--navy); }
     #i-go .disp b { color: var(--blue); font-weight: 800; }
@@ -386,23 +386,25 @@ add("cta", a, b, """
     #i-loc p { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: var(--blue); }
     #i-loc p .ic { width: 30px; height: 30px; }
 """, f"""
-    <div id="i-poll" class="card"><span class="tag">Soalan sebenar</span>
-      <div class="i-opt"><div id="i-f0" class="i-fill"></div><div class="i-tx disp">Perlu pembedahan?</div><div class="i-q disp">?</div></div>
-      <div class="i-opt"><div id="i-f1" class="i-fill"></div><div class="i-tx disp">Boleh recover dgn rawatan?</div><div class="i-q disp">?</div></div></div>
+    <div id="i-q" class="card"><span class="tag">Soalan sebenar</span><div class="disp">Boleh <b id="i-t">rawat</b> &amp;<br><b id="i-r">recover?</b></div>
+      <svg id="i-ok" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#10C98F"/><path d="M11 20.5 L17.5 27 L29.5 13.5" fill="none" stroke="#fff" stroke-width="4.5"
+        stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div id="i-go" class="card"><div class="disp">Nak tahu?<br><b>Perlu datang.</b></div></div>
     <div id="i-loc" class="card"><img src="assets/logo_urban.png" alt=""><div><div class="disp">Urban Sports &amp;<br>Rehab Centre</div>
       <p>{ICON["pin"]}Taman Mount Austin, JB</p></div></div>
 """, f"""
-    tl.fromTo("#i-poll", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, 0.02);
-    tl.fromTo("#i-f0", {{ scaleX: 0 }}, {{ scaleX: 0.5, duration: 0.6, ease: "power2.out" }}, {r(t_pb)});
-    tl.fromTo("#i-f1", {{ scaleX: 0 }}, {{ scaleX: 0.5, duration: 0.6, ease: "power2.out" }}, {r(t_rec - 0.4)});
-    tl.to("#i-poll", {{ opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }}, {r(t_nak - 0.25)});
+    tl.fromTo("#i-q", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, 0.02);
+    tl.fromTo("#i-t", {{ color: "#0B1E3F" }}, {{ color: "#2F6BFF", duration: 0.15 }}, {r(t_trt2 - 0.05)});
+    tl.fromTo("#i-r", {{ color: "#0B1E3F" }}, {{ color: "#10C98F", duration: 0.15 }}, {r(t_rec - 0.05)});
+    tl.fromTo("#i-ok", {{ opacity: 0, scale: 0.3, rotation: -40 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }}, {r(t_rec)});
+    tl.to("#i-q", {{ opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }}, {r(t_nak - 0.25)});
     tl.fromTo("#i-go", {{ opacity: 0, scale: 0.85 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }}, {r(t_nak - 0.05)});
     tl.fromTo("#i-go b", {{ opacity: 0.15 }}, {{ opacity: 1, duration: 0.15 }}, {r(t_dtg - 0.45)});
     tl.to("#i-go", {{ opacity: 0, y: -24, duration: 0.18 }}, {r(t_kami - 0.22)});
     tl.fromTo("#i-loc", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }}, {r(t_kami - 0.05)});
 """)
-T_PB, T_REC, T_NAK, T_DTG, T_KAMI = wt("pembedahan"), wt("recover?"), wt("Nak", after=STARTS[23]), wt("datang."), wt("Kami")
+T_TRT2, T_REC, T_NAK, T_DTG, T_KAMI = (wt("treatment", after=STARTS[23]), wt("recover?"), wt("Nak", after=STARTS[23]), wt("datang."),
+                                       wt("Kami"))
 
 # ================================================================== END: TINDAKAN checklist + round PIP (consult B-roll) + contact
 ITEMS = ["Jangan panik dulu", "Fisio + senaman yang betul", "Tanda bahaya? Jumpa doktor", "Buat assessment di Urban"]
@@ -476,7 +478,7 @@ CUES = ([("glitch", 0.05, 0.16), ("impact", T_SD - 0.08, 0.42), ("pop", T_SD2, 0
         [("glitch", T_LET - 0.1, 0.16), ("impact", T_LET - 0.05, 0.40), ("warn", T_LEM - 0.05, 0.26), ("warn", T_KEN - 0.05, 0.26), ("warn", T_BRK - 0.05, 0.26),
          ("punch", T_THEN + 0.25, 0.38),
          ("whoosh_a", T_TAPI - 0.1, 0.30)] + [("click_b", x - 0.05, 0.36) for x in T_S] +
-        [("whoosh_c", STARTS[23], 0.30), ("swipe", T_PB, 0.24), ("swipe", T_REC - 0.4, 0.24), ("pop", T_NAK - 0.05, 0.32), ("kalimba", T_DTG - 0.45, 0.32),
+        [("whoosh_c", STARTS[23], 0.30), ("click_b", T_TRT2 - 0.05, 0.30), ("ping", T_REC, 0.30), ("pop", T_NAK - 0.05, 0.32), ("kalimba", T_DTG - 0.45, 0.32),
          ("whoosh_a", T_KAMI - 0.1, 0.30), ("granted", T_KAMI + 0.2, 0.18),
          ("whoosh_b", BODY - 0.25, 0.30)] + [("click", BODY + tk, 0.36) for tk in T_TICK] + [("notif", BODY + 1.15, 0.30)])
 sfx_tags, lanes_end = [], []

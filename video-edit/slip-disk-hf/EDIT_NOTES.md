@@ -1,8 +1,8 @@
 # Slip disk? Kena operasi ke? (Yamuna Ganesan), HyperFrames, nota edit, PREVIEW
 
-**Status:** PREVIEW (9 Dis 2026). Fail: `UrbanRehab_SlipDisk_PREVIEW.mp4`, 540x960 dengan tera air "PREVIEW", kira-kira -14 LUFS. 58.9 s, -14.0 LUFS, puncak -1.1 dBFS, 10.6 MB. Audit muka (MediaPipe, 546 frame, end card dilangkau) = **0**. QA zon TikTok lulus. Final hanya selepas klien kata **"Render final"**. Spec final: 1080x1920 30fps, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter.
+**Status:** PREVIEW v2 (9 Dis 2026). v1 → v2: klien minta buang 45–47 s ("Perlukah pembedahan atau", silap cakap), dan kad CTA ditukar. Fail: `UrbanRehab_SlipDisk_PREVIEW.mp4`, 540x960 dengan tera air "PREVIEW", kira-kira -14 LUFS. Audit muka v1 = **0**; angka v2 di bawah. Final hanya selepas klien kata **"Render final"**. Spec final: 1080x1920 30fps, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter.
 
-**Panjang:** 58.8 s (< 1 minit, permintaan klien). Terdiri daripada 54.6 s cakap dan 4.2 s end card "TINDAKAN".
+**Panjang:** 56.4 s (< 1 minit, permintaan klien). Terdiri daripada 52.2 s cakap dan 4.2 s end card "TINDAKAN".
 
 **Sumber (Drive 1rvNXxk-HZpsmk59bpiZ7WQb9Z1cSFi5Y):**
 
@@ -26,7 +26,7 @@ faster-whisper large-v3 dengan cap masa perkataan, disimpan di scratch `p33/a/wo
 Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can go back to your daily activity without the operations", "Then, I think it's a time for you to go and see a doctor"). Grafik ditulis dalam BM.
 
 ## Potongan
-`edl.json` (18 baris pilihan tangan) → `split_pauses.py` (buang jeda dalaman > 0.34 s, pad 0.09 s) → `snap_edl.py` (snap ke 20 ms paling senyap) → `edl_snapped.json`, 29 segmen, 54.63 s.
+`edl.json` (18 baris pilihan tangan) → `split_pauses.py` (buang jeda dalaman > 0.34 s, pad 0.09 s) → `snap_edl.py` (snap ke 20 ms paling senyap) → `edl_snapped.json`, 28 segmen, 52.24 s. (Segmen WA0009 121.26–123.65 "Perlukah pembedahan atau" dibuang dari `edl_snapped.json` dan `heads.json` atas permintaan klien.)
 
 1. **HOOK (WA0007):** "Ha? Slip disk? Doktor cakap slip disk? Saya kena buat operation ke? Selepas operation saya boleh berjalan ke? Macam mana ni? Ada tak anda terfikir macam tu?"
 2. "Jangan panik. Tunggu, tunggu, tunggu."
@@ -34,7 +34,7 @@ Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can g
 4. "Dengan treatment fisioterapi, kita tidak perlu pergi untuk operasi. You definitely can go back to your daily activity without the operations."
 5. **Tanda bahaya:** "But let's say, kaki saya lemah sangat… saya rasa tak boleh kencing, tak boleh berak. Then, I think it's a time for you to go and see a doctor."
 6. "Tapi, dia macam disturb saya punya daily activity. Susah nak kerja, susah nak jalan, rasa kebas ataupun rasa sakit turun kat kaki."
-7. **CTA (wall bar):** "Perlukah pembedahan atau saya boleh buat treatment dan saya boleh recover? Nak tahu? Perlu datang. Kami Urban Sports and Rehab Centre."
+7. **CTA (wall bar):** "~~Perlukah pembedahan atau~~ (dibuang, silap cakap) saya boleh buat treatment dan saya boleh recover? Nak tahu? Perlu datang. Kami Urban Sports and Rehab Centre."
 
 **Dibuang:** semua ulangan dan permulaan semula, jeda janggal, WA0009 23–38 s (ulang mesej "tak perlu operasi"), 72–121 s (penerangan panjang yang berulang), dan "ataupun… sebenarnya" yang tergantung.
 
@@ -50,8 +50,8 @@ Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can g
 | 24.1–28.9 | Aktiviti | Kad "Balik ke **aktiviti harian** ✓" dengan 4 ikon: JALAN / KERJA / SUKAN / TIDUR. |
 | 28.9–36.7 | Tanda bahaya | Ikut sorotan "PENGHALANG": cahaya merah berdenyut, "⚠ Tanda bahaya", 3 cip "Kaki lemah sangat / Tak boleh kencing / Tak boleh berak" tepat pada perkataan, kemudian "✚ Jumpa doktor" + "SEGERA, JANGAN TUNGGU". |
 | 36.7–45.3 | Bila perlu fisio | Kad "Cuma **aktiviti harian** terganggu?", cip di sebelah kanan kepala: Susah kerja / Susah jalan / Rasa kebas / Sakit turun ke kaki. |
-| 45.3–54.6 | CTA | Kad undian "Perlu pembedahan? / Boleh recover dgn rawatan?", kemudian "Nak tahu? **Perlu datang.**", kemudian kad logo Urban + Taman Mount Austin. |
-| 54.6–58.8 | End card | Ikut contoh: "Tindakan:" dengan senarai semak yang ditanda satu-satu, PIP bulat (B-roll WA0050), logo, butang WhatsApp 017-800 8083, Taman Mount Austin. |
+| 45.3–52.2 | CTA | Kad "Boleh **rawat** & **recover?**": "rawat" biru pada "treatment", "recover?" hijau dengan ✓ pada "recover", kemudian "Nak tahu? **Perlu datang.**", kemudian kad logo Urban + Taman Mount Austin. |
+| 52.2–56.4 | End card | Ikut contoh: "Tindakan:" dengan senarai semak yang ditanda satu-satu, PIP bulat (B-roll WA0050), logo, butang WhatsApp 017-800 8083, Taman Mount Austin. |
 
 **Rekaan (berbeza dari semua video sebelum ni):**
 - **Gaya:** "kad aplikasi klinikal".
@@ -84,6 +84,6 @@ python heads.py <footage_dir> edl_snapped.json selfie_multiclass.tflite heads.js
 python build.py <hf_project> edl_snapped.json <words.json> --clean     # footage sahaja, untuk audit muka
 python build.py <hf_project> edl_snapped.json <words.json> --preview
 hyperframes render -q draft -o full.mp4 ; hyperframes render -q draft -c index_clean.html -o clean.mp4
-python ../sesi-fisio-hf/face_audit.py full.mp4 clean.mp4 selfie_multiclass.tflite out --skip=54.6-59
+python ../sesi-fisio-hf/face_audit.py full.mp4 clean.mp4 selfie_multiclass.tflite out --skip=52.2-57
 python ../tiktok_safe.py full.mp4 sheet.png <t...>
 ```
