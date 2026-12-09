@@ -1,6 +1,6 @@
 # Skit: "Bila Fisio & Pesakit terserempak kat luar"
 
-**Status:** PREVIEW sent (540x960, watermark). Waiting for "Render final".
+**Status:** PREVIEW v2 sent (client text changes: "BLANK SEKEJAP", "Single Leg Squat"). Waiting for "Render final".
 
 ## Source (Drive folder 1QIaMrGSzEUeECjXhzNCexQ4JcAHddJUA)
 
@@ -15,10 +15,10 @@
 | Seg | Source | Film time | Content |
 |---|---|---|---|
 | A | WA0030 0.9–2.9 | 0.0–2.0 | Hook: patient walks up, physio steps in, title "Bila Fisio & Pesakit terserempak kat luar..." |
-| F | freeze of WA0030 @ 3.0 | 2.0–4.4 | Flash plus "JEDA SEKEJAP" and "*awkward*". FISIO note "Cuba ingat nama dia..." with a loading bar stuck at 12%; PESAKIT note "Cuba ingat senaman dia..." with "???" |
+| F | freeze of WA0030 @ 3.0 | 2.0–4.4 | Flash plus "BLANK SEKEJAP" and "*awkward*". FISIO note "Cuba ingat nama dia..." with a loading bar stuck at 12%; PESAKIT note "Cuba ingat senaman dia..." with "???" |
 | B | WA0030 3.0–5.6 | 4.4–7.0 | They pass each other, "*senyum je la*", whistle walk-off |
-| C | WA0029 0.3–3.9 | 7.0–10.6 | VHS rewind, "FLASHBACK: minggu lepas di klinik", patient "Belajar senaman tendang tepi", bar loads, "Bagus!" bubble |
-| D | WA0029 5.95–8.75 | 10.6–13.4 | "Tengok sini" bubble, bar reaches 100%, payoff "✓ NAMA DIJUMPAI — Cik Tendang Tepi!" |
+| C | WA0029 0.3–3.9 | 7.0–10.6 | VHS rewind, "FLASHBACK: minggu lepas di klinik", patient "Belajar senaman Single Leg Squat", bar loads, "Bagus!" bubble |
+| D | WA0029 5.95–8.75 | 10.6–13.4 | "Tengok sini" bubble, bar reaches 100%, payoff "✓ NAMA DIJUMPAI — Cik Single Leg Squat!" |
 | End | card | 13.4–16.8 | "Jumpa fisio kat luar? TEGUR JE! (dan jangan lupa buat senaman tu)", logo, WhatsApp, location |
 
 ## Design: "sticker comic" (new, unlike the earlier videos)

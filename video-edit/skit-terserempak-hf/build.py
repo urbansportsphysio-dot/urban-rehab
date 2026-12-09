@@ -225,7 +225,7 @@ add("freeze", T_FREEZE, T_B, """
     #aw { position: absolute; left: 560px; top: 1092px; font-size: 54px; color: #fff; -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
 """, """
     <div id="fl"></div>
-    <div id="ps" class="stk disp"><i></i>JEDA SEKEJAP</div>
+    <div id="ps" class="stk disp"><i></i>BLANK SEKEJAP</div>
     <div id="aw" class="hand">*awkward*</div>
 """, f"""
     tl.fromTo("#fl", {{ opacity: 0.85 }}, {{ opacity: 0, duration: 0.3, ease: "power2.out" }}, 0);
@@ -289,10 +289,10 @@ add("flash", T_C, BODY, f"""
     <div id="mp" class="lab"><span class="chip">FISIO</span>
       <div class="bar"><i id="mp-f"></i><span id="mp-s">CARI NAMA... 12%</span></div></div>
     <div id="mq" class="lab"><span class="chip">PESAKIT</span>
-      <div class="note stk disp">Belajar senaman<br>tendang tepi</div></div>
+      <div class="note stk disp">Belajar senaman<br>Single Leg Squat</div></div>
     <div id="sb0" class="sb stk disp">Bagus!</div>
     <div id="sb1" class="sb stk disp">Tengok sini</div>
-    <div id="found" class="stk"><p>&#10003; NAMA DIJUMPAI</p><div class="disp">"Cik Tendang Tepi!"</div></div>
+    <div id="found" class="stk"><p>&#10003; NAMA DIJUMPAI</p><div class="disp">"Cik Single Leg Squat!"</div></div>
 """, "\n".join(
     ["    " + j for j in follow("#mq", fl_pat, T_C) + follow("#mp", fl_phy, T_C)] +
     [f'    tl.fromTo("#mq", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, 1.0);',
