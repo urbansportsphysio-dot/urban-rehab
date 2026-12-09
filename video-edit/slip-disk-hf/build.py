@@ -28,6 +28,7 @@ END = 4.2
 TOTAL = round(BODY + END, 3)
 HEADS = json.load(open(os.path.join(HERE, "heads.json")))
 CAPB = [max(600, min(760, h[1] - 26)) for h in HEADS]            # caption bottom per segment
+CAPB[9] = 698                                                    # she leans forward at ~14.8 s (face audit): head top ~705
 
 
 def r(x):
@@ -223,8 +224,8 @@ T_17 = wt("17")
 a, b = STARTS[9], STARTS[12]
 t_rawat, t_ramai, t_tanpa, t_ops = wt("rawat") - a, wt("ramai") - a, wt("tanpa") - a, wt("operasi") - a
 add("rawat", a, b, """
-    #r-card { position: absolute; left: 132px; top: 292px; width: 780px; height: 372px; overflow: hidden; border-radius: 28px; box-shadow: 0 16px 40px rgba(11,30,63,0.35); }
-    #r-card video { position: absolute; left: 0; top: -34px; width: 780px; height: 439px; object-fit: cover; }
+    #r-card { position: absolute; left: 132px; top: 292px; width: 780px; height: 336px; overflow: hidden; border-radius: 28px; box-shadow: 0 16px 40px rgba(11,30,63,0.35); }
+    #r-card video { position: absolute; left: 0; top: -52px; width: 780px; height: 439px; object-fit: cover; }
     #r-lab { position: absolute; left: 20px; top: 20px; background: rgba(11,30,63,0.85); color: #fff; }
     #r-st { position: absolute; left: 20px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 20px; background: #fff;
             font-size: 50px; white-space: nowrap; opacity: 0; }

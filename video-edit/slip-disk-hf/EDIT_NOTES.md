@@ -45,7 +45,7 @@ Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can g
 | 0–8.2 | HOOK | Tag merah "DOKTOR KATA...", cip putih "Slip disk" (impact) → anak panah → cip merah "Operasi?" yang bergegar (ikut "FOUNDER → BISNES"), cip navy "Boleh jalan lagi?", garis ECG merah. Kemudian kad "Pernah **panik** macam ni?". Zum masuk dan gegar pada "operation". |
 | 8.2–10.2 | Tenang | Kad mint "Jangan panik." dengan ikon pause, tiga titik "TUNGGU" menyala pada setiap "tunggu". |
 | 10.2–14.0 | Kredibiliti | Kad dengan cincin gauge biru mengisi ke "17 TAHUN", "Yamuna Ganesan", "Fisioterapis". |
-| 14.0–20.1 | Bukti | Kad video B-roll WA0008 (rawatan atas mat), label "RAMAI PESAKIT SLIP DISK", cip "✓ Pulih tanpa operasi". |
+| 14.0–20.1 | Bukti | Kad video B-roll WA0008 (rawatan atas mat), label "RAMAI PESAKIT SLIP DISK", cip "✓ Pulih tanpa operasi" (kad setinggi 336 px supaya caption muat di atas kepala). |
 | 20.1–24.1 | Imbang | Ikut seesaw dalam contoh: "✕ Operasi" vs "Fisio + senaman", neraca condong ke fisio pada "treatment", garis merah memotong "Operasi" pada "tidak perlu", label "KEBANYAKAN KES: TAK PERLU OPERASI". |
 | 24.1–28.9 | Aktiviti | Kad "Balik ke **aktiviti harian** ✓" dengan 4 ikon: JALAN / KERJA / SUKAN / TIDUR. |
 | 28.9–36.7 | Tanda bahaya | Ikut sorotan "PENGHALANG": cahaya merah berdenyut, "⚠ Tanda bahaya", 3 cip "Kaki lemah sangat / Tak boleh kencing / Tak boleh berak" tepat pada perkataan, kemudian "✚ Jumpa doktor" + "SEGERA, JANGAN TUNGGU". |
@@ -64,6 +64,7 @@ Bahagian BI dikekalkan dalam caption seperti yang disebut ("you definitely can g
 - Kepala (MediaPipe HeadSeg, `heads.json`, kesatuan per segmen): y 660–1311 dan x ≤ 687 dalam setiap syot.
 - Semua kad di jalur atas, x 132–912 dan y 292–~690. Cip "bila perlu fisio" di rel kanan (tepi kanan x 858) bersebelahan kepala, x1 kepala ≤ 615 untuk segmen itu.
 - Caption satu baris, bawahnya = atas kepala − 26 (dihadkan ke y 600–760).
+  - Segmen 9 (14.0–17.3 s): beliau condong ke depan, jadi caption dinaikkan ke bawah y 698. Audit pertama jumpa 2 frame di sini, dan selepas pembetulan audit diulang.
 - Zum jump-cut berlabuh pada atas kepala, jadi kepala tidak naik ke jalur grafik.
 - Logo kecil di (119, 234). End card dalam y 292–1130, pusat 0.48.
 
