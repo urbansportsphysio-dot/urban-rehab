@@ -378,17 +378,17 @@ for i, s in enumerate(SEG):
         js.append(f'tl.fromTo("#w{i}", {{ scale: 1.0 }}, {{ scale: {FREEZE_Z}, duration: 0.22, ease: "power3.out" }}, {s["start"]});')
         js.append(f'tl.to("#w{i}", {{ x: 5, duration: 0.04, yoyo: true, repeat: 3, ease: "none" }}, {s["start"]});')
         continue
-    vol = "0.55" if s["clip"] == "WA0030" else "1"
+    # client 9 Dec: remove the man's voice in the background -> original audio muted on every clip (music + SFX carry it)
     vids.append(f'''      <div id="w{i}" class="vw" style="transform-origin: 520px 760px;">
         <video id="v{i}" class="clip" src="assets/footage/{s['clip']}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
-               data-track-index="0" data-has-audio="true" data-volume="{vol}" data-audio-group="voice" playsinline></video>
+               data-track-index="0" data-has-audio="false" data-volume="0" muted playsinline></video>
       </div>''')
     z0 = 1.0
     js.append(f'tl.fromTo("#w{i}", {{ scale: {z0} }}, {{ scale: {r(z0 + 0.012 * s["dur"])}, duration: {s["dur"]}, ease: "none" }}, {s["start"]});')
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
     {"t": 0, "v": 0.55}, {"t": r(T_FREEZE - 0.05), "v": 0.55}, {"t": r(T_FREEZE + 0.1), "v": 0.3}, {"t": r(T_B - 0.1), "v": 0.3},
-    {"t": r(T_B + 0.2), "v": 0.55}, {"t": r(T_C - 0.2), "v": 0.55}, {"t": r(T_C + 0.3), "v": 0.16}, {"t": r(BODY - 0.1), "v": 0.16},
+    {"t": r(T_B + 0.2), "v": 0.55}, {"t": r(T_C - 0.2), "v": 0.55}, {"t": r(T_C + 0.3), "v": 0.5}, {"t": r(BODY - 0.1), "v": 0.5},
     {"t": r(BODY + 0.3), "v": 0.6}, {"t": r(TOTAL - 0.9), "v": 0.6}, {"t": r(TOTAL - 0.05), "v": 0.0}]}]}
 hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '
          f'data-track-index="{4 + k}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {z};"></div>'

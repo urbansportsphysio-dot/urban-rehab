@@ -1,6 +1,6 @@
 # Skit: "Bila Fisio & Pesakit terserempak kat luar"
 
-**Status:** PREVIEW v2 sent (client text changes: "BLANK SEKEJAP", "Single Leg Squat"). Waiting for "Render final".
+**Status:** PREVIEW v3 sent. v2 added the client text changes ("BLANK SEKEJAP", "Single Leg Squat"). v3 removes the man's voice: all original clip audio is muted. Waiting for "Render final".
 
 ## Source (Drive folder 1QIaMrGSzEUeECjXhzNCexQ4JcAHddJUA)
 
@@ -30,10 +30,12 @@
 
 ## Audio
 
+- **Original clip audio is muted (client, 9 Dec: "buang suara lelaki dekat background").** Pitch analysis of WA0029 found only low voices (110–180 Hz) and no visible physio lip movement, so the whole clip track was dropped rather than cut word by word. The "Bagus!" and "Tengok sini" bubbles stay as text.
+
 - Music: "Sneaky Snitch" by Kevin MacLeod (incompetech.com), CC BY 4.0. **Credit it in the caption.**
-  - Volume 0.55 normally, 0.3 during the freeze, 0.16 under the clinic voice (about 16 dB below the voice), 0.6 on the end card.
+  - Volume 0.55 normally, 0.3 during the freeze, 0.5 in the flashback (no voice now), 0.6 on the end card.
 - 43 SFX cues from the Sonniss GDC bundles (royalty-free): SmartSoundFX Cartoon, Sonic Bat VHS, Cinematic Sound Design Bloopers, SmartSoundFX Mavic, plus the house pop/whoosh/ping set.
-- Mix: -14 LUFS, true peak -1.4 dBFS.
+- Mix: -14 LUFS, true peak about -1.9 dBFS (preview limiter at 0.76).
 
 ## QA
 
