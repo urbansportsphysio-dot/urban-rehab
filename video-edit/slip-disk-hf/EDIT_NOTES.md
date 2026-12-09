@@ -1,7 +1,9 @@
 # Slip disk? Kena operasi ke? (Yamuna Ganesan), HyperFrames, nota edit, FINAL
 
-****Status:** FINAL (9 Dis 2026): `UrbanRehab_SlipDisk_FINAL.mp4`, 1080x1920 30fps, 56.5 s, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter: -14.1 LUFS, puncak -1.4 dBFS, 64 MB. Audit muka final (MediaPipe, 522 frame, end card dilangkau) = **0**. QA zon TikTok lulus.
-- Sejarah: preview v1 (58.9 s), kemudian v2 bila klien minta buang 45–47 s ("Perlukah pembedahan atau", silap cakap) dan kad CTA ditukar. Klien kata "Render final" pada v2.**Panjang:** 56.4 s (< 1 minit, permintaan klien). Terdiri daripada 52.2 s cakap dan 4.2 s end card "TINDAKAN".
+**Status:** FINAL (9 Dis 2026): `UrbanRehab_SlipDisk_FINAL.mp4`, 1080x1920 30fps, 56.5 s, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter: -14.1 LUFS, puncak -1.4 dBFS, 64 MB. Audit muka final (MediaPipe, 522 frame, end card dilangkau) = **0**. QA zon TikTok lulus.
+- Sejarah: preview v1 (58.9 s), kemudian v2 bila klien minta buang 45–47 s ("Perlukah pembedahan atau", silap cakap) dan kad CTA ditukar. Klien kata "Render final" pada v2.
+
+**Panjang:** 56.4 s (< 1 minit, permintaan klien). Terdiri daripada 52.2 s cakap dan 4.2 s end card "TINDAKAN".
 
 **Sumber (Drive 1rvNXxk-HZpsmk59bpiZ7WQb9Z1cSFi5Y):**
 
