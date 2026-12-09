@@ -1,6 +1,6 @@
 # Skit: "Bila Fisio & Pesakit terserempak kat luar"
 
-**Status:** PREVIEW v3 sent. v2 added the client text changes ("BLANK SEKEJAP", "Single Leg Squat"). v3 removes the man's voice: all original clip audio is muted. Waiting for "Render final".
+**Status:** FINAL delivered (9 Dec 2026): UrbanRehab_SkitTerserempak_FINAL.mp4, 1080x1920 30fps, CRF 16, 16.9 s, -14.1 LUFS, peak -1.9 dBFS, 0 face frames, safe-zone OK. History: v2 added the client text changes ("BLANK SEKEJAP", "Single Leg Squat"); v3 muted all original clip audio to remove the man's voice.
 
 ## Source (Drive folder 1QIaMrGSzEUeECjXhzNCexQ4JcAHddJUA)
 
