@@ -1,6 +1,6 @@
 # Slip disk? Kena operasi ke? (Yamuna Ganesan), HyperFrames, nota edit, PREVIEW
 
-**Status:** PREVIEW (9 Dis 2026). Fail: `UrbanRehab_SlipDisk_PREVIEW.mp4`, 540x960 dengan tera air "PREVIEW", kira-kira -14 LUFS. Final hanya selepas klien kata **"Render final"**. Spec final: 1080x1920 30fps, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter.
+**Status:** PREVIEW (9 Dis 2026). Fail: `UrbanRehab_SlipDisk_PREVIEW.mp4`, 540x960 dengan tera air "PREVIEW", kira-kira -14 LUFS. 58.9 s, -14.0 LUFS, puncak -1.1 dBFS, 10.6 MB. Audit muka (MediaPipe, 546 frame, end card dilangkau) = **0**. QA zon TikTok lulus. Final hanya selepas klien kata **"Render final"**. Spec final: 1080x1920 30fps, HyperFrames `-q delivery`, x264 CRF 16, loudnorm 2-pass + limiter.
 
 **Panjang:** 58.8 s (< 1 minit, permintaan klien). Terdiri daripada 54.6 s cakap dan 4.2 s end card "TINDAKAN".
 
