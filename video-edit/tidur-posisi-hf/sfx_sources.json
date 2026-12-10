@@ -1,0 +1,42 @@
+{
+ "alarm_dig": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "Sonic Bat - The VHS & Betamax Sessions/SBtvbs_VHS Digital Clock 001.wav"
+ },
+ "alarm_s4": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "David Dumais Audio - Alarms Sound Fx Pack 1/SmlAlarm4_Single_DDM_Loop.wav"
+ },
+ "alarm_s6": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "David Dumais Audio - Alarms Sound Fx Pack 1/SmlAlarm6_Single_Fast_DDM_Loop.wav"
+ },
+ "twinkle": {
+  "item": "sonniss-gdc-2026-game-audio-bundle-normalized",
+  "file": "Cinematic Sound Design - User Interface/Button Arp Twinkle.wav"
+ },
+ "mbox_a": {
+  "item": "sonniss-gdc-2026-game-audio-bundle-normalized",
+  "file": "Sonic Bat - Music Boxes/SBmb_Music Box A 013.wav"
+ },
+ "mbox_b": {
+  "item": "sonniss-gdc-2026-game-audio-bundle-normalized",
+  "file": "Sonic Bat - Music Boxes/SBmb_Music Box B 028.wav"
+ },
+ "airy": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "Rescopic Sound - Distinct Whooshes/WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav"
+ },
+ "shimmer": {
+  "item": "sonniss-gdc-2026-game-audio-bundle-normalized",
+  "file": "Epic Stock Media - Anime Game/DSGNStngr_Power Up Bright Positive Successful Light Saturation Crash Shimmer 05_ESM_AG.wav"
+ },
+ "uiclick": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "CB Sounddesign - Activation 2/UIClick_UI Click 33_CB Sounddesign_ACTIVATION2.wav"
+ },
+ "swish": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "Justsoundeffects - Transition Whooshes Vol. 1/SWSH_Woodstick Swish 03_JSE_TW1.wav"
+ }
+}
