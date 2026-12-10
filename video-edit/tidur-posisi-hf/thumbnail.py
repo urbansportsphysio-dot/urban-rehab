@@ -1,10 +1,11 @@
 """TikTok covers for "3 posisi tidur", in the video's night-mode sleep-app look (indigo glass, moonlight yellow, Fraunces
 italic + Nunito): 1080x1440 (3:4, the clinic's usual cover) and 1080x1920 (9:16; key text inside the centre 3:4 band).
-Photo: WA0013 @ 2.733 s (original 720x1280 clip). The physio never smiles widely in these takes. This is the friendliest
-frame by MediaPipe blendshapes (mouthSmile peak, eyes open), sharp, and his raised finger points up at the title.
+Photo: WA0012 @ 0.4 s (original 720x1280 clip): standing straight, mouth closed, eyes on camera, mic down on the chest,
+clinic logo on the scrubs. A MediaPipe FaceLandmarker scan of all six clips found no smiling frame (he talks in every take),
+so the client was asked for a smiling photo. Earlier pick: WA0013 @ 2.733 (face 323,495), finger pointing up.
 The page is rendered as HTML with Playwright (shot.js), so the SVG icons and fonts match the video. The overlay is rendered
 again on a transparent background and checked against the MediaPipe head mask of the photo (overlap must be 0 px).
-usage: python thumbnail.py VID-20261210-WA0013.mp4 selfie_multiclass.tflite <assets_dir> <work_dir> out.jpg [34|916]
+usage: python thumbnail.py VID-20261210-WA0012.mp4 selfie_multiclass.tflite <assets_dir> <work_dir> out.jpg [34|916] [t fx fy]
 """
 import io, os, subprocess, sys
 import numpy as np
@@ -14,8 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "podcast-amirul-shorts"))
 from render_short import HeadSeg  # noqa: E402
 
-W, T, SCALE = 1080, 2.733, 1.7
-FACE_SRC = (323, 495)                 # face centre in the source frame (landmark box 261-385 x 418-573)
+W, T, SCALE = 1080, 0.4, 1.7
+FACE_SRC = (348, 493)                 # face centre in the source frame (landmark box 290-407 x 416-571)
 LAYOUTS = {
     "34": dict(H=1440, face=(540, 930), fade=(300, 600), tag=78, ttl=160, sub=318, card=1190, logo=None, foot=None),
     "916": dict(H=1920, face=(540, 1080), fade=(470, 790), tag=290, ttl=372, sub=530, card=1395, logo=88, foot=1716),
@@ -86,7 +87,9 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {'trans
 </body></html>"""
 
 
-def main(src, model, assets, work, out, fmt="34"):
+def main(src, model, assets, work, out, fmt="34", t=None, fx=None, fy=None):
+    global T, FACE_SRC
+    if t: T, FACE_SRC = float(t), (int(fx), int(fy))
     L = LAYOUTS[fmt]; H = L["H"]; os.makedirs(work, exist_ok=True)
     fr = grab(src, T)
     ph = fr.resize((int(fr.width * SCALE), int(fr.height * SCALE)), Image.LANCZOS)
@@ -115,4 +118,4 @@ def main(src, model, assets, work, out, fmt="34"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:10])

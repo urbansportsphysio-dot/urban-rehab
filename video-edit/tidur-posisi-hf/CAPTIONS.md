@@ -5,9 +5,10 @@
 | `UrbanRehab_3PosisiTidur_cover_34.jpg` | 1080x1440 (3:4) | TikTok cover (the clinic's usual) / IG feed |
 | `UrbanRehab_3PosisiTidur_cover_916.jpg` | 1080x1920 (9:16) | Reels / Stories cover; key text inside the centre 3:4 band |
 
-Cover frame: WA0013 @ 2.733 s. A MediaPipe FaceLandmarker scan of every clip found no wide smile (talking with a mic the
-whole time; mouthSmile peak about 0.11). This frame is the friendliest of the sharp ones (eyes open, finger pointing up at
-the title). Head-overlap audit: 0 px in both covers. Built with `thumbnail.py` (HTML + `shot.js` Playwright screenshot).
+Cover frame: WA0012 @ 0.4 s (standing straight, mouth closed, eyes on camera, clinic logo on the scrubs). The client asked
+for a smiling face, but a MediaPipe FaceLandmarker scan of all six clips found no smiling frame (he talks in every take;
+WA0009-11 show only the patient), so the client was asked to send a smiling photo or clip. Head-overlap audit: 0 px in both
+covers. Built with `thumbnail.py` (HTML + `shot.js` Playwright screenshot); pass `t fx fy` to use another frame.
 
 Upload tip: in TikTok pick "Upload cover" and choose the 3:4 file, so the cover stays sharp and is not taken from a video frame.
 
