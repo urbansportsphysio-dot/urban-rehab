@@ -1,6 +1,7 @@
 # Reel: "5 rawatan fisio untuk ACL" (HyperFrames)
 
-**Status:** PREVIEW sent (10 Dec 2026), waiting for "Render final".
+**Status:** FINAL delivered (10 Dec 2026): UrbanRehab_ACL_Rawatan_FINAL.mp4, 1080x1920 30fps, x264 CRF 16, 59.4 s, -14.5 LUFS, peak -2.2 dBFS. Preview approved with "Render final".
+**QA (final):** face audit **0 frames** (594 checked, end card skipped) · tiktok_safe sheet: all text inside, no watermark.
 **QA (preview):** hyperframes check 0 errors (only caption line_unread + file-size warnings) · face audit **0 frames** (594 checked, end card skipped; the logo hides 21.3-25.9 s while he leans into the top-left corner) · tiktok_safe sheet: all text inside.
 **Source (Drive 1tM4Uj58-12XI3cqUjtfEJes7dxlG5bus):** 7 takes (VID-20261210-WA0067..0073). No reference reel this time, so the
 structure is our own. WA0067-70/72/73 are stored rotated (1280x720, -90°); WA0071 is 720x1280.
