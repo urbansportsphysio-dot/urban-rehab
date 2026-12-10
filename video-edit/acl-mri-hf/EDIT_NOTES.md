@@ -1,6 +1,7 @@
 # Reel: "Suspek ACL? Perlu MRI / X-ray dulu?" (HyperFrames)
 
 **Status:** FINAL delivered (10 Dec 2026): UrbanRehab_ACL_MRI_XRay_FINAL.mp4, 1080x1920 30fps, x264 CRF 16, 57.2 s, -14.6 LUFS, peak -1.8 dBFS. Preview approved with "Render final" (lower-third kept as "Fisioterapis", no name given).
+**Caption + covers delivered** (10 Dec 2026): see `CAPTIONS.md`. Covers 1080x1440 and 1080x1920 from `thumbnail.py` (WA0043 @ 0.533 s, smiling frame), head overlap 0 px.
 **QA (final):** hyperframes check 0 errors · face audit **0 frames** (573 checked, end card skipped) · tiktok_safe sheet: all text inside · voice -16 LUFS in the mix.
 **Source (Drive 1AuW418OruD6TE3Ju4OBQIlUcUtyK8O-_):** 6 takes of the physio (VID-20261210-WA0039..0044) and 1 reference reel
 (WA0045, an orthopaedic surgeon's "X-ray vs CT scan vs MRI" explainer, screen recording, used only for structure).
