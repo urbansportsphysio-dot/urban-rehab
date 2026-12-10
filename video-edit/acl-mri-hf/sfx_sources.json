@@ -1,0 +1,38 @@
+{
+ "scan": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "David Dumais Audio - Sci-Fi Systems/Scanning_DDM3.wav"
+ },
+ "hbeep": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "BluezoneCorp - Futuristic User Interface/Bluezone_BC0303_futuristic_user_interface_high_tech_beep_038.wav"
+ },
+ "holo": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "Shapeforms Audio - Future UI/FUI Hologram Ping Tone Echoed-2.wav"
+ },
+ "data": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "CB Sounddesign - Activation 2/UIData_Counter mid 54_CB Sounddesign_ACTIVATION2.wav"
+ },
+ "confirm": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "Rescopic Sound - User Interaction/UIAlert_Confirm Middle 12_RSCPC_USIN.wav"
+ },
+ "gwhoosh": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "Rogue Waves - Glitch Grains/UIGlitch_Whoosh_RogueWaves_GlitchGrains_01.wav"
+ },
+ "shutter": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "PMSFX - Point and Shoot FUJI Cam/PM_POS_FUJI_MKH8040_149 Camera, shutter sound, photo being taken.wav"
+ },
+ "alarm": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "BluezoneCorp - Retrofuturistic Computer/Bluezone_BC0304_retrofuturistic_computer_alarm_005.wav"
+ },
+ "rbutton": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "BluezoneCorp - Retrofuturistic Computer/Bluezone_BC0304_retrofuturistic_computer_button_013.wav"
+ }
+}
