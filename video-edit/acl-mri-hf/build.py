@@ -452,13 +452,13 @@ add("sum", T_SUM, T_BIO, f"""
     .stp {{ position: absolute; left: 0; right: 0; top: 156px; height: 98px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; border: 3px solid var(--coral);
             border-radius: 10px; color: var(--coral); background: rgba(9,15,22,0.92); font: 700 28px 'Space Mono', monospace; opacity: 0; }}
     #k0 {{ box-shadow: 0 0 0 0 rgba(57,243,208,0); }}
-    #fl {{ position: absolute; inset: 0; background: #fff; opacity: 0; }}
+    #fl {{ position: absolute; inset: 0; border-radius: 22px; background: #fff; opacity: 0; }}
 """, f"""
     <div class="pan" id="sp">{CORNERS}
       <div id="shd"><b>RINGKASAN</b><span id="shot">{ic("cam", 28, "#39F3D0")}SCREENSHOT NI</span></div>
       <div id="tb"><div id="rl"><div>NAMPAK</div><div>BILA</div></div>{cols}</div>
+      <div id="fl"></div>
     </div>
-    <div id="fl"></div>
 """, pan_in("#sp", 0.0) + f"""
     tl.fromTo("#fl", {{ opacity: 0 }}, {{ opacity: 0.55, duration: 0.05 }}, 0.42);
     tl.to("#fl", {{ opacity: 0, duration: 0.25 }}, 0.47);
