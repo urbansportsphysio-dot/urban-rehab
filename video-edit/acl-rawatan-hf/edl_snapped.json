@@ -1,0 +1,124 @@
+[
+ {
+  "clip": "WA0073",
+  "in": 2.5,
+  "out": 3.68,
+  "note": "HOOK: kalau anda ada kena ACL ('So anda yang tengah tengok video ni' and 'and then' dropped)"
+ },
+ {
+  "clip": "WA0073",
+  "in": 4.42,
+  "out": 7.13,
+  "note": "macam mana nak tahu cara rawatan apa yang kita buat untuk pulihkan pesakit kena ACL ni, boleh tengok video ni sampai habis"
+ },
+ {
+  "clip": "WA0073",
+  "in": 7.22,
+  "out": 8.81,
+  "note": "macam mana nak tahu cara rawatan apa yang kita buat untuk pulihkan pesakit kena ACL ni, boleh tengok video ni sampai habis"
+ },
+ {
+  "clip": "WA0073",
+  "in": 9.02,
+  "out": 10.21,
+  "note": "macam mana nak tahu cara rawatan apa yang kita buat untuk pulihkan pesakit kena ACL ni, boleh tengok video ni sampai habis"
+ },
+ {
+  "clip": "WA0067",
+  "in": 0.24,
+  "out": 7.21,
+  "note": "STEP 1 ultrasound: first kali kita akan buat ultrasound ... kurangkan inflammation ... repair balik soft tissue injury"
+ },
+ {
+  "clip": "WA0068",
+  "in": 0.86,
+  "out": 2.25,
+  "note": "STEP 2 TENS: yang kedua pula kita akan letak electrical stimulation atau TENS ... kurangkan sakit, improve blood circulation"
+ },
+ {
+  "clip": "WA0068",
+  "in": 2.4,
+  "out": 5.05,
+  "note": "STEP 2 TENS: yang kedua pula kita akan letak electrical stimulation atau TENS ... kurangkan sakit, improve blood circulation"
+ },
+ {
+  "clip": "WA0068",
+  "in": 5.2,
+  "out": 6.63,
+  "note": "STEP 2 TENS: yang kedua pula kita akan letak electrical stimulation atau TENS ... kurangkan sakit, improve blood circulation"
+ },
+ {
+  "clip": "WA0068",
+  "in": 6.86,
+  "out": 9.01,
+  "note": "STEP 2 TENS: yang kedua pula kita akan letak electrical stimulation atau TENS ... kurangkan sakit, improve blood circulation"
+ },
+ {
+  "clip": "WA0069",
+  "in": 0.66,
+  "out": 7.67,
+  "note": "STEP 3 manual therapy: kurangkan ketegangan muscle ... tekan untuk releasekan muscle yang tight"
+ },
+ {
+  "clip": "WA0069",
+  "in": 8.06,
+  "out": 9.89,
+  "note": "STEP 3 manual therapy: kurangkan ketegangan muscle ... tekan untuk releasekan muscle yang tight"
+ },
+ {
+  "clip": "WA0070",
+  "in": 0.88,
+  "out": 5.47,
+  "note": "STEP 4 strengthening: bila sakit dah kurang, kita akan ajar dia strengthen balik muscle ... angkat kaki"
+ },
+ {
+  "clip": "WA0070",
+  "in": 5.46,
+  "out": 6.49,
+  "note": "STEP 4 strengthening: bila sakit dah kurang, kita akan ajar dia strengthen balik muscle ... angkat kaki"
+ },
+ {
+  "clip": "WA0070",
+  "in": 6.64,
+  "out": 8.61,
+  "note": "STEP 4 strengthening: bila sakit dah kurang, kita akan ajar dia strengthen balik muscle ... angkat kaki"
+ },
+ {
+  "clip": "WA0070",
+  "in": 8.6,
+  "out": 9.83,
+  "note": "DEMO leg raise over the cone (no speech, kept for the visual; 'patah/turun balik' dropped)",
+  "nosplit": true
+ },
+ {
+  "clip": "WA0071",
+  "in": 6.32,
+  "out": 11.73,
+  "note": "STEP 5 intense: bila sakit makin kurang dan strength makin meningkat, kita ajar exercise lebih intense. Contohnya macam ni."
+ },
+ {
+  "clip": "WA0071",
+  "in": 11.72,
+  "out": 15.47,
+  "note": "DEMO jump (no speech)",
+  "nosplit": true
+ },
+ {
+  "clip": "WA0072",
+  "in": 0.44,
+  "out": 4.89,
+  "note": "CTA: kalau anda ada kecederaan ACL, tekan link dekat bio untuk buat appointment. Follow untuk tips ACL"
+ },
+ {
+  "clip": "WA0072",
+  "in": 5.18,
+  "out": 6.09,
+  "note": "CTA: kalau anda ada kecederaan ACL, tekan link dekat bio untuk buat appointment. Follow untuk tips ACL"
+ },
+ {
+  "clip": "WA0072",
+  "in": 6.08,
+  "out": 8.43,
+  "note": "CTA: kalau anda ada kecederaan ACL, tekan link dekat bio untuk buat appointment. Follow untuk tips ACL"
+ }
+]

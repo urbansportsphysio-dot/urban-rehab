@@ -1,0 +1,12 @@
+[
+ {"clip": "WA0073", "in": 2.36, "out": 3.70, "note": "HOOK: kalau anda ada kena ACL ('So anda yang tengah tengok video ni' and 'and then' dropped)"},
+ {"clip": "WA0073", "in": 4.20, "out": 10.10, "note": "macam mana nak tahu cara rawatan apa yang kita buat untuk pulihkan pesakit kena ACL ni, boleh tengok video ni sampai habis"},
+ {"clip": "WA0067", "in": 0.36, "out": 7.10, "note": "STEP 1 ultrasound: first kali kita akan buat ultrasound ... kurangkan inflammation ... repair balik soft tissue injury"},
+ {"clip": "WA0068", "in": 0.0, "out": 8.86, "note": "STEP 2 TENS: yang kedua pula kita akan letak electrical stimulation atau TENS ... kurangkan sakit, improve blood circulation"},
+ {"clip": "WA0069", "in": 0.60, "out": 9.86, "note": "STEP 3 manual therapy: kurangkan ketegangan muscle ... tekan untuk releasekan muscle yang tight"},
+ {"clip": "WA0070", "in": 0.86, "out": 8.46, "note": "STEP 4 strengthening: bila sakit dah kurang, kita akan ajar dia strengthen balik muscle ... angkat kaki"},
+ {"clip": "WA0070", "in": 8.46, "out": 9.80, "note": "DEMO leg raise over the cone (no speech, kept for the visual; 'patah/turun balik' dropped)", "nosplit": true},
+ {"clip": "WA0071", "in": 6.20, "out": 11.58, "note": "STEP 5 intense: bila sakit makin kurang dan strength makin meningkat, kita ajar exercise lebih intense. Contohnya macam ni."},
+ {"clip": "WA0071", "in": 11.58, "out": 15.40, "note": "DEMO jump (no speech)", "nosplit": true},
+ {"clip": "WA0072", "in": 0.50, "out": 8.40, "note": "CTA: kalau anda ada kecederaan ACL, tekan link dekat bio untuk buat appointment. Follow untuk tips ACL"}
+]
