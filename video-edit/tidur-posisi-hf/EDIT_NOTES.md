@@ -1,6 +1,6 @@
 # Reel: "3 posisi tidur" (bangun pagi sakit leher / pinggang)
 
-**Status:** FINAL delivered (10 Dec 2026): UrbanRehab_3PosisiTidur_FINAL.mp4, 1080x1920 30fps, CRF 16, 47.1 s, -14.3 LUFS, peak -2.1 dBFS, 0 face frames (434 checked), safe-zone OK.
+**Status:** FINAL delivered (10 Dec 2026): UrbanRehab_3PosisiTidur_FINAL.mp4, 1080x1920 30fps, CRF 16, 47.1 s, -14.3 LUFS, peak -2.1 dBFS, 0 face frames (434 checked), safe-zone OK. Caption + covers (3:4, 9:16) delivered, see CAPTIONS.md.
 
 ## Source (Drive folder 1wLvQpHabCJh8Qln5zFucP_cc6i1SCjMW)
 
