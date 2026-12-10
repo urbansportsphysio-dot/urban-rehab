@@ -63,6 +63,9 @@ Placement:
 - Captions sit at y 1160 with centre x 450, inside the HyperFrames TikTok/Reels/Shorts clear bands (bottom 1248; x ≤ 780 below y 840) and the house zone.
 
 ## Audio
+- The phone takes are recorded very quiet (-37 to -39 LUFS), so the first mix buried the voice. `voice_prep.sh` lifts each
+  proxy's voice to -16 LUFS before the render: high-pass 80 Hz, light FFT denoise, gentle compression, 2-pass loudnorm.
+  This also balances the takes.
 - Music: Dreamer by Kevin MacLeod (incompetech.com, CC BY 4.0) at 0.2 under the voice, 0.7 on the end card.
 - SFX: Sonniss GDC bundles (sfx_sources.json), plus the house set:
   - scanner sweep on the scan images
