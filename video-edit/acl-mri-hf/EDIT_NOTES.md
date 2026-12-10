@@ -1,6 +1,7 @@
 # Reel: "Suspek ACL? Perlu MRI / X-ray dulu?" (HyperFrames)
 
-**Status:** PREVIEW (540x960, watermark). Waiting for "Render final".
+**Status:** PREVIEW delivered (UrbanRehab_ACL_MRI_XRay_PREVIEW.mp4, 540x960, watermark, 57.2 s, -14.7 LUFS). Waiting for "Render final".
+**QA (preview):** hyperframes check 0 errors · face audit **0 frames** (573 checked, end card skipped) · tiktok_safe sheet: all text inside · voice -16 LUFS in the mix.
 **Source (Drive 1AuW418OruD6TE3Ju4OBQIlUcUtyK8O-_):** 6 takes of the physio (VID-20261210-WA0039..0044) and 1 reference reel
 (WA0045, an orthopaedic surgeon's "X-ray vs CT scan vs MRI" explainer, screen recording, used only for structure).
 **Length:** 53.6 s of speech plus a 3.6 s end card = **57.2 s**. Language BM.
