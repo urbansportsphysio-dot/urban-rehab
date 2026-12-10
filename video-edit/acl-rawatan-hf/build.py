@@ -225,7 +225,7 @@ T_KENA, T_RAWATAN, T_PULIH, T_ACLH, T_SAMPAI = wt("kena", HOOK), wt("rawatan", H
 T_YANG = wt("apa", HOOK)
 chips = "".join(f'<div class="hc" id="hc{k}"><span class="n">0{k + 1}</span>{ic(STEP_IC[k], 54)}</div>' for k in range(5))
 add("hook", 0, T_S1, f"""
-    #k1 {{ position: absolute; left: 345px; width: 480px; top: 470px; text-align: center; }}
+    #k1 {{ position: absolute; left: 325px; width: 480px; top: 470px; text-align: center; }}
     #k1 .it {{ display: inline-block; font-size: 168px; line-height: 0.88; padding: 8px 44px 16px; background: var(--navy); {SLANT} opacity: 0; }}
     #k1 .q {{ color: var(--volt); }}
     #t1 {{ position: absolute; left: {LL}px; width: {LW}px; top: 836px; text-align: center; }}
@@ -248,8 +248,8 @@ add("hook", 0, T_S1, f"""
     <div id="row">{chips}</div>
     <div id="sh"><div>Tengok sampai habis {ic("down", 56, "#FFFFFF")}</div></div>
 """, f"""
-    tl.fromTo("#k1 .it", {{ opacity: 0, scale: 2.2, rotation: -4 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "power4.out" }}, {r(max(0.05, T_KENA - 0.12))});
-    tl.to("#k1 .it", {{ x: 10, duration: 0.05, yoyo: true, repeat: 3 }}, {r(max(0.05, T_KENA - 0.12) + 0.3)});
+    tl.fromTo("#k1 .it", {{ opacity: 0, scale: 0.4, rotation: -4 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.6)" }}, {r(max(0.05, T_KENA - 0.12))});
+    tl.to("#k1 .it", {{ x: -10, duration: 0.05, yoyo: true, repeat: 3 }}, {r(max(0.05, T_KENA - 0.12) + 0.3)});
     tl.to("#k1 .it", {{ opacity: 0, duration: 0.12 }}, {r(TEASER[1] - 0.1)});
     tl.fromTo("#t1a", {{ opacity: 0, x: -140 }}, {{ opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }}, {r(T_RAWATAN - 0.25)});
     tl.fromTo("#t1a .big", {{ scale: 1.8 }}, {{ scale: 1, duration: 0.35, ease: "back.out(2)" }}, {r(T_RAWATAN - 0.15)});
@@ -489,6 +489,7 @@ for n, (f, t_pic, vol, dmax) in enumerate(sorted(CUES, key=lambda c: c[1])):
                     f'data-track-index="{20 + lane}" data-audio-group="sfx"></audio>')
 
 # ================================================================== ROOT
+LOGO_BACK = r(T_S3 + 4.6)        # head mask audit: he leans into the top-left corner until ~25.3 s
 vids, js = [], []
 for i, s in enumerate(SEG):
     same_prev = i > 0 and SEG[i - 1]["clip"] == s["clip"]
@@ -516,7 +517,8 @@ hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="c
 fx_hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}_fx.html" data-start="{s}" data-duration="{d}" '
             f'data-track-index="{4 + k}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {z};"></div>'
             for k, (n, s, d, z) in enumerate(SC) if n in FX_ONLY]
-OVER = "\n".join(fx_hosts) if CLEAN else f"""      <img id="logo" class="clip" src="assets/logo_urban.png" alt="Urban Sports &amp; Rehab Centre" data-start="0" data-duration="{BODY}" data-track-index="3">
+OVER = "\n".join(fx_hosts) if CLEAN else f"""      <img id="logo" class="clip" src="assets/logo_urban.png" alt="Urban Sports &amp; Rehab Centre" data-start="0" data-duration="{T_S3}" data-track-index="3">
+      <img id="logo2" class="clip" src="assets/logo_urban.png" alt="Urban Sports &amp; Rehab Centre" data-start="{LOGO_BACK}" data-duration="{r(BODY - LOGO_BACK)}" data-track-index="3">
 {chr(10).join(hosts)}
       <audio id="music" class="clip" src="assets/music/inspired.mp3" data-start="0" data-duration="{TOTAL}" data-media-start="0"
              data-volume="1" data-track-index="15" data-audio-group="music" data-fade-in="0.1"
@@ -538,7 +540,7 @@ index = f"""<!doctype html>
       #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; }}
       .vw {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 1; }}
       .vw video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
-      #logo {{ position: absolute; left: 119px; top: 236px; width: 60px; height: 60px; z-index: 7; border-radius: 12px; background: #fff;
+      #logo, #logo2 {{ position: absolute; left: 119px; top: 236px; width: 60px; height: 60px; z-index: 7; border-radius: 12px; background: #fff;
               border: 3px solid #C8FF2E; }}
       #wm {{ position: absolute; left: 380px; top: 1700px; z-index: 9; font: italic 900 50px 'BC', sans-serif; color: rgba(255,255,255,0.5); letter-spacing: 0.2em; }}
     </style>

@@ -1,6 +1,7 @@
 # Reel: "5 rawatan fisio untuk ACL" (HyperFrames)
 
 **Status:** PREVIEW sent (10 Dec 2026), waiting for "Render final".
+**QA (preview):** hyperframes check 0 errors (only caption line_unread + file-size warnings) · face audit **0 frames** (594 checked, end card skipped; the logo hides 21.3-25.9 s while he leans into the top-left corner) · tiktok_safe sheet: all text inside.
 **Source (Drive 1tM4Uj58-12XI3cqUjtfEJes7dxlG5bus):** 7 takes (VID-20261210-WA0067..0073). No reference reel this time, so the
 structure is our own. WA0067-70/72/73 are stored rotated (1280x720, -90°); WA0071 is 720x1280.
 **Length:** 55.8 s of speech and demo plus a 3.6 s end card = **59.4 s**. Language BM.
