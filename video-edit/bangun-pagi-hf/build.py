@@ -100,7 +100,7 @@ BASE_CSS = f"""
     .bar .lg {{ width: 74px; height: 74px; display: flex; align-items: center; justify-content: center; }} .bar .lg img {{ width: 74px; height: 74px; }}
     .bar .mn {{ position: relative; flex: 1; background: rgba(10,22,64,0.94); border-left: 4px solid var(--sun); }}
     .bar .v {{ position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 22px 8px; }}
-    .bar .k {{ font: 700 26px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }}
+    .bar .k {{ font: 700 28px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }}
     .bar .t {{ font: 900 46px 'Rubik', sans-serif; color: var(--ice); text-transform: uppercase; white-space: nowrap; line-height: 1.04; letter-spacing: -0.01em; }}
     .bar .t i {{ font-style: normal; color: var(--sun); }} .bar .t b {{ font-weight: 900; color: var(--storm); }} .bar .t u {{ text-decoration: none; color: var(--mint); }}
     .row {{ position: absolute; left: {LX}px; top: {TILE_Y}px; width: {LW - 24}px; height: {TILE_H}px; display: flex; gap: 10px; }}
@@ -284,11 +284,9 @@ LBV = [("storm", "st", "Ramalan ikut jam", 'Lepas bergerak…'), ("sun", "sn", "
 tiles = [("lt0", "06:30", "storm", "Sakit", a + 0.15), ("lt1", "06:40", "walk", "Jalan", T_JAL - 0.1), ("lt2", "06:50", "shower", "Mandi", T_MAN - 0.1),
          ("lt3", "07:00", "sun", "Lega", T_LEG - 0.08)]
 add("lega", a, b, """
-    .row .tile { flex-direction: row; gap: 8px; padding: 0 8px; }
-    .tile .wb { flex: none; width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; }
-    .tile .tx { display: flex; flex-direction: column; gap: 3px; } .tile .h { font-size: 22px; } .tile .l { font-size: 25px; }
-    #lt0 { border-top-color: #FF4D5E; } #lt0 .wb { background: #E11D48; } #lt3 { border-top-color: #FFC83D; } #lt3 .wb { background: #F59E0B; }
-""", '    <div class="row">' + "".join(f'<div class="tile" id="{i}"><div class="wb">{ic(n, 32)}</div><div class="tx"><div class="h">{h}</div><div class="l">{l}</div></div></div>'
+    .tile { gap: 4px; }      /* compact 80 px tile: time over label (the weather turn lives in the bar icon) */
+    #lt0 { border-top-color: #FF4D5E; } #lt3 { border-top-color: #FFC83D; }
+""", '    <div class="row">' + "".join(f'<div class="tile" id="{i}"><div class="h">{h}</div><div class="l">{l}</div></div>'
                                        for i, h, n, l, _ in tiles) + "</div>\n" +
     bar_html("lb", LBV), "\n".join(pop_in(f"#{i}", rel(a, tt)) for i, _, _, _, tt in tiles) + f"""
 {flip_in("#lb", 0.2)}
@@ -373,7 +371,7 @@ add("amaran", a, b, """
     .dy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding-bottom: 6px; border-radius: 14px;
           background: rgba(255,255,255,0.96); box-shadow: 0 10px 26px rgba(4,10,40,0.45); opacity: 0; }
     .dy .lv { width: 24px; border-radius: 7px; height: 38px; transform-origin: 50% 100%; }
-    .dy span { font: 900 26px 'Rubik', sans-serif; color: var(--navy); line-height: 1; }
+    .dy span { font: 900 28px 'Rubik', sans-serif; color: var(--navy); line-height: 1; }
 """, '    <div class="row" style="gap: 8px;">' + "".join(f'<div class="dy" id="d{k}"><div class="lv" style="background: {cols[k]};"></div><span>{d}</span></div>'
                                                      for k, d in enumerate(days)) + "</div>\n" +
     bar_html("mb", [("warn", "st", "Amaran cuaca", 'Sakit <b>makin teruk</b>')]), f"""
@@ -386,12 +384,16 @@ add("amaran", a, b, """
     tl.to([".row .dy", "#mb"], {{ opacity: 0, y: -14, duration: 0.2, stagger: 0.02, ease: "power2.in" }}, {rel(a, b - 0.3)});
 """)
 
-# ================================================================== 10. CTA: orang JB -> jangan tunggu -> Urban (bar only: her head reaches y 995 here)
+# ================================================================== 10. CTA: orang JB -> jangan tunggu -> Urban (slim bar at y 1102: her hair reaches y ~1100 here)
 T_ORG, T_JG, T_URB, T_PUN = wt("orang", CTA), wt("jangan", CTA), wt("Urban", CTA), wt("punca", CTA)
 a, b = B["CTA"], BODY
 CBV = [("pin", "", "Johor Bahru", 'Orang <i>JB!</i>'), ("warn", "st", "Sampai bila nak sakit?", '<b>Jangan tunggu</b>'),
        ("logo", "wh", "Sedia membantu anda", 'Urban <i>Sports</i> &amp; Rehab'), ("logo", "wh", "Taman Mount Austin, JB", 'Kami cari <i>punca</i>')]
-add("cta", a, b, "", f"""
+add("cta", a, b, """
+    #cb { top: 1102px; height: 70px; } #cb .ic { width: 70px; height: 70px; } #cb .ic svg { width: 54px; height: 54px; }
+    #cb .lg, #cb .lg img { width: 56px; height: 56px; } #cb .v { padding: 2px 18px 3px; gap: 1px; } #cb .k { line-height: 1; }
+    #cb .t { font-size: 36px !important; line-height: 1; }
+""", f"""
 {bar_html("cb", CBV)}
 """, f"""
 {flip_in("#cb", rel(a, T_ORG - 0.3))}
