@@ -82,3 +82,4 @@ Cut, and why:
 - Face audit, first pass: 8 frames hit.
   - At 4.5 s, the hook card corner caught her head as she rose. Fix: the card now exits at 4.30 s.
   - At 37.1–37.6 s, her head swung into the top-left logo during the demo. Fix: the logo hides from 36.71 s until the next clip.
+- Face audit, second pass: **0 frames** (596 checked, end card skipped).
