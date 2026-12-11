@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW v2 (full screen) in progress, 11 Dec 2026. 59.6 s.
+**Status:** PREVIEW v2 (full screen) sent 11 Dec 2026, waiting for "Render final". 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -83,3 +83,9 @@ Cut, and why:
   - At 4.5 s, the hook card corner caught her head as she rose. Fix: the card now exits at 4.30 s.
   - At 37.1–37.6 s, her head swung into the top-left logo during the demo. Fix: the logo hides from 36.71 s until the next clip.
 - Face audit, second pass: **0 frames** (596 checked, end card skipped).
+
+## QA (preview v2, full screen)
+- At full scale her hair reaches y ~1100 in the CTA. The CTA bar is a slim 70 px variant at y 1102, which fixed 8 hair hits at 44.3–46.0 s.
+- `hyperframes check`: 0 errors, all text >= 28 px, nothing outside the TikTok/IG/Shorts zone. The end-card line_unread warning only
+  shows with the default 9 samples; with `--at 56.6,57.2,58.5` it is gone (the lines show from 56.5 s).
+- Face audit: **0 frames** (596 checked).
