@@ -264,7 +264,8 @@ add("hook", a, b, f"""
     tl.to("#hc", {{ x: 7, duration: 0.04, yoyo: true, repeat: 7 }}, {r(T_TER + 0.05)});
     tl.to("#hc .bolt", {{ opacity: 0.15, duration: 0.05, yoyo: true, repeat: 7, ease: "steps(1)" }}, {r(T_TER - 0.05)});
 {flip_in("#hb", 0.6)}
-    tl.to(["#hc", "#hb"], {{ opacity: 0, y: -14, duration: 0.2, ease: "power2.in" }}, {r(b - 0.22)});
+    tl.to("#hc", {{ opacity: 0, y: -14, duration: 0.15, ease: "power2.in" }}, {r(b - 0.42)});   // head rises into the card corner at ~4.5 s
+    tl.to("#hb", {{ opacity: 0, y: -14, duration: 0.2, ease: "power2.in" }}, {r(b - 0.22)});
 """)
 
 # ================================================================== 2. GOSOK GIGI pun tertangkap
@@ -538,6 +539,10 @@ for i, s in enumerate(SEG):
              data-track-index="1" data-volume="1" data-audio-group="voice"></audio>''')
     if not demo:
         js.append(f'tl.fromTo("#w{i}", {{ scale: 1 }}, {{ scale: {r(1 + 0.0025 * s["dur"])}, duration: {s["dur"]}, ease: "none" }}, {s["start"]});')
+if not CLEAN:     # demo clip: her head swings into the top-left corner from src ~6.4 s, so the logo steps aside until the next clip
+    d7 = SEG[DEMO]
+    js.append(f'tl.to("#logo", {{ opacity: 0, scale: 0.7, duration: 0.15, ease: "power2.in" }}, {r(d7["start"] + 6.2)});')
+    js.append(f'tl.to("#logo", {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }}, {r(d7["start"] + d7["dur"] + 0.05)});')
 vids = ['      <div id="map"><svg id="iso" viewBox="0 0 1080 1920" width="1080" height="1920">' +
         "".join(f'<path d="M0 {y} C 260 {y - 90}, 520 {y + 110}, 1080 {y - 40}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>' for y in range(160, 1920, 170)) +
         '</svg></div>', '      <div id="cam">'] + vids + ['      </div>']

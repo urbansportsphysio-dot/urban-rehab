@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-900-italic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: block; }
+    #root { position: absolute; inset: 0; --navy: #0A1640; --cobalt: #1D4ED8; --sky: #38BDF8; --sun: #FFC83D; --storm: #FF4D5E; --mint: #34D399; --ice: #FFFFFF; font-family: 'Rubik', sans-serif; color: var(--ice); }
+
+    .bar { position: absolute; left: 120px; top: 1016px; width: 660px; height: 124px; display: flex; border-radius: 18px; overflow: hidden;
+           box-shadow: 0 14px 34px rgba(4,10,40,0.55); opacity: 0; transform-origin: 50% 100%; }
+    .bar .ic { position: relative; flex: none; width: 124px; height: 124px; }
+    .bar .iv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #3B82F6, #1D4ED8 60%, #1E3A8A); }
+    .bar .iv.st { background: linear-gradient(160deg, #FF7A85, #E11D48 65%, #9F1239); }
+    .bar .iv.sn { background: linear-gradient(160deg, #FFE08A, #FFB020 70%, #F59E0B); }
+    .bar .iv.wh { background: #FFFFFF; }
+    .bar .lg { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; } .bar .lg img { width: 96px; height: 96px; }
+    .bar .mn { position: relative; flex: 1; background: rgba(10,22,64,0.94); border-left: 4px solid var(--sun); }
+    .bar .v { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 22px 8px; }
+    .bar .k { font: 700 28px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }
+    .bar .t { font: 900 50px 'Rubik', sans-serif; color: var(--ice); text-transform: uppercase; white-space: nowrap; line-height: 1.04; letter-spacing: -0.01em; }
+    .bar .t i { font-style: normal; color: var(--sun); } .bar .t b { font-weight: 900; color: var(--storm); } .bar .t u { text-decoration: none; color: var(--mint); }
+    .row { position: absolute; left: 120px; top: 884px; width: 636px; height: 120px; display: flex; gap: 10px; }
+    .tile { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; opacity: 0;
+            background: rgba(255,255,255,0.95); box-shadow: 0 10px 26px rgba(4,10,40,0.45); border-top: 6px solid var(--cobalt); }
+    .tile .h { font: 800 28px 'Rubik', sans-serif; color: #1E3A8A; line-height: 1; }
+    .tile .l { font: 900 30px 'Rubik', sans-serif; color: var(--navy); text-transform: uppercase; line-height: 1; white-space: nowrap; }
+
+
+    .dy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 8px; border-radius: 14px;
+          background: rgba(255,255,255,0.96); box-shadow: 0 10px 26px rgba(4,10,40,0.45); opacity: 0; }
+    .dy .lv { width: 26px; border-radius: 8px; height: 60px; transform-origin: 50% 100%; }
+    .dy span { font: 900 28px 'Rubik', sans-serif; color: var(--navy); line-height: 1; }
+
+  </style>
+  <div id="root" data-composition-id="amaran" data-width="1080" data-height="1920" data-duration="6.33">
+    <div class="row" style="gap: 8px;"><div class="dy" id="d0"><div class="lv" style="background: #FFC83D;"></div><span>IS</span></div><div class="dy" id="d1"><div class="lv" style="background: #FFB020;"></div><span>SE</span></div><div class="dy" id="d2"><div class="lv" style="background: #FF9F1C;"></div><span>RA</span></div><div class="dy" id="d3"><div class="lv" style="background: #FF8A3D;"></div><span>KH</span></div><div class="dy" id="d4"><div class="lv" style="background: #FF6B4A;"></div><span>JU</span></div><div class="dy" id="d5"><div class="lv" style="background: #FF4D5E;"></div><span>SA</span></div><div class="dy" id="d6"><div class="lv" style="background: #E11D48;"></div><span>AH</span></div></div>
+    <div class="bar" id="mb"><div class="ic"><div class="iv st" data-k="0"><svg class="wi warn " viewBox="0 0 24 24" width="84" height="84" overflow="visible"><path d="M12 2.5L23 21H1z" fill="#FFC83D"/><path d="M12 9v5.5" stroke="#0A1640" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.5" fill="#0A1640"/></svg></div></div><div class="mn"><div class="v" data-k="0"><div class="k">Amaran cuaca</div><div class="t" style="font-size: 43px;">Sakit <b>makin teruk</b></div></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#mb", { opacity: 0, rotationX: -90, transformPerspective: 700 }, { opacity: 1, rotationX: 0, duration: 0.36, ease: "back.out(1.6)" }, 0.1);
+    tl.fromTo("#d0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 0.57);
+    tl.fromTo("#d0 .lv", { scaleY: 0.12 }, { scaleY: 0.25, duration: 0.3, ease: "back.out(2)" }, 0.62);
+    tl.fromTo("#d1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 1.4);
+    tl.fromTo("#d1 .lv", { scaleY: 0.12 }, { scaleY: 0.375, duration: 0.3, ease: "back.out(2)" }, 1.45);
+    tl.fromTo("#d2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 2.23);
+    tl.fromTo("#d2 .lv", { scaleY: 0.12 }, { scaleY: 0.5, duration: 0.3, ease: "back.out(2)" }, 2.28);
+    tl.fromTo("#d3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 3.06);
+    tl.fromTo("#d3 .lv", { scaleY: 0.12 }, { scaleY: 0.625, duration: 0.3, ease: "back.out(2)" }, 3.11);
+    tl.fromTo("#d4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 3.89);
+    tl.fromTo("#d4 .lv", { scaleY: 0.12 }, { scaleY: 0.75, duration: 0.3, ease: "back.out(2)" }, 3.94);
+    tl.fromTo("#d5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 4.72);
+    tl.fromTo("#d5 .lv", { scaleY: 0.12 }, { scaleY: 0.875, duration: 0.3, ease: "back.out(2)" }, 4.77);
+    tl.fromTo("#d6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 5.55);
+    tl.fromTo("#d6 .lv", { scaleY: 0.12 }, { scaleY: 1.0, duration: 0.3, ease: "back.out(2)" }, 5.6);
+    tl.to("#mb", { x: 6, duration: 0.04, yoyo: true, repeat: 5 }, 5.35);
+    tl.to("#d6", { boxShadow: "0 0 30px rgba(255,77,94,0.95)", duration: 0.25, yoyo: true, repeat: 3 }, 5.55);
+    tl.to([".row .dy", "#mb"], { opacity: 0, y: -14, duration: 0.2, stagger: 0.02, ease: "power2.in" }, 6.03);
+
+
+    window.__timelines["amaran"] = tl;
+  </script>
+</template>

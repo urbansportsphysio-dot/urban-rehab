@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW in progress (11 Dec 2026).
+**Status:** PREVIEW sent (11 Dec 2026), waiting for "Render final". 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -75,3 +75,10 @@ Cut, and why:
 - `python build.py <hf_project> --preview | --clean`
 - `hyperframes render -q draft` (preview) / `delivery` (final)
 - `encode.sh`
+
+## QA (preview)
+- `hyperframes check`: 0 errors (only container_overflow from the push-in and composition-size warnings).
+- Safe zone sheet (`tiktok_safe.py`, 20 times): text, chips and the ticker stay inside the zone; the end card sits above 0.72 H.
+- Face audit, first pass: 8 frames hit.
+  - At 4.5 s, the hook card corner caught her head as she rose. Fix: the card now exits at 4.30 s.
+  - At 37.1–37.6 s, her head swung into the top-left logo during the demo. Fix: the logo hides from 36.71 s until the next clip.

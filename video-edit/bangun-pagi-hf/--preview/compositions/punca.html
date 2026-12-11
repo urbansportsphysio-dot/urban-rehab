@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: block; } @font-face { font-family: 'Rubik'; src: url('assets/fonts/rubik-latin-900-italic.woff2') format('woff2'); font-weight: 900; font-style: italic; font-display: block; }
+    #root { position: absolute; inset: 0; --navy: #0A1640; --cobalt: #1D4ED8; --sky: #38BDF8; --sun: #FFC83D; --storm: #FF4D5E; --mint: #34D399; --ice: #FFFFFF; font-family: 'Rubik', sans-serif; color: var(--ice); }
+
+    .bar { position: absolute; left: 120px; top: 1016px; width: 660px; height: 124px; display: flex; border-radius: 18px; overflow: hidden;
+           box-shadow: 0 14px 34px rgba(4,10,40,0.55); opacity: 0; transform-origin: 50% 100%; }
+    .bar .ic { position: relative; flex: none; width: 124px; height: 124px; }
+    .bar .iv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #3B82F6, #1D4ED8 60%, #1E3A8A); }
+    .bar .iv.st { background: linear-gradient(160deg, #FF7A85, #E11D48 65%, #9F1239); }
+    .bar .iv.sn { background: linear-gradient(160deg, #FFE08A, #FFB020 70%, #F59E0B); }
+    .bar .iv.wh { background: #FFFFFF; }
+    .bar .lg { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; } .bar .lg img { width: 96px; height: 96px; }
+    .bar .mn { position: relative; flex: 1; background: rgba(10,22,64,0.94); border-left: 4px solid var(--sun); }
+    .bar .v { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 22px 8px; }
+    .bar .k { font: 700 28px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }
+    .bar .t { font: 900 50px 'Rubik', sans-serif; color: var(--ice); text-transform: uppercase; white-space: nowrap; line-height: 1.04; letter-spacing: -0.01em; }
+    .bar .t i { font-style: normal; color: var(--sun); } .bar .t b { font-weight: 900; color: var(--storm); } .bar .t u { text-decoration: none; color: var(--mint); }
+    .row { position: absolute; left: 120px; top: 884px; width: 636px; height: 120px; display: flex; gap: 10px; }
+    .tile { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; opacity: 0;
+            background: rgba(255,255,255,0.95); box-shadow: 0 10px 26px rgba(4,10,40,0.45); border-top: 6px solid var(--cobalt); }
+    .tile .h { font: 800 28px 'Rubik', sans-serif; color: #1E3A8A; line-height: 1; }
+    .tile .l { font: 900 30px 'Rubik', sans-serif; color: var(--navy); text-transform: uppercase; line-height: 1; white-space: nowrap; }
+
+
+    .pc { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,0.96); opacity: 0;
+          box-shadow: 0 10px 26px rgba(4,10,40,0.45); border-top: 6px solid var(--c); }
+    .pc .wb { flex: none; width: 66px; height: 66px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--c); }
+    .pc b { font: 900 28px 'Rubik', sans-serif; line-height: 1.02; color: var(--navy); text-transform: uppercase; }
+
+  </style>
+  <div id="root" data-composition-id="punca" data-width="1080" data-height="1920" data-duration="7.82">
+    <div class="row"><div class="pc" id="p0" style="--c: #38BDF8;"><div class="wb"><svg class="wi snow " viewBox="0 0 24 24" width="50" height="50" overflow="visible"><g stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.4L6.8 9.5 5.9 6.3M20.4 13.6l-3.2.9.9 3.2M3.6 13.6l3.2.9-.9 3.2M20.4 10.4l-3.2-.9.9-3.2"/></g></svg></div><b>Sendi<br>kaku</b></div><div class="pc" id="p1" style="--c: #94A3B8;"><div class="wb"><svg class="wi wind " viewBox="0 0 24 24" width="50" height="50" overflow="visible"><g class="gust" fill="none" stroke="#F4F7FF" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h11a3 3 0 10-3-3"/><path d="M3 12h16a3 3 0 11-3 3"/><path d="M3 16h8a2.5 2.5 0 11-2.5 2.5"/></g></svg></div><b>Otot<br>tegang</b></div><div class="pc" id="p2" style="--c: #FF4D5E;"><div class="wb"><svg class="wi thermo " viewBox="0 0 24 24" width="50" height="50" overflow="visible"><path d="M10 4a2 2 0 014 0v9.3a4.5 4.5 0 11-4 0z" fill="#F4F7FF"/><circle cx="12" cy="17" r="2.8" fill="#FF4D5E"/><rect class="merc" x="11.1" y="7" width="1.8" height="9" rx="0.9" fill="#FF4D5E"/><path d="M16 6h3M16 9h2M16 12h3" stroke="#F4F7FF" stroke-width="1.4" stroke-linecap="round"/></svg></div><b>Radang</b></div></div>
+    <div class="bar" id="pb"><div class="ic"><div class="iv st" data-k="0"><svg class="wi storm " viewBox="0 0 24 24" width="84" height="84" overflow="visible"><g transform="translate(0 -3.5)"><path d="M6.5 19h11a4.5 4.5 0 00.6-8.96A6 6 0 006.6 9.1 5 5 0 006.5 19z" fill="#F4F7FF"/></g><path class="bolt" d="M12.5 13l-3.5 5.5h3l-1.5 5 5-7h-3l1.5-3.5z" fill="#FFC83D" stroke="#B45309" stroke-width="0.6" stroke-linejoin="round"/></svg></div><div class="iv " data-k="1" style='opacity: 0;'><svg class="wi spine " viewBox="0 0 24 24" width="84" height="84" overflow="visible"><g fill="#F4F7FF"><rect x="9" y="2" width="6" height="4" rx="1.5"/><rect x="8.5" y="7" width="7" height="4" rx="1.5"/><rect x="8" y="12" width="8" height="4" rx="1.5"/><rect x="7.5" y="17" width="9" height="4.5" rx="1.8"/></g></svg></div></div><div class="mn"><div class="v" data-k="0"><div class="k">Punca ribut pagi</div><div class="t" style="font-size: 50px;">Ada <i>3 sebab</i></div></div><div class="v" data-k="1" style='opacity: 0;'><div class="k">Lokasi ribut</div><div class="t" style="font-size: 40px;">Dalam <i>spine</i> &amp; otot</div></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p0", { opacity: 0, y: -20, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 1.24);
+    tl.fromTo("#p1", { opacity: 0, y: -20, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 2.44);
+    tl.fromTo("#p2", { opacity: 0, y: -20, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 4.2);
+    tl.fromTo("#pb", { opacity: 0, rotationX: -90, transformPerspective: 700 }, { opacity: 1, rotationX: 0, duration: 0.36, ease: "back.out(1.6)" }, 0.84);
+    tl.to("#pb .v[data-k='0']", { y: -16, opacity: 0, duration: 0.12, ease: "power2.in" }, 5.35);
+    tl.fromTo("#pb .v[data-k='1']", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 5.47);
+    tl.to("#pb .iv[data-k='0']", { opacity: 0, duration: 0.14 }, 5.41);
+    tl.fromTo("#pb .iv[data-k='1']", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)", immediateRender: false }, 5.47);
+    tl.to("#p0 .wb", { rotation: 8, duration: 0.05, yoyo: true, repeat: 5 }, 1.44);
+    tl.fromTo("#p2 .merc", { scaleY: 0.3, svgOrigin: "12 16" }, { scaleY: 1.1, svgOrigin: "12 16", duration: 0.6, ease: "power2.out" }, 4.3);
+    tl.to([".row .pc", "#pb"], { opacity: 0, y: -14, duration: 0.2, stagger: 0.03, ease: "power2.in" }, 7.52);
+
+    tl.fromTo(".wi .gust", { x: -1.5 }, { x: 1.5, duration: 0.6, yoyo: true, repeat: 13, ease: "sine.inOut" }, 0);
+    window.__timelines["punca"] = tl;
+  </script>
+</template>
