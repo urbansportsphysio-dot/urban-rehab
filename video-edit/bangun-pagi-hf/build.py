@@ -6,9 +6,9 @@ tertangkap -> lepas jalan / mandi rasa lega -> kenapa? joint stiffness, muscle t
 tilam -> apa kita boleh buat? -> DEMO cara bangun dari katil (4 langkah) -> sakit setiap hari makin teruk -> CTA orang JB.
 
 Look (new, unlike every earlier video): "Ramalan Cuaca Pagi", a TV weather-forecast segment. The footage is the studio camera,
-scaled 0.88 on a cobalt weather-map backdrop (grid + isobars), so her head (long hair mask down to y 1131 in full frame)
-stays above y ~995 and the lower band is free for: an hourly-forecast tile row (y 884-1004), the weather bar (y 1016-1140,
-flips in like a TV lower third, animated weather icon + kicker + title) and the caption ticker (y 1152-1236, white with a
+full screen (client asked on 11 Dec; the cobalt weather map only shows behind the end card). Her face stays above y ~900,
+only hair tips reach lower, so a compact lower band sits under it: an hourly-forecast tile row (y 984-1064), the weather bar (y 1072-1168,
+flips in like a TV lower third, animated weather icon + kicker + title) and the caption ticker (y 1176-1248, white with a
 red LANGSUNG tag). Hook and the bed demos also use the top-left (her head is on the right there). Palette: navy #0A1640,
 cobalt #1D4ED8, sky #38BDF8, sun #FFC83D, storm #FF4D5E, mint #34D399; Rubik 900/800/700/500 (Rubik not used before).
 Safe zone: HyperFrames TikTok/IG (y 290-1240, x <= 780 below y 840) plus the house zone x 0.10-0.86, y 0.12-0.72.
@@ -21,11 +21,11 @@ PROJ = sys.argv[1]
 PREVIEW, CLEAN = "--preview" in sys.argv, "--clean" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, W, H = 30, 1080, 1920
-SS, SX0, SY0 = 0.88, 65, 0                 # footage scale and position (950 x 1690 at 65,0)
+SS, SX0, SY0 = 1.0, 0, 0                   # full-screen footage (client, 11 Dec: "buat video dalam full screen")
 LX, LW = 120, 660                         # lower band x 120-780
-TILE_Y, TILE_H = 884, 120
-BAR_Y, BAR_H = 1016, 124
-TK_Y, TK_H = 1152, 84
+TILE_Y, TILE_H = 984, 80                  # compact lower stack 984-1248: under her face at full scale, inside TikTok/IG/Shorts bottom edge
+BAR_Y, BAR_H = 1072, 96
+TK_Y, TK_H = 1176, 72
 
 
 def r(x):
@@ -97,11 +97,11 @@ BASE_CSS = f"""
     .bar .iv.st {{ background: linear-gradient(160deg, #FF7A85, #E11D48 65%, #9F1239); }}
     .bar .iv.sn {{ background: linear-gradient(160deg, #FFE08A, #FFB020 70%, #F59E0B); }}
     .bar .iv.wh {{ background: #FFFFFF; }}
-    .bar .lg {{ width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; }} .bar .lg img {{ width: 96px; height: 96px; }}
+    .bar .lg {{ width: 74px; height: 74px; display: flex; align-items: center; justify-content: center; }} .bar .lg img {{ width: 74px; height: 74px; }}
     .bar .mn {{ position: relative; flex: 1; background: rgba(10,22,64,0.94); border-left: 4px solid var(--sun); }}
     .bar .v {{ position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6px 22px 8px; }}
-    .bar .k {{ font: 700 28px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }}
-    .bar .t {{ font: 900 50px 'Rubik', sans-serif; color: var(--ice); text-transform: uppercase; white-space: nowrap; line-height: 1.04; letter-spacing: -0.01em; }}
+    .bar .k {{ font: 700 26px 'Rubik', sans-serif; letter-spacing: 0.08em; color: var(--sun); text-transform: uppercase; white-space: nowrap; line-height: 1.1; }}
+    .bar .t {{ font: 900 46px 'Rubik', sans-serif; color: var(--ice); text-transform: uppercase; white-space: nowrap; line-height: 1.04; letter-spacing: -0.01em; }}
     .bar .t i {{ font-style: normal; color: var(--sun); }} .bar .t b {{ font-weight: 900; color: var(--storm); }} .bar .t u {{ text-decoration: none; color: var(--mint); }}
     .row {{ position: absolute; left: {LX}px; top: {TILE_Y}px; width: {LW - 24}px; height: {TILE_H}px; display: flex; gap: 10px; }}
     .tile {{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; opacity: 0;
@@ -200,7 +200,7 @@ def flip_out(sel, at):
 
 
 def _icon_cell(icon, cls, k):
-    inner = '<div class="lg"><img src="assets/logo_urban.png"></div>' if icon == "logo" else ic(icon, 84)
+    inner = '<div class="lg"><img src="assets/logo_urban.png"></div>' if icon == "logo" else ic(icon, 72)
     return f'<div class="iv {cls}" data-k="{k}"{"" if k == 0 else " style=\'opacity: 0;\'"}>{inner}</div>'
 
 
@@ -209,7 +209,7 @@ def bar_html(bid, variants, extra_ic=""):
     ics = "".join(_icon_cell(v[0], v[1], k) for k, v in enumerate(variants) if k == 0 or v[:2] != variants[k - 1][:2])
     def fs(html):
         n = len(re.sub(r"<[^>]+>", "", html).replace("&amp;", "&"))
-        return min(50, int((LW - BAR_H - 52) / (0.66 * n)))
+        return min(46, int((LW - BAR_H - 52) / (0.66 * n)))
     txt = "".join(f'<div class="v" data-k="{k}"{"" if k == 0 else " style=\'opacity: 0;\'"}><div class="k">{v[2]}</div>'
                   f'<div class="t" style="font-size: {fs(v[3])}px;">{v[3]}</div></div>' for k, v in enumerate(variants))
     return f'    <div class="bar" id="{bid}"><div class="ic">{ics}{extra_ic}</div><div class="mn">{txt}</div></div>'
@@ -284,9 +284,11 @@ LBV = [("storm", "st", "Ramalan ikut jam", 'Lepas bergerak…'), ("sun", "sn", "
 tiles = [("lt0", "06:30", "storm", "Sakit", a + 0.15), ("lt1", "06:40", "walk", "Jalan", T_JAL - 0.1), ("lt2", "06:50", "shower", "Mandi", T_MAN - 0.1),
          ("lt3", "07:00", "sun", "Lega", T_LEG - 0.08)]
 add("lega", a, b, """
-    .tile .wb { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; }
+    .row .tile { flex-direction: row; gap: 8px; padding: 0 8px; }
+    .tile .wb { flex: none; width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; }
+    .tile .tx { display: flex; flex-direction: column; gap: 3px; } .tile .h { font-size: 22px; } .tile .l { font-size: 25px; }
     #lt0 { border-top-color: #FF4D5E; } #lt0 .wb { background: #E11D48; } #lt3 { border-top-color: #FFC83D; } #lt3 .wb { background: #F59E0B; }
-""", '    <div class="row">' + "".join(f'<div class="tile" id="{i}"><div class="h">{h}</div><div class="wb">{ic(n, 40)}</div><div class="l">{l}</div></div>'
+""", '    <div class="row">' + "".join(f'<div class="tile" id="{i}"><div class="wb">{ic(n, 32)}</div><div class="tx"><div class="h">{h}</div><div class="l">{l}</div></div></div>'
                                        for i, h, n, l, _ in tiles) + "</div>\n" +
     bar_html("lb", LBV), "\n".join(pop_in(f"#{i}", rel(a, tt)) for i, _, _, _, tt in tiles) + f"""
 {flip_in("#lb", 0.2)}
@@ -310,9 +312,9 @@ pt = [("p0", "snow", "Sendi kaku", "#38BDF8", T_JO - 0.1), ("p1", "wind", "Otot 
 add("punca", a, b, """
     .pc { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,0.96); opacity: 0;
           box-shadow: 0 10px 26px rgba(4,10,40,0.45); border-top: 6px solid var(--c); }
-    .pc .wb { flex: none; width: 66px; height: 66px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--c); }
+    .pc .wb { flex: none; width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--c); }
     .pc b { font: 900 28px 'Rubik', sans-serif; line-height: 1.02; color: var(--navy); text-transform: uppercase; }
-""", '    <div class="row">' + "".join(f'<div class="pc" id="{i}" style="--c: {c};"><div class="wb">{ic(n, 50)}</div><b>{l.replace(" ", "<br>")}</b></div>'
+""", '    <div class="row">' + "".join(f'<div class="pc" id="{i}" style="--c: {c};"><div class="wb">{ic(n, 42)}</div><b>{l.replace(" ", "<br>")}</b></div>'
                                        for i, n, l, c, _ in pt) + "</div>\n" +
     bar_html("pb", PBV), "\n".join(pop_in(f"#{i}", rel(a, tt)) for i, _, _, _, tt in pt) + f"""
 {flip_in("#pb", rel(a, T_JO - 0.5))}
@@ -368,10 +370,10 @@ d0 = wt("bangun", AMARAN) - 0.1; d1 = T_TERUK + 0.2
 dts = [d0 + (d1 - d0) * k / 6 for k in range(7)]
 cols = ["#FFC83D", "#FFB020", "#FF9F1C", "#FF8A3D", "#FF6B4A", "#FF4D5E", "#E11D48"]
 add("amaran", a, b, """
-    .dy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 8px; border-radius: 14px;
+    .dy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding-bottom: 6px; border-radius: 14px;
           background: rgba(255,255,255,0.96); box-shadow: 0 10px 26px rgba(4,10,40,0.45); opacity: 0; }
-    .dy .lv { width: 26px; border-radius: 8px; height: 60px; transform-origin: 50% 100%; }
-    .dy span { font: 900 28px 'Rubik', sans-serif; color: var(--navy); line-height: 1; }
+    .dy .lv { width: 24px; border-radius: 7px; height: 38px; transform-origin: 50% 100%; }
+    .dy span { font: 900 26px 'Rubik', sans-serif; color: var(--navy); line-height: 1; }
 """, '    <div class="row" style="gap: 8px;">' + "".join(f'<div class="dy" id="d{k}"><div class="lv" style="background: {cols[k]};"></div><span>{d}</span></div>'
                                                      for k, d in enumerate(days)) + "</div>\n" +
     bar_html("mb", [("warn", "st", "Amaran cuaca", 'Sakit <b>makin teruk</b>')]), f"""
@@ -577,8 +579,7 @@ index = f"""<!doctype html>
       #map::before {{ content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.07) 2px, transparent 2px),
                      linear-gradient(90deg, rgba(255,255,255,0.07) 2px, transparent 2px); background-size: 90px 90px; }}
       #iso {{ position: absolute; left: 0; top: 0; }}
-      #cam {{ position: absolute; left: {SX0}px; top: {SY0}px; width: {VW}px; height: {VH}px; overflow: hidden; z-index: 1; background: #000;
-             border-radius: 0 0 34px 34px; box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 24px 70px rgba(4,10,40,0.7); }}
+      #cam {{ position: absolute; left: {SX0}px; top: {SY0}px; width: {VW}px; height: {VH}px; overflow: hidden; z-index: 1; background: #000; }}
       .vw {{ position: absolute; left: 0; top: 0; width: {VW}px; height: {VH}px; }}
       .vw video {{ position: absolute; left: 0; top: 0; width: {VW}px; height: {VH}px; object-fit: cover; }}
       #logo {{ position: absolute; left: 119px; top: 240px; width: 72px; height: 72px; z-index: 7; border-radius: 16px; background: #fff; border: 3px solid #FFC83D; }}

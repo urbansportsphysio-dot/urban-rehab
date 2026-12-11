@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW sent (11 Dec 2026), waiting for "Render final". 59.6 s.
+**Status:** PREVIEW v2 (full screen) in progress, 11 Dec 2026. 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -36,13 +36,13 @@ Cut, and why:
 - Clip endings "Sebenarnya, ok kat ni", "Masih!" (laughing) and "Okey?".
 
 ## Look: "Ramalan Cuaca Pagi" (TV weather forecast), new
-- **Framing:** footage = studio camera, scaled 0.88 (950x1690 at 65,0) over a cobalt weather-map backdrop (grid + isobars).
-  This keeps her head (long-hair mask down to y 1131 in full frame) above y ~995.
-- **Lower band** (x 120-780, inside the HyperFrames TikTok/IG zone y <= 1240, x <= 780 below 840):
-  - Hourly-forecast tiles (y 884-1004).
-  - Weather bar, a TV lower third that flips in (y 1016-1140): animated icon, sun-yellow kicker, white title. Text and icon
+- **Framing:** full screen. Preview v1 scaled the footage 0.88 on a cobalt weather map; the client asked for full screen
+  on 11 Dec. The map now shows only behind the end card. Her face stays above y ~900; only hair tips reach y ~1130.
+- **Lower band** (x 120-780, compact, inside the HyperFrames TikTok/IG/Shorts zone y <= 1248, x <= 780 below 840):
+  - Hourly-forecast tiles (y 984-1064).
+  - Weather bar, a TV lower third that flips in (y 1072-1168): animated icon, sun-yellow kicker, white title. Text and icon
     swaps crossfade stacked layers.
-  - Caption ticker (y 1152-1236): white strip with a red LANGSUNG tag and a yellow pill on the active word. Captions are
+  - Caption ticker (y 1176-1248): white strip with a red LANGSUNG tag and a yellow pill on the active word. Captions are
     chunked by dynamic programming so each one stays on screen >= 0.6 s.
 - **Beats:**
   - RAMALAN PAGI card top-left on the hook ("Bangun pagi ni… BELAKANG TERTANGKAP!", storm cloud with lightning) + "Pagi ini: ribut".
