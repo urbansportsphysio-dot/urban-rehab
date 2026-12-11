@@ -55,3 +55,15 @@ Every take's tail (the physio standing up to stop the phone) is cut.
   - punch on each GAGAL stamp, boing on the pull-back
   - impact on the punchline
 - Encode: `encode.sh`, measured gain and limiter.
+
+## Revision 1 (11 Dec 2026): "Cut video supaya baju biru tu tak tengok camera"
+Every take was reviewed in 8 fps face-crop strips, and the moments where the physio in blue scrubs looks or smiles at
+the camera were cut:
+- #1 table (WA0086): in 0.00 -> 0.75 (looks at camera 0-0.6 s).
+- #2 table edge (WA0088): in 0.00 -> 0.42.
+- #3 floor (WA0089): in 0.00 -> 0.50 (three-quarter smile at camera 0.25-0.4 s; the 3.9 s smile was already outside the cut).
+- #5 motorbike (WA0091): in 0.00 -> 0.50, out 3.85 -> 3.55 (turns to the camera as he stands up at 3.75 s).
+- #4 door (WA0090) and the teaser (WA0091 1.3-2.5) are unchanged; he looks down the whole time.
+Total now 21.2 s (was 23.65). heads.json was recomputed for the new ranges.
+The HUD bar was narrowed to 660 px and the CAM labels shortened (PARKING / RAWATAN) to clear the Shorts right edge.
+QA: face audit 212 frames, 0 frames with graphics on a head. tiktok_safe sheet OK. Preview -15.3 LUFS.

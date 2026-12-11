@@ -1,8 +1,38 @@
 [
- {"clip": "WA0091", "in": 1.30, "out": 2.50, "note": "TEASER flash-forward: patient already on his motorbike, physio still on his calf -> freeze, record scratch, rewind"},
- {"clip": "WA0086", "in": 0.00, "out": 3.60, "note": "#1 table: physio looks at camera, patient squirms; tail (physio stands to stop the phone) cut"},
- {"clip": "WA0088", "in": 0.00, "out": 3.30, "note": "#2 half off the table edge, physio still pulling the leg"},
- {"clip": "WA0089", "in": 0.00, "out": 3.80, "note": "#3 crawling on the floor, physio kneeling on him"},
- {"clip": "WA0090", "in": 0.00, "out": 3.60, "note": "#4 reaching for the glass exit door"},
- {"clip": "WA0091", "in": 0.00, "out": 3.85, "note": "#5 outside, already on the motorbike, physio still releasing the calf"}
+ {
+  "clip": "WA0091",
+  "in": 1.3,
+  "out": 2.5,
+  "note": "TEASER flash-forward: patient already on his motorbike, physio still on his calf -> freeze, record scratch, rewind"
+ },
+ {
+  "clip": "WA0086",
+  "in": 0.75,
+  "out": 3.6,
+  "note": "#1 table (physio's look to camera 0-0.75 s cut)"
+ },
+ {
+  "clip": "WA0088",
+  "in": 0.42,
+  "out": 3.3,
+  "note": "#2 half off the table edge (look to camera 0-0.4 s cut)"
+ },
+ {
+  "clip": "WA0089",
+  "in": 0.5,
+  "out": 3.8,
+  "note": "#3 crawling on the floor (glance to camera 0.25-0.4 s cut)"
+ },
+ {
+  "clip": "WA0090",
+  "in": 0.0,
+  "out": 3.6,
+  "note": "#4 reaching for the glass exit door"
+ },
+ {
+  "clip": "WA0091",
+  "in": 0.5,
+  "out": 3.55,
+  "note": "#5 on the motorbike (looks to camera 0-0.4 s and 3.6-4.0 s cut)"
+ }
 ]

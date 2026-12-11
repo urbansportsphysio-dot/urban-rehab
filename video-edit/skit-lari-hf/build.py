@@ -86,7 +86,7 @@ def add(name, a, b, css, body, js, z=5):
 
 
 # ================================================================== 1. CCTV HUD (REC, time code, CAM label) for the whole body
-CAMS = ["CAM 05 · PARKING MOTOR", "CAM 01 · BILIK RAWATAN", "CAM 02 · BILIK RAWATAN", "CAM 03 · LANTAI GYM", "CAM 04 · PINTU KELUAR", "CAM 05 · PARKING MOTOR"]
+CAMS = ["CAM 05 · PARKING", "CAM 01 · RAWATAN", "CAM 02 · RAWATAN", "CAM 03 · LANTAI GYM", "CAM 04 · PINTU KELUAR", "CAM 05 · PARKING"]
 CLOCK0 = [14 * 3600 + 37 * 60 + 52, 14 * 3600 + 32 * 60 + 7, 14 * 3600 + 33 * 60 + 41, 14 * 3600 + 35 * 60 + 2, 14 * 3600 + 36 * 60 + 18,
           14 * 3600 + 37 * 60 + 50]
 
@@ -105,7 +105,7 @@ for i, s in enumerate(SEG):
 hud_js.append(f'    tl.set("#cam", {{ textContent: "◼ REWIND" }}, {T_FRZ});')
 hud_js.append(f'    tl.to("#dot", {{ opacity: 0.15, duration: 0.5, repeat: {int(BODY / 1.0)}, yoyo: true, ease: "steps(1)" }}, 0);')
 add("hud", 0, BODY, """
-    #bar { position: absolute; left: 196px; top: 292px; width: 730px; display: flex; align-items: center; gap: 14px; }
+    #bar { position: absolute; left: 196px; top: 292px; width: 660px; display: flex; align-items: center; gap: 14px; }
     #rec { display: flex; align-items: center; gap: 10px; padding: 2px 14px 0; background: rgba(10,10,10,0.72); font: 44px 'VT', monospace; color: var(--white); }
     #dot { width: 20px; height: 20px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 12px var(--rec); }
     #cam { margin-left: auto; padding: 2px 14px 0; background: rgba(10,10,10,0.72); font: 40px 'VT', monospace; color: var(--tape); letter-spacing: 0.02em; }
