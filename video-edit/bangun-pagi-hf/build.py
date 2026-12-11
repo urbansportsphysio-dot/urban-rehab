@@ -508,8 +508,8 @@ C = [("rooster", 0.02, 0.22, None), ("swipe_b", 0.12, 0.22, None), ("whoosh_c", 
      ("whoosh_c", B["WHY"] - 0.1, 0.16, None), ("scan", B["WHY"] + 0.1, 0.18, 1.6),
      ("whoosh_a", B["PUNCA"] - 0.08, 0.14, None), ("swipe", T_JO - 0.5, 0.18, None), ("ice", T_JO - 0.1, 0.34, None), ("wind", T_MU - 0.1, 0.22, 1.6),
      ("sizzle", T_IN - 0.1, 0.24, 1.4), ("tick", T_SP - 0.15, 0.2, None),
-     ("swipe", T_SAL - 0.4, 0.18, None), ("boing", T_TIL, 0.22, None), ("whoosh_c", B["APA"] - 0.06, 0.16, None), ("shimmer", B["APA"] + 0.1, 0.18, None),
-     ("whoosh_b", B["DEMO"] - 0.1, 0.18, None), ("swipe", B["DEMO"] + 0.12, 0.18, None)] + \
+     ("swipe", T_SAL - 0.4, 0.18, None), ("pop", T_TIL, 0.24, None), ("whoosh_c", B["APA"] - 0.06, 0.16, None), ("shimmer", B["APA"] + 0.1, 0.18, None),
+     ("swipe", B["DEMO"] + 0.12, 0.18, None)] + \
     [("clock", tt - 0.08, 0.32, None) for tt in T_S[:3]] + [("confirm", T_S[3] - 0.08, 0.24, None), ("ping", wt("naik", DEMO) + 0.05, 0.2, None),
      ("whoosh_a", B["AMARAN"] - 0.1, 0.16, None), ("warn", B["AMARAN"] + 0.1, 0.16, 0.9)] + \
     [("tick", tt, 0.16, None) for tt in dts] + [("alarm", T_TERUK, 0.12, 1.0),

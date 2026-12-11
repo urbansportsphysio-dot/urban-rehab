@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW v3 (full screen, demo audio muted) in progress, 11 Dec 2026. 59.6 s.
+**Status:** PREVIEW v4 (full screen, demo voice back, humming SFX swapped) in progress, 11 Dec 2026. 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -97,3 +97,10 @@ Cut, and why:
 - What stays: the picture, the 4 step tiles and the captions, which now read as on-screen instructions. The clock ticks stay,
   and the music lifts to 0.7 for that stretch (about -24 dB mean, against -16 for speech).
 - "So, apa kita boleh buat?" (WA0050, 29.4-30.4 s) is kept. Ask the client if the voice they meant was there instead.
+
+## v4: demo voice restored (client: "30-37 second tu kenapa takda suara? Bagi balik suara dia")
+- The demo voice is hers, so WA0049 is unmuted again.
+- Likely source of the "male voice" at ~30 s: the house `boing` SFX on "tilam" (28.2-30.0 s). It is a steady voiced hum at
+  116-121 Hz for 1.8 s, right in the male speaking range. Replaced with `pop`.
+- The long `whoosh_b` at the demo start (3.4 s, voiced rumble at ~70 Hz) was also dropped. The `swipe` stays.
+- **Lesson:** check SFX with pyin before using them. A long voiced tone at 80-180 Hz can read as a man's voice under speech.
