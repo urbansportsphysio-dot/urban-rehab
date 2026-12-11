@@ -37,7 +37,7 @@ EDL = json.load(open(os.path.join(HERE, "edl_snapped.json")))
 HEADS = json.load(open(os.path.join(HERE, "heads.json")))
 SEG, t = [], 0.0
 for s in EDL:
-    SEG.append(dict(clip=s["clip"], src=s["in"], start=r(t), dur=r(s["out"] - s["in"]), aclip=s.get("aclip"), ain=s.get("ain"))); t += s["out"] - s["in"]
+    SEG.append(dict(clip=s["clip"], src=s["in"], start=r(t), dur=r(s["out"] - s["in"]), aclip=s.get("aclip"), ain=s.get("ain"), mute=bool(s.get("mute")))); t += s["out"] - s["in"]
 BODY = r(t)
 END = 3.6
 TOTAL = r(BODY + END)
@@ -533,12 +533,12 @@ vids, js = [], []
 for i, s in enumerate(SEG):
     demo = s["clip"] in ("WA0055", "WA0049")
     hb_ = HEADS[i]; ox, oy = int((hb_[0] + hb_[2]) / 2 * SS), int(hb_[3] * SS)     # push-in anchored on the head's bottom edge
-    mute = s["aclip"] is not None
+    mute = s["aclip"] is not None or s["mute"]      # aclip: J-cut VO under muted picture; mute: picture only (male voice)
     vids.append(f'''      <div id="w{i}" class="vw" style="transform-origin: {ox}px {oy}px;">
         <video id="v{i}" class="clip" src="assets/footage/{s['clip']}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
                data-track-index="0" data-has-audio="{'false' if mute else 'true'}" data-volume="{0 if mute else 1}" data-audio-group="voice"{' muted' if mute else ''} playsinline></video>
       </div>''')
-    if mute:
+    if s["aclip"]:
         vids.append(f'''      <audio id="a{i}" class="clip" src="assets/footage/{s['aclip']}_vo.m4a" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['ain']}"
              data-track-index="1" data-volume="1" data-audio-group="voice"></audio>''')
     if not demo:
@@ -552,7 +552,9 @@ vids = ['      <div id="map"><svg id="iso" viewBox="0 0 1080 1920" width="1080" 
         '</svg></div>', '      <div id="cam">'] + vids + ['      </div>']
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
-    {"t": 0, "v": 0.22}, {"t": 0.8, "v": 0.13}, {"t": r(BODY - 0.15), "v": 0.13}, {"t": r(BODY + 0.25), "v": 0.55}, {"t": r(TOTAL - 0.9), "v": 0.55},
+    {"t": 0, "v": 0.22}, {"t": 0.8, "v": 0.13}] + [p for s in SEG if s["mute"] and not s["aclip"] for p in (       # lift the music while a clip is muted
+        {"t": r(s["start"] - 0.1), "v": 0.13}, {"t": r(s["start"] + 0.3), "v": 0.34}, {"t": r(s["start"] + s["dur"] - 0.3), "v": 0.34}, {"t": r(s["start"] + s["dur"] + 0.1), "v": 0.13})] + [
+    {"t": r(BODY - 0.15), "v": 0.13}, {"t": r(BODY + 0.25), "v": 0.55}, {"t": r(TOTAL - 0.9), "v": 0.55},
     {"t": r(TOTAL - 0.05), "v": 0.0}]}]}
 hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '
          f'data-track-index="{4 + k}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {z};"></div>'

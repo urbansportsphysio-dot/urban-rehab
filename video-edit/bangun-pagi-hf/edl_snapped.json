@@ -47,7 +47,8 @@
   "clip": "WA0049",
   "in": 0.0,
   "out": 7.1,
-  "note": "DEMO Cara bangun daripada katil ... terus naik"
+  "note": "DEMO Cara bangun daripada katil ... terus naik | AUDIO MUTED 11 Dec: client heard a male voice here; picture + step tiles + captions as on-screen text, music lifted",
+  "mute": true
  },
  {
   "clip": "WA0051",

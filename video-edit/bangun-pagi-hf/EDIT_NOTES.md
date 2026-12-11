@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW v2 (full screen) sent 11 Dec 2026, waiting for "Render final". 59.6 s.
+**Status:** PREVIEW v3 (full screen, demo audio muted) in progress, 11 Dec 2026. 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -89,3 +89,11 @@ Cut, and why:
 - `hyperframes check`: 0 errors, all text >= 28 px, nothing outside the TikTok/IG/Shorts zone. The end-card line_unread warning only
   shows with the default 9 samples; with `--at 56.6,57.2,58.5` it is gone (the lines show from 56.5 s).
 - Face audit: **0 frames** (596 checked).
+
+## v3: male voice at ~30 s (client, 11 Dec)
+- The client heard a male voice at ~30 s. That is the bed demo (WA0049, film 30.51-37.61).
+- Resemblyzer still scores those chunks as her (0.79-0.84), and her mouth moves on screen. So the client's ear decides, and
+  the clip is muted (`"mute": true` in `edl_snapped.json`).
+- What stays: the picture, the 4 step tiles and the captions, which now read as on-screen instructions. The clock ticks stay,
+  and the music lifts to 0.34 for that stretch.
+- "So, apa kita boleh buat?" (WA0050, 29.4-30.4 s) is kept. Ask the client if the voice they meant was there instead.
