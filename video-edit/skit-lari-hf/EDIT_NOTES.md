@@ -1,6 +1,6 @@
 # Skit: "Tak siap, tak boleh balik" (HyperFrames)
 
-**Status:** PREVIEW sent (11 Dec 2026), waiting for "Render final".
+**Status:** FINAL delivered (11 Dec 2026)
 
 **QA (preview):**
 - hyperframes check: 0 errors once index_clean.html is removed after the audit render.
@@ -80,3 +80,10 @@ lets go or stands up:
 Body is now 16.05 s and total 19.45 s. The chip now enters at seg + 0.08 s. The new `stamp_t()` lands GAGAL 0.95 s
 before the cut but keeps the chip readable for at least ~1.5 s on short takes. The punch SFX follows the stamp.
 QA: no frozen frames except the end card. Face audit 195 frames, 0 frames. tiktok_safe sheet OK.
+
+## Final (11 Dec 2026)
+`UrbanRehab_Skit_TakSiapTakBolehBalik_FINAL.mp4` (scratchpad out/): 1080x1920, 30 fps, x264 CRF 16, 19.48 s, 24 MB.
+HyperFrames render at `-q delivery`. Encoded with `encode.sh ... 1080 1920 16 -13.0`; the limiter costs about 1.3 dB,
+so it lands at -14.3 LUFS with -2.2 dBFS peak.
+QA: face audit 195 frames, 0 frames with graphics on a head; tiktok_safe sheet OK; no watermark.
+Caption credit: "Music: Hall of the Mountain King – Kevin MacLeod (incompetech.com), CC BY 4.0".
