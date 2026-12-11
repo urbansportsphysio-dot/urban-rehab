@@ -1,0 +1,15 @@
+[
+ {"clip": "WA0037", "in": 0.00, "out": 2.74, "note": "HOOK: Pernah tak sakit belakang ni berulang-ulang?"},
+ {"clip": "WA0037", "in": 4.10, "out": 6.40, "note": "HOOK: Hari ni sakit, esok sakit. (repeat 'rasa macam berulang-ulang' cut)"},
+ {"clip": "WA0041", "in": 0.00, "out": 5.62, "note": "PAIN: Duduk lama sakit, pakai kasut pun sakit, jalan pun sakit."},
+ {"clip": "WA0043", "in": 0.00, "out": 11.22, "note": "IGNORE: berbulan-bulan, tak apalah boleh tahan lagi, esoklah jumpa doktor / fisio"},
+ {"clip": "WA0040", "in": 1.22, "out": 9.60, "note": "AUTH: pengalaman 17 tahun, pesakit datang selepas sakit dah teruk"},
+ {"clip": "WA0040", "in": 30.66, "out": 33.74, "note": "AUTH: Sebenarnya tak payah tunggu pun nak sakit itu jadi teruk."},
+ {"clip": "WA0044", "in": 1.30, "out": 6.14, "note": "Q: Macam mana saya nak tahu bila nak jumpa fisio?"},
+ {"clip": "WA0044", "in": 7.06, "out": 14.80, "note": "TANDA 1: sakit datang balik selepas 3 hari / makin kerap"},
+ {"clip": "WA0044", "in": 18.52, "out": 27.76, "note": "TANDA 2: tak boleh tidur, bangun pagi sakit, drive sakit, duduk > 5 minit sakit"},
+ {"clip": "WA0044", "in": 28.76, "out": 32.42, "note": "TANDA 3: Nombor tiga, aktiviti harian terbatas"},
+ {"clip": "WA0044", "in": 35.46, "out": 37.90, "note": "TANDA 3: dulu boleh buat, tapi sekarang dah tak boleh buat"},
+ {"clip": "WA0044", "in": 40.30, "out": 46.90, "note": "PAYOFF: Kalau ada tiga tanda ini, inilah masa datang kepada fisioterapi"},
+ {"clip": "WA0042", "in": 10.30, "out": 17.30, "note": "CTA: Jangan tunggu. Datang sekarang. Kami di Urban Sports and Rehab Centre..."}
+]
