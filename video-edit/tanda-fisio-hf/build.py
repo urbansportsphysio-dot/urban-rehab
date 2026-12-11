@@ -384,7 +384,8 @@ add("q", B["Q"], B["T1"], f"""
 """, f"""
 {pop_in("#qt .chip", 0.08)}
     tl.fromTo("#qs .sub", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }}, {rel(B["Q"], T_JUM - 0.8)});
-    tl.to(["#qt .chip", "#qs .sub"], {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.2)});
+    tl.to("#qs .sub", {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.75)});   # her head rises before the cut
+    tl.to("#qt .chip", {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.2)});
 """)
 
 

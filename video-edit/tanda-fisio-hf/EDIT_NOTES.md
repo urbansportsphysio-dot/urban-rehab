@@ -1,6 +1,6 @@
 # 3 tanda perlu jumpa fisio (Yamuna Ganesan, sakit belakang), HyperFrames
 
-**Status:** work in progress (PREVIEW being made)
+**Status:** PREVIEW sent (11 Dec 2026). QA: face audit 812 frames, **0 frames** (end card skipped); tiktok_safe sheet OK; hyperframes check 0 errors; preview -14.2 LUFS.
 
 Drive folder 1KAU0gE_2Q8t-HI6ColwsxWZK3R0wHMOe: WA0037, 40, 41, 42, 43, 44. Talking head in a hotel garden, Malay.
 - Whisper large-v3 missed 1-30 s of WA0044 (a dropped 30 s window), so that stretch was transcribed again on its own.
