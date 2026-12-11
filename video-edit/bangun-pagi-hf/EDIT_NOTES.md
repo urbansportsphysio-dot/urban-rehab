@@ -1,0 +1,77 @@
+# Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
+
+**Status:** PREVIEW in progress (11 Dec 2026).
+
+Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
+upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
+
+## Voice check (male voice?)
+- Pitch alone misled here: her voice drops to 95-110 Hz (creaky / lying down) in WA0049, WA0050, WA0052 and WA0054.
+- Resemblyzer speaker embeddings (cosine to her WA0051 + WA0053 voice vs. the cameraman) settle it:
+  - Every phrase of WA0049-WA0054 is her (0.70-0.91 similarity).
+  - The only male voice is WA0055 "Satu, dua, tiga… Okey" (the cameraman's count).
+- WA0055 is used only as picture (the hook b-roll, audio muted).
+
+## Story (edl_snapped.json, 55.96 s + 3.6 s end card = 59.56 s)
+1. **Hook:** WA0055 b-roll (she wakes, gets up holding her back) with WA0054's line under it (J-cut):
+   "Pernah tak bangun pagi, taruh kaki kat bawah, terus macam rasa tertangkap."
+2. WA0054 "Lepas tu jalan pergi gosok gigi pun rasa tertangkap dan sakit belakang."
+3. WA0052 "Tapi selepas jalan dalam beberapa second atau beberapa minit atau selepas mandi, rasa lega, tak berapa sakit."
+4. WA0050:
+   - "Kenapa perkara ni berlaku ya?"
+   - "(yang) ni adalah kerana joint stiffness, muscle tightness, mungkin ada inflammation dekat dalam spine atau ke otot."
+   - "Sebenarnya, jangan salahkan tilam."
+   - "So, apa kita boleh buat?"
+5. **DEMO:** WA0049 "Cara bangun daripada katil adalah bengkokkan kaki, taruh kaki ke bawah, tolak tangan dan terus naik."
+6. WA0051 "Anda bangun dengan rasa kesakitan setiap hari dan rasa sakit ni menjadi teruk setiap hari."
+7. **CTA:** WA0053 "So orang JB, sampai bila nak bangun dengan kesakitan? Jangan tunggu. Kami dari Urban Sports and Rehab Centre
+   sedia membantu anda dan mencari punca kesakitan belakang setiap pagi bangun."
+
+Cut, and why:
+- "Sebagai fisioterapi yang berpengalaman 17 tahun, saya selalu beritahu saya punya pasien" (used in the last video, and
+  needed to get under 1 minute).
+- "atau… Salam" after "tilam": unclear, possibly "bantal".
+- WA0051 "jangan tunggu" (the CTA says it) and "Itu adalah alam/alarm untuk kita mengetahui…" (the word is unclear).
+- Both "Pernah/Ada tak rasa macam ni?" questions (repeats; first word unclear).
+- Clip endings "Sebenarnya, ok kat ni", "Masih!" (laughing) and "Okey?".
+
+## Look: "Ramalan Cuaca Pagi" (TV weather forecast), new
+- **Framing:** footage = studio camera, scaled 0.88 (950x1690 at 65,0) over a cobalt weather-map backdrop (grid + isobars).
+  This keeps her head (long-hair mask down to y 1131 in full frame) above y ~995.
+- **Lower band** (x 120-780, inside the HyperFrames TikTok/IG zone y <= 1240, x <= 780 below 840):
+  - Hourly-forecast tiles (y 884-1004).
+  - Weather bar, a TV lower third that flips in (y 1016-1140): animated icon, sun-yellow kicker, white title. Text and icon
+    swaps crossfade stacked layers.
+  - Caption ticker (y 1152-1236): white strip with a red LANGSUNG tag and a yellow pill on the active word. Captions are
+    chunked by dynamic programming so each one stays on screen >= 0.6 s.
+- **Beats:**
+  - RAMALAN PAGI card top-left on the hook ("Bangun pagi ni… BELAKANG TERTANGKAP!", storm cloud with lightning) + "Pagi ini: ribut".
+  - "Gosok gigi pun sakit".
+  - Hourly forecast 06:30 sakit, 06:40 jalan, 06:50 mandi, 07:00 lega (sun).
+  - Radar "Kenapa begini?".
+  - 3 punca as weather systems: sendi kaku = frost, otot tegang = wind, radang = heat (thermometer).
+  - "Bukan salah tilam" (bed + red X).
+  - "Apa nak buat?".
+  - 4 langkah tiles for the demo.
+  - 7-day forecast bars rising to red under "Amaran cuaca: sakit makin teruk".
+  - CTA bar: Orang JB, then Jangan tunggu, then the Urban logo.
+  - End card "Ramalan esok: bangun pagi tanpa sakit" + WhatsApp.
+- **Palette:** navy #0A1640, cobalt #1D4ED8, sky #38BDF8, sun #FFC83D, storm #FF4D5E, mint #34D399.
+- **Font:** Rubik 500-900 (not used before).
+
+## Audio
+- `voice_prep.sh`: every proxy at -16 LUFS. The hook voice is `WA0054_vo.m4a` under the muted WA0055 picture.
+- **Music:** "Bossa Antigua" by Kevin MacLeod (incompetech.com), CC BY 4.0. 0.13 under the voice, 0.55 on the end card.
+  **Credit it in the caption.**
+- **SFX:** premium Sonniss GDC picks (`sfx_sources.json`):
+  - rooster at the open
+  - distant / close thunder on "tertangkap"
+  - ice crack (sendi kaku), wind gust (otot tegang), sizzle (radang)
+  - harp + birdsong on "lega" and the end card
+  - clock ticks on the demo steps
+  - plus the house set: swipes, pops, scan, boing, alarm, kalimba.
+
+## Build
+- `python build.py <hf_project> --preview | --clean`
+- `hyperframes render -q draft` (preview) / `delivery` (final)
+- `encode.sh`

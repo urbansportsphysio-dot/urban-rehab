@@ -1,0 +1,38 @@
+{
+ "rooster": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "Mechanical Wave - Farm Animals/BIRDFowl_Rooster Call-12_MWSFX_FA.wav"
+ },
+ "thunder_far": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Distant_01_EQ.wav"
+ },
+ "thunder_crack": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Extremely-Close_03.wav"
+ },
+ "ice": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "BluezoneCorp - Ice Cracking/Bluezone_BC0278_ice_crack_break_078.wav"
+ },
+ "wind": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "Rescopic Sound - Distinct Whooshes/WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav"
+ },
+ "sizzle": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "Articulated Sounds - Magic Elements vol.2/CHEMICAL ACID Sizzle, Burn, Short 02.wav"
+ },
+ "harp": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "CB Sound Design - Dreamcatcher - The Sound of Dreams & Magic/Harp_Glissando_10b.wav"
+ },
+ "clock": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "InspectorJ - Essentials 02 Clocks/CLOCKTick_InsJ_Clock-07_Ticking_Single-01.wav"
+ },
+ "birds": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "Jake Fielding - Sounds of Spain/BIRDSong_Bird, Nature, Isolated, Spain_Jake Fielding_Sounds of Spain.wav"
+ }
+}
