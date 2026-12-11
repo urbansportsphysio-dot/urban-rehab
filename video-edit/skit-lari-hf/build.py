@@ -156,17 +156,22 @@ add("rewind", T_FRZ, T1 + 0.1, """
 
 # ================================================================== 4. ESCAPE ATTEMPTS: caution-tape chip + GAGAL stamp per segment
 # (x, y, w) of the chip/stamp block per segment, chosen outside that segment's head box
+def stamp_t(a, e):
+    """GAGAL stamp time: 0.95 s before the cut, but give the chip at least 1.5 s on screen (short takes)."""
+    return min(max(e - 0.95, a + 1.58), e - 0.6)
+
+
 SPOT = {1: (150, 960, 560), 2: (124, 1104, 560), 3: (170, 980, 560), 4: (190, 520, 560), 5: (420, 560, 500)}
 LINE = {1: "Lari atas katil", 2: "Turun dari katil", 3: "Merangkak ke pintu", 4: "Dah sampai pintu!", 5: "Dah naik motor!"}
 blocks, bjs = [], []
 for n in range(1, 6):
     s = SEG[n]; x, y, w = SPOT[n]; a = s["start"]; e = a + s["dur"]
-    t_st = r(e - 0.95)
+    t_st = r(stamp_t(a, e))
     blocks.append(f'''    <div class="blk" id="b{n}" style="left: {x}px; top: {y}px; width: {w}px;">
       <div class="chip"><span class="no">#{n}</span><span class="tx"><small>PERCUBAAN LARI</small>{LINE[n]}</span></div>
       <div class="stp" id="s{n}">GAGAL</div>
     </div>''')
-    bjs += [f'    tl.fromTo("#b{n} .chip", {{ opacity: 0, x: -60, rotation: -4 }}, {{ opacity: 1, x: 0, rotation: -2, duration: 0.25, ease: "back.out(2)" }}, {r(a + 0.18)});',
+    bjs += [f'    tl.fromTo("#b{n} .chip", {{ opacity: 0, x: -60, rotation: -4 }}, {{ opacity: 1, x: 0, rotation: -2, duration: 0.25, ease: "back.out(2)" }}, {r(a + 0.08)});',
             f'    tl.fromTo("#s{n}", {{ opacity: 0, scale: 2.6, rotation: 4 }}, {{ opacity: 1, scale: 1, rotation: -9, duration: 0.16, ease: "power4.in" }}, {t_st});',
             f'    tl.to("#b{n} .chip", {{ opacity: 0, duration: 0.08 }}, {t_st});',
             f'    tl.to("#b{n}", {{ x: 10, duration: 0.04, yoyo: true, repeat: 3 }}, {r(t_st + 0.16)});',
@@ -226,8 +231,8 @@ CUES = [("swish", 0.05, 0.22, None), ("boing", 0.12, 0.2, 0.9), ("glitch", T_FRZ
         ("whistle", T1 + 0.02, 0.12, 1.0), ("pop", T1 + 0.3, 0.26, None)]
 for n in range(1, 6):
     a = SEG[n]["start"]; e = a + SEG[n]["dur"]
-    CUES += [("alert" if n == 4 else "beep", a + 0.18, 0.16 if n == 4 else 0.22, 0.9), ("swipe", a + 0.16, 0.24, None),
-             ("punch", e - 0.95 + 0.16, 0.34, 1.2), ("boing", e - 0.6, 0.18, 0.8)]
+    CUES += [("alert" if n == 4 else "beep", a + 0.08, 0.16 if n == 4 else 0.22, 0.9), ("swipe", a + 0.06, 0.24, None),
+             ("punch", stamp_t(a, e) + 0.16, 0.34, 1.2), ("boing", e - 0.6, 0.18, 0.8)]
 CUES += [("impact", T_P, 0.22, 1.2), ("whoosh_a", BODY - 0.05, 0.22, None), ("pop", BODY + 0.25, 0.26, None),
          ("punch", BODY + 0.45, 0.2, 0.8), ("pop", BODY + 0.8, 0.26, None), ("click", BODY + 2.2, 0.2, None)]
 sfx_tags, lanes_end = [], []

@@ -67,3 +67,16 @@ the camera were cut:
 Total now 21.2 s (was 23.65). heads.json was recomputed for the new ranges.
 The HUD bar was narrowed to 660 px and the CAM labels shortened (PARKING / RAWATAN) to clear the Shorts right edge.
 QA: face audit 212 frames, 0 frames with graphics on a head. tiktok_safe sheet OK. Preview -15.3 LUFS.
+
+## Revision 2 (11 Dec 2026): "setiap scene tu takde pause, baju biru terus tekan dekat baju hitam"
+Each take is trimmed to the stretch where the physio is actively pressing (checked on 10 fps contact sheets plus a
+motion-energy pass). It now starts on a frame where his hands or elbow are already on the patient and cuts before he
+lets go or stands up:
+- #1 WA0086 1.20-3.45 (static hold and camera look cut; he stands at 3.6 s)
+- #2 WA0088 0.70-3.20 (reach-in cut; elbow already on the hamstring)
+- #3 WA0089 0.90-3.70 (lean-in cut)
+- #4 WA0090 0.05-3.55 (he gets up at 3.7 s)
+- #5 WA0091 0.60-3.50
+Body is now 16.05 s and total 19.45 s. The chip now enters at seg + 0.08 s. The new `stamp_t()` lands GAGAL 0.95 s
+before the cut but keeps the chip readable for at least ~1.5 s on short takes. The punch SFX follows the stamp.
+QA: no frozen frames except the end card. Face audit 195 frames, 0 frames. tiktok_safe sheet OK.
