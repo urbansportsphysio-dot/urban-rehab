@@ -24,8 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, W, H = 30, 1080, 1920
 CX = 518
 TL, TW = 196, 720            # top band: right of the logo badge, x 196-916
-PX, PY, PW, PH = 112, 1140, 668, 106     # instrument cluster (below y 840 text must stay at x <= 780)
-SS, SX0, SY0 = 0.8, 108, 136              # footage scaled 0.8 into the 'infotainment screen' (864x1536 at 108,136)
+PX, PY, PW, PH = 112, 1146, 668, 100     # instrument cluster (below y 840 text must stay at x <= 780)
+SS, SX0, SY0 = 0.8, 108, 130              # footage scaled 0.8 into the 'infotainment screen' (864x1536 at 108,136)
 TOP = 304
 
 
@@ -220,17 +220,17 @@ CL_CSS = f"""
     #cl {{ position: absolute; left: {PX}px; top: {PY}px; width: {PW}px; height: {PH}px; border-radius: 26px; opacity: 0;
            background: linear-gradient(180deg, rgba(22,26,33,0.94), rgba(8,10,13,0.95)); border: 2px solid #2B323C;
            box-shadow: 0 18px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.09); }}
-    #gw {{ position: absolute; left: 8px; top: 4px; width: 124px; height: 100px; }}
-    #gv {{ position: absolute; left: 0; width: 124px; top: 46px; text-align: center; font: 900 34px 'SX', sans-serif; color: var(--teal); line-height: 1; }}
-    #gl {{ position: absolute; left: 0; width: 124px; top: 78px; text-align: center; font: 700 17px 'SC', sans-serif; letter-spacing: 0.18em; color: #9AA6B5; line-height: 1; }}
+    #gw {{ position: absolute; left: 8px; top: 2px; width: 124px; height: 96px; }}
+    #gv {{ position: absolute; left: 0; width: 124px; top: 42px; text-align: center; font: 900 34px 'SX', sans-serif; color: var(--teal); line-height: 1; }}
+    #gl {{ position: absolute; left: 0; width: 124px; top: 72px; text-align: center; font: 700 16px 'SC', sans-serif; letter-spacing: 0.18em; color: #9AA6B5; line-height: 1; }}
     #ndl {{ position: absolute; left: 60px; top: 12px; width: 4px; height: 52px; border-radius: 3px; background: var(--ice); transform-origin: 2px 50px;
            box-shadow: 0 0 10px rgba(255,255,255,0.6); }}
     #hub {{ position: absolute; left: 55px; top: 56px; width: 14px; height: 14px; border-radius: 50%; background: var(--ice); border: 3px solid #0B0D10; }}
-    #scr {{ position: absolute; left: 138px; top: 10px; width: 370px; height: 86px; border-radius: 14px; background: #05080A; border: 2px solid #1E252D;
+    #scr {{ position: absolute; left: 138px; top: 8px; width: 370px; height: 82px; border-radius: 14px; background: #05080A; border: 2px solid #1E252D;
             box-shadow: inset 0 0 24px rgba(34,227,196,0.10); overflow: hidden; }}
     #scr::after {{ content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 4px); }}
-    #lts {{ position: absolute; left: 518px; top: 14px; display: flex; gap: 6px; }}
-    .L {{ position: relative; width: 44px; height: 78px; border-radius: 12px; background: #151A21; border: 2px solid #262C35; display: flex;
+    #lts {{ position: absolute; left: 518px; top: 12px; display: flex; gap: 6px; }}
+    .L {{ position: relative; width: 44px; height: 72px; border-radius: 12px; background: #151A21; border: 2px solid #262C35; display: flex;
           flex-direction: column; align-items: center; justify-content: center; gap: 2px; }}
     .L svg {{ opacity: 0.22; }}
     .L b {{ font: 800 16px 'SC', sans-serif; color: var(--dim); line-height: 1; }}
@@ -260,7 +260,7 @@ T_PERNAH, T_BER, T_HARI, T_ESOK = 0.05, wt("berulang-ulang", HOOK), wt("hari", H
 add("hook", 0, B["PAIN"], f"""
     #h1 {{ position: absolute; left: {TL}px; top: {TOP}px; }}
     #h1 .l1 {{ display: inline-block; padding: 2px 18px 0; border-radius: 12px 12px 0 0; background: var(--amber); color: var(--carbon);
-              font: 900 56px 'SX', sans-serif; line-height: 1.02; text-transform: uppercase; opacity: 0; }}
+              font: 900 52px 'SX', sans-serif; line-height: 1.02; text-transform: uppercase; opacity: 0; }}
     #h1 .l2 {{ display: block; width: max-content; padding: 2px 18px 4px; border-radius: 0 12px 12px 12px; background: var(--glass); color: var(--ice);
               font: 900 56px 'SX', sans-serif; line-height: 1.0; text-transform: uppercase; opacity: 0; }}
     #h1 .l2 i {{ font-style: normal; color: var(--amber); }}
@@ -430,8 +430,8 @@ add("pay", B["PAY"], B["CTA"], f"""
     #pt3 {{ position: absolute; left: {TL}px; top: {TOP}px; }}
     #pt3 .chip {{ border-color: rgba(255,59,48,0.85); }}
     #pt3 .tt b {{ color: var(--red); font-weight: 900; }}
-    #ps {{ position: absolute; left: {TL}px; top: {TOP + 90}px; }}
-    #ps .sub {{ border: 2px solid rgba(34,227,196,0.8); font-size: 40px; }}
+    #ps {{ position: absolute; left: {TL}px; top: {TOP + 82}px; }}
+    #ps .sub {{ border: 2px solid rgba(34,227,196,0.8); font-size: 36px; }}
 """, f"""
     <div id="pt3"><div class="chip"><span class="tag r">{ic("warn", 26, "#E8F1FF")}3 / 3</span><span class="tt">Lampu amaran <b>menyala</b></span></div></div>
     <div id="ps"><div class="sub">= Masa untuk jumpa <span class="tl">fisio</span> {ic("check", 34, "#22E3C4")}</div></div>
@@ -467,7 +467,7 @@ add("cta", B["CTA"], BODY, f"""
 """)
 
 # ================================================================== CAPTIONS on the trip-computer screen (one line, amber block on the active word)
-SCR_X, SCR_Y, SCR_W = PX + 138, PY + 10, 370
+SCR_X, SCR_Y, SCR_W = PX + 138, PY + 8, 370
 chunks, cur = [], []
 for w in FW:
     if cur and (w["s"] - cur[-1]["e"] > 0.5 or len(cur) >= 3 or len(" ".join(x["w"] for x in cur + [w])) > 16 or w["seg"] != cur[-1]["seg"] and
@@ -491,7 +491,7 @@ for k, ch in enumerate(chunks):
         cap_js.append(f'    tl.set("#c{k}w{j}", {{ backgroundColor: "rgba(0,0,0,0)", color: "{col}" }}, {off});')
     cap_js.append(f'    tl.set("#c{k}", {{ opacity: 0 }}, {r(b)});')
 add("caps", 0, BODY, f"""
-    .cap {{ position: absolute; left: {SCR_X}px; top: {SCR_Y}px; width: {SCR_W}px; height: 86px; display: flex; align-items: center; justify-content: center; gap: 2px;
+    .cap {{ position: absolute; left: {SCR_X}px; top: {SCR_Y}px; width: {SCR_W}px; height: 82px; display: flex; align-items: center; justify-content: center; gap: 2px;
            font: 800 46px 'SC', sans-serif; text-transform: uppercase; line-height: 1; white-space: nowrap; opacity: 0;
            text-shadow: 0 0 12px rgba(232,241,255,0.25); }}
     .w {{ display: inline-block; padding: 4px 7px 2px; border-radius: 8px; }}
@@ -559,15 +559,17 @@ for n, (f, t_pic, vol, dmax) in enumerate(sorted(CUES, key=lambda c: c[1])):
 vids, js = [], []
 for i, s in enumerate(SEG):
     same_prev = i > 0 and SEG[i - 1]["clip"] == s["clip"]
-    z0 = 1.06 if (same_prev and vids and 'data-z="1.06"' not in vids[-1]) else 1.0
-    hb_ = HEADS[i]; ox, oy = int((hb_[0] + hb_[2]) / 2 * SS), int(hb_[3] * SS)
+    z0 = 1.0                      # no punch-ins: a bigger head would reach the top band / cluster
+    hb_ = HEADS[i]; ox, oy = int((hb_[0] + hb_[2]) / 2 * SS), int((hb_[1] + hb_[3]) / 2 * SS)
     vids.append(f'''      <div id="w{i}" class="vw" data-z="{z0}" style="transform-origin: {ox}px {oy}px;">
         <video id="v{i}" class="clip" src="assets/footage/{s['clip']}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
                data-track-index="0" data-has-audio="true" data-volume="1" data-audio-group="voice" playsinline></video>
       </div>''')
-    js.append(f'tl.fromTo("#w{i}", {{ scale: {z0} }}, {{ scale: {r(z0 + 0.006 * s["dur"])}, duration: {s["dur"]}, ease: "none" }}, {s["start"]});')
+    js.append(f'tl.fromTo("#w{i}", {{ scale: {z0} }}, {{ scale: {r(z0 + 0.003 * s["dur"])}, duration: {s["dur"]}, ease: "none" }}, {s["start"]});')
 vids = [re.sub(r' data-z="[^"]*"', "", v) for v in vids]
-vids = ['      <div id="dash"></div><div id="bez"></div>', '      <div id="scrn">'] + vids + ['      </div>']
+vids = ['      <div id="dash"></div><div id="bez"></div>', '      <div id="scrn">'] + vids + ['        <div id="flash"></div>', '      </div>']
+for i, s in enumerate(SEG[1:], 1):   # jump cuts: a quick screen flicker hides the jump (no punch-ins in this video)
+    js.append(f'tl.fromTo("#flash", {{ opacity: 0.32 }}, {{ opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }}, {s["start"]});')
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
     {"t": 0, "v": 0.3}, {"t": 0.9, "v": 0.15}, {"t": r(BODY - 0.15), "v": 0.15}, {"t": r(BODY + 0.25), "v": 0.6}, {"t": r(TOTAL - 0.9), "v": 0.6},
@@ -600,6 +602,7 @@ index = f"""<!doctype html>
       #bez {{ position: absolute; left: {SX0 - 8}px; top: {SY0 - 8}px; width: {int(W * SS) + 16}px; height: {int(H * SS) + 16}px; border-radius: 44px; z-index: 0;
              background: linear-gradient(180deg, #2B323C, #12161B); box-shadow: 0 0 0 2px rgba(255,176,32,0.35), 0 30px 80px rgba(0,0,0,0.7); }}
       #scrn {{ position: absolute; left: {SX0}px; top: {SY0}px; width: {int(W * SS)}px; height: {int(H * SS)}px; border-radius: 36px; overflow: hidden; z-index: 1; background: #000; }}
+      #flash {{ position: absolute; inset: 0; z-index: 3; background: #FFF4DC; opacity: 0; }}
       .vw {{ position: absolute; left: 0; top: 0; width: {int(W * SS)}px; height: {int(H * SS)}px; z-index: 1; }}
       .vw video {{ position: absolute; left: 0; top: 0; width: {int(W * SS)}px; height: {int(H * SS)}px; object-fit: cover; }}
       #logo {{ position: absolute; left: 119px; top: 240px; width: 64px; height: 64px; z-index: 7; border-radius: 14px; background: #fff; border: 3px solid #FFB020; }}
