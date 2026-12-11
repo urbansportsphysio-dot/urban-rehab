@@ -1,7 +1,7 @@
 """HyperFrames project generator: Yamuna Ganesan, "3 tanda anda perlu jumpa fisio" (sakit belakang, Malay, talking head).
 
-Story: hook (sakit belakang berulang-ulang? hari ni sakit, esok sakit) -> pain everywhere (duduk / kasut / jalan) ->
-"tak apalah, boleh tahan, esoklah" -> credibility (17 tahun, pesakit datang bila dah teruk; tak payah tunggu teruk) ->
+Story (v2, < 60 s; the male-voice clip WA0041 is out): hook (sakit belakang berulang-ulang? hari ni sakit, esok sakit) ->
+"berbulan-bulan, tak apalah, boleh tahan" -> credibility (17 tahun, pesakit datang bila dah teruk) ->
 "macam mana nak tahu bila nak jumpa fisio?" -> TANDA 1 / 2 / 3 -> "kalau ada tiga tanda ini" -> CTA Urban -> end card.
 
 Look (new, unlike every earlier video): "dashboard warning lights". The body is a car: a dark instrument cluster docks in
@@ -40,11 +40,11 @@ SEG, t = [], 0.0
 for s in EDL:
     SEG.append(dict(clip=s["clip"], src=s["in"], out=s["out"], start=r(t), dur=r(s["out"] - s["in"]))); t += s["out"] - s["in"]
 BODY = r(t)
-END = 3.6
+END = 3.2
 TOTAL = r(BODY + END)
 FILMW = json.load(open(os.path.join(HERE, "film_words.json")))
 # Whisper fixes keyed by film start time ("" drops the word). Checked against the per-clip passes.
-FIX = {17.3: "tak apalah", 57.68: "", 74.66: "Centre", 70.28: "", 10.86: "ish", 44.6: "3"}
+FIX = {5.16: "", 7.62: "tak apalah", 27.24: "3", 48.4: "", 53.08: "", 54.8: "membantu anda"}
 PROPER = {"urban": "Urban", "sports": "Sports", "rehab": "Rehab", "centre": "Centre"}
 KEY = {"sakit": "a", "berulang-ulang": "a", "teruk": "r", "berbulan-bulan": "a", "tahan": "a", "esok": "a", "tidur": "a", "drive": "a",
        "duduk": "a", "kasut": "a", "jalan": "a", "kerap": "a", "balik": "a", "aktiviti": "a", "terbatas": "a", "tanda": "a", "tunggu": "r",
@@ -83,9 +83,9 @@ def wt(word, seg=None, k=0, end=False):
     return hits[k]["e" if end else "s"]
 
 
-HOOK, PAIN, IGN, AUTH, Q, T1, T2, T3, PAY, CTA = (0, 1), (2,), (3,), (4, 5), (6,), (7,), (8,), (9, 10), (11,), (12,)
-B = {name: SEG[g[0]]["start"] for name, g in dict(HOOK=HOOK, PAIN=PAIN, IGN=IGN, AUTH=AUTH, Q=Q, T1=T1, T2=T2, T3=T3, PAY=PAY, CTA=CTA).items()}
-B["AUTH2"] = SEG[5]["start"]; B["END"] = BODY
+HOOK, IGN, AUTH, Q, T1, T2, T3, PAY, CTA = (0, 1), (2,), (3,), (4,), (5,), (6,), (7, 8), (9,), (10,)
+B = {name: SEG[g[0]]["start"] for name, g in dict(HOOK=HOOK, IGN=IGN, AUTH=AUTH, Q=Q, T1=T1, T2=T2, T3=T3, PAY=PAY, CTA=CTA).items()}
+B["END"] = BODY
 
 
 def head_top(segs):
@@ -187,8 +187,7 @@ LIGHTS = [("repeat", "1"), ("moon", "2"), ("run", "3")]
 GA = [  # (film time, needle value 0-100, ease duration)
     (0.0, 0, 0.01), (0.2, 100, 0.4), (0.62, 18, 0.35),
     (wt("sakit", HOOK, 0), 40, 0.4), (wt("esok", HOOK), 55, 0.4),
-    (wt("duduk", PAIN), 60, 0.3), (wt("kasut", PAIN), 68, 0.3), (wt("jalan", PAIN), 76, 0.3),
-    (wt("tahan", IGN), 72, 0.4), (wt("teruk", AUTH, 0), 96, 0.45), (wt("teruk", AUTH, 1), 92, 0.3),
+    (wt("berbulan-bulan", IGN), 64, 0.4), (wt("tahan", IGN), 74, 0.4), (wt("teruk", AUTH, 0), 96, 0.45),
     (B["Q"] + 0.2, 55, 0.5), (wt("balik", T1), 68, 0.35), (wt("tidur", T2), 78, 0.35), (wt("terbatas", T3), 88, 0.35),
     (wt("tanda", PAY), 100, 0.4), (wt("membantu", CTA), 12, 0.9)]
 
@@ -252,12 +251,12 @@ add("cluster", 0, BODY, CL_CSS, f"""
 {chr(10).join(g_js)}
 {chr(10).join(l_js)}
     tl.to("#cl", {{ borderColor: "#FF3B30", duration: 0.1, yoyo: true, repeat: 3 }}, {r(wt("teruk", AUTH, 0))});
-    tl.to("#cl", {{ opacity: 0, y: 40, duration: 0.25, ease: "power2.in" }}, {r(BODY - 0.25)});
+    tl.to("#cl", {{ opacity: 0, duration: 0.25, ease: "power2.in" }}, {r(BODY - 0.25)});
 """, z=6)
 
 # ================================================================== 1. HOOK (top band: big question, then HARI INI / ESOK)
 T_PERNAH, T_BER, T_HARI, T_ESOK = 0.05, wt("berulang-ulang", HOOK), wt("hari", HOOK), wt("esok", HOOK)
-add("hook", 0, B["PAIN"], f"""
+add("hook", 0, B["IGN"], f"""
     #h1 {{ position: absolute; left: {TL}px; top: {TOP}px; }}
     #h1 .l1 {{ display: inline-block; padding: 2px 18px 0; border-radius: 12px 12px 0 0; background: var(--amber); color: var(--carbon);
               font: 900 52px 'SX', sans-serif; line-height: 1.02; text-transform: uppercase; opacity: 0; }}
@@ -280,32 +279,11 @@ add("hook", 0, B["PAIN"], f"""
 {pop_in("#d1", T_HARI - 0.05)}
 {pop_in("#d2", T_ESOK - 0.05)}
     tl.to(".day svg:last-child", {{ opacity: 0.25, duration: 0.1, yoyo: true, repeat: 5, ease: "steps(1)" }}, {r(T_ESOK + 0.3)});
-    tl.to(["#d1", "#d2"], {{ opacity: 0, duration: 0.18 }}, {r(B["PAIN"] - 0.2)});
-""")
-
-# ================================================================== 2. PAIN: duduk / kasut / jalan + "ish macam mana ni"
-T_DUD, T_KAS, T_JAL, T_ISH = wt("duduk", PAIN), wt("kasut", PAIN), wt("jalan", PAIN), wt("ish", PAIN)
-pc = [("chair", "Duduk lama", T_DUD), ("shoe", "Pakai kasut", T_KAS - 0.4), ("walk", "Jalan", T_JAL)]
-add("pain", B["PAIN"], B["IGN"], f"""
-    #pt {{ position: absolute; left: {TL}px; top: {TOP}px; }}
-    #prow {{ position: absolute; left: {TL}px; top: {TOP + 88}px; display: flex; gap: 10px; }}
-    .pc {{ display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px; border-radius: 14px; background: var(--glass);
-          border: 2px solid rgba(255,176,32,0.6); opacity: 0; }}
-    .pc b {{ font: 800 36px 'SC', sans-serif; text-transform: uppercase; white-space: nowrap; line-height: 1; }}
-""", f"""
-    <div id="pt"><div class="chip"><span class="tag">{ic("warn", 26, "#0B0D10")}AMARAN</span><span class="tt">Semua pun <span class="a">sakit</span></span></div></div>
-    <div id="prow">{"".join(f'<div class="pc" id="pc{k}">{ic(n, 38)}<b>{lab}</b></div>' for k, (n, lab, _) in enumerate(pc))}</div>
-""", f"""
-{pop_in("#pt .chip", 0.08)}
-""" + "\n".join(pop_in(f"#pc{k}", rel(B["PAIN"], tt - 0.08)) for k, (_, _, tt) in enumerate(pc)) + f"""
-    tl.to(".pc", {{ x: 6, duration: 0.05, yoyo: true, repeat: 5 }}, {rel(B["PAIN"], T_ISH)});
-    tl.to(".pc", {{ borderColor: "#FF3B30", duration: 0.1 }}, {rel(B["PAIN"], T_ISH)});
-    tl.to(["#pt .chip", ".pc"], {{ opacity: 0, y: -12, duration: 0.18, stagger: 0.03 }}, {rel(B["PAIN"], B["IGN"] - 0.3)});
+    tl.to(["#d1", "#d2"], {{ opacity: 0, duration: 0.18 }}, {r(B["IGN"] - 0.2)});
 """)
 
 # ================================================================== 3. IGNORE: berbulan-bulan, tak apalah boleh tahan, esoklah (snooze x2)
-T_BB, T_TAK, T_TAHAN, T_E1, T_E2, T_FIS = (wt("berbulan-bulan", IGN), wt("tak", IGN), wt("tahan", IGN), wt("esok", IGN, 0), wt("esok", IGN, 1),
-                                           wt("fisio", IGN))
+T_BB, T_TAK, T_TAHAN = wt("berbulan-bulan", IGN), wt("tak", IGN), wt("tahan", IGN)
 add("ignore", B["IGN"], B["AUTH"], f"""
     #it {{ position: absolute; left: {TL}px; top: {TOP}px; }}
     #mo {{ position: relative; display: inline-block; width: 30px; height: 54px; vertical-align: -6px; }}
@@ -322,10 +300,8 @@ add("ignore", B["IGN"], B["AUTH"], f"""
 """, f"""
     <div id="it"><div class="chip"><span class="tag r">{ic("clock", 26, "#E8F1FF")}DAH</span><span class="tt"><span id="mo"><span>1</span><span>3</span><span>6</span></span> bulan sakit?</span></div></div>
     <div id="ab"><div id="btn">{ic("warn", 34, "#5B6675")}<span>Abaikan</span><span class="dm">/ tahan je</span></div><div id="tap"></div></div>
-    <div class="sz" id="s1" style="top: {TOP + 172}px;">{ic("clock", 36, "#E8F1FF")}<b>Esok lah <span class="dm">· snooze</span></b></div>
-    <div class="sz" id="s2" style="top: {TOP + 172}px; left: {TL + 300}px;">{ic("clock", 36, "#E8F1FF")}<b>Esok lah lagi <span class="a">x2</span></b></div>
 """, f"""
-{pop_in("#it .chip", rel(B["IGN"], T_BB - 0.5))}
+{pop_in("#it .chip", rel(B["IGN"], max(B["IGN"] + 0.06, T_BB - 0.5)))}
     tl.set("#mo span:nth-child(1)", {{ opacity: 0 }}, {rel(B["IGN"], T_BB + 0.2)});
     tl.fromTo("#mo span:nth-child(2)", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.12 }}, {rel(B["IGN"], T_BB + 0.2)});
     tl.set("#mo span:nth-child(2)", {{ opacity: 0 }}, {rel(B["IGN"], T_BB + 0.6)});
@@ -334,14 +310,11 @@ add("ignore", B["IGN"], B["AUTH"], f"""
     tl.fromTo("#tap", {{ opacity: 0, scale: 1.6 }}, {{ opacity: 1, scale: 1, duration: 0.2 }}, {rel(B["IGN"], T_TAHAN - 0.2)});
     tl.to("#btn", {{ scale: 0.92, backgroundColor: "#2B323C", duration: 0.08, yoyo: true, repeat: 1 }}, {rel(B["IGN"], T_TAHAN)});
     tl.to("#tap", {{ opacity: 0, duration: 0.2 }}, {rel(B["IGN"], T_TAHAN + 0.25)});
-{pop_in("#s1", rel(B["IGN"], T_E1 - 0.05))}
-{pop_in("#s2", rel(B["IGN"], T_E2 - 0.05))}
-    tl.to(["#s1", "#s2"], {{ x: 5, duration: 0.04, yoyo: true, repeat: 7 }}, {rel(B["IGN"], T_E2 + 0.3)});
-    tl.to(["#it .chip", "#btn", "#s1", "#s2"], {{ opacity: 0, y: -12, duration: 0.18, stagger: 0.03 }}, {rel(B["IGN"], B["AUTH"] - 0.3)});
+    tl.to(["#it .chip", "#btn"], {{ opacity: 0, y: -12, duration: 0.18, stagger: 0.03 }}, {rel(B["IGN"], B["AUTH"] - 0.3)});
 """)
 
 # ================================================================== 4. AUTH: Yamuna Ganesan, 17 tahun; sakit dah teruk; tak payah tunggu teruk
-T_SEB, T_17, T_TER, T_SEBN, T_TUNG = wt("sebagai", AUTH), wt("17", AUTH), wt("teruk", AUTH, 0), wt("sebenarnya", AUTH), wt("tunggu", AUTH)
+T_SEB, T_17, T_TER = wt("sebagai", AUTH), wt("17", AUTH), wt("teruk", AUTH, 0)
 add("auth", B["AUTH"], B["Q"], f"""
     #np {{ position: absolute; left: {TL}px; top: {TOP}px; opacity: 0; }}
     #np .nm {{ display: inline-block; padding: 2px 18px 0; border-radius: 12px 12px 0 0; background: var(--ice); color: var(--carbon);
@@ -358,7 +331,6 @@ add("auth", B["AUTH"], B["Q"], f"""
 """, f"""
     <div id="np"><div class="nm">Yamuna Ganesan</div><div class="rl"><div class="yr"><b>17</b><span>TAHUN</span></div><span>Fisioterapis</span></div><div id="sw"></div></div>
     <div id="tr"><div class="sub" style="border: 2px solid rgba(255,59,48,0.8);">{ic("warn", 34, "#FF3B30")}Datang bila sakit <span class="rd">dah teruk</span></div></div>
-    <div id="jt"><div class="chip"><span class="tag r">{ic("x", 24, "#E8F1FF")}JANGAN</span><span class="tt">Tunggu sampai <span class="rd">zon merah</span></span></div></div>
 """, f"""
     tl.fromTo("#np", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }}, {rel(B["AUTH"], max(B["AUTH"] + 0.05, T_SEB - 0.1))});
     tl.fromTo("#np .yr", {{ scale: 0.5 }}, {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {rel(B["AUTH"], T_17 - 0.05)});
@@ -366,10 +338,7 @@ add("auth", B["AUTH"], B["Q"], f"""
     tl.set("#sw", {{ opacity: 0 }}, {rel(B["AUTH"], T_17 + 0.5)});
     tl.fromTo("#tr .sub", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }}, {rel(B["AUTH"], T_TER - 1.3)});
     tl.to("#tr .sub", {{ x: 6, duration: 0.04, yoyo: true, repeat: 5 }}, {rel(B["AUTH"], T_TER)});
-    tl.to(["#np", "#tr .sub"], {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["AUTH"], B["AUTH2"] - 0.2)});
-{pop_in("#jt .chip", rel(B["AUTH"], max(B["AUTH2"] + 0.02, T_SEBN - 0.05)))}
-    tl.to("#jt .tag", {{ scale: 1.12, duration: 0.1, yoyo: true, repeat: 1 }}, {rel(B["AUTH"], T_TUNG)});
-    tl.to("#jt .chip", {{ opacity: 0, duration: 0.18 }}, {rel(B["AUTH"], B["Q"] - 0.2)});
+    tl.to(["#np", "#tr .sub"], {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["AUTH"], B["Q"] - 0.2)});
 """)
 
 # ================================================================== 5. Q: bila perlu jumpa fisio? -> 3 lampu amaran
@@ -384,7 +353,7 @@ add("q", B["Q"], B["T1"], f"""
 """, f"""
 {pop_in("#qt .chip", 0.08)}
     tl.fromTo("#qs .sub", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }}, {rel(B["Q"], T_JUM - 0.8)});
-    tl.to("#qs .sub", {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.75)});   # her head rises before the cut
+    tl.to("#qs .sub", {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.75)});   // her head rises before the cut
     tl.to("#qt .chip", {{ opacity: 0, y: -12, duration: 0.18 }}, {rel(B["Q"], B["T1"] - 0.2)});
 """)
 
@@ -394,14 +363,14 @@ def tanda(name, n, title, icon, a, b, subs):
     """subs: list of (html, time)"""
     sub_html = "".join(f'<div class="ts" id="{name}s{k}">{h}</div>' for k, (h, _) in enumerate(subs))
     js = (f'    tl.fromTo("#{name}c", {{ opacity: 0, x: -80 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }}, 0.06);\n'
-          f'    tl.fromTo("#{name}c .big", {{ scale: 1.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }}, 0.14);\n'
+          f'    tl.fromTo("#{name}c .big", {{ scale: 1.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }}, 0.14);\n'
           + "\n".join(pop_in(f"#{name}s{k}", rel(a, tt), y=-16) for k, (_, tt) in enumerate(subs))
           + f'\n    tl.to(["#{name}c", "#{name} .ts"], {{ opacity: 0, y: -12, duration: 0.18, stagger: 0.02 }}, {rel(a, b - 0.22)});')
     add(name, a, b, f"""
     #{name}c {{ position: absolute; left: {TL}px; top: {TOP}px; display: flex; align-items: stretch; border-radius: 16px; overflow: hidden; background: var(--glass);
                border: 2px solid rgba(255,176,32,0.7); box-shadow: 0 10px 30px rgba(0,0,0,0.45); opacity: 0; }}
     #{name}c .nb {{ display: flex; align-items: center; gap: 6px; padding: 0 14px 0 12px; background: var(--amber); color: var(--carbon); }}
-    #{name}c .big {{ font: 900 76px 'SX', sans-serif; line-height: 1; }}
+    #{name}c .big {{ font: 900 76px 'SX', sans-serif; line-height: 1; transform-origin: 50% 90%; }}
     #{name}c .tx {{ padding: 4px 20px 6px 16px; }}
     #{name}c .tx small {{ display: block; font: 800 28px 'SC', sans-serif; letter-spacing: 0.14em; color: var(--amber); line-height: 1.1; }}
     #{name}c .tx b {{ display: block; font: 900 56px 'SX', sans-serif; text-transform: uppercase; line-height: 1.0; white-space: nowrap; }}
@@ -417,10 +386,9 @@ def tanda(name, n, title, icon, a, b, subs):
 T_KAT, T_3H, T_BAL, T_KER = wt("katakan", T1), wt("3", T1), wt("balik", T1), wt("kerap", T1)
 tanda("t1", 1, 'Sakit <span class="a">datang balik</span>', "repeat", B["T1"], B["T2"],
       [(f'{ic("cal", 32)}Lepas 3 hari <span class="a">sakit lagi</span>', T_3H - 0.1), (f'{ic("repeat", 32)}Makin <span class="a">kerap</span>', T_KER - 0.15)])
-T_TID, T_BAN, T_DRV, T_DUD2 = wt("tidur", T2), wt("bangun", T2), wt("drive", T2), wt("duduk", T2)
+T_TID, T_BAN = wt("tidur", T2), wt("bangun", T2)
 tanda("t2", 2, 'Sakit <span class="a">ganggu rutin</span>', "moon", B["T2"], B["T3"],
-      [(f'{ic("bed", 30)}Tidur', T_TID - 0.1), (f'{ic("sun", 30)}Bangun pagi', T_BAN - 0.1), (f'{ic("wheel", 30)}Drive', T_DRV - 0.1),
-       (f'{ic("chair", 30)}Duduk 5 min', T_DUD2 - 0.1)])
+      [(f'{ic("bed", 30)}Tidur', T_TID - 0.1), (f'{ic("sun", 30)}Bangun pagi', T_BAN - 0.1)])
 T_AKT, T_DUL, T_SEK = wt("aktiviti", T3), wt("dulu", T3), wt("sekarang", T3)
 tanda("t3", 3, 'Aktiviti <span class="a">terbatas</span>', "run", B["T3"], B["PAY"],
       [(f'Dulu boleh {ic("check", 32, "#22E3C4")}', T_DUL - 0.05), (f'Sekarang {ic("x", 32, "#FF3B30")}', T_SEK - 0.05)])
@@ -522,29 +490,28 @@ add("endcard", BODY, TOTAL, f"""
     tl.fromTo("#elogo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.15);
     tl.fromTo("#elt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.4);
     tl.fromTo("#elt .L", { scale: 0.4 }, { scale: 1, duration: 0.3, stagger: 0.1, ease: "back.out(3)" }, 0.4);
-    tl.fromTo("#e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.75);
-    tl.fromTo("#ewa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 1.15);
-    tl.fromTo("#eloc", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.45);
-    tl.to("#ewa", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.3);
+    tl.fromTo("#e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.55);
+    tl.fromTo("#ewa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 0.75);
+    tl.fromTo("#eloc", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.9);
+    tl.to("#ewa", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.9);
 """, z=8)
 
 # ================================================================== SFX
 info = json.load(open(os.path.join(PROJ, "assets", "sfx_info.json")))
 CUES = [("click", 0.02, 0.35, None), ("holo", 0.2, 0.18, 1.0), ("data", 0.3, 0.18, None), ("whoosh_c", 0.08, 0.2, None), ("swish", T_BER - 0.15, 0.2, None),
         ("pop", T_HARI - 0.05, 0.26, None), ("warn", T_ESOK - 0.05, 0.14, 0.8),
-        ("whoosh_a", B["PAIN"] - 0.1, 0.18, None)] + [("pop", tt - 0.08, 0.26, None) for _, _, tt in pc] + [("dizzy", T_ISH, 0.12, 0.8),
-        ("whoosh_a", B["IGN"] - 0.1, 0.18, None), ("pop", T_BB - 0.5, 0.24, None), ("tick", T_BB + 0.2, 0.25, None), ("tick", T_BB + 0.6, 0.25, None),
-        ("click_b", T_TAHAN, 0.32, None), ("notif", T_E1 - 0.05, 0.2, None), ("notif", T_E2 - 0.05, 0.22, None),
+        ("whoosh_a", B["IGN"] - 0.1, 0.18, None), ("pop", max(B["IGN"] + 0.06, T_BB - 0.5), 0.24, None), ("tick", T_BB + 0.2, 0.25, None), ("tick", T_BB + 0.6, 0.25, None),
+        ("click_b", T_TAHAN, 0.32, None),
         ("whoosh_c", B["AUTH"] - 0.1, 0.2, None), ("swipe", T_SEB - 0.1, 0.24, None), ("shimmer", T_17, 0.16, None), ("alert", T_TER, 0.14, 0.9),
-        ("punch", B["AUTH2"] + 0.05, 0.2, 0.8), ("whoosh_c", B["Q"] - 0.1, 0.2, None), ("pop", B["Q"] + 0.08, 0.26, None), ("data", T_JUM, 0.2, None)] + \
+        ("whoosh_c", B["Q"] - 0.1, 0.2, None), ("pop", B["Q"] + 0.08, 0.26, None), ("data", T_JUM, 0.2, None)] + \
        [("whoosh_b", B[k] - 0.12, 0.2, None) for k in ("T1", "T2", "T3")] + [("punch", B[k] + 0.14, 0.2, 0.8) for k in ("T1", "T2", "T3")] + \
        [("warn", tt, 0.16, 0.9) for tt in T_L] + \
-       [("pop", tt, 0.22, None) for tt in (T_3H - 0.1, T_KER - 0.15, T_TID - 0.1, T_BAN - 0.1, T_DRV - 0.1, T_DUD2 - 0.1, T_DUL - 0.05)] + \
+       [("pop", tt, 0.22, None) for tt in (T_3H - 0.1, T_KER - 0.15, T_TID - 0.1, T_BAN - 0.1, T_DUL - 0.05)] + \
        [("glitch", T_SEK - 0.05, 0.12, 0.6), ("whoosh_c", B["PAY"] - 0.1, 0.2, None), ("alarm", T_TANDA, 0.12, 1.2), ("confirm", T_INI, 0.24, None),
         ("whoosh_a", B["CTA"] - 0.1, 0.2, None), ("pop", T_JG - 0.1, 0.26, None), ("pop", T_DS - 0.05, 0.26, None), ("swipe", T_URB - 0.15, 0.22, None),
         ("granted", T_MEM, 0.16, 1.2),
         ("whoosh_a", BODY - 0.05, 0.24, None), ("punch", BODY + 0.45, 0.18, 0.8), ("tick", BODY + 0.45, 0.2, None), ("tick", BODY + 0.55, 0.2, None),
-        ("tick", BODY + 0.65, 0.2, None), ("pop", BODY + 1.15, 0.26, None), ("click", BODY + 2.3, 0.2, None)]
+        ("tick", BODY + 0.65, 0.2, None), ("pop", BODY + 0.75, 0.26, None), ("click", BODY + 1.9, 0.2, None)]
 sfx_tags, lanes_end = [], []
 for n, (f, t_pic, vol, dmax) in enumerate(sorted(CUES, key=lambda c: c[1])):
     start = r(max(0.0, t_pic + 1 / FPS - info[f]["peak"]))

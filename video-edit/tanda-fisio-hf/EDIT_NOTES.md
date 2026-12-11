@@ -1,34 +1,37 @@
 # 3 tanda perlu jumpa fisio (Yamuna Ganesan, sakit belakang), HyperFrames
 
-**Status:** PREVIEW sent (11 Dec 2026). QA: face audit 812 frames, **0 frames** (end card skipped); tiktok_safe sheet OK; hyperframes check 0 errors; preview -14.2 LUFS.
+**Status:** PREVIEW v2 sent (11 Dec 2026): under 1 minute, male voice removed. QA results below.
 
 Drive folder 1KAU0gE_2Q8t-HI6ColwsxWZK3R0wHMOe: WA0037, 40, 41, 42, 43, 44. Talking head in a hotel garden, Malay.
 - Whisper large-v3 missed 1-30 s of WA0044 (a dropped 30 s window), so that stretch was transcribed again on its own.
 - Merged word timings: `words.json`.
 
-## Story (edl.json -> snap_edl.py -> hand fixes -> edl_snapped.json, 77.6 s + 3.6 s end card)
-1. **Hook:**
-   - WA0037 "Pernah tak sakit belakang ni berulang-ulang? Hari ni sakit, esok sakit." The repeated "rasa macam berulang-ulang" is cut.
-   - WA0041 "Duduk lama sakit, pakai kasut pun sakit, jalan pun sakit. Ish macam mana ni sakit ni?"
-2. **Abaikan:** WA0043 "berbulan-bulan ... tak apalah boleh tahan ... esoklah jumpa doktor / fisio". Its second half repeats WA0041, so it is cut.
-3. **Kredibiliti:**
-   - WA0040 "pengalaman 17 tahun ... pesakit datang bila sakit dah teruk".
-   - WA0040 "Sebenarnya tak payah tunggu pun sakit tu jadi teruk".
-   - The flub "jatankah? macam mana saya cakap?" and the repeated CTA are cut.
+## v2 (client: "kurang dari 1 minit" + "ada suara lelaki, buang part tu")
+- **Male voice = all of WA0041** ("Duduk lama sakit, pakai kasut pun sakit, jalan pun sakit. Macam mana ni sakitnya?").
+  Median pitch per word (librosa pyin) is 70-120 Hz there; her voice is 200-380 Hz everywhere else. Removed.
+  The off-camera "Satu, dua, tiga" (WA0044 0-1 s, ~95 Hz) and the WA0043 tail (~70 Hz) are male too; both were already outside the edit.
+- To get under 60 s:
+  - WA0043 starts at "berbulan-bulan" (the repeated "Adakah sakit belakang anda" is gone) and ends at "boleh tahan lagi".
+  - "Sebenarnya tak payah tunggu" is dropped (the CTA says "jangan tunggu").
+  - TANDA 2 keeps only "tak boleh tidur / bangun pagi je sakit".
+  - End card is 3.2 s.
+- Total **58.8 s** (55.6 s body + 3.2 s end card).
+
+## Story (edl_snapped.json)
+1. **Hook:** WA0037 "Pernah tak sakit belakang ni berulang-ulang? Hari ni sakit, esok sakit."
+2. **Abaikan:** WA0043 1.88-6.54 "berbulan-bulan, tapi anda rasa tak apalah, saya boleh tahan lagi".
+3. **Kredibiliti:** WA0040 "pengalaman 17 tahun ... pesakit datang bila sakit dah teruk".
 4. **Soalan:** WA0044 "Macam mana nak tahu bila nak jumpa fisio?"
 5. **Tanda:**
-   - TANDA 1: sakit datang balik lepas 3 hari / makin kerap. The English "compared to what it was last time" is cut.
-   - TANDA 2: tak boleh tidur, bangun pagi, drive, duduk 5 minit. "Itu nombor dua" is cut.
+   - TANDA 1: sakit datang balik lepas 3 hari / makin kerap.
+   - TANDA 2 (18.64-23.22): tak boleh tidur, bangun pagi je sakit.
    - TANDA 3: aktiviti harian terbatas, "dulu boleh buat, tapi sekarang dah tak boleh buat".
-6. **Kesimpulan:** WA0044 "Kalau ada tiga tanda ini, inilah masa ... fisioterapi". WA0042's "Inilah masa terbaik" repeats it, so that part is dropped.
-7. **CTA:** WA0042 "Jangan tunggu. Datang sekarang. Kami di Urban Sports and Rehab Centre akan bersedia untuk membantu anda." The "So" and "Thank you" are cut.
+6. **Kesimpulan:** WA0044 "Kalau ada tiga tanda ini, inilah masa ... fisioterapi".
+7. **CTA:** WA0042 "Jangan tunggu. Datang sekarang. Kami di Urban Sports and Rehab Centre akan bersedia untuk membantu anda."
 
-Hand fixes to the cut points:
-- WA0037 out at 2.94 (end of "-ulang" tail).
-- WA0041 kept to 7.78.
-- WA0040 30.72-33.84.
-- WA0044 TANDA 2 ends at 27.78; TANDA 3 starts 28.75 (the gap before "Nombor").
-- WA0042 ends at 17.30.
+Caption fixes (FIX in build.py, keyed by film time):
+- Drop "Sudah" at the cut, "Jadi" (really "So") and the invented "Kita".
+- "takpelah" -> "tak apalah", "tiga" -> "3", "bantuan" -> "membantu anda".
 
 ## Look: "dashboard warning lights" (new)
 The body is treated as a car.
@@ -43,10 +46,8 @@ The body is treated as a car.
 - **Top band** (y 304-, per-segment head tops in heads.json): chips for each beat:
   - SAKIT BELAKANG BERULANG-ULANG?
   - HARI INI / ESOK
-  - DUDUK LAMA / PAKAI KASUT / JALAN
-  - 1→3→6 BULAN SAKIT? + ABAIKAN button + "ESOK LAH" snoozes
+  - 1→3→6 BULAN SAKIT? + ABAIKAN button
   - YAMUNA GANESAN 17 TAHUN FISIOTERAPIS
-  - JANGAN TUNGGU SAMPAI ZON MERAH
   - BILA PERLU JUMPA FISIO?
   - TANDA n/3 cards with sub-chips
   - 3/3 LAMPU AMARAN MENYALA = MASA JUMPA FISIO
@@ -60,7 +61,7 @@ The body is treated as a car.
 - `voice_prep.sh`: every proxy at -16 LUFS.
 - **Music:** "Local Forecast - Elevator" by Kevin MacLeod (incompetech.com), CC BY 4.0. 0.15 under the voice, 0.6 on the end card.
   **Credit it in the caption.**
-- **SFX:** ignition click/holo, pops on chips, tick for the month flip, click on ABAIKAN, notification on each "esok lah",
+- **SFX:** ignition click/holo, pops on chips, tick for the month flip, click on ABAIKAN,
   alert on "teruk", warn on each tell-tale, alarm on "tiga tanda", granted on "membantu anda".
 
 ## Build
