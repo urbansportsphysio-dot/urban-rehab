@@ -553,7 +553,7 @@ vids = ['      <div id="map"><svg id="iso" viewBox="0 0 1080 1920" width="1080" 
 
 mus_auto = {"version": 1, "lanes": [{"target": "volume", "points": [
     {"t": 0, "v": 0.22}, {"t": 0.8, "v": 0.13}] + [p for s in SEG if s["mute"] and not s["aclip"] for p in (       # lift the music while a clip is muted
-        {"t": r(s["start"] - 0.1), "v": 0.13}, {"t": r(s["start"] + 0.3), "v": 0.34}, {"t": r(s["start"] + s["dur"] - 0.3), "v": 0.34}, {"t": r(s["start"] + s["dur"] + 0.1), "v": 0.13})] + [
+        {"t": r(s["start"] - 0.1), "v": 0.13}, {"t": r(s["start"] + 0.3), "v": 0.7}, {"t": r(s["start"] + s["dur"] - 0.3), "v": 0.7}, {"t": r(s["start"] + s["dur"] + 0.1), "v": 0.13})] + [
     {"t": r(BODY - 0.15), "v": 0.13}, {"t": r(BODY + 0.25), "v": 0.55}, {"t": r(TOTAL - 0.9), "v": 0.55},
     {"t": r(TOTAL - 0.05), "v": 0.0}]}]}
 hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '

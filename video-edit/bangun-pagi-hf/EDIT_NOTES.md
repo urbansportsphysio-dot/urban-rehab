@@ -95,5 +95,5 @@ Cut, and why:
 - Resemblyzer still scores those chunks as her (0.79-0.84), and her mouth moves on screen. So the client's ear decides, and
   the clip is muted (`"mute": true` in `edl_snapped.json`).
 - What stays: the picture, the 4 step tiles and the captions, which now read as on-screen instructions. The clock ticks stay,
-  and the music lifts to 0.34 for that stretch.
+  and the music lifts to 0.7 for that stretch (about -24 dB mean, against -16 for speech).
 - "So, apa kita boleh buat?" (WA0050, 29.4-30.4 s) is kept. Ask the client if the voice they meant was there instead.
