@@ -1,6 +1,6 @@
 # 3 tanda perlu jumpa fisio (Yamuna Ganesan, sakit belakang), HyperFrames
 
-**Status:** FINAL delivered (11 Dec 2026): UrbanRehab_3TandaJumpaFisio_FINAL.mp4, 1080x1920 30fps CRF 16, 58.8 s, -14.2 LUFS. PREVIEW v2: male voice removed. QA: face audit 588 frames, **0 frames** (end card skipped); tiktok_safe sheet OK; hyperframes check 0 errors; preview -14.2 LUFS.
+**Status:** FINAL + caption/covers delivered (11 Dec 2026; CAPTIONS.md, thumbnail.py): UrbanRehab_3TandaJumpaFisio_FINAL.mp4, 1080x1920 30fps CRF 16, 58.8 s, -14.2 LUFS. PREVIEW v2: male voice removed. QA: face audit 588 frames, **0 frames** (end card skipped); tiktok_safe sheet OK; hyperframes check 0 errors; preview -14.2 LUFS.
 
 Drive folder 1KAU0gE_2Q8t-HI6ColwsxWZK3R0wHMOe: WA0037, 40, 41, 42, 43, 44. Talking head in a hotel garden, Malay.
 - Whisper large-v3 missed 1-30 s of WA0044 (a dropped 30 s window), so that stretch was transcribed again on its own.
