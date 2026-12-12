@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** PREVIEW v4 (full screen, demo voice back, humming SFX swapped) in progress, 11 Dec 2026. 59.6 s.
+**Status:** FINAL delivered 12 Dec 2026 (UrbanRehab_BangunPagiSakitBelakang_FINAL.mp4), 59.6 s. Next: caption + covers if asked.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
@@ -104,3 +104,9 @@ Cut, and why:
   116-121 Hz for 1.8 s, right in the male speaking range. Replaced with `pop`.
 - The long `whoosh_b` at the demo start (3.4 s, voiced rumble at ~70 Hz) was also dropped. The `swipe` stays.
 - **Lesson:** check SFX with pyin before using them. A long voiced tone at 80-180 Hz can read as a man's voice under speech.
+
+## FINAL (12 Dec 2026)
+- `build.py` without `--preview`, then `render -q delivery`, then `encode.sh` at 1080x1920, CRF 16: -14.2 LUFS, peak -2.5 dBFS, 59.58 s, 30 fps.
+- `hyperframes check`: 0 errors.
+- Face audit: **0 frames** (596 checked).
+- Safe-zone sheet: clean.
