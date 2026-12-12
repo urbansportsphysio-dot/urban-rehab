@@ -3,24 +3,28 @@ glass, storm red / sun yellow / sky blue, Rubik 800-900, the same weather icons 
 Sizes:
 - 1080x1440 (3:4, the clinic's usual cover)
 - 1080x1920 (9:16, key text inside the centre 3:4 band y 240-1680)
-Photo: WA0051 at 1.00 s (the "amaran" talk, about pain getting worse every day). It is the sharpest frame of the shoot on
-Laplacian variance inside the head box. Her look is worried, eyes open, facing the camera; not a grimace or mid-blink.
-Head box (hair + face, HeadSeg tracking, 1080x1920): [207, 173, 733, 906], padded to [177, 143, 763, 936].
+Photo: WA0053 at 13.00 s (the CTA, "Urban Sports & Rehab"). The client asked for a proper, smiling photo (12 Dec).
+The frame was chosen with MediaPipe face-landmarker blendshapes over every 0.1 s of the talking clips:
+- mouthSmile 0.80 (the top score)
+- eyeBlink 0.08 (eyes open)
+- yaw 0.05 (frontal, facing the camera)
+- one of the sharper frames of that clip
+Head box (hair + face, HeadSeg tracking, 1080x1920): [215, 143, 822, 1011], padded to [185, 113, 852, 1041].
 Rendered as HTML with Playwright (../tidur-posisi-hf/shot.js). The overlay is rendered again on a transparent background
 and checked against the head box (overlap must be 0 px).
-usage: python thumbnail.py WA0051.mp4 <assets_dir> <work_dir> out.jpg [34|916]
+usage: python thumbnail.py WA0053.mp4 <assets_dir> <work_dir> out.jpg [34|916]
 """
 import io, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, T = 1080, 1.00
-HEAD = (177, 143, 763, 936)
+W, T = 1080, 13.00
+HEAD = (185, 113, 852, 1041)
 LAYOUTS = {
-    # oy = where the 1920-tall frame sits (3:4 shows frame rows 100..1540)
-    "34": dict(H=1440, oy=-100, logo=(44, 40), blk=850, fade=640),
-    "916": dict(H=1920, oy=0, logo=(56, 248), blk=966, fade=820),
+    # oy = where the 1920-tall frame sits (3:4 shows frame rows 110..1550)
+    "34": dict(H=1440, oy=-110, logo=(44, 40), blk=944, fade=760),
+    "916": dict(H=1920, oy=0, logo=(56, 248), blk=1062, fade=900),
 }
 # the weather icon set, shared with the video
 _src = open(os.path.join(HERE, "build.py")).read()

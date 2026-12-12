@@ -5,9 +5,9 @@
 | `UrbanRehab_BangunPagiSakitBelakang_cover_34.jpg` | 1080x1440 (3:4) | TikTok cover (the clinic's usual) / IG feed |
 | `UrbanRehab_BangunPagiSakitBelakang_cover_916.jpg` | 1080x1920 (9:16) | Reels / Stories cover; key text inside the centre 3:4 band |
 
-**Cover frame:** WA0051 @ 1.00 s.
-- It is the sharpest frame of the shoot (Laplacian variance inside the head box).
-- Her look is worried, eyes open, facing the camera. Not a grimace and not mid-blink.
+**Cover frame:** WA0053 @ 13.00 s.
+- Natural smile, eyes open, facing the camera (MediaPipe smile 0.80, blink 0.08, yaw 0.05).
+- The first cover used a worried look (WA0051 @ 1.00 s). The client asked for a proper, smiling photo on 12 Dec.
 
 **Design:** follows the video's "Ramalan Cuaca Pagi" look:
 - Logo badge.
