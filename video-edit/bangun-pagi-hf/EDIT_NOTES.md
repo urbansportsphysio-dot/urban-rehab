@@ -1,6 +1,6 @@
 # Bangun pagi, sakit belakang (Yamuna Ganesan), HyperFrames
 
-**Status:** FINAL delivered 12 Dec 2026 (UrbanRehab_BangunPagiSakitBelakang_FINAL.mp4), 59.6 s. Next: caption + covers if asked.
+**Status:** FINAL + caption + covers delivered 12 Dec 2026 (see CAPTIONS.md, thumbnail.py). 59.6 s.
 
 Drive folder 1kZHpKnhIjMLR9rzN5gWG1ENWjsm1weql: WA0049-WA0055, seven 464x832 60 fps WhatsApp clips (soft; the proxies are
 upscaled to 1080x1920 30 fps with hqdn3d + unsharp). Bedroom, Malay. Whisper large-v3 word timings: `words.json`.
