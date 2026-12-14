@@ -1,0 +1,38 @@
+{
+ "heart": {
+  "item": "sonniss-gdc-2019-game-audio-bundle-normalized",
+  "file": "Sound Spark LLC – Forge Sound Design Toolkit/Heart_Beat_02.wav"
+ },
+ "typing": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "Wav Junction Sound Effects - Office/0024_Typing_Keyboard_Variation.wav"
+ },
+ "lens": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "SHhh! Listen SFX Libraries - Optometrist Equipment/Phoropter,Auxiliary lens dial,Top dial,Turning,Adjusting,Clicks,Fast,Short,Burst - Turning and adjusting auxiliary lens dial in fast short bursts.wav"
+ },
+ "uizoom": {
+  "item": "sonniss-gdc-2024-game-audio-bundle-normalized",
+  "file": "CB Sounddesign - Activation 2/UIMvmt_UI Zooms 103_CB Soudndesign_ACTIVATION2.wav"
+ },
+ "stinger": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "Marek Klemczak - Horror Stingers From Hell/DSGNStngr_HSFH Stinger 14_MarkTheChef_Horror.wav"
+ },
+ "braam": {
+  "item": "sonniss-gdc-2020-game-audio-bundle-normalized",
+  "file": "Federico Soler Fernandez - Effective Trailer Braams/Braam 004 (D).wav"
+ },
+ "pen": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "CB Sound Design - Essential Sounds Vol.02 Pencils/ballpoint_pen_4.wav"
+ },
+ "toonhit": {
+  "item": "sonniss-gdc-2019-game-audio-bundle-normalized",
+  "file": "3maze - FINAL IMPACT/toon_hit_022.wav"
+ },
+ "whistle_dn": {
+  "item": "sonniss-gdc-2023-game-audio-bundle-normalized",
+  "file": "SmartSoundFX - Cartoon & Infotainment/WHISTLE Down Long.wav"
+ }
+}
