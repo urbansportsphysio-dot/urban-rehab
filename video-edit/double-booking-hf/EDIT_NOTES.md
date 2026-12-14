@@ -1,6 +1,7 @@
 # Skit "POV: Bila frontdesk book 2 patient dalam 1 masa" (HyperFrames), edit notes
 
 **Status:** FINAL rendered (14 Dec 2026) after the client said "Render final" (no changes from the preview).
+Caption + covers (3:4, 9:16) delivered: see CAPTIONS.md, thumbnail.py.
 
 ## Source (Drive folder 1YjIrZkOnVVYF2wONOHlGwYPuzb3Nl4eT)
 One clip, WA0048: 9.93 s, 576x1024 30 fps, -90° rotation. Proxy 1080x1920 (lanczos + unsharp), audio levelled to -16 LUFS.
