@@ -1,6 +1,6 @@
 # "4 warm up sebelum main badminton" (HyperFrames), edit notes
 
-**Status:** PREVIEW sent (14 Dec 2026), waiting for "Render final". 36.6 s (33.4 s body + 3.2 s end card).
+**Status:** FINAL rendered (14 Dec 2026) after the client said "Render final" (no changes from the preview). 36.6 s (33.4 s body + 3.2 s end card).
 
 ## Source (Drive folder 1-x1Q0R9XyKKuEe-rhxddBU3_joSZu9dg)
 All clips are 720x1280 30 fps with -90° rotation metadata. Proxies are 1080x1920 (lanczos + unsharp). The voice clips are
@@ -94,3 +94,9 @@ python3 ../tiktok_safe.py prev_raw.mp4 sheet.png 0.3 1.5 3.0 ...
 - Face audit: 367 frames checked, **0 frames** with graphics on a head (end card skipped).
 - Safe-zone sheet (15 samples): nothing readable in the red zones.
 - Loudness: -14.4 LUFS, peak -1.7 dBFS.
+
+## QA (final)
+- `UrbanRehab_WarmUpBadminton_FINAL.mp4`: 1080x1920 30fps h264 CRF 16 + AAC, 36.65 s, -14.4 LUFS, peak -1.7 dBFS.
+- `hyperframes check`: 0 errors. Only the 7 `line_unread` caption warnings remain.
+- Face audit vs the clean pass (end card skipped): 367 frames checked, **0 frames** with graphics on a head.
+- `tiktok_safe.py` sheet at 15 samples: nothing readable in the red zones.
