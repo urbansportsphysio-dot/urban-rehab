@@ -1,6 +1,6 @@
 # Skit: "POV: Bila patient tengah tunggu tapi suka tenung orang" (HyperFrames)
 
-**Status:** FINAL rendered (14 Dec 2026) after client said "Render final". 14.3 s (11.1 s skit + 3.2 s end card).
+**Status:** FINAL rendered (14 Dec 2026) after client said "Render final". 14.3 s (11.1 s skit + 3.2 s end card). Caption + covers (3:4, 9:16) delivered: see CAPTIONS.md, thumbnail.py.
 
 ## Source (Drive folder 1bD4CNmm_sPMtuanQzgczRQpuBiiypi5k)
 - **One clip,** `VID-20261214-WA0021.mp4`: 11.6 s, 720x1280, 60 fps.
