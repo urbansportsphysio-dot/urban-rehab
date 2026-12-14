@@ -1,6 +1,6 @@
 # Skit: "POV: Bila patient tengah tunggu tapi suka tenung orang" (HyperFrames)
 
-**Status:** PREVIEW in progress (14 Dec 2026). 14.3 s (11.1 s skit + 3.2 s end card).
+**Status:** PREVIEW sent (14 Dec 2026), waiting for "Render final". 14.3 s (11.1 s skit + 3.2 s end card).
 
 ## Source (Drive folder 1bD4CNmm_sPMtuanQzgczRQpuBiiypi5k)
 - **One clip,** `VID-20261214-WA0021.mp4`: 11.6 s, 720x1280, 60 fps.
@@ -73,3 +73,11 @@ npx hyperframes@0.10.11 render -q draft -o prev.mp4 ; ... -c index_clean.html -o
 python ../sesi-fisio-hf/face_audit.py prev.mp4 clean.mp4 selfie_multiclass.tflite out --skip 11.07-14.3
 python ../tiktok_safe.py prev.mp4 sheet.png 0.8 2.0 3.0 4.3 5.6 6.7 7.6 8.95 10.3 12.5
 ```
+
+## QA (preview)
+- `hyperframes check`: 0 errors. What is left:
+  - container_overflow from the end-card topo lines and the binocular reticle
+  - a text_over_face note at 0.8 s, which is a printed face on the clinic banner, not a person
+- Face audit: **0 frames** (143 checked, end card skipped).
+- Safe-zone sheet: clean.
+- Loudness: -14.6 LUFS, peak -2.2 dBFS.
