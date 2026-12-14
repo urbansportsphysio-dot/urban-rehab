@@ -1,6 +1,6 @@
 # Skit: "POV: Bila patient tengah tunggu tapi suka tenung orang" (HyperFrames)
 
-**Status:** PREVIEW sent (14 Dec 2026), waiting for "Render final". 14.3 s (11.1 s skit + 3.2 s end card).
+**Status:** FINAL rendered (14 Dec 2026) after client said "Render final". 14.3 s (11.1 s skit + 3.2 s end card).
 
 ## Source (Drive folder 1bD4CNmm_sPMtuanQzgczRQpuBiiypi5k)
 - **One clip,** `VID-20261214-WA0021.mp4`: 11.6 s, 720x1280, 60 fps.
@@ -81,3 +81,9 @@ python ../tiktok_safe.py prev.mp4 sheet.png 0.8 2.0 3.0 4.3 5.6 6.7 7.6 8.95 10.
 - Face audit: **0 frames** (143 checked, end card skipped).
 - Safe-zone sheet: clean.
 - Loudness: -14.6 LUFS, peak -2.2 dBFS.
+
+## QA (final)
+- `UrbanRehab_TenungOrang_FINAL.mp4`: 1080x1920 30fps h264 CRF 16 + AAC, 14.31 s, -14.6 LUFS, peak -2.2 dBFS.
+- `hyperframes check`: 0 errors, 0 warnings.
+- Face audit vs clean pass (end card 11.07-14.4 skipped): 143 frames checked, **0 frames** with graphics on a head.
+- `tiktok_safe.py` sheet at 0.6/2.0/3.0/4.3/5.5/6.6/7.8/9.0/10.2/12.0/13.5 s: nothing readable in the red zones.
