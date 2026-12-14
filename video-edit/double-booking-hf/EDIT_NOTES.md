@@ -1,6 +1,6 @@
 # Skit "POV: Bila frontdesk book 2 patient dalam 1 masa" (HyperFrames), edit notes
 
-**Status:** PREVIEW sent (14 Dec 2026). Waiting for "Render final".
+**Status:** FINAL rendered (14 Dec 2026) after the client said "Render final" (no changes from the preview).
 
 ## Source (Drive folder 1YjIrZkOnVVYF2wONOHlGwYPuzb3Nl4eT)
 One clip, WA0048: 9.93 s, 576x1024 30 fps, -90° rotation. Proxy 1080x1920 (lanczos + unsharp), audio levelled to -16 LUFS.
@@ -45,4 +45,7 @@ the lying patient (grey). At 5.0-7.5 s he turns to the lying patient and that pa
 - Preview: 540x960, -15.1 LUFS, peak -2.2 dBFS.
 
 ## Final
-`python3 build.py <proj>` → `render -q delivery` → `../bangun-pagi-hf/encode.sh raw out 1080 1920 16`; face audit with `--skip 10.33-13.8`.
+`python3 build.py <proj>` → `render -q delivery` → `../bangun-pagi-hf/encode.sh raw out 1080 1920 16 -13.2` (the limiter
+takes ~1 dB, so the target before the limiter is -13.2); face audit with `--skip 10.33-13.8`.
+- UrbanRehab_DoubleBooking_FINAL.mp4: 1080x1920 30 fps, 13.74 s, -14.4 LUFS, peak -2.2 dBFS.
+- HyperFrames check 0 errors / 0 warnings; face audit 0 of 138 frames; safe-zone sheet OK.
