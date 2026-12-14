@@ -1,6 +1,6 @@
 # "4 warm up sebelum main badminton" (HyperFrames), edit notes
 
-**Status:** FINAL rendered (14 Dec 2026) after the client said "Render final" (no changes from the preview). 36.6 s (33.4 s body + 3.2 s end card).
+**Status:** FINAL rendered (14 Dec 2026) after the client said "Render final" (no changes from the preview). 36.6 s (33.4 s body + 3.2 s end card). Caption + covers (3:4, 9:16) delivered: see CAPTIONS.md, thumbnail.py.
 
 ## Source (Drive folder 1-x1Q0R9XyKKuEe-rhxddBU3_joSZu9dg)
 All clips are 720x1280 30 fps with -90° rotation metadata. Proxies are 1080x1920 (lanczos + unsharp). The voice clips are
