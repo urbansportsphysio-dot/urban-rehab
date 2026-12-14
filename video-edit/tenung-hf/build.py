@@ -152,13 +152,14 @@ for k in ("B", "C", "D", "E"):
 hud_js.append(f'    tl.to("#hE .warn", {{ backgroundColor: "#7A0E10", duration: 0.12, yoyo: true, repeat: 9, ease: "steps(1)" }}, {r(S["E"] + 0.1)});')
 hud_js.append(f'    tl.to("#hE", {{ x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }}, {r(S["E"] + 0.05)});')
 add("hud", 0, E_["E"], """
-    .hud { position: absolute; left: 228px; top: 294px; width: 580px; text-align: center; opacity: 0; }
+    .hud { position: absolute; left: 228px; top: 294px; width: 580px; padding: 8px 0 12px; text-align: center; opacity: 0; border-radius: 18px;
+           background: rgba(14,36,24,0.9); border: 2px solid rgba(216,199,158,0.55); box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
     .l1 { font-size: 28px; color: var(--khaki); }
     .l1 .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--red); margin-right: 12px; vertical-align: 1px; }
     .l1 .warn { display: inline-block; padding: 2px 16px; border-radius: 8px; background: #D62828; color: #fff; font-size: 32px; }
-    .l2 { margin-top: 2px; font-size: 56px; line-height: 1; color: var(--paper); }
-    .l2 b { font-size: 68px; } .l2 small { font-size: 40px; margin-left: 6px; color: var(--khaki); }
-    .seg { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+    .l2 { margin-top: 2px; font-size: 50px; line-height: 1; color: var(--paper); }
+    .l2 b { font-size: 62px; } .l2 small { font-size: 40px; margin-left: 6px; color: var(--khaki); }
+    .seg { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
     .seg i { width: 44px; height: 16px; border-radius: 4px; transform-origin: 50% 100%; }
 """, "\n".join(hud_body), "\n".join(hud_js), z=6)
 
