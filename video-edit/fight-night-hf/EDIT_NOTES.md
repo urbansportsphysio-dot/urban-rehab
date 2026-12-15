@@ -41,3 +41,8 @@ Alfa Slab One + Teko; black #0B0B0D, gold #F5B700, red #E1062C.
 - Face audit: 150 frames, 0 with graphics on a head.
 - tiktok_safe sheet: all text inside x 0.10-0.86, y 0.12-0.72.
 - Preview: 540x960, -14.0 LUFS, peak -2.1 dBFS.
+
+## Final
+- `UrbanRehab_FightNight_FINAL.mp4` (scratchpad/out): 1080x1920 30fps, x264 CRF 16, 14.93 s.
+- Loudness -14.0 LUFS, peak -2.1 dBFS. No PREVIEW watermark.
+- QA: check passed, face audit 0/150 frames, tiktok_safe sheet clean.
