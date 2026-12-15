@@ -1,0 +1,10 @@
+{
+  "shutter": {"source": "Sonniss GDC 2019: 2496SoundEffects - Hollywood Cameras / Camera Shutter Click Design Rise And Quick Stereo", "trim": "0.30-1.25 s", "use": "each kantoi glance (the boss's camera)"},
+  "notif": {"source": "Sonniss GDC 2019: 3maze - UI FX / owl_notification_005", "trim": "0.00-0.62 s", "use": "hook notification card"},
+  "marimba": {"source": "Sonniss GDC 2019: 3maze - UI FX / marimba_tone_007", "trim": "0.00-0.70 s", "use": "toggle flips to MOD RAJIN"},
+  "fswipe": {"source": "Sonniss GDC 2019: 3maze - UI FX / future_swipe_002", "trim": "0.00-0.42 s", "use": "widget entrances"},
+  "wee": {"source": "Sonniss GDC 2019: Apple Hill Studios Cartoon Sounds Vol 1 / Cartoon Character Wee Moving In Stereo 1", "trim": "0.08-1.13 s", "use": "S4 rush-off"},
+  "whoosh_a, pop": {"source": "house set (Sonniss GDC), end card"},
+  "pyin": "all SFX 0.00 sustained 80-180 Hz voicing",
+  "music": "Spy Glass by Kevin MacLeod (incompetech.com), CC BY 4.0, from 142.0 s, volume 0.85, fade out over the last 0.8 s"
+}
