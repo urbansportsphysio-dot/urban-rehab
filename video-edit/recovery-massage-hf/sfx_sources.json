@@ -1,0 +1,8 @@
+{
+  "plug": "Sonniss GDC 2023 / Rogue Waves - Super Cart / GAMEVideo_Plugging in SNES Controller P1 2 (0-0.6 s): battery plugs in on 'sports massage'",
+  "powerup": "Sonniss GDC 2020 / Effectsworks - Tech Future / Computer Device Power Up Activation Conformation Lo-Fi 06 (0-1.75 s): 100% RECOVERED",
+  "chdown": "Sonniss GDC 2024 / Rogue Waves - Anime Studio / DSGNMisc_Charge Down Classic 1 (0-1.5 s): battery draining (hook, 'activity')",
+  "walert": "Sonniss GDC 2024 / BluezoneCorp - Futuristic User Interface / alert_003: low battery 12% (hook)",
+  "_house": "whoosh_a, uisel, warn, pop, click, mconfirm from the house set (as in sakit-betis-hf / jangan-buat-hf)",
+  "_pyin": "librosa pyin, share of frames voiced at 80-180 Hz: plug 0.00, powerup 0.00, chdown 0.05 (a falling synth sweep, not a voice; kept quiet at 0.14-0.18)"
+}
