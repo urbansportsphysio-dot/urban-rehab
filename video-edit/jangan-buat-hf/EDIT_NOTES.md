@@ -45,3 +45,9 @@ Fonts Patrick Hand, Courier Prime, Black Ops One. Palette paper #FBF7EC, ink #1D
 - Face audit (`sesi-fisio-hf/face_audit.py`, selfie_multiclass): 0 of 142 frames.
 - `tiktok_safe.py` sheet at 0.5 / 3.0 / 5.6 / 7.0 / 9.0 / 13.0 s: all text inside x 0.10-0.86, y 0.12-0.72.
 - Preview -14.6 LUFS, peak -2.3 dBFS.
+
+## Final (client: "Render final")
+- `python build.py <proj>` (no flag), `hyperframes render -q delivery`, then
+  `encode.sh raw out 1080 1920 16 -12.4` (the -2.5 dBFS limiter eats about 1.5 dB here).
+- Out: UrbanRehab_JanganBuat_FINAL.mp4, 1080x1920 30 fps, 14.1 s, -13.9 LUFS, peak -2.3 dBFS.
+- check 0/0; face audit 0 of 142 frames; safe sheet OK.
