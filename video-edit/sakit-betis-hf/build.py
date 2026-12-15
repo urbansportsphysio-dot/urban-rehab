@@ -435,19 +435,14 @@ add("endcard", BODY, TOTAL, f"""
 
 # ================================================================== SFX (Sonniss GDC premium + house set)
 info = json.load(open(os.path.join(PROJ, "assets", "sfx_info.json")))
-CUES = [("btrans", 0.0, 0.3), ("wbeep", 0.12, 0.3), ("uisel", 0.08, 0.25), ("wbeep", r(T_BETIS - 0.03), 0.25),
-        ("thud", T_SAKIT, 0.6), ("walert", T_SAKIT + 0.02, 0.32), ("noisy", T_SAKIT, 0.3), ("pop", T_CRAMP, 0.28), ("wbeep", T_CRAMP + 0.03, 0.3),
-        ("uisel", T_BILA, 0.2),
-        ("btrans", S["T1"] - 0.2, 0.28), ("uisel", S["T1"] + 0.2, 0.22)]
-CUES += [c for t_ in T_LAP for c in (("uisel", t_, 0.32), ("wbeep", t_ + 0.04, 0.28))]
-CUES += [("nbeep", S["T2"] + 0.05, 0.3), ("pop", T_DUA, 0.22), ("pop", T_DUA + 0.22, 0.22)]
+# Client (15 Dec): fewer SFX and a louder voice. Only the key moments keep a cue, at lower levels.
+CUES = [("btrans", 0.0, 0.18), ("thud", T_SAKIT, 0.4), ("walert", T_SAKIT + 0.02, 0.2), ("pop", T_CRAMP, 0.16)]
+CUES += [("uisel", t_, 0.18) for t_ in T_LAP]
+CUES += [("nbeep", S["T2"] + 0.05, 0.18)]
 for k in ("X1", "X2"):
-    CUES += [("btrans", S[k] - 0.15, 0.28), ("mconfirm", S[k] + 0.05, 0.3), ("tick1", S[k] + 0.7, 0.3)]
-    CUES += [c for t_ in REPS[k] for c in (("wbeep", t_, 0.38), ("pop", t_ + 0.02, 0.2))]
-CUES += [("btrans", S["T3"] - 0.15, 0.25), ("nbeep", S["T3"] + 0.08, 0.32),
-         ("uisel", S["T4"] + 0.05, 0.25), ("click", T_FOLLOW, 0.45), ("ping", T_FOLLOW + 0.1, 0.25),
-         ("whoosh_a", BODY - 0.05, 0.3), ("mconfirm", BODY + 1.15, 0.35), ("wbeep", BODY + 0.3, 0.25), ("wbeep", BODY + 0.42, 0.25),
-         ("wbeep", BODY + 0.54, 0.25), ("pop", BODY + 1.05, 0.22), ("twinkle", BODY + 2.2, 0.2)]
+    CUES += [("mconfirm", S[k] + 0.05, 0.2)] + [("wbeep", t_, 0.22) for t_ in REPS[k]]
+CUES += [("nbeep", S["T3"] + 0.08, 0.18), ("click", T_FOLLOW, 0.25),
+         ("whoosh_a", BODY - 0.05, 0.2), ("mconfirm", BODY + 1.15, 0.22), ("twinkle", BODY + 2.2, 0.12)]
 sfx_tags, lanes_end = [], []
 for n, (f, t_pic, vol) in enumerate(sorted(CUES, key=lambda c: c[1])):
     start = r(max(0.0, t_pic + 1 / FPS - info[f]["peak"]))
@@ -492,7 +487,7 @@ for i, k in enumerate(ORDER):
         js.append(f'tl.fromTo("#w{i}", {{ scale: 1.06 }}, {{ scale: 1.0, duration: 0.22, ease: "power2.out" }}, {s["start"]});')
         js.append(f'tl.fromTo("#w{i}", {{ scale: 1.0 }}, {{ scale: {1.035 if talk else 1.03}, duration: {r(s["dur"] - 0.22)}, ease: "none", immediateRender: false }}, {r(s["start"] + 0.22)});')
 
-QUIET, DEMO = 0.075, 0.3
+QUIET, DEMO = 0.05, 0.25
 pts = [{"t": 0, "v": 0.18}, {"t": 0.3, "v": QUIET}, {"t": r(S["X1"] - 0.3), "v": QUIET}, {"t": r(S["X1"] + 0.1), "v": DEMO},
        {"t": r(S["T3"] - 0.25), "v": DEMO}, {"t": r(S["T3"] + 0.1), "v": QUIET}, {"t": r(BODY - 0.1), "v": QUIET},
        {"t": r(BODY + 0.3), "v": 0.42}, {"t": r(TOTAL - 0.9), "v": 0.42}, {"t": r(TOTAL - 0.05), "v": 0.0}]

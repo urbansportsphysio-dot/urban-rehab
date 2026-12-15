@@ -1,6 +1,12 @@
 # "Kenapa betis selalu sakit / cramp bila berlari?" (HyperFrames), edit notes
 
-**Status:** PREVIEW sent (15 Dec 2026). Waiting for "Render final".
+**Status:** PREVIEW v2 sent (15 Dec 2026), after the client asked for "kurangkan sound effects dan kuatkan suara". Waiting for "Render final".
+
+**v2 changes:**
+- SFX cut from 49 to 20 cues (key moments only) at lower levels.
+- Voice proxies +3 dB (WA0011-14 now about -13 LUFS, limiter at -1 dB).
+- Music under the voice 0.075 → 0.05, on the demos 0.3 → 0.25.
+- Result in the preview: voice parts -13.2..-13.6 LUFS (was -14.3), demo parts -16.8 (was -13.5), overall -14.0.
 
 ## Source (Drive folder 1P-vpbfB5MVbY5oODgnknmCD9BkiT-Nvy)
 All clips are 720x1280 30 fps with -90° rotation. Proxies are 1080x1920 (lanczos + unsharp). The talk clips are levelled
@@ -71,16 +77,16 @@ Mine, to confirm with the client:
 
 ## Audio
 - Music: "Volatile Reaction" by Kevin MacLeod (incompetech.com), CC BY 4.0, from 28.0 s.
-  - 0.075 under the voice (about 14 dB below it)
-  - 0.3 on the demos
+  - 0.05 under the voice
+  - 0.25 on the demos
   - 0.42 on the end card
-- 49 SFX cues (`sfx_sources.json`), 9 of them new from Sonniss GDC. All were pyin-checked.
+- 20 SFX cues (`sfx_sources.json`), new ones from Sonniss GDC. All were pyin-checked.
 
 ## QA (preview)
 - HyperFrames check: 0 errors, 0 warnings.
 - Face audit (selfie_multiclass, film 0-33.3 s): 0 of 365 frames.
 - Safe-zone sheet: all text in y 288-1248, x 120-888 (x ≤ 780 below y 840).
-- Preview: 540x960, -13.5 LUFS (voice parts -14.3), peak -1.8 dBFS.
+- Preview v2: 540x960, -14.0 LUFS (voice parts -13.2..-13.6), peak -1.7 dBFS. Face audit re-run: 0 of 365 frames.
 
 ## Final
 `python3 build.py <proj>` → `render -q delivery` → `../bangun-pagi-hf/encode.sh raw out 1080 1920 16 -13.7`, then the face
