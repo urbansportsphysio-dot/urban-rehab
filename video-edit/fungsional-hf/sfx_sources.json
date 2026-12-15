@@ -1,0 +1,9 @@
+{
+  "whistle": {"source": "Sonniss GDC 2019: InspectorJ - 44.1 General Library / Whistle_Finger_Moderate_02", "trim": "0.04-1.04 s", "use": "start of the session"},
+  "print": {"source": "Sonniss GDC 2020: Sound Spark LLC - Broken Robot / Broken_Robot_Blip_Chaotic_Pitch_Receipt_Print", "trim": "0.00-0.66 s", "use": "each receipt line"},
+  "squeak": {"source": "Sonniss GDC 2019: Matt Script - Squeaks & Creaks / wiping plate with wet hand_clean_shine..._09", "trim": "0.05-1.15 s", "use": "overhead wipes"},
+  "register": {"source": "Sonniss GDC 2019: SoundBits - Antiques / Antique-Cash-Register_07", "trim": "2.90-3.90 s (the bell)", "use": "FUNCTIONAL stamp"},
+  "swipe, impact, whoosh_a, pop": {"source": "house set (Sonniss GDC)"},
+  "pyin": "all SFX 0.00 sustained 80-180 Hz voicing",
+  "music": "Funky Chunk by Kevin MacLeod (incompetech.com), CC BY 4.0, from 0.0 s, volume 0.8, fade out over the last 0.8 s"
+}
