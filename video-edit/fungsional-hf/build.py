@@ -2,19 +2,19 @@
 
 Source: Drive folder 1mf9iakgvq-dsHfkGX4VWwSLxmszL_j_X.
 - WA0079 (720x1280 rotated, 8.0 s): a patient mops the floor around cones (the "agility drill").
-- WA0080 (720x1280, 15.9 s): a patient steps up onto an aerobic step and wipes high with two cloths (the
-  "step-up + overhead reach"), while the coach stands on the step with her hands on her hips.
+- WA0080 (720x1280, 15.9 s): filmed into a wall mirror. One patient steps up onto an aerobic step and wipes the
+  mirror high with two cloths (the "step-up + overhead reach"). The second figure is her reflection, not a coach.
 - WA0081: reference reel (Instagram screen recording, "POV: Telling my client these exercises are functional", a
   client mopping and wiping in a clinic).
 
 Transcript: no clip has real speech. Whisper's "Terima kasih (kerana menonton)" is invented on room tone (-37 LUFS),
 so the clip audio is muted and the video runs on music + SFX.
 
-Edit (14.5 s): S1 WA0079 0.0-6.0 at 1.25x, S2 WA0080 2.6-11.0 at 1.25x (two step-ups, overhead wipe, coach hands on
-hips), then a 3.0 s end card.
+Edit (14.5 s): S1 WA0079 0.0-6.0 at 1.25x, S2 WA0080 2.6-11.0 at 1.25x (two step-ups, overhead mirror wipes), then a
+3.0 s end card.
 
 Look (new): "Resit Senaman", a thermal receipt that prints a line for each "exercise":
-MOP SLALOM 3 SET, STEP-UP 12 REP, OVERHEAD REACH 2 KAIN, COACH CEKAK PINGGANG, then JUMLAH: KLINIK BERSIH and a
+MOP SLALOM 3 SET, STEP-UP 12 REP, OVERHEAD 2 KAIN, LAP CERMIN BERKILAT, then TOTAL: KLINIK BERSIH! and a
 FUNCTIONAL stamp (cash-register ding). The end card turns the joke into the real point: functional exercise copies
 daily movement.
 Palette: paper #FBF8F1, ink #1B1B1B, receipt red #D7263D, mint #2EC4B6, highlight yellow #FFE45C.
@@ -23,8 +23,8 @@ Fonts (not used before): Space Mono (receipt), Bricolage Grotesque (titles).
 Faces (track_WA00xx.json, HeadSeg on tiles):
 - S1: head x 510-896, y 320-625. The hook goes on the left (x 120-490), the receipt in the lower left
   (x 120-510, y 900-1150).
-- S2: the patient's face x 620-880, y 283-765. The coach's hijab is at x 130-525, y 585-880, and her cheek edge
-  shows. At the cut the receipt jumps (fade out/in) to the top left (x 120-510, y 292-542), above both heads. A pink foam
+- S2: her face in the mirror x 620-880, y 283-765. Her own hijab (back to the camera) is at x 130-525,
+  y 585-880, and her cheek edge shows. At the cut the receipt jumps (fade out/in) to the top left (x 120-510, y 292-542), above both heads. A pink foam
   roller (x 180-270, y 870-1110) reads as skin, so nothing sits there.
 
 usage: python build.py <hyperframes_project_dir> [--preview] [--clean]
@@ -62,7 +62,7 @@ LINES = [  # (left, right, film time)
     ("MOP SLALOM", "3 SET", 1.8),
     ("STEP-UP", "12 REP", film("S2", 3.40)),
     ("OVERHEAD", "2 KAIN", film("S2", 4.40)),
-    ("COACH CEKAK", "PINGGANG", film("S2", 8.30)),
+    ("LAP CERMIN", "BERKILAT", film("S2", 8.30)),
 ]
 T_TOTAL = film("S2", 9.10)
 T_STAMP = film("S2", 9.60)
