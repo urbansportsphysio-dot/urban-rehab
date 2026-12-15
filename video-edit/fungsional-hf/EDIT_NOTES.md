@@ -51,3 +51,8 @@ Head tracks are in `track_WA00xx.json` (HeadSeg on tiles).
 - Face audit: 146 frames, 0 with graphics on a head.
 - tiktok_safe sheet: clean.
 - Preview: 540x960, -14.0 LUFS, peak -2.0 dBFS.
+
+## Final
+- `UrbanRehab_Fungsional_FINAL.mp4` (scratchpad/out): 1080x1920 30fps, x264 CRF 16, 14.55 s.
+- Loudness -14.0 LUFS, peak -2.0 dBFS. No PREVIEW watermark.
+- QA: check passed, face audit 0/146 frames, tiktok_safe sheet clean.
