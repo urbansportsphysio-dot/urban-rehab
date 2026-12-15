@@ -1,6 +1,6 @@
 # "Kenapa betis selalu sakit / cramp bila berlari?" (HyperFrames), edit notes
 
-**Status:** PREVIEW v2 sent (15 Dec 2026), after the client asked for "kurangkan sound effects dan kuatkan suara". Waiting for "Render final".
+**Status:** PREVIEW v2 sent (15 Dec 2026), after the client asked for "kurangkan sound effects dan kuatkan suara". FINAL rendered after the client said "Render final" (no changes from preview v2).
 
 **v2 changes:**
 - SFX cut from 49 to 20 cues (key moments only) at lower levels.
@@ -91,3 +91,5 @@ Mine, to confirm with the client:
 ## Final
 `python3 build.py <proj>` → `render -q delivery` → `../bangun-pagi-hf/encode.sh raw out 1080 1920 16 -13.7`, then the face
 audit with `--skip 33.3-36.6`.
+- UrbanRehab_SakitBetis_FINAL.mp4: 1080x1920 30 fps, 36.5 s, -14.0 LUFS, peak -1.7 dBFS.
+- HyperFrames check 0 errors / 0 warnings; face audit 0 of 365 frames; safe-zone sheet OK.
