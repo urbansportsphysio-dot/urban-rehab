@@ -1,6 +1,7 @@
 # "Kenapa betis selalu sakit / cramp bila berlari?" (HyperFrames), edit notes
 
 **Status:** PREVIEW v2 sent (15 Dec 2026), after the client asked for "kurangkan sound effects dan kuatkan suara". FINAL rendered after the client said "Render final" (no changes from preview v2).
+Caption + covers (3:4, 9:16) delivered: see CAPTIONS.md, thumbnail.py.
 
 **v2 changes:**
 - SFX cut from 49 to 20 cues (key moments only) at lower levels.
