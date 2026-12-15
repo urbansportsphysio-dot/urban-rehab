@@ -1,4 +1,4 @@
-"""HyperFrames project generator: "Otot ketat & sore lepas workout? Sports massage untuk recovery" (Urban Sports & Rehab).
+"""HyperFrames project generator: "Baru lepas finish Hyrox? Sports massage untuk recovery" (Urban Sports & Rehab).
 
 Source: Drive folder 1HGKwDpfiRLr2OKCVIvRORYvsy4t-jIss. Phone clips stored landscape with a -90 rotation (portrait
 after rotation), scaled to 1080x1920 proxies, voice levelled to -16 LUFS (voice_prep.sh):
@@ -10,8 +10,9 @@ after rotation), scaled to 1080x1920 proxies, voice levelled to -16 LUFS (voice_
   kerana menonton" is invented on room tone).
 
 Transcript (faster-whisper large-v3; unsure words marked with ?):
-- WA0036: "Baru lepas finish korang punya workout(? 'hair out'). So kalau korang nak dapatkan recovery..."
-- WA0037: "Of course, after dah lepas finish semua exercise(? 'aerobics'), dah berlari, dah pushing, dah pulling, buat semua
+- WA0036: false start "Baru lepas fi-" (1.1-1.9 s), then "Baru lepas finish korang punya Hyrox (Whisper: 'hair out').
+  So kalau korang nak dapatkan recovery..."
+- WA0037: "Of course, after dah lepas finish semua Hyrox (Whisper: 'aerobics'), dah berlari, dah pushing, dah pulling, buat semua
   activity, anda punya muscle(? 'masa') mesti akan rasa ketat dan mesti akan rasa sore(? 'sonos')."
 - WA0039: "So kalau anda nak dapatkan sports(? 'spa/small') massage, [take 1 breaks off] ... boleh datang dekat Urban
   Sports Centre untuk kita dapatkan recovery untuk anda."
@@ -19,8 +20,8 @@ Transcript (faster-whisper large-v3; unsure words marked with ?):
   punya account."
 
 Edit (film order):
-1. Hook: B-roll WA0042 (squat throw, 1.5x) under the voice "Baru lepas finish", hard cut to WA0036 "korang punya
-   workout?".
+1. Hook: B-roll WA0042 (squat throw, 1.5x) under the voice "Baru lepas finish" (the full second attempt; the false
+   start is cut), hard cut to WA0036 "korang punya Hyrox?".
 2. WA0037 from "dah berlari" (the repeated "lepas finish" lead-in is cut).
 3. WA0039 take 2.
 4. WA0041 CTA.
@@ -28,8 +29,8 @@ Edit (film order):
 Cut: WA0036's "so kalau korang nak dapatkan recovery" (said again, better, in WA0039), WA0039 take 1, the pauses.
 
 Look (new, unlike every earlier video): "Bateri Otot", a phone battery for the muscles.
-- Hook: big title + a LOW BATTERY 12% warning.
-- WA0037: the battery drains as each activity is said (LARI / PUSH / PULL / AKTIVITI), then turns red on KETAT / SORE.
+- Hook: big title HYROX? + a LOW BATTERY 12% warning.
+- WA0037: the battery drains as each activity is said (LARI / SLED PUSH / SLED PULL / AKTIVITI), then turns red on KETAT / SORE.
 - WA0039: the battery plugs in on "sports massage" and charges to 100% on "recovery".
 - WA0041: a clinic card with TEMPAH SESI (link di bio) and FOLLOW buttons that get tapped.
 - End card: battery 100%, brand, WhatsApp.
@@ -54,7 +55,7 @@ def r(x):
 
 
 # ------------------------------------------------------------------ edit (film timeline)
-EDIT = [("HB", "WA0042", 1.00, 2.40, 1.5), ("HK", "WA0036", 2.32, 4.08, 1), ("T1", "WA0037", 2.72, 8.80, 1),
+EDIT = [("HB", "WA0042", 1.00, 2.11, 1.5), ("HK", "WA0036", 3.12, 4.08, 1), ("T1", "WA0037", 2.72, 8.80, 1),
         ("T2", "WA0039", 3.22, 8.08, 1), ("T3", "WA0041", 0.34, 4.72, 1)]
 SEG, ORDER, t = {}, [], 0.0
 for k, clip, a, b, rate in EDIT:
@@ -65,14 +66,14 @@ END = 3.3
 TOTAL = r(BODY + END)
 S = {k: v["start"] for k, v in SEG.items()}
 E_ = {k: r(v["start"] + v["dur"]) for k, v in SEG.items()}
-VO_SRC = (1.02, 1.02 + SEG["HB"]["dur"])      # WA0036 "Baru lepas finish" under the B-roll
+VO_SRC = (2.38, 2.38 + SEG["HB"]["dur"])      # WA0036 "Baru lepas finish" (2nd, full attempt) under the B-roll
 
 
 def film(k, src):
     return r(S[k] + (src - SEG[k]["src"]) / SEG[k]["rate"])
 
 
-T_WORKOUT = film("HK", 3.62)
+T_WORKOUT = film("HK", 3.66)
 T_ACT = [film("T1", 2.96), film("T1", 3.60), film("T1", 4.30), film("T1", 4.98)]
 T_KETAT, T_SORE = film("T1", 7.04), film("T1", 8.10)
 T_MASSAGE, T_URBAN, T_RECOV = film("T2", 3.96), film("T2", 4.80), film("T2", 7.12)
@@ -161,27 +162,25 @@ add("hook", 0, E_["HK"], f"""
     #lb .tx {{ display: flex; flex-direction: column; gap: 4px; }}
     #lb .a {{ display: flex; align-items: center; gap: 10px; font-size: 30px; color: var(--rd); letter-spacing: 0.04em; }}
     #lb .b {{ font-family: 'UB'; font-weight: 800; font-size: 58px; line-height: 1; color: #fff; }}
-    #l3 {{ margin-top: 12px; display: inline-block; padding: 4px 18px 8px; border-radius: 12px; background: var(--rd); font-size: 40px; color: #fff; }}
 """, f"""
-    <div id="tt" class="card"><div id="l1">Baru lepas finish&hellip;</div><div id="l2" class="ub">WORKOUT?</div></div>
+    <div id="tt" class="card"><div id="l1">Baru lepas finish&hellip;</div><div id="l2" class="ub">HYROX?</div></div>
     <div id="lb" class="card"><div class="rw">{battery("bh", 230, 96, 100, "#3DDC84")}
       <div class="tx"><div class="a so">{WARN.format(s=32, c='#FF3B5C', k='#0F1217')}BATERI OTOT</div><div class="b" id="pc">100%</div></div></div>
-      <div><span id="l3" class="ub">Otot ketat &amp; sore</span></div></div>
+      </div>
 """, f"""
     tl.fromTo("#tt", {{ opacity: 0, y: -16 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }}, 0.0);
     tl.fromTo("#l2", {{ opacity: 0, scale: 1.35 }}, {{ opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }}, 0.1);
     tl.fromTo("#lb", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.8)" }}, 0.2);
-    tl.to("#bh .fill", {{ scaleX: 0.12, backgroundColor: "#FF3B5C", duration: {r(tw - 0.4)}, ease: "power1.in" }}, 0.4);
-    tl.fromTo("#pc", {{ innerText: 100 }}, {{ innerText: 12, duration: {r(tw - 0.4)}, ease: "power1.in", snap: {{ innerText: 1 }},
-      onUpdate: function () {{ const el = this.targets()[0]; el.innerText = Math.round(+String(el.innerText).replace("%", "")) + "%"; }} }}, 0.4);
+    tl.to("#bh .fill", {{ scaleX: 0.12, backgroundColor: "#FF3B5C", duration: {r(tw - 0.3)}, ease: "power1.in" }}, 0.3);
+    tl.fromTo("#pc", {{ innerText: 100 }}, {{ innerText: 12, duration: {r(tw - 0.3)}, ease: "power1.in", snap: {{ innerText: 1 }},
+      onUpdate: function () {{ const el = this.targets()[0]; el.innerText = Math.round(+String(el.innerText).replace("%", "")) + "%"; }} }}, 0.3);
     tl.to("#pc", {{ color: "#FF3B5C", duration: 0.1 }}, {tw});
-    tl.fromTo("#l3", {{ opacity: 0, scale: 1.8 }}, {{ opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }}, 0.6);
     tl.to("#bh", {{ opacity: 0.35, duration: 0.12, yoyo: true, repeat: 3, ease: "steps(1)" }}, {r(tw + 0.05)});
     tl.to("#tt, #lb", {{ opacity: 0, duration: 0.12 }}, {r(E_['HK'] - 0.12)});
 """, z=7)
 
 # ================================================================== 2. DRAIN (WA0037, top band y 300-500)
-ACTS = [("LARI", 75), ("PUSH", 50), ("PULL", 30), ("AKTIVITI", 15)]
+ACTS = [("LARI", 75), ("SLED PUSH", 50), ("SLED PULL", 30), ("AKTIVITI", 15)]
 dj = []
 b0 = S["T1"]
 for i, (name, pct) in enumerate(ACTS):
@@ -269,7 +268,7 @@ add("cta", S["T3"], E_["T3"], f"""
     .tap {{ position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }}
 """, f"""
     <div id="cc" class="card"><div class="tp"><div class="av"><img src="assets/logo_urban.png" alt=""></div>
-      <div><div class="nm">Urban Sports &amp; Rehab Centre</div><div class="sb">Sports massage &middot; Recovery</div></div></div>
+      <div><div class="nm">Urban Sports &amp; Rehab Centre</div><div class="sb">Sports massage &middot; Hyrox recovery</div></div></div>
       <div class="bt"><div class="btn" id="b1">TEMPAH {LINK.format(s=30, c='#0F1217')}<i class="tap" id="tp1"></i></div>
         <div class="btn" id="b2">{PLUS.format(s=30, c='#0F1217')}FOLLOW<div id="b2b">{CHECK.format(s=30, c='#3DDC84')}FOLLOWING</div><i class="tap" id="tp2"></i></div></div></div>
 """, f"""
@@ -325,14 +324,14 @@ add("endcard", BODY, TOTAL, f"""
     #e-brand img {{ width: 54px; height: 54px; }}
     #e-wa {{ top: 916px; }}
     #e-wa span {{ display: inline-block; padding: 12px 30px 14px; border-radius: 40px; background: var(--gn); color: var(--ch); font-family: 'UB';
-                  font-weight: 800; font-size: 36px; white-space: nowrap; box-shadow: 0 8px 0 #1E8F52, 0 16px 30px rgba(0,0,0,0.4); }}
+                  font-weight: 800; font-size: 34px; white-space: nowrap; box-shadow: 0 8px 0 #1E8F52, 0 16px 30px rgba(0,0,0,0.4); }}
     #e-loc {{ top: 1030px; font-family: 'SO'; font-weight: 600; font-size: 30px; line-height: 1.3; color: var(--wt); }}
 """, f"""
     <div id="ec">
       <div class="ctr" id="e-bat"><div style="position:relative">{battery("be", 420, 140, 3, "#FF3B5C")}<div id="e-pc">{BOLT.format(s=56, c='#0F1217')}<span id="e-n">3%</span></div></div></div>
       <div class="ctr" id="e-s">BATERI OTOT PENUH</div>
-      <div class="ctr ub" id="e-t1">Recover dengan</div>
-      <div class="ctr ub" id="e-t2">sports massage</div>
+      <div class="ctr ub" id="e-t1">Lepas Hyrox?</div>
+      <div class="ctr ub" id="e-t2">Sports massage!</div>
       <div class="ctr lo" id="e-brand"><span><img src="assets/logo_urban.png" alt="">Urban Sports &amp; Rehab Centre</span></div>
       <div class="ctr lo" id="e-wa"><span>WhatsApp 017-800 8083</span></div>
       <div class="ctr lo" id="e-loc">Taman Mount Austin, Johor Bahru</div>
@@ -354,7 +353,7 @@ add("endcard", BODY, TOTAL, f"""
 
 # ================================================================== SFX (Sonniss GDC premium + house set), kept few and low
 info = json.load(open(os.path.join(PROJ, "assets", "sfx_info.json")))
-CUES = [("whoosh_a", 0.02, 0.2), ("chdown", 0.6, 0.18), ("walert", T_WORKOUT, 0.18)]
+CUES = [("whoosh_a", 0.02, 0.2), ("chdown", 0.35, 0.16), ("walert", T_WORKOUT, 0.18)]
 CUES += [("uisel", t_, 0.18) for t_ in T_ACT[:3]] + [("chdown", T_ACT[3], 0.14)]
 CUES += [("warn", T_KETAT, 0.14), ("pop", T_SORE, 0.18)]
 CUES += [("plug", T_MASSAGE, 0.35), ("powerup", T_RECOV, 0.18)]
