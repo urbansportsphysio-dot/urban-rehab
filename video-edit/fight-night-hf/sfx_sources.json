@@ -1,0 +1,7 @@
+{
+  "bell": {"source": "Sonniss GDC 2024 Game Audio Bundle: Mechanical Wave / BELLHand_Metallic Bell_ 22", "trim": "0.00-1.70 s (double strike)", "pyin_voiced": 0.0},
+  "crowd": {"source": "Sonniss GDC 2019 Game Audio Bundle: 2496SoundEffects / Crowd Cheering Interior Short Swell 2, The Forum Stadium", "trim": "0.15-3.35 s", "pyin_voiced": 0.0},
+  "punch, whoosh_a, pop, impact": {"source": "house set (from double-booking-hf, Sonniss GDC)"},
+  "thud, swipe": {"source": "house set (from the sakit betis skit, Sonniss GDC)"},
+  "music": "Movement Proposition by Kevin MacLeod (incompetech.com), CC BY 4.0, from 1.0 s, volume 0.5, fade out over the last 0.7 s"
+}
