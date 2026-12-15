@@ -45,3 +45,8 @@ Palette charcoal #0F1217, green #3DDC84, red #FF3B5C, amber #FFB547. Fonts Unbou
 - Face audit: 0 of 204 frames (end card skipped, no faces there).
 - `tiktok_safe.py` sheet at 0.3 / 1.2 / 3.0 / 7.3 / 9.5 / 11.9 / 14.5 / 16.5 / 19.0 s: all inside the safe zone.
 - Preview -13.7 LUFS, peak -2.1 dBFS.
+
+## Final (client: "Render final")
+- `python build.py <proj>` (no flag), `hyperframes render -q delivery`, then `encode.sh raw out 1080 1920 16 -13.7`.
+- Out: UrbanRehab_HyroxRecovery_FINAL.mp4, 1080x1920 30 fps, 20.3 s, -14.0 LUFS, peak -2.2 dBFS.
+- check 0/0; face audit 0 of 204 frames (end card skipped); safe sheet OK.
