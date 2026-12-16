@@ -1,6 +1,14 @@
 # "Sakit lutut bila turun tangga?" (HyperFrames), edit notes
 
-**Status:** PREVIEW sent (16 Dec 2026). Waiting for "Render final".
+**Status:** PREVIEW v2 sent (16 Dec 2026). Waiting for "Render final".
+
+**v2 (client: "Ayat perasan tak tu ada ulang 2 kali, so buang yg repeat. Lepastu letak transition setiap video"):**
+- WA0011 has the question twice: "Perasan tak kalau anda…" (0.8-1.95, trails off), then the full take "(pe)rasa tak kalau anda
+  tengah turun tangga, tiba-tiba lutut kadang-kadang akan rasa sakit" (2.5-6.0). Only the second take is kept.
+  v1 had wrongly joined the two into one sentence.
+- Hook B-roll now WA0010 1.30-5.30 so "lutut" still lands on the knee grab. LED counts 2 → 1 → G.
+- A "lift drop" transition at every cut, on the video layer: the outgoing shot whips up with blur (0.16 s), the next
+  rises in from below (0.22 s), plus a quiet whoosh (0.12). The end card cut whips too.
 
 ## Source (Drive folder 1aO2SKWYux8QgWNNFszG3h9H5pJG_w7ga)
 All clips are 720x1280 30 fps with -90° rotation. Proxies are 1080x1920 (lanczos + unsharp). The talk clips are
@@ -16,7 +24,8 @@ levelled to -13 LUFS (voice_prep with I=-13, TP=-1).
 | WA0015 | physio: book / follow / comment CTA | speech |
 
 Transcript (faster-whisper large-v3, `words.json`; to confirm with the client):
-- WA0011: "Perasan tak kalau anda tengah turun tangga, tiba-tiba **lutut(?)** kadang-kadang akan rasa sakit?"
+- WA0011: "Perasan tak kalau anda… [restart] (Pe)rasa tak kalau anda tengah turun tangga, tiba-tiba **lutut(?)** kadang-kadang
+  akan rasa sakit?"
   - Whisper heard "tutup misi" / "dia berutut mesti". The on-screen hook says "lutut".
 - WA0012: "Sebenarnya bila kita turun tangga, otot peha kita ni akan bantu untuk kawal kita punya pergerakan lutut tu lah."
 - WA0013: "Tapi kalau lutut kita ni ada sakit ataupun ada bengkak ke apa, memang lah bila kita turun tangga, lutut kita akan
@@ -26,15 +35,15 @@ Transcript (faster-whisper large-v3, `words.json`; to confirm with the client):
 - WA0015: "Boleh tekan link dekat bio untuk book appointment. Kalau nak lebih banyak tips lebih menarik boleh follow kita
   punya account. Kalau anda ada sakit lutut boleh komen juga dekat bawah."
 
-## Edit (33.8 s)
+## Edit (32.7 s)
 | Film | Seg | Clip | Source | Note |
 |---|---|---|---|---|
-| 0.00-5.10 | hook | WA0010 | 0.20-5.30 | WA0011 0.75-1.97 + 2.47-6.03 as voice-over (0.5 s pause cut); "lutut" lands on the knee grab |
-| 5.10-9.85 | otot peha | WA0012 | 0.70-5.45 | |
-| 9.85-17.40 | pressure | WA0013 | 3.05-10.60 | first take of "tapi kalau lutut kita ni ada" cut |
-| 17.40-22.60 | datang check | WA0014 | 0.60-5.80 | |
-| 22.60-30.32 | CTA | WA0015 | 0.68-8.40 | |
-| 30.32-33.82 | end card | | | lift doors |
+| 0.00-4.00 | hook | WA0010 | 1.30-5.30 | WA0011 2.47-5.95 (second take only) as voice-over; "lutut" lands on the knee grab |
+| 4.00-8.75 | otot peha | WA0012 | 0.70-5.45 | |
+| 8.75-16.30 | pressure | WA0013 | 3.05-10.60 | first take of "tapi kalau lutut kita ni ada" cut |
+| 16.30-21.50 | datang check | WA0014 | 0.60-5.80 | |
+| 21.50-29.22 | CTA | WA0015 | 0.68-8.40 | |
+| 29.22-32.72 | end card | | | lift doors |
 
 The WA0011 talking shot is not shown: its question plays over the patient on the steps as the hook.
 
@@ -58,12 +67,12 @@ Mine, to confirm with the client: "OTOT PEHA = brek" (metaphor), the load-meter 
 
 ## Audio
 - Music: "Life of Riley" by Kevin MacLeod (incompetech.com), CC BY 4.0, from 0 s. 0.06 under the voice, 0.8 on the end card.
-- 17 SFX cues (`sfx_sources.json`), quiet (0.12-0.32). New Sonniss: lift button, mechanical click, lift door, chime.
+- 20 SFX cues (`sfx_sources.json`), quiet (0.12-0.32). New Sonniss: lift button, mechanical click, lift door, chime.
 
 ## QA (preview)
 - HyperFrames check: 0 errors, 0 warnings. 1 info "text_over_face" at 9.39 s is a false positive (the caption is on the
   chest, below the chin; checked on the frame).
-- Face audit (selfie_multiclass, full film): 0 of 339 frames. (v0 had 2 hits when the lift doors closed over the
+- Face audit (selfie_multiclass, full film): 0 of 328 frames (v2). (v0 had 2 hits when the lift doors closed over the
   speaker; the end card now starts on closed doors.)
 - Safe-zone sheet: all text in y 288-1248, x 120-888 (x ≤ 780 below y 840).
-- Loudness: -13.9 LUFS, peak -2.2 dBFS (voice parts -13.1..-13.7, end card -19.3).
+- Loudness (v2): -13.9 LUFS, peak -1.6 dBFS.

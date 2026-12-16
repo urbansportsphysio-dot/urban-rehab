@@ -6,7 +6,7 @@ Source: six 720x1280 30 fps phone clips (-90 deg rotation, Drive folder 1aO2SKWY
 - WA0011-WA0015: the physio in black scrubs talking outside the clinic.
 
 Transcript (faster-whisper large-v3; unsure words marked with ?):
-- WA0011: "Perasan tak kalau anda tengah turun tangga, tiba-tiba lutut(? 'tutup misi' / 'dia berutut mesti') kadang-kadang
+- WA0011: "Perasan tak kalau anda... [restart, cut] (Pe)rasa tak kalau anda tengah turun tangga, tiba-tiba lutut(? 'tutup misi') kadang-kadang
   akan rasa sakit?"
 - WA0012: "Sebenarnya bila kita turun tangga, otot peha kita ni akan bantu untuk kawal kita punya pergerakan lutut tu lah."
 - WA0013: "Tapi kalau lutut kita ni ada [first take cut] sakit ataupun ada bengkak ke apa, memang lah bila kita turun
@@ -57,7 +57,7 @@ def r(x):
 
 
 # ------------------------------------------------------------------ edit (film timeline)
-EDIT = [("HK", "WA0010", 0.20, 5.30), ("T1", "WA0012", 0.70, 5.45), ("T2", "WA0013", 3.05, 10.60),
+EDIT = [("HK", "WA0010", 1.30, 5.30), ("T1", "WA0012", 0.70, 5.45), ("T2", "WA0013", 3.05, 10.60),
         ("T3", "WA0014", 0.60, 5.80), ("T4", "WA0015", 0.68, 8.40)]
 SEG, ORDER, t = {}, [], 0.0
 for k, clip, a, b in EDIT:
@@ -67,7 +67,7 @@ END = 3.5
 TOTAL = r(BODY + END)
 S = {k: v["start"] for k, v in SEG.items()}
 E_ = {k: r(v["start"] + v["dur"]) for k, v in SEG.items()}
-VO_DUR = 4.70                # WA0011_vo.wav = 0.75-1.97 + 2.47-6.03 (pause cut), from film 0
+VO_DUR = 3.478               # WA0011_vo.wav = 2.47-6.03, the second (full) take of the question, from film 0
 DOOR_IN = 0.0                # the end card starts at BODY on closed doors (closing them over the speaker covered his face)
 
 
@@ -76,8 +76,8 @@ def film(k, src):
 
 
 # hook beats (voice-over time = film time)
-T_TURUN, T_LUTUT, T_SAKIT = 1.85, 3.08, 4.30
-FLOORS = [(0.0, "3"), (0.95, "2"), (1.85, "1"), (2.7, "G")]
+T_TURUN, T_LUTUT, T_SAKIT = 0.80, 1.85, 3.10
+FLOORS = [(0.0, "2"), (0.55, "1"), (1.3, "G")]
 # talk beats
 T_TT1, T_OTOT, T_KAWAL = film("T1", 1.48), film("T1", 2.06), film("T1", 3.74)
 T_SKT, T_BKK, T_TT2, T_PRS, T_LAGI = film("T2", 4.02), film("T2", 4.96), film("T2", 6.60), film("T2", 8.36), film("T2", 9.86)
@@ -172,13 +172,13 @@ add("hook", 0, E_["HK"], f"""
 """, f"""
     <div id="vig"></div>
     <div id="fd" class="led">
-      <div class="sl" id="fl"><span id="ar">{DOWN.format(s=48, c='#FFB020')}</span><span id="dg" class="tm">3</span><span class="lb tm">Turun</span></div>
+      <div class="sl" id="fl"><span id="ar">{DOWN.format(s=48, c='#FFB020')}</span><span id="dg" class="tm">2</span><span class="lb tm">Turun</span></div>
       <div class="sl" id="al">{WARN.format(s=46, c='#FF3B30', k='#2A0705')}<b>LUTUT!</b></div>
     </div>
     <div id="hl">
       <div id="l1" class="tm">Perasan tak&hellip;</div>
       <div id="l2" class="rh">Turun tangga,</div>
-      <div id="l3" class="rh"><span>lutut</span><span id="chip">SAKIT?</span></div>
+      <div id="l3" class="rh"><span>lutut</span><span id="chip" data-layout-allow-overlap>SAKIT?</span></div>
     </div>
 """, f"""
     tl.fromTo("#fd", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }}, 0);
@@ -394,7 +394,8 @@ add("endcard", BODY - DOOR_IN, TOTAL, """
 info = json.load(open(os.path.join(PROJ, "assets", "sfx_info.json")))
 CUES = [("lbutton", 0.02, 0.2)] + [("lclick", t_, 0.12) for t_, _ in FLOORS[1:]]
 CUES += [("walert", T_LUTUT, 0.16), ("thud", T_SAKIT, 0.32)]
-CUES += [("swipe", S["T1"] + 0.02, 0.14), ("pop", T_OTOT, 0.14)]
+CUES += [("pop", T_OTOT, 0.14)]
+CUES += [("whoosh_a", S[k], 0.12) for k in ORDER[1:]] + [("whoosh_a", BODY, 0.12)]
 CUES += [("pop", T_SKT, 0.14), ("pop", T_BKK, 0.14), ("walert", T_LAGI, 0.16)]
 CUES += [("lbutton", T_CHECK, 0.24)]
 CUES += [("lclick", t_, 0.2) for t_ in (T_BOOK, T_FOLLOW, T_KOMEN)]
@@ -436,6 +437,11 @@ for i, k in enumerate(ORDER):
         <video id="v{i}" class="clip" src="assets/footage/{s['clip']}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
                data-track-index="0" data-has-audio="{'true' if talk else 'false'}" data-volume="{1 if talk else 0}" data-audio-group="voice"{'' if talk else ' muted'} playsinline></video>
       </div>''')
+    # transition at every cut: "lift drop" whip, outgoing slides up with blur, incoming rises in from below
+    if True:
+        js.append(f'tl.to("#w{i}", {{ y: -280, filter: "blur(16px)", duration: 0.16, ease: "power2.in" }}, {r(s["start"] + s["dur"] - 0.16)});')
+    if i > 0:
+        js.append(f'tl.fromTo("#w{i}", {{ y: 320, filter: "blur(16px)" }}, {{ y: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }}, {s["start"]});')
     if i == 0:
         js.append(f'tl.fromTo("#w0", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {s["dur"]}, ease: "none" }}, 0);')
         js.append(f'tl.fromTo("#w0", {{ x: 0 }}, {{ x: 12, duration: 0.04, yoyo: true, repeat: 7, ease: "none", immediateRender: false }}, {T_SAKIT});')
