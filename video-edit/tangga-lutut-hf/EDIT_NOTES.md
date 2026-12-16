@@ -1,6 +1,6 @@
 # "Sakit lutut bila turun tangga?" (HyperFrames), edit notes
 
-**Status:** PREVIEW v2 sent (16 Dec 2026). Waiting for "Render final".
+**Status:** PREVIEW v2 sent (16 Dec 2026). FINAL rendered after the client said "Render final" (no changes from preview v2).
 
 **v2 (client: "Ayat perasan tak tu ada ulang 2 kali, so buang yg repeat. Lepastu letak transition setiap video"):**
 - WA0011 has the question twice: "Perasan tak kalau anda…" (0.8-1.95, trails off), then the full take "(pe)rasa tak kalau anda
@@ -76,3 +76,10 @@ Mine, to confirm with the client: "OTOT PEHA = brek" (metaphor), the load-meter 
   speaker; the end card now starts on closed doors.)
 - Safe-zone sheet: all text in y 288-1248, x 120-888 (x ≤ 780 below y 840).
 - Loudness (v2): -13.9 LUFS, peak -1.6 dBFS.
+
+## QA (final)
+- `UrbanRehab_LututTangga_FINAL.mp4`: 1080x1920 30 fps, 32.75 s, x264 CRF 16 (render -q delivery, then encode.sh).
+- HyperFrames check: passed, 0 errors, 0 warnings.
+- Loudness -13.9 LUFS, peak -1.6 dBFS.
+- Face audit: 0 of 328 frames.
+- Safe-zone sheet: clean.
