@@ -1,6 +1,6 @@
 # "Slip disc tak semestinya operation" (HyperFrames), edit notes
 
-**Status:** PREVIEW sent (16 Dec 2026). Waiting for "Render final".
+**Status:** PREVIEW sent (16 Dec 2026). FINAL rendered after the client said "Render final" (no changes from the preview).
 
 ## Source (Drive folder 1SKXck4SDFpj2UnvYZ-w1CPSKEXSVwTCj)
 Three clips of the physio (blue scrubs, hijab) in the clinic gym. WA0021 and WA0023 are 720x1280 with -90° rotation;
@@ -64,3 +64,10 @@ Mine, to confirm with the client: "MITOS" tag, "Check kondisi dulu", "Check dulu
 - Face audit (selfie_multiclass, full film): 0 of 308 frames.
 - Safe-zone sheet: all text in y 288-1248, x 120-888 (x ≤ 780 below y 840).
 - Loudness -14.0 LUFS, peak -2.4 dBFS (voice part -13.6, end card -19.6).
+
+## QA (final)
+- `UrbanRehab_SlipDisc_FINAL.mp4`: 1080x1920 30 fps, 30.8 s, x264 CRF 16 (render -q delivery, then encode.sh).
+- HyperFrames check: passed.
+- Loudness -14.0 LUFS, peak -2.4 dBFS.
+- Face audit: 0 of 308 frames.
+- Safe-zone sheet: clean.
