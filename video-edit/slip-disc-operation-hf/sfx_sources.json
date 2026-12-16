@@ -1,0 +1,8 @@
+{
+  "lswitch": "Sonniss GDC 2023, Pole Position Production - Textron Alterra 500 2017/Textron Alterra 500 - t8 - VAR SFX - Light Switch - MKH8060.wav (1.62-1.95 s)",
+  "mbeep": "Sonniss GDC 2019, BlueZone - Sci-Fi Interface Sound Effects/Bluezone_BC0241_interface_beep_053.wav (0.05-1.0 s)",
+  "scalpel": "Sonniss GDC 2020, Nikko Barrera-Amaya - Office hits/Lyd_SFX_255_ Scalpel_1.wav (0.10-0.45 s)",
+  "rejected": "Airborne Sound Electric Arc Buzz (neon hum): 0.8 s of 100 Hz voicing even after a 500 Hz high-pass, so not used",
+  "house": "sglitch, pop, thud, swipe, ping, whoosh_a, twinkle (house set from earlier projects)",
+  "pyin": "longest 80-180 Hz voicing: mbeep 0.22 s, twinkle 0.24 s, all others 0.00 s"
+}
