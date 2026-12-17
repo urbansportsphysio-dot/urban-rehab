@@ -1,6 +1,9 @@
 # Bersin, batuk, tiba-tiba sakit belakang? (Ms Yamuna, set 4), HyperFrames
 
-**Status:** PREVIEW v1 (17 Dec 2026): `UrbanRehab_BersinSakitBelakang_PREVIEW.mp4`, 540x960, 54.6 s, -13.8 LUFS.
+**Status:** FINAL (17 Dec 2026): `UrbanRehab_BersinSakitBelakang_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 54.6 s, -13.8 LUFS, peak -2.1 dBFS.
+Final QA: check passed, no PREVIEW watermark, face audit 510 frames **0 frames**, safe-zone sheet clean.
+
+Earlier: PREVIEW v1 (17 Dec 2026): `UrbanRehab_BersinSakitBelakang_PREVIEW.mp4`, 540x960, 54.6 s, -13.8 LUFS.
 QA: hyperframes check passed (0 errors, 0 warnings); face audit 510 frames, **0 frames** (end card skipped); tiktok_safe sheet clean.
 The check's own face detector flags "text over face" (info level) in the left column. These are the tiny photos on the
 certificates behind her; MediaPipe finds no head there.
