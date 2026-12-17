@@ -1,3 +1,5 @@
+# Jangan abaikan sakit (Ms Yamuna, set 3), HyperFrames
+
 **Status:** FINAL v2 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 28.2 s, -13.8 LUFS, peak -1.8 dBFS.
 QA: check passed, no watermark, face audit 246 frames **0 frames**, safe-zone sheet clean. A Whisper pass over the clean render hears every
 line complete ("sakit.", "profesional." p 0.91, "gym." p 0.99).
