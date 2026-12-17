@@ -1,6 +1,9 @@
 # Jangan abaikan sakit (Ms Yamuna, set 3), HyperFrames
 
-**Status:** PREVIEW v1 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_PREVIEW.mp4`, 540x960, 27.8 s, -13.9 LUFS.
+**Status:** FINAL (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 27.8 s, -13.9 LUFS, peak -2.3 dBFS.
+Final QA: check passed, no PREVIEW watermark, face audit 242 frames **0 frames**, safe-zone sheet clean.
+
+Earlier: PREVIEW v1 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_PREVIEW.mp4`, 540x960, 27.8 s, -13.9 LUFS.
 QA: hyperframes check passed (0 errors, 0 warnings); face audit 242 frames, **0 frames** (end card skipped); tiktok_safe sheet clean.
 
 Drive folder 1ImYlf9zD4ppmtC8THbaKDmqlawvhkYF1 ("Ms yamuna 3"): WA0016-WA0019, all portrait 720x1280 (three stored 1280x720
