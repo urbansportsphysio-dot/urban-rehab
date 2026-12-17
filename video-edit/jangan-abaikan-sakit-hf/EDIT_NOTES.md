@@ -1,7 +1,14 @@
-# Jangan abaikan sakit (Ms Yamuna, set 3), HyperFrames
+**Status:** FINAL v2 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 28.2 s, -13.8 LUFS, peak -1.8 dBFS.
+QA: check passed, no watermark, face audit 246 frames **0 frames**, safe-zone sheet clean. A Whisper pass over the clean render hears every
+line complete ("sakit.", "profesional." p 0.91, "gym." p 0.99).
 
-**Status:** FINAL (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 27.8 s, -13.9 LUFS, peak -2.3 dBFS.
-Final QA: check passed, no PREVIEW watermark, face audit 242 frames **0 frames**, safe-zone sheet clean.
+## v2 (client: "Ada ayat yg terpotong, check balik")
+- B ended at 7.30 and clipped "profesional" (Whisper on the render heard "profession", p 0.37). The waveform shows "-nal" runs to ~7.46
+  and "So" starts at 7.66, so B now ends at 7.52.
+- C ended at 4.84, inside the tail of "gym" (energy to ~4.90; "Thank" starts at 5.30), so it now ends at 4.96.
+- A now ends at 13.28 so the tail of "sakit" is kept. 13.32 already caught the "s" of "sepanjang" (heard as "sakit itu").
+- HK now ends at 3.66 (was 3.62) so "-ignore" has room.
+- Edit table below lists the v1 source ranges.
 
 Earlier: PREVIEW v1 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_PREVIEW.mp4`, 540x960, 27.8 s, -13.9 LUFS.
 QA: hyperframes check passed (0 errors, 0 warnings); face audit 242 frames, **0 frames** (end card skipped); tiktok_safe sheet clean.
