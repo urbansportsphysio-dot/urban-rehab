@@ -1,8 +1,17 @@
 # Jangan abaikan sakit (Ms Yamuna, set 3), HyperFrames
 
-**Status:** FINAL v2 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 28.2 s, -13.8 LUFS, peak -1.8 dBFS.
-QA: check passed, no watermark, face audit 246 frames **0 frames**, safe-zone sheet clean. A Whisper pass over the clean render hears every
-line complete ("sakit.", "profesional." p 0.91, "gym." p 0.99).
+**Status:** FINAL v3 (17 Dec 2026): `UrbanRehab_JanganAbaikanSakit_FINAL.mp4`, 1080x1920 30fps, x264 CRF 16, 25.5 s, -13.8 LUFS, peak -2.5 dBFS.
+QA: check passed, no watermark, face audit 219 frames **0 frames**, safe-zone sheet clean. A Whisper pass over the clean render reads:
+"Kena ingat, sakit ni tidak boleh di-ignore. Jangan tunggu. Untuk rawat sakit ni, kita mesti kena cari profesional. Kita periksa dulu ...
+ke gym. So remember, not just train hard but train smart. Kalau anda berada di Johor Bahru ... Kami sedia membantu anda."
+
+## v3 (client: "Berada dalam kesakitan tu tak habis ayat tu")
+- The source WA0017 itself stops mid-sentence: "...jangan berada dalam kesakitan sepanjang-" and the recording ends at 13.63 s.
+  So segment A now ends after "Jangan tunggu." (9.82-11.22; "tunggu" fades out by 11.14, "atau" starts at 11.28).
+  Caption A: "Jangan tunggu." The no-stopping sign pulse moved to 10.80.
+- B now starts at 4.62 (was 3.92). 3.86-4.06 was a leftover "So" (Whisper on that slice alone: "So..."), followed by a 0.6 s pause
+  before "untuk" at 4.68.
+- Edit: HK 0.60-3.66, A 9.82-11.22, B 4.62-7.52, C 0.00-4.96, D 0.36-4.50, E 4.00-9.40; end card 3.6 s.
 
 ## v2 (client: "Ada ayat yg terpotong, check balik")
 - B ended at 7.30 and clipped "profesional" (Whisper on the render heard "profession", p 0.37). The waveform shows "-nal" runs to ~7.46

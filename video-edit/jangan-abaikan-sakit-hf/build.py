@@ -51,7 +51,7 @@ def r(x):
 
 
 # ------------------------------------------------------------------ edit (film timeline)
-EDIT = [("HK", "WA0016", 0.60, 3.66), ("A", "WA0017", 9.82, 13.28), ("B", "WA0016", 3.92, 7.52),
+EDIT = [("HK", "WA0016", 0.60, 3.66), ("A", "WA0017", 9.82, 11.22), ("B", "WA0016", 4.62, 7.52),
         ("C", "WA0019", 0.00, 4.96), ("D", "WA0018", 0.36, 4.50), ("E", "WA0017", 4.00, 9.40)]
 SEG, ORDER, t = {}, [], 0.0
 for k, clip, a, b in EDIT:
@@ -68,7 +68,7 @@ def film(k, src):
 
 
 T_SAKIT, T_TAKBOLEH, T_IGNORE = film("HK", 1.18), film("HK", 1.94), film("HK", 2.92)
-T_JANGAN, T_TUNGGU, T_DSAKIT = film("A", 9.88), film("A", 10.26), film("A", 12.62)
+T_JANGAN, T_TUNGGU, T_DSAKIT = film("A", 9.88), film("A", 10.26), film("A", 10.80)
 T_RAWAT, T_CARI, T_PRO = film("B", 4.82), film("B", 6.06), film("B", 6.84)
 T_PERIKSA, T_RETURN, T_GYM = film("C", 0.28), film("C", 2.98), film("C", 4.48)
 T_NOT, T_HARD, T_BUT, T_SMART = film("D", 1.30), film("D", 2.78), film("D", 3.34), film("D", 4.04)
@@ -76,8 +76,8 @@ T_JB, T_URBAN, T_SEDIA = film("E", 5.30), film("E", 6.80), film("E", 8.08)
 
 LOW_CAP = {"C", "D"}          # WA0018/19 heads start lower: graphics may reach y 650, captions at 670
 CAPS = {
-    "A": [(9.82, "<em>Jangan tunggu</em>,"), (11.04, "atau jangan berada<br>dalam <em>sakit</em>.")],
-    "B": [(3.92, "Untuk rawat sakit ni, kita mesti<br>kena cari <em>profesional</em>.")],
+    "A": [(9.82, "<em>Jangan tunggu</em>.")],
+    "B": [(4.62, "Untuk rawat sakit ni, kita mesti<br>kena cari <em>profesional</em>.")],
     "C": [(0.00, "Kita <em>periksa</em> dulu"), (0.98, "dan akan bantu anda untuk<br><em>return to sport</em> atau ke <em>gym</em>.")],
     "D": [(0.36, "Ingat, bukan sekadar <em>train hard</em>,<br>tapi <em>train smart</em>.")],
     "E": [(4.00, "Kalau anda berada di <em>Johor Bahru</em>,"), (6.00, "datang ke <em>Urban Sports<br>&amp; Rehab Centre</em>."),
@@ -188,7 +188,7 @@ add("tunggu", S["A"], E_["A"], """
     <div id="ns"><i style="transform: rotate(45deg);"></i><i style="transform: rotate(-45deg);"></i></div>
     <div id="jt" class="sg sg-w ov"><div class="a">JANGAN</div><div class="b">TUNGGU</div></div>
 """, f"""
-{drop("#ns", T_JANGAN - FA - 0.1)}
+{drop("#ns", max(0.04, T_JANGAN - FA - 0.1))}
     tl.fromTo("#jt", {{ opacity: 0, x: 40 }}, {{ opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }}, {r(T_TUNGGU - FA - 0.1)});
     tl.fromTo("#jt .b", {{ scale: 1.25 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2.5)" }}, {r(T_TUNGGU - FA - 0.06)});
     tl.fromTo("#ns", {{ scale: 1 }}, {{ scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }}, {r(T_DSAKIT - FA)});
@@ -209,7 +209,7 @@ add("pro", S["B"], E_["B"], f"""
       <div class="r2"><div class="ar">{ARR_R.format(s=92, c='#fff')}</div><div class="pl">PROFESIONAL</div></div>
     </div>
 """, f"""
-    tl.fromTo("#gs", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "back.out(1.8)" }}, {r(T_RAWAT - FB - 0.55)});
+    tl.fromTo("#gs", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "back.out(1.8)" }}, {r(max(0.05, T_RAWAT - FB - 0.55))});
     tl.to("#gs .ar", {{ opacity: 1, duration: 0.04 }}, {r(T_CARI - FB)});
     tl.to("#gs .ar", {{ opacity: 0.35, duration: 0.04 }}, {r(T_CARI - FB + 0.18)});
     tl.to("#gs .ar", {{ opacity: 1, duration: 0.04 }}, {r(T_CARI - FB + 0.35)});
