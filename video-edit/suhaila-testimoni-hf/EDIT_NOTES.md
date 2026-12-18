@@ -46,12 +46,14 @@ The two jump cuts that stay on her face get a zoom-blur punch.
 - She says "tanpa tongkat pegang", but the B-roll shows a walking frame.
 - The footage is WhatsApp quality (720x1280). The original files would be sharper.
 
-## Look: "Papan Skor Harimau" (after her Harimau Malaya jersey)
-- Near-black scoreboard panels have a harimau-yellow border and a hazard-stripe header. Red ✗ chips mark "dulu" and green ✓ chips mark "sekarang".
+## Look: same graphic format as the Ishnin testimonial ("Kad Kemajuan Pesakit")
+- Preview v1 used a new "Papan Skor Harimau" look. The client asked for v2 to use the same format as Pakcik Ishnin's video.
+- Cream cards with a teal header strip, coral ✗ chips for "dulu" and green ✓ chips for "sekarang", Ishnin's teal caption pills and Ishnin's cream end card.
 - A battery drains on "sangat lemah" and charges again on "datang ke Urban".
-- Fonts are new to the repo: Russo One and Titillium Web.
+- Fonts: Fredoka, Hanken Grotesk, Lora italic (as Ishnin).
+- B-roll transitions as Ishnin: fade in with a soft zoom and blur, fade out. Punch-in alternates 1.00/1.07.
 - Graphics:
-  - hook "SEBELUM DATANG KE URBAN" with ✗ BERDIRI / ✗ BERJALAN / ✗ MELANGKAH, dim from frame 1 and stamped red on each word
+  - hook "SEBELUM DATANG KE URBAN" with ✗ BERDIRI / ✗ BERJALAN / ✗ MELANGKAH, dim from frame 1 and stamped coral on each word
   - DULU battery
   - SELEPAS DATANG KE Urban, CAS SEMULA!
   - ✓ MELANGKAH / ✓ BERDIRI / ✓ BERJALAN with SEKARANG DAH BOLEH!

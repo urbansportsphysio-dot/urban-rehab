@@ -28,12 +28,12 @@ Framing (MediaPipe head union, head_union.py):
 - WA0063: heads x 122-982, y 375-891 -> chips row y 292, cards y 930 (narrow), captions y 1100 (narrow).
 - WA0065: heads x 422-1079, y 840-1109 -> cards y 300, captions y 560.
 
-Look (new): "Papan Skor Harimau", after her Harimau Malaya jersey: near-black scoreboard panels with a harimau-yellow border
-and a hazard-stripe header, red X chips for "dulu", green tick chips for "sekarang", a battery that drains ("lemah") and
-charges at Urban. Palette: ink #15171B, yellow #FFC20E, red #E63946, green #22B357, white.
-Fonts (not used before): Russo One (headings, chips), Titillium Web (captions, body).
-Transitions: every clip change is a push (the incoming B-roll slides in with motion blur, and slides out to the left);
-the jump cuts on her face get a zoom-blur punch.
+Look: the same graphic format as the Ishnin testimonial (client: "Guna format graphic yg sama dengan pakcik ishnin"):
+"Kad Kemajuan Pesakit": cream cards with a teal header strip, coral X chips for "dulu", green tick chips for "sekarang",
+a battery that drains ("lemah") and charges at Urban. Palette: cream #FFF8EC, teal #0F5C63, coral #E8684A, green
+#2E9E5B, sun #FFC857, ink #1D2A30. Fonts: Fredoka (headings), Hanken Grotesk (header strips, captions), Lora italic.
+Transitions: the B-roll fades in with a soft zoom and blur and fades out (as in the Ishnin testimonial); the jump cuts on
+her face get a zoom-blur punch.
 Music: Upbeat Forever (Kevin MacLeod, CC BY 4.0), started so its own ending lands on the end card.
 SFX (Sonniss GDC premium: Chris Logsdon "Fail 3a", "Success 2a" and "Menu Confirm" (both up an octave), Effectsworks
 "Computer Device Power Up"; plus the house pop/swipe/whoosh/tap/ping), few and quiet.
@@ -115,30 +115,32 @@ CAP_RUNS = {
 }
 
 # ------------------------------------------------------------------ look
-INK, YL, RD, GN, WH = "#15171B", "#FFC20E", "#D62839", "#15803D", "#FFFFFF"
-GT = "#3DDC84"      # green text on the dark panels
+# same look as the Pakcik Ishnin testimonial (client: "guna format graphic yg sama dengan pakcik ishnin")
+CR, TL, CO, GN, SU, INK, WH = "#FFF8EC", "#0F5C63", "#E8684A", "#2E9E5B", "#FFC857", "#1D2A30", "#FFFFFF"
+GREY = "#4A5A60"
 FONT_FACE = " ".join(
-    f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{f}.woff2') format('woff2'); font-weight: {w}; font-display: block; }}"
-    for fam, f, w in (("RU", "russo-one-latin-400-normal", 400), ("TW", "titillium-web-latin-600-normal", 600),
-                      ("TW", "titillium-web-latin-700-normal", 700), ("TW", "titillium-web-latin-900-normal", 900)))
-STRIPES = f"repeating-linear-gradient(-45deg, {YL} 0 16px, {INK} 16px 32px)"
+    f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{f}-latin-{w}-{st}.woff2') format('woff2'); font-weight: {w}; font-style: {st}; font-display: block; }}"
+    for fam, f, w, st in (("FD", "fredoka", 600, "normal"), ("FD", "fredoka", 700, "normal"), ("HG", "hanken-grotesk", 600, "normal"),
+                          ("HG", "hanken-grotesk", 800, "normal"), ("LO", "lora", 600, "italic")))
 BASE_CSS = f"""
-    .ru {{ font-family: 'RU', sans-serif; font-weight: 400; }}
-    .tw {{ font-family: 'TW', sans-serif; font-weight: 900; }}
-    .pn {{ position: absolute; left: {CX - CW // 2}px; width: {CW}px; border-radius: 18px; background: {INK}; color: {WH}; opacity: 0;
-          border: 4px solid {YL}; box-shadow: 0 18px 40px rgba(0,0,0,0.45); overflow: hidden; }}
+    .ru {{ font-family: 'FD', sans-serif; font-weight: 700; }}
+    .tw {{ font-family: 'HG', sans-serif; font-weight: 800; }}
+    .lo {{ font-family: 'LO', serif; font-weight: 600; font-style: italic; }}
+    .pn {{ position: absolute; left: {CX - CW // 2}px; width: {CW}px; border-radius: 26px; background: {CR}; color: {INK}; opacity: 0;
+          box-shadow: 0 18px 40px rgba(0,0,0,0.38), inset 0 0 0 3px rgba(15,92,99,0.18); overflow: hidden; }}
     .pn.nw {{ left: {CX - NW // 2}px; width: {NW}px; }}
-    .pn .hd {{ display: flex; align-items: center; height: 56px; padding: 0 16px; background: {STRIPES}; }}
-    .pn .hd span {{ display: inline-block; padding: 8px 14px 6px; background: {INK}; color: {YL}; font-size: 32px; line-height: 1; letter-spacing: 0.04em; }}
+    .pn .hd {{ display: flex; align-items: center; gap: 12px; padding: 12px 26px 10px; background: {TL}; }}
+    .pn .hd span {{ font-family: 'HG', sans-serif; font-weight: 800; color: #fff; font-size: 30px; line-height: 1; letter-spacing: 0.06em; }}
     .pn .bd {{ padding: 14px 22px 18px; text-align: center; }}
-    .ch {{ display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px 7px; border-radius: 12px; color: {WH}; font-size: 31px; line-height: 1;
-          opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }}
-    .ch.no {{ background: {RD}; }} .ch.ok {{ background: {GN}; }}
-    .y {{ color: {YL}; }} .g {{ color: {GT}; }} .rd {{ color: {RD}; }}
+    .ch {{ display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px 7px; border-radius: 12px; color: {WH}; font-size: 31px; line-height: 1;
+          letter-spacing: 0.03em; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.25); }}
+    .ch.no {{ background: {CO}; }} .ch.ok {{ background: {GN}; }}
+    .y {{ color: {TL}; }} .g {{ color: {GN}; }} .rd {{ color: {CO}; }}
 """
 TICK = '<svg width="30" height="26" viewBox="0 0 70 60"><path d="M8 32 L26 50 L62 8" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CROSS = '<svg width="22" height="22" viewBox="0 0 60 60"><path d="M10 10 L50 50 M50 10 L10 50" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></svg>'
-STAR = f'<svg width="58" height="56" viewBox="0 0 24 23"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14 1.7 9l7.2-.9z" fill="{YL}" stroke="#B88700" stroke-width="1"/></svg>'
+STAR = f'<svg width="58" height="56" viewBox="0 0 24 23"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14 1.7 9l7.2-.9z" fill="{SU}" stroke="#C98A12" stroke-width="1"/></svg>'
+HEART = '<svg width="30" height="28" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12.2C3 5 5.6 2.6 8.6 2.6c1.6 0 2.8.8 3.4 1.9.6-1.1 1.8-1.9 3.4-1.9C18.4 2.6 21 5 21 8.8 21 15.4 12 21 12 21z" fill="#FF8C7A"/></svg>'
 
 
 def battery(bid):
@@ -149,9 +151,9 @@ def battery(bid):
 
 BAT_CSS = f"""
     .bat {{ position: relative; width: 170px; height: 78px; flex: none; }}
-    .bat .shell {{ position: absolute; left: 0; top: 0; width: 158px; height: 78px; border: 6px solid {WH}; border-radius: 14px; }}
-    .bat .cap {{ position: absolute; left: 158px; top: 24px; width: 12px; height: 30px; border-radius: 0 6px 6px 0; background: {WH}; }}
-    .bat i {{ position: absolute; top: 8px; width: 28px; height: 50px; border-radius: 5px; background: {GT}; }}
+    .bat .shell {{ position: absolute; left: 0; top: 0; width: 158px; height: 78px; border: 6px solid {INK}; border-radius: 14px; }}
+    .bat .cap {{ position: absolute; left: 158px; top: 24px; width: 12px; height: 30px; border-radius: 0 6px 6px 0; background: {INK}; }}
+    .bat i {{ position: absolute; top: 8px; width: 28px; height: 50px; border-radius: 5px; background: {GN}; }}
 """
 
 
@@ -216,9 +218,9 @@ add("hook", 0, S["P2"] + 0.1, f"""
       <div class="bd"><div class="rowx"><span class="ch no ru" id="x1">{CROSS}BERDIRI</span><span class="ch no ru" id="x2">{CROSS}BERJALAN</span><span class="ch no ru" id="x3">{CROSS}MELANGKAH</span></div></div></div>
 """, f"""
 {panel_in("#hk", 0.05)}
-    tl.fromTo("#x1, #x2, #x3", {{ opacity: 0, backgroundColor: "#3A3F47" }}, {{ opacity: 0.55, duration: 0.25, stagger: 0.06, ease: "power2.out" }}, 0.2);
+    tl.fromTo("#x1, #x2, #x3", {{ opacity: 0, backgroundColor: "#857C6A" }}, {{ opacity: 0.55, duration: 0.25, stagger: 0.06, ease: "power2.out" }}, 0.2);
 """ + "\n".join(
-    f'    tl.fromTo("#{x}", {{ opacity: 0.55, scale: 1.7, backgroundColor: "#3A3F47" }}, {{ opacity: 1, scale: 1, backgroundColor: "{RD}", duration: 0.22, ease: "power4.out", immediateRender: false }}, {r(T[w] - F - 0.05)});'
+    f'    tl.fromTo("#{x}", {{ opacity: 0.55, scale: 1.7, backgroundColor: "#857C6A" }}, {{ opacity: 1, scale: 1, backgroundColor: "{CO}", duration: 0.22, ease: "power4.out", immediateRender: false }}, {r(T[w] - F - 0.05)});'
     for x, w in (("x1", "berdiri"), ("x2", "berjalan"), ("x3", "melangkah"))) + f"""
 {out("#hk", S['P2'] - F - 0.15)}
 """)
@@ -230,8 +232,8 @@ add("dulu", F, b0_end, BAT_CSS + f"""
     #du {{ top: 300px; }}
     #du .bd {{ display: flex; align-items: center; justify-content: center; gap: 26px; }}
     #du .tx {{ text-align: left; }}
-    #du .l1 {{ font-size: 34px; line-height: 1; color: #C9CDD3; }}
-    #du .l2 {{ margin-top: 6px; font-size: 58px; line-height: 1; color: #FF5A67; opacity: 0; }}
+    #du .l1 {{ font-size: 34px; line-height: 1; color: {GREY}; }}
+    #du .l2 {{ margin-top: 6px; font-size: 58px; line-height: 1; color: {CO}; opacity: 0; }}
 """, f"""
     <div class="pn" id="du"><div class="hd"><span class="ru">DULU</span></div>
       <div class="bd">{battery("bt")}<div class="tx"><div class="l1 tw">Kadang-kadang</div><div class="l2 ru" id="d2">SANGAT LEMAH</div></div></div></div>
@@ -239,7 +241,7 @@ add("dulu", F, b0_end, BAT_CSS + f"""
 {panel_in("#du", 0.3)}
 """ + "\n".join(
     f'    tl.fromTo("#btc{i}", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.12, immediateRender: false }}, {r(0.9 + (3 - i) * 0.35)});' for i in (3, 2, 1)) + f"""
-    tl.fromTo("#btc0", {{ backgroundColor: "{GT}" }}, {{ backgroundColor: "{RD}", duration: 0.2, immediateRender: false }}, {r(0.9 + 3 * 0.35)});
+    tl.fromTo("#btc0", {{ backgroundColor: "{GN}" }}, {{ backgroundColor: "{CO}", duration: 0.2, immediateRender: false }}, {r(0.9 + 3 * 0.35)});
 {slam("#d2", T['lemah'] - F - 0.1, 1.5)}
 {out("#du", b0_end - F - 0.2)}
 """)
@@ -251,10 +253,10 @@ add("urban", F, b1_start + 0.05, BAT_CSS + f"""
     #ur {{ top: 290px; }}
     #ur .bd {{ display: flex; align-items: center; justify-content: center; gap: 24px; }}
     #ur .tx {{ text-align: left; }}
-    #ur .l1 {{ font-size: 32px; line-height: 1; color: #C9CDD3; }}
-    #ur .l2 {{ margin-top: 8px; display: flex; align-items: center; gap: 12px; font-size: 50px; line-height: 1; color: {YL}; }}
+    #ur .l1 {{ font-size: 32px; line-height: 1; color: {GREY}; }}
+    #ur .l2 {{ margin-top: 8px; display: flex; align-items: center; gap: 12px; font-size: 50px; line-height: 1; color: {GN}; }}
     #ur .l2 img {{ width: 52px; height: 52px; border-radius: 10px; background: #fff; }}
-    #ur .bat i {{ opacity: 0; background: {GT}; }}
+    #ur .bat i {{ opacity: 0; background: {GN}; }}
 """, f"""
     <div class="pn" id="ur"><div class="hd"><span class="ru">SELEPAS DATANG KE</span></div>
       <div class="bd">{battery("bu")}<div class="tx"><div class="l1 tw">Urban Sports &amp; Rehab</div><div class="l2 ru"><img src="assets/logo_urban.png" alt="">CAS SEMULA!</div></div></div></div>
@@ -284,13 +286,13 @@ add("sekarang", F, b1_end, f"""
 {slam("#t1", T['melangkah2'] - F - 0.05, 1.6)}
 {slam("#t2", T['berdiri2'] - F - 0.05, 1.6)}
 {slam("#t3", T['berjalan2'] - F - 0.05, 1.6)}
-{out("#rowk", b1_end - F - 0.2)}
-{out("#sk", b1_end - F - 0.2)}
+{out("#rowk", b1_end - F - 0.42)}
+{out("#sk", b1_end - F - 0.42)}
 """)
 
 # ================================================================== 5. HARI INI (A-roll): tanpa tongkat, Alhamdulillah
 F = b1_end
-CANE = '<svg width="40" height="54" viewBox="0 0 34 44"><path d="M8 10 C8 2 22 2 22 10 L22 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M2 40 L32 4" stroke="#E63946" stroke-width="5" stroke-linecap="round"/></svg>'
+CANE = '<svg width="40" height="54" viewBox="0 0 34 44"><path d="M8 10 C8 2 22 2 22 10 L22 42" fill="none" stroke="#1D2A30" stroke-width="5" stroke-linecap="round"/><path d="M2 40 L32 4" stroke="#E8684A" stroke-width="5" stroke-linecap="round"/></svg>'
 add("hariini", F, E_["P3"] + 0.1, f"""
     #hi {{ top: 290px; }}
     #hi .l1 {{ display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 42px; line-height: 1; white-space: nowrap; }}
@@ -304,7 +306,7 @@ add("hariini", F, E_["P3"] + 0.1, f"""
 
 # ================================================================== 6. CTA (A-roll): ADA SAKIT SEPERTI SAYA? then JOM DATANG KE Urban, Taman Mount Austin
 F = S["P4"]
-PIN = f'<svg width="28" height="38" viewBox="0 0 24 32"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="{RD}"/><circle cx="12" cy="11" r="4" fill="#fff"/></svg>'
+PIN = f'<svg width="28" height="38" viewBox="0 0 24 32"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="{CO}"/><circle cx="12" cy="11" r="4" fill="#fff"/></svg>'
 add("sakit", F, S["P5a"] + 0.05, f"""
     #sa {{ top: 290px; }}
     #sa .l1 {{ font-size: 40px; line-height: 1; white-space: nowrap; }}
@@ -321,7 +323,7 @@ add("cta", F, E_["P5a"] + 0.1, f"""
     #ct .bd {{ padding: 12px 22px 14px; }}
     #ct .l2 {{ display: inline-flex; align-items: center; gap: 12px; font-size: 36px; line-height: 1; }}
     #ct .l2 img {{ width: 44px; height: 44px; border-radius: 9px; background: #fff; }}
-    #ct .l3 {{ margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 32px; line-height: 1; color: {YL}; opacity: 0; }}
+    #ct .l3 {{ margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 32px; line-height: 1; color: {CO}; opacity: 0; }}
 """, f"""
     <div class="pn" id="ct"><div class="hd"><span class="ru">JOM DATANG KE</span></div>
       <div class="bd"><div><div class="l2 tw" id="c2"><img src="assets/logo_urban.png" alt="">Urban Sports &amp; Rehab Centre</div></div>
@@ -337,13 +339,13 @@ F = S["P5b"]
 add("thanks", F, E_["P5b"], f"""
     #tk {{ top: 930px; }}
     #tk .bd {{ padding: 12px 14px 14px; }}
-    #tk .l1 {{ font-size: 38px; line-height: 1; color: {YL}; white-space: nowrap; }}
+    #tk .l1 {{ font-size: 38px; line-height: 1; color: {TL}; white-space: nowrap; }}
 """, f"""
     <div class="pn nw" id="tk"><div class="hd"><span class="ru">THANK YOU</span></div>
       <div class="bd"><div class="l1 ru">TERAPIS &amp; STAF URBAN</div></div></div>
 """, f"""
 {panel_in("#tk", 0.3)}
-{out("#tk", E_['P5b'] - F - 0.2)}
+{out("#tk", E_['P5b'] - F - 0.42)}
 """)
 
 # ================================================================== 8. TERBAIK! (A-roll)
@@ -353,9 +355,10 @@ add("terbaik", F, BODY + 0.3, f"""
     #tb {{ top: 290px; }}
     #tb .st {{ display: flex; justify-content: center; gap: 6px; }}
     #tb .st .s {{ opacity: 0; }}
-    #tb .l1 {{ margin-top: 2px; font-size: 80px; line-height: 1; color: {YL}; opacity: 0; }}
+    #tb .bd {{ padding-top: 12px; }}
+    #tb .l1 {{ margin-top: 2px; font-size: 66px; line-height: 1; color: {TL}; opacity: 0; }}
 """, f"""
-    <div class="pn" id="tb"><div class="bd"><div class="st">{stars}</div><div class="l1 ru" id="tb1">TERBAIK!</div></div></div>
+    <div class="pn" id="tb"><div class="hd"><span>{HEART}</span><span>KATA PESAKIT</span></div><div class="bd"><div class="st">{stars}</div><div class="l1 ru" id="tb1">TERBAIK!</div></div></div>
 """, f"""
 {panel_in("#tb", 0.02)}
 """ + "\n".join(pop_in(f"#s{i}", 0.15 + i * 0.08, 0.2) for i in range(5)) + f"""
@@ -367,7 +370,7 @@ def floor_(txt):
     return 0.45 + 0.225 * len(re.sub("<[^>]+>", "", txt).split())
 
 
-BOUNDS = sorted({x for _, a, b, _ in BROLL for x in (a, b)})
+BOUNDS = sorted({x for _, a, b, _ in BROLL for x in (a, r(b - 0.22))})
 carry = 0.0
 for name, (k0, k1, chunks) in CAP_RUNS.items():
     a0 = r(S[k0] + carry)
@@ -395,35 +398,32 @@ for name, (k0, k1, chunks) in CAP_RUNS.items():
     add(f"caps_{name}", a0, a1, f"""
     .cpn {{ position: absolute; left: {CX - CW // 2}px; width: {CW}px; text-align: center; opacity: 0; }}
     .cpn.low {{ left: {CX - NW // 2}px; width: {NW}px; }}
-    .cpn span {{ display: inline-block; max-width: {CW}px; padding: 8px 22px 10px; border-radius: 14px; background: rgba(21,23,27,0.9);
-                 border-bottom: 5px solid {YL}; font-size: 42px; line-height: 1.14; color: #fff; box-shadow: 0 8px 18px rgba(0,0,0,0.3); }}
-    .cpn.low span {{ max-width: {NW}px; font-size: 37px; }}
-    .cpn em {{ font-style: normal; color: {YL}; }}
+    .cpn span {{ display: inline-block; max-width: {CW}px; padding: 9px 22px 11px; border-radius: 16px; background: rgba(15,92,99,0.92);
+                 font-size: 42px; line-height: 1.16; color: #fff; box-shadow: 0 8px 18px rgba(0,0,0,0.3); }}
+    .cpn.low span {{ max-width: {NW}px; font-size: 38px; }}
+    .cpn em {{ font-style: normal; color: {SU}; }}
 """, "\n".join(body), "\n".join(js), z=8)
 
 # ================================================================== 10. END CARD
 add("endcard", BODY, TOTAL, f"""
-    #bg {{ position: absolute; inset: 0; background: radial-gradient(circle at 50% 32%, #2A2E35 0%, {INK} 60%, #0B0C0E 100%); opacity: 0; }}
-    .sb {{ position: absolute; left: 0; width: {W}px; height: 34px; background: {STRIPES}; opacity: 0; }}
-    .ec {{ position: absolute; left: {CX - 350}px; width: 700px; text-align: center; color: {WH}; }}
+    #bg {{ position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, #FFFDF7 0%, {CR} 55%, #F3E6CF 100%); opacity: 0; }}
+    .ec {{ position: absolute; left: {CX - 340}px; width: 680px; text-align: center; color: {INK}; }}
     #e0 {{ top: 330px; opacity: 0; }}
-    #e0 img {{ width: 150px; height: 150px; border-radius: 30px; background: #fff; border: 5px solid {YL}; }}
-    #e1 {{ top: 510px; font-size: 62px; line-height: 1.06; }}
-    #e2 {{ top: 655px; font-size: 40px; line-height: 1.1; color: {YL}; }}
+    #e0 img {{ width: 150px; height: 150px; border-radius: 30px; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.18); }}
+    #e1 {{ top: 510px; font-size: 64px; line-height: 1.04; color: {TL}; }}
+    #e2 {{ top: 660px; font-size: 40px; line-height: 1.1; color: {CO}; }}
     #e3 {{ top: 760px; opacity: 0; }}
     #e3 span {{ display: inline-block; padding: 16px 30px 12px; border-radius: 16px; background: {GN}; color: #fff; font-size: 42px; line-height: 1; white-space: nowrap; }}
-    #e4 {{ top: 862px; font-size: 32px; line-height: 1.3; color: #C9CDD3; }}
+    #e4 {{ top: 860px; font-size: 32px; line-height: 1.3; color: {GREY}; }}
 """, f"""
     <div id="bg"></div>
-    <div class="sb" id="sb1" style="top: 250px;"></div><div class="sb" id="sb2" style="top: 1010px;"></div>
     <div class="ec" id="e0"><img src="assets/logo_urban.png" alt=""></div>
     <div class="ec ru" id="e1">URBAN SPORTS &amp;<br>REHAB CENTRE</div>
-    <div class="ec tw" id="e2">Langkah demi langkah, bangkit semula.</div>
+    <div class="ec lo" id="e2">Langkah demi langkah, bangkit semula.</div>
     <div class="ec tw" id="e3"><span>WhatsApp 017-800 8083</span></div>
     <div class="ec tw" id="e4">Taman Mount Austin, Johor Bahru<br>link di bio</div>
 """, f"""
     tl.fromTo("#bg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.3);
-    tl.fromTo(".sb", {{ opacity: 0, scaleX: 0 }}, {{ opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }}, 0.35);
 {pop_in("#e0", 0.4, 0.5)}
     tl.fromTo("#e1", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }}, 0.5);
     tl.fromTo("#e2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.65);
@@ -461,7 +461,7 @@ OX, OY = 470, 900      # punch-in origin: her face
 vids, js = [], []
 for i, k in enumerate(ORDER):
     s = SEG[k]
-    zoom = 1.08 if i % 2 else 1.0
+    zoom = 1.07 if i % 2 else 1.0
     vids.append(f'''      <div id="p{i}" class="pi" style="transform-origin: {OX}px {OY}px;">
         <video id="v{i}" class="clip" src="assets/footage/{A}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
                data-track-index="0" data-has-audio="true" data-volume="1" data-audio-group="voice" playsinline></video>
@@ -470,15 +470,15 @@ for i, k in enumerate(ORDER):
     if s["start"] in CUTS:      # zoom-blur punch on a jump cut that stays on her face
         js.append(f'tl.fromTo("#v{i}", {{ scale: 1.14, filter: "blur(10px)" }}, {{ scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }}, {s["start"]});')
     if i == len(ORDER) - 1:
-        js.append(f'tl.fromTo("#p{i}", {{ filter: "brightness(1)" }}, {{ filter: "brightness(0.35)", duration: 0.35, ease: "power2.in", immediateRender: false }}, {r(s["start"] + s["dur"] - 0.3)});')
+        js.append(f'tl.fromTo("#p{i}", {{ filter: "brightness(1)" }}, {{ filter: "brightness(1.5)", duration: 0.3, ease: "power2.in", immediateRender: false }}, {r(s["start"] + s["dur"] - 0.3)});')
 for j, (c, a, b, m) in enumerate(BROLL):
     vids.append(f'''      <div id="b{j}" class="br">
         <video id="bv{j}" class="clip" src="assets/footage/{c}.mp4" data-start="{a}" data-duration="{r(b - a)}" data-media-start="{m}"
                data-track-index="{1 + j % 2}" data-has-audio="false" muted playsinline></video>
       </div>''')
-    # push in from the right with motion blur, push out to the left
-    js.append(f'tl.fromTo("#b{j}", {{ x: {W}, filter: "blur(14px)" }}, {{ x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }}, {a});')
-    js.append(f'tl.fromTo("#b{j}", {{ x: 0, filter: "blur(0px)" }}, {{ x: {-W}, filter: "blur(14px)", duration: 0.26, ease: "power3.in", immediateRender: false }}, {r(b - 0.26)});')
+    # same as the Ishnin testimonial: fade in with a soft zoom and blur, fade out
+    js.append(f'tl.fromTo("#b{j}", {{ opacity: 0, scale: 1.08, filter: "blur(8px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power2.out" }}, {a});')
+    js.append(f'tl.fromTo("#b{j}", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false }}, {r(b - 0.22)});')
 
 QUIET = 0.045   # Upbeat Forever is about -11.4 LUFS: 0.045 puts it near -38 LUFS under a -13 LUFS voice
 MDUR = 194.69
@@ -506,14 +506,14 @@ index = f"""<!doctype html>
     <style>
       {FONT_FACE}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: {INK}; }}
-      #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {INK}; }}
+      html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: {CR}; }}
+      #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {CR}; }}
       .pi, .br {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; overflow: hidden; }}
       .pi {{ z-index: 1; }}
-      .br {{ z-index: 2; }}
+      .br {{ z-index: 2; opacity: 0; transform-origin: 540px 960px; }}
       .pi video, .br video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
-      #logo {{ position: absolute; left: 119px; top: 222px; width: 62px; height: 62px; z-index: 7; border-radius: 14px; background: #fff; border: 3px solid {YL}; }}
-      #wm {{ position: absolute; left: 600px; top: 1700px; z-index: 10; font: 400 44px RU, sans-serif; color: rgba(255,255,255,0.6); letter-spacing: 0.2em; }}
+      #logo {{ position: absolute; left: 119px; top: 222px; width: 62px; height: 62px; z-index: 7; border-radius: 14px; background: #fff; border: 3px solid {TL}; }}
+      #wm {{ position: absolute; left: 600px; top: 1700px; z-index: 10; font: 700 44px FD, sans-serif; color: rgba(255,255,255,0.6); letter-spacing: 0.2em; }}
     </style>
   </head>
   <body>
