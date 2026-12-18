@@ -2,7 +2,7 @@
 
 **Status:** FINAL delivered. `UrbanRehab_TestimoniIshnin_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 51.67 s, -13.8 LUFS,
 peak -4.6 dBFS. HyperFrames check passed with 0 warnings. Face audit: 0 of 517 frames. TikTok safe sheet clean. Whole-film
-transcript: every sentence whole. (The preview v1 cut is unchanged; the final adds "Mac" to the caption and his name to the card headers.)
+transcript: every sentence whole. (The preview v1 cut is unchanged; the final adds "Mac" to the caption and his name to the card headers; "fizio" is spelled "fisio" on screen, as the client asked.)
 
 **Source:**
 - Drive `13cBTAsoJzgXRVK56JWsE6aF9Dv0iviIs`: `IMG_9941.MOV`, a 4K HEVC portrait clip, 153 s. His daughter speaks; Abah sits beside her in his wheelchair.
@@ -17,14 +17,14 @@ Every piece ends 0.15-0.25 s after the last word dies away (40 ms RMS < -55 dB).
 | h1-h3 (hook) | 66.68-71.80, 77.48-79.06, 79.74-83.86 | Sebelum ni nak berdiri dia macam memang tak boleh berdiri langsung. So sekarang dia boleh. Kalau kita kira sampai 10, dia boleh berdiri tanpa tumbang lah. |
 | s1 | 11.14-19.06 | Sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas Mac dia jatuh tu, terus dia tak boleh jalan. |
 | s2 | 39.46-45.66 | Tak ada confidence untuk dia, takut dia jatuh semula. |
-| s3-s6 | 45.96-47.38, 50.72-52.40, 52.74-53.68, 54.22-56.36 | So bila dia kat sini, staf fizio buat semua exercise yang sesuai untuk Abah saya. (The long pauses inside the sentence are removed.) |
+| s3-s6 | 45.96-47.38, 50.72-52.40, 52.74-53.68, 54.22-56.36 | So bila dia kat sini, staf fisio buat semua exercise yang sesuai untuk Abah saya. (The long pauses inside the sentence are removed.) |
 | t1-t4 | 89.88-92.62, 94.40-96.12, 96.76-98.24, 100.00-101.04 | Tangan kanan dia sebelum ni memang sangat ketat. Tapi sekarang ni dia dah boleh angkat tinggi lah. Dah kurang ketat. |
 | c1-c3 | 110.62-112.60, 130.58-134.04, 134.48-139.00 | Saya sangat recommend. Penuh skill, dengan profesional dan efektif. Saya tengok sangat berkesan apa yang dia ajarkan. |
 | END | 3.6 s | end card |
 
 **B-roll** (muted, covers the jump cuts):
 - WA0066 (parallel bars) under "kira sampai 10", with the 10 SAAT counter
-- WA0067 (ball work) under "staf fizio"
+- WA0067 (ball work) under "staf fisio"
 - WA0069 (arm on board) under "tangan kanan ... ketat"
 - WA0068 (yellow band arm raise) under "angkat tinggi"
 

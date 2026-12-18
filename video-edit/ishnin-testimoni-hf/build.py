@@ -11,15 +11,15 @@ Sources (Drive):
 
 Transcript (faster-whisper large-v3, BM; she speaks slowly, with long pauses):
   "Saya datang ke sini sebab... sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas Mac dia jatuh tu, terus dia tak
-  boleh jalan. Selepas ni saya cuba usahakan untuk mungkin perlu fizio. So sebenarnya sebab saya tak tahu kenapa selepas
+  boleh jalan. Selepas ni saya cuba usahakan untuk mungkin perlu fisio. So sebenarnya sebab saya tak tahu kenapa selepas
   jatuh tu tak boleh jalan. Takut... tak pasti sama ada dia tak boleh jalan sebab jatuh tu, efek daripada brain ataupun
-  confidence level dia tu. Terus tak ada confidence untuk dia, takut dia jatuh semula. So bila dia kat sini, staf fizio kat
+  confidence level dia tu. Terus tak ada confidence untuk dia, takut dia jatuh semula. So bila dia kat sini, staf fisio kat
   sini buat semua exercise yang sesuai untuk Abah saya dan... apa yang saya nampak, sekarang ni dia punya confidence tu
   nampak lebih lagi. Sebelum ni nak berdiri dia macam memang tak boleh berdiri langsung, memang takut kalau berdiri dia akan
   tumbang. Maksudnya dia tak boleh. So sekarang dia boleh. Kalau kita kira sampai 10, dia boleh berdiri tanpa tumbang lah,
   walaupun dia pegang [untuk] support. Kemudian saya nampak tangan kanan dia sebelum ni memang sangat ketat kalau saya
   angkat. Tapi sekarang ni dia dah boleh angkat tinggi lah. Dia dah kurang ketat macam tak sebelum ni. So apa lagi...
-  So saya sangat recommend sekiranya sesiapa yang ada masalah yang perlukan fizioterapi dekat sini, boleh membantu banyak
+  So saya sangat recommend sekiranya sesiapa yang ada masalah yang perlukan fisioterapi dekat sini, boleh membantu banyak
   masalah. Dan mereka beri dengan penuh skill, dengan profesional dan efektif. Saya tengok sangat berkesan apa yang dia
   ajarkan, dan sikit sebanyak dekat rumah nanti dia ada bagi saya idea untuk saya teruskan lagi lah kat rumah."
   The word after "Tapi lepas" (15.84-16.32 s) is "Mac" (confirmed by the client). The patient is Pakcik Ishnin; his
@@ -34,7 +34,7 @@ Edit (about 51 s): every voice piece was transcribed on its own and as a joined 
   ajarkan."
 - Cut: the intro, "Selepas ni saya cuba usahakan...", the "brain ataupun confidence level" doubt, "apa yang saya nampak",
   "Maksudnya dia tak boleh", "walaupun dia pegang support", "So apa lagi", "sekiranya sesiapa ... banyak masalah", the
-  home-exercise closing, and the long pauses inside sentences ("staf ... fizio ... buat semua ... exercise").
+  home-exercise closing, and the long pauses inside sentences ("staf ... fisio ... buat semua ... exercise").
 Her voice runs continuously; the B-roll covers the jump cuts (an L-cut over muted B-roll). Cuts that stay on her face get
 a 1.00 / 1.07 punch-in.
 
@@ -124,7 +124,7 @@ CAP_RUNS = {
                        ("h3", 81.26, "dia boleh berdiri <em>tanpa tumbang</em> lah.")]),
     "b": ("s1", "s6", [("s1", 11.14, "Sebelum ni Abah boleh jalan <em>dengan tongkat</em>."), ("s1", 14.30, "Tapi lepas Mac dia <em>jatuh</em> tu,"),
                        ("s1", 17.00, "terus dia <em>tak boleh jalan</em>."), ("s2", 39.46, "Tak ada <em>confidence</em> untuk dia, takut dia <em>jatuh semula</em>."), ("s2", 42.36, "So bila dia kat sini,"),
-                       ("s2", 44.40, "staf fizio buat <em>semua exercise</em>"), ("s5", 52.74, "yang <em>sesuai</em> untuk Abah saya.")]),
+                       ("s2", 44.40, "staf fisio buat <em>semua exercise</em>"), ("s5", 52.74, "yang <em>sesuai</em> untuk Abah saya.")]),
     "c": ("t1", "t4", [("t1", 89.88, "Tangan kanan dia sebelum ni"), ("t1", 91.84, "memang <em>sangat ketat</em>."),
                        ("t2", 94.75, "Tapi sekarang ni dia dah boleh"), ("t3", 97.16, "<em>angkat tinggi</em> lah. Dah <em>kurang ketat</em>.")]),
     "d": ("c1", "c3", [("c1", 110.78, "Saya <em>sangat recommend</em>."), ("c2", 130.58, "Penuh <em>skill</em>, dengan <em>profesional</em>"),
@@ -281,7 +281,7 @@ add("urban", F, b2_end, f"""
     #ur .l2 {{ margin-top: 12px; display: inline-flex; align-items: center; gap: 12px; font-size: 50px; line-height: 1; color: {GN}; opacity: 0; }}
 """, f"""
     <div class="kd" id="ur"><div class="hd hg"><img src="assets/logo_urban.png" style="width:34px;height:34px;border-radius:8px;background:#fff" alt="">DI URBAN</div>
-      <div class="bd"><div class="l1 fd">Staf fizio buat exercise</div><div class="l2 fd" id="u2">YANG SESUAI {TICK}</div></div></div>
+      <div class="bd"><div class="l1 fd">Staf fisio buat exercise</div><div class="l2 fd" id="u2">YANG SESUAI {TICK}</div></div></div>
 """, f"""
 {card_in("#ur", 0.3)}
 {pop_in("#u2", T['sesuai'] - F - 0.15 if T['sesuai'] < b2_end else 1.6, 0.5)}
