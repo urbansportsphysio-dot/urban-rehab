@@ -1,0 +1,9 @@
+{
+ "fail": "Sonniss GDC 2019 / Chris Logsdon - Ambient Puzzle SFX Pack / Fail 3a.wav (high-pass 200 Hz, fade out)",
+ "success": "Sonniss GDC 2019 / Chris Logsdon - Ambient Puzzle SFX Pack / Success 2a.wav (up one octave, high-pass 300 Hz)",
+ "confirm": "Sonniss GDC 2019 / Chris Logsdon - Ambient Puzzle SFX Pack / Menu Confirm.wav (up one octave, high-pass 300 Hz)",
+ "powerup": "Sonniss GDC 2020 / Effectsworks - Tech Future / Computer Device Power Up Activation Conformation Lo-Fi 06.wav (high-pass 200 Hz, fade out)",
+ "pop, whoosh_a, swipe, tap, ping": "house set",
+ "pyin_80_180Hz_voiced_frames": {"fail": 0, "success": 0, "confirm": 0, "powerup": 0},
+ "note": "Success 2a and Menu Confirm at their own pitch had f0 131 Hz and 99 Hz (every frame voiced in 80-180 Hz), so both are used one octave up."
+}
