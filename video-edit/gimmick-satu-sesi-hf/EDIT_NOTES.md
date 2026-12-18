@@ -90,3 +90,12 @@ A TV-shopping infomercial, taken apart.
 - **Music:** "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0, from 1.0 s. It sits at 0.06 under the voice and
   rises to 0.7 on the end card. The credit goes in the caption.
 - **SFX:** 20 cues at 0.07–0.14 (see `sfx_sources.json`).
+
+## Preview checks
+- **HyperFrames check:** passed (no errors or warnings).
+- **Face audit** (`sesi-fisio-hf/face_audit.py`, full vs clean render, every 3rd frame, end card skipped): **0 / 434 frames**
+  with graphics on a head.
+- **Safe-zone sheet** (`tiktok_safe.py`, 10 frames): all text, cards, captions and the logo sit inside x 0.10–0.86,
+  y 0.12–0.72. Only the PREVIEW watermark is in a red zone, and it is not in the final.
+- **Cut check on the clean render** (voice only, re-transcribed): every line is whole, in order, with no repeat.
+- **Loudness:** -13.8 LUFS integrated, peak -2.2 dBFS.
