@@ -1,6 +1,7 @@
 # "Sakit hilang dalam 1 sesi? Itu gimmick." (Ms Yamuna 5)
 
-**Status:** PREVIEW (540x960, "PREVIEW" watermark). Waiting for "Render final".
+**Status:** FINAL. `UrbanRehab_GimmickSatuSesi_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 47.1 s, -13.8 LUFS, peak -2.2 dBFS.
+The client approved the preview with "Render final". Rendered `-q delivery` with no watermark (`id="wm"` count 0).
 
 **Source:** Drive folder `1D7Wa84qKBcTQo2pHmcqC3LJZJpTbvhj_` ("Ms yamuna 5"), two phone clips. She sits at a blue table in front
 of a grey curtain.
@@ -99,3 +100,8 @@ A TV-shopping infomercial, taken apart.
   y 0.12–0.72. Only the PREVIEW watermark is in a red zone, and it is not in the final.
 - **Cut check on the clean render** (voice only, re-transcribed): every line is whole, in order, with no repeat.
 - **Loudness:** -13.8 LUFS integrated, peak -2.2 dBFS.
+
+## Final checks
+- HyperFrames check: passed.
+- Face audit on the final: **0 / 434 frames**.
+- Safe-zone sheet on the final (10 frames): clean.
