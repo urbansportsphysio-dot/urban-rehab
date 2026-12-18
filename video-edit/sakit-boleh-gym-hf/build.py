@@ -21,7 +21,7 @@ Transcript (faster-whisper large-v3, BM + English; unsure words marked ?):
 - WA0019: "Kita periksa dulu dan akan bantu anda untuk return to sport atau ke gym. Thank you."
 - WA0018 (English): "So remember, not just train hard, but train smart. Thank you."
 
-Edit (under 1 minute): WA0048 up to "orang profesional" -> WA0017 (Johor Bahru / Urban / sedia membantu) -> WA0019 (periksa,
+Edit (under 1 minute): WA0048 up to "orang profesional" -> WA0017 (Johor Bahru / Urban) -> WA0019 (periksa,
 return to sport) -> WA0018 (train hard, train smart) as the closing line.
 - Cut: "Kenapa ada yes dan no?", "Macam mana," and the stumbles and pauses around them.
 - Cut: the whole treadmill example (it is the third example and its logic trails off), and the "siapa... eh, tak apa"
@@ -67,18 +67,21 @@ def r(x):
 
 
 # ------------------------------------------------------------------ edit (film timeline)
-EDIT = [("P1", "WA0048", 0.66, 4.34), ("P2", "WA0048", 4.98, 6.86), ("P3", "WA0048", 9.08, 13.26), ("P4", "WA0048", 13.62, 19.34),
-        ("P5a", "WA0048", 20.32, 26.36), ("P5b", "WA0048", 26.70, 33.52),
-        ("P7a", "WA0048", 34.10, 39.00), ("P7b", "WA0048", 39.30, 41.82), ("P7c", "WA0048", 42.18, 45.44),
-        ("P8", "WA0048", 57.46, 60.56),
-        ("E1a", "WA0017", 4.30, 6.14), ("E1b", "WA0017", 6.44, 9.56),
-        ("E2", "WA0019", 0.18, 4.86),
-        ("E3", "WA0018", 0.40, 4.50)]
+# every piece ends 0.15-0.25 s after her last word has fully died away (40 ms RMS < -55 dB), so no sentence is clipped
+# by the cut or the whip zoom; clip changes also get a short silent pre-roll on the incoming clip (E2, E3).
+# "Kami sedia membantu anda." (WA0017 8.04-9.5) is left out: E2 says the same ("akan bantu anda") and it keeps us < 60 s.
+EDIT = [("P1", "WA0048", 0.66, 4.52), ("P2", "WA0048", 4.98, 7.02), ("P3", "WA0048", 9.08, 13.42), ("P4", "WA0048", 13.62, 19.32),
+        ("P5a", "WA0048", 20.32, 26.46), ("P5b", "WA0048", 26.70, 33.68),
+        ("P7a", "WA0048", 34.10, 39.16), ("P7b", "WA0048", 39.30, 42.02), ("P7c", "WA0048", 42.18, 45.62),
+        ("P8", "WA0048", 57.46, 60.88),
+        ("E1a", "WA0017", 4.30, 6.24), ("E1b", "WA0017", 6.44, 8.00),
+        ("E2", "WA0019", 0.04, 5.06),
+        ("E3", "WA0018", 0.30, 4.64)]
 SEG, ORDER, t = {}, [], 0.0
 for k, clip, a, b in EDIT:
     SEG[k] = dict(clip=clip, src=a, start=r(t), dur=r(b - a)); t += b - a; ORDER.append(k)
 BODY = r(t)
-END = 3.6
+END = 3.2
 HOLD = 0.6          # a card whose last beat lands at a cut stays this long into the next piece
 TOTAL = r(BODY + END)
 S = {k: v["start"] for k, v in SEG.items()}
@@ -99,7 +102,7 @@ T = dict(
     shoulder=film("P7a", 35.94), kg10=film("P7a", 37.00), sakit7=film("P7a", 38.54), kg5=film("P7b", 39.92),
     taksakit=film("P7b", 41.00), kg5b=film("P7c", 42.82), sakit7c=film("P7c", 43.80), stop2=film("P7c", 45.06),
     maknanya=film("P8", 57.50), pro=film("P8", 59.90),
-    jb=film("E1a", 5.30), urban=film("E1b", 6.80), sedia=film("E1b", 8.30),
+    jb=film("E1a", 5.30), urban=film("E1b", 6.80),
     periksa=film("E2", 0.28), ret=film("E2", 2.98), gymE=film("E2", 4.48),
     hard=film("E3", 2.78), smart=film("E3", 4.04),
 )
@@ -122,7 +125,7 @@ CAP_RUNS = {
                          ("P7c", 44.32, "then we have to <em>stop</em>.")]),
     "e": ("P8", "E3", [("P8", 57.46, "So maknanya kita kena pergi tengok <em>orang profesional</em>."),
                        ("E1a", 4.30, "Kalau anda berada di <em>Johor Bahru</em>,"), ("E1b", 6.44, "datang ke <em>Urban Sports &amp; Rehab Centre</em>."),
-                       ("E1b", 8.08, "Kami sedia membantu anda."), ("E2", 0.18, "Kita <em>periksa</em> dulu dan akan bantu anda"),
+                       ("E2", 0.18, "Kita <em>periksa</em> dulu dan akan bantu anda"),
                        ("E2", 2.54, "untuk <em>return to sport</em> atau ke gym."), ("E3", 0.40, "So remember, not just <em>train hard</em>,"),
                        ("E3", 3.30, "but <em>train smart</em>.")]),
 }
@@ -351,16 +354,13 @@ add("urban", F, E_["E1b"], f"""
               border: 4px solid {BK}; opacity: 0; }}
     #ur .pl img {{ width: 72px; height: 72px; }}
     #ur .pl span {{ text-align: left; font-size: 36px; line-height: 1.04; color: {GR}; }}
-    #ur .sd {{ margin-top: 16px; font-size: 40px; color: {RD}; opacity: 0; }}
 """, f"""
     <div class="cd" id="ur">{MAGNETS}<div class="jb pm wr" id="r1">DI JOHOR BAHRU?</div>
-      <div class="pl pm" id="r2"><img src="assets/logo_urban.png" alt=""><span>URBAN SPORTS<br>&amp; REHAB CENTRE</span></div>
-      <div class="sd pm" id="r3">SEDIA MEMBANTU!</div></div>
+      <div class="pl pm" id="r2"><img src="assets/logo_urban.png" alt=""><span>URBAN SPORTS<br>&amp; REHAB CENTRE</span></div></div>
 """, f"""
 {card_in("#ur", 0.04)}
 {write("#r1", T['jb'] - F - 0.4, 0.5)}
 {pop_in("#r2", T['urban'] - F - 0.2, 0.6)}
-{pop_in("#r3", T['sedia'] - F - 0.1, 0.6)}
 """)
 
 # ================================================================== 8. PERIKSA DULU -> RETURN TO SPORT / GYM (checklist)
@@ -458,7 +458,7 @@ add("endcard", BODY, TOTAL, f"""
 {write("#e2", 0.75, 0.45)}
     tl.fromTo("#e3", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }}, 0.9);
     tl.fromTo("#e4", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, 1.0);
-    tl.fromTo("#e5", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, 1.1);
+    tl.fromTo("#e5", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, 0.92);
     tl.to("#e4 span", {{ scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 2.6);
 """, z=9)
 
@@ -470,9 +470,9 @@ CUES = [("write", T["sakit"] - 0.3, 0.10), ("check", T["yes"] - 0.05, 0.10), ("d
         ("write", T["lutut"] - 0.4, 0.08), ("check", T["boleh"], 0.08), ("pop", T["ball"] - 0.5, 0.06), ("plate", T["stop1"], 0.07),
         ("write", T["shoulder"] - 0.9, 0.08), ("tap", T["kg10"] - 0.1, 0.08), ("check", T["sakit7"], 0.07), ("tap", T["kg5"] - 0.1, 0.08),
         ("check", T["sakit7c"], 0.07), ("plate", T["stop2"], 0.07),
-        ("write", T["maknanya"] + 0.2, 0.08), ("pop", T["urban"] - 0.2, 0.06), ("pop", T["sedia"] - 0.1, 0.06),
+        ("write", T["maknanya"] + 0.2, 0.08), ("pop", T["urban"] - 0.2, 0.06),
         ("check", T["periksa"] + 0.5, 0.08), ("check", T["gymE"] - 0.1, 0.08), ("ping", T["smart"] - 0.1, 0.05)]
-CUES += [("swipe", S[k] - 0.1, 0.08) for k in TRANS]
+CUES += [("swipe", S[k] - 0.04, 0.08) for k in TRANS]   # lands in the gap, after her last word
 CUES += [("whoosh_a", BODY + 0.4, 0.10), ("write", BODY + 0.6, 0.08)]
 sfx_tags, lanes_end = [], []
 for n, (f, t_pic, vol) in enumerate(sorted(CUES, key=lambda c: c[1])):
@@ -487,7 +487,8 @@ for n, (f, t_pic, vol) in enumerate(sorted(CUES, key=lambda c: c[1])):
 
 # ================================================================== ROOT
 OX, OY = 520, 850      # punch-in origin: top of her head
-WZ = 0.18              # whip zoom out / in
+WZ = 0.18              # whip zoom in
+WZO = 0.12             # whip zoom out: short, and only inside the silent tail
 vids, js = [], []
 for i, k in enumerate(ORDER):
     s = SEG[k]
@@ -502,7 +503,7 @@ for i, k in enumerate(ORDER):
         js.append(f'tl.fromTo("#w{i}", {{ scale: 1.25, filter: "blur(10px) brightness(1.4)" }}, {{ scale: 1, filter: "blur(0px) brightness(1)", '
                   f'duration: {WZ}, ease: "power3.out" }}, {s["start"]});')
     if i < len(ORDER) - 1 and ORDER[i + 1] in TRANS:   # whip zoom out
-        js.append(f'tl.fromTo("#w{i}", {{ scale: 1, filter: "blur(0px) brightness(1)" }}, {{ scale: 1.25, filter: "blur(10px) brightness(1.4)", duration: {WZ}, ease: "power3.in", immediateRender: false }}, {r(s["start"] + s["dur"] - WZ)});')
+        js.append(f'tl.fromTo("#w{i}", {{ scale: 1, filter: "blur(0px) brightness(1)" }}, {{ scale: 1.25, filter: "blur(10px) brightness(1.4)", duration: {WZO}, ease: "power3.in", immediateRender: false }}, {r(s["start"] + s["dur"] - WZO)});')
     if i == len(ORDER) - 1:
         js.append(f'tl.fromTo("#w{i}", {{ filter: "brightness(1)" }}, {{ filter: "brightness(1.6)", duration: 0.25, ease: "power2.in", immediateRender: false }}, {r(s["start"] + s["dur"] - 0.25)});')
 
