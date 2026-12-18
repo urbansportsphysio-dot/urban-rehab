@@ -4,9 +4,10 @@ Sizes:
 - 1080x1440 (3:4, the clinic's usual cover)
 - 1080x1920 (9:16, key text inside the centre 3:4 band y 240-1680, plus brand pills)
 
-Photo: IMG_9941.MOV at 110.30 s (from the 4K original), just before "Saya sangat recommend". She smiles at the camera
-with her eyes open, and Pakcik Ishnin looks ahead with his eyes open. It was among the sharpest frames of the smiles
-(Laplacian variance on both faces). The card goes above their heads, over the banner; the chip sits on their clothes.
+Photo: IMG_9941.MOV at 4.20 s, from the 4K original, downscaled with lanczos and not sharpened. Both are smiling at the
+camera. The v1 frame (110.30 s, mid-laugh) had twice the clip's median face motion, and with sharpening it looked
+compressed, so the client asked for another. 4.20 s is one of the stillest moments of the clip (frame difference on the
+faces, 10 fps), and its faces are sharp (Laplacian variance). The card goes above their heads, over the banner; the chip sits on their clothes.
 
 Head mask: hair + face skin (selfie_multiclass.tflite), run on the placed photo, plus a 30 px margin around it. The overlay
 is rendered again on a transparent background and checked against that mask (overlap must be 0 px).
@@ -19,7 +20,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = 1080
-T_PHOTO = 110.30
+T_PHOTO = 4.20
 LAYOUTS = {
     # oy: vertical offset of the 1080x1920 photo; cd: top of the card; ch: top of the chip; brand: top of the brand pills
     "34": dict(H=1440, oy=-150, cd=48, ch=1262, brand=None),
@@ -35,14 +36,14 @@ HEART = ('<svg width="34" height="31" viewBox="0 0 24 22"><path d="M12 21s-9-5.6
 
 
 def grab(src, t):
-    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", src, "-frames:v", "1", "-vf", "scale=1080:-2",
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", src, "-frames:v", "1", "-vf", "scale=1080:1920:flags=lanczos",
                         "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True, check=True).stdout
     return Image.open(io.BytesIO(b)).convert("RGB").resize((W, 1920), Image.LANCZOS)
 
 
 def polish(im):
-    im = im.filter(ImageFilter.UnsharpMask(radius=2.0, percent=70, threshold=2))
-    return ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.06)).enhance(1.04)
+    # no sharpening: it brings out the phone's compression noise
+    return ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.04)).enhance(1.03)
 
 
 def head_mask(img, model):
@@ -122,7 +123,7 @@ def main(src, assets, model, work, out, fmt="34"):
         subprocess.run(["node", os.path.join(HERE, "..", "tidur-posisi-hf", "shot.js"), html, png, str(W), str(H)]
                        + (["transparent"] if kind == "over" else []), check=True)
         shots[kind] = Image.open(png)
-    shots["full"].convert("RGB").save(out, quality=94)
+    shots["full"].convert("RGB").save(out, quality=97, subsampling=0)
     alpha = np.asarray(shots["over"].convert("RGBA").getchannel("A")) > 40
     ay, ax = np.nonzero(alpha)
     print("wrote", out, "overlay box", ax.min(), ax.max(), ay.min(), ay.max(),

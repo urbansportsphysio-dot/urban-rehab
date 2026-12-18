@@ -5,10 +5,11 @@
 | `UrbanRehab_TestimoniIshnin_cover_34.jpg` | 1080x1440 (3:4) | TikTok cover (the clinic's usual) / IG feed |
 | `UrbanRehab_TestimoniIshnin_cover_916.jpg` | 1080x1920 (9:16) | Reels / Stories cover. Key text sits inside the centre 3:4 band, with brand and WhatsApp pills below it. |
 
-**Cover photo:** IMG_9941.MOV at 110.30 s, from the 4K original.
-- The frame is just before "Saya sangat recommend".
-- She is smiling at the camera with her eyes open, and Pakcik Ishnin's eyes are open too.
-- The banner behind them ("Featured in Top Physiotherapy Clinics in Johor") stays visible.
+**Cover photo (v2):** IMG_9941.MOV at 4.20 s, from the 4K original, downscaled with lanczos, with no sharpening, saved as JPEG
+quality 97 (4:4:4).
+- Both are smiling at the camera, and the banner ("Featured in Top Physiotherapy Clinics in Johor") stays visible.
+- The client said the v1 photo (110.30 s) looked compressed: she was mid-laugh (motion smear), and the sharpening brought
+  out the phone's compression noise. 4.20 s is one of the stillest moments of the clip.
 
 **Design:** the video's "Kad Kemajuan Pesakit" look, set in Fredoka, Hanken Grotesk and Lora Italic.
 - The cream card has the teal header "TESTIMONI PAKCIK ISHNIN", five stars, and "DULU: TAK BOLEH BERDIRI / SEKARANG? BOLEH! ✓".
