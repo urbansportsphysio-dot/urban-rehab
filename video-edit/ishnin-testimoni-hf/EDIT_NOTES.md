@@ -1,7 +1,7 @@
 # Testimoni pesakit "Abah" (Ishnin): edit notes
 
 **Status:** PREVIEW v1 (540x960, "PREVIEW" watermark). Waiting for "Render final".
-51.66 s. HyperFrames check passed with 0 warnings.
+51.66 s. HyperFrames check passed with 0 warnings. Face audit: 0 of 517 frames. TikTok safe sheet clean. Whole-film transcript: every sentence whole.
 
 **Source:**
 - Drive `13cBTAsoJzgXRVK56JWsE6aF9Dv0iviIs`: `IMG_9941.MOV`, a 4K HEVC portrait clip, 153 s. His daughter speaks; Abah sits beside her in his wheelchair.
