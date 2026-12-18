@@ -120,7 +120,7 @@ BASE_CSS = f"""
     .cd {{ position: absolute; left: {CXL - CW // 2}px; top: {CY0}px; width: {CW}px; height: 296px; border-radius: 18px; overflow: hidden;
           background: radial-gradient(circle, rgba(227,154,76,0.22) 1.5px, transparent 2px) 0 0 / 26px 26px, rgba(11,43,34,0.95);
           border: 3px solid #E39A4C; box-shadow: 0 0 0 3px rgba(11,43,34,0.9), 0 14px 30px rgba(0,0,0,0.5); padding: 16px 22px; opacity: 0; }}
-    .hd {{ font-size: 30px; line-height: 1.1; color: #3DF2FF; text-shadow: 0 0 12px rgba(61,242,255,0.6); }}
+    .hd {{ font-size: 34px; line-height: 1.1; color: #3DF2FF; text-shadow: 0 0 12px rgba(61,242,255,0.6); }}
     .chip {{ display: inline-block; padding: 8px 16px 6px; border-radius: 8px; background: #E39A4C; color: #0B2B22; font-size: 30px; line-height: 1; }}
     .led {{ display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #3A4A44; border: 3px solid #1A2A24; vertical-align: -2px; }}
 """
@@ -237,7 +237,7 @@ add("maksud", F, E_["A1"], """
     #mk .v { position: absolute; left: 220px; width: 160px; height: 54px; border-radius: 10px; background: #D5DEDA; border: 3px solid #8FA19A; }
     #mk .v1 { top: 0; }
     #mk .v2 { top: 96px; }
-    #mk .nl { position: absolute; left: 0; top: 88px; font-size: 24px; line-height: 1; color: #E39A4C; opacity: 0; }
+    #mk .nl { position: absolute; left: 0; top: 30px; font-size: 24px; line-height: 1; color: #E39A4C; opacity: 0; }
     #mk .st { position: absolute; left: 396px; top: 40px; padding: 8px 14px 6px; border-radius: 8px; background: #FF3D3D; color: #fff; font-size: 34px; line-height: 1;
               transform: rotate(-4deg); opacity: 0; }
 """, """
@@ -325,12 +325,12 @@ add("cta", F, E_["C1"], """
     #ct .pl img { width: 60px; height: 60px; }
     #ct .pl .t { text-align: left; font-size: 28px; line-height: 1.08; }
     #ct .ck { margin-top: 16px; display: flex; justify-content: center; gap: 12px; }
-    #ct .ck span { padding: 8px 12px 6px; border-radius: 8px; background: #E39A4C; color: #0B2B22; font-size: 23px; line-height: 1; opacity: 0; }
+    #ct .ck span { white-space: nowrap; padding: 8px 12px 6px; border-radius: 8px; background: #E39A4C; color: #0B2B22; font-size: 23px; line-height: 1; opacity: 0; }
     #ct .ck .sg { background: #3DF2FF; }
 """, """
     <div class="cd" id="ct"><div class="h ob">SCIATICA <b>ATAU BUKAN?</b></div>
       <div class="pl" id="pl"><img src="assets/logo_urban.png" alt=""><div class="t ob">URBAN SPORTS<br>&amp; REHAB CENTRE</div></div>
-      <div class="ck"><span class="ob" id="k1">&#10003; RAWATAN</span><span class="ob" id="k2">&#10003; PEMERIKSAAN</span><span class="ob sg" id="k3">&#9889; SEGERA</span></div></div>
+      <div class="ck"><span class="ob" id="k1">+ RAWATAN</span><span class="ob" id="k2">+ PEMERIKSAAN</span><span class="ob sg" id="k3">SEGERA!</span></div></div>
 """, f"""
 {card_in("#ct", T['bukan'] - F - 0.6)}
     tl.fromTo("#pl", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "back.out(2)" }}, {r(T['urban'] - F - 0.1)});
@@ -344,7 +344,7 @@ F = S["C2"]
 add("sosial", F, E_["C2"], """
     #so .r { margin-top: 12px; display: flex; align-items: center; gap: 16px; opacity: 0; }
     #so .r:first-child { margin-top: 2px; }
-    #so .bt { flex: none; width: 196px; text-align: center; padding: 12px 0 10px; border-radius: 10px; background: #FF3D3D; color: #fff; font-size: 30px; line-height: 1; }
+    #so .bt { flex: none; width: 196px; text-align: center; white-space: nowrap; padding: 12px 0 10px; border-radius: 10px; background: #FF3D3D; color: #fff; font-size: 28px; line-height: 1; }
     #so .bt.c { background: #3DF2FF; color: #0B2B22; }
     #so .bt.o { background: #E39A4C; color: #0B2B22; }
     #so .tx { font-size: 30px; line-height: 1.1; color: #fff; }
@@ -356,8 +356,7 @@ add("sosial", F, E_["C2"], """
 {card_in("#so", 0.04)}
 {row_in("#r1", T['follow'] - F - 0.15)}
     tl.to("#fb", {{ scale: 0.9, duration: 0.08, yoyo: true, repeat: 1 }}, {r(T['follow'] - F + 0.3)});
-    tl.to("#fb", {{ backgroundColor: "#3A4A44", duration: 0.1 }}, {r(T['follow'] - F + 0.38)});
-    tl.set("#fb", {{ textContent: "FOLLOWING" }}, {r(T['follow'] - F + 0.38)});
+    tl.to("#fb", {{ backgroundColor: "#1E8F5A", duration: 0.1 }}, {r(T['follow'] - F + 0.38)});
 {row_in("#r2", T['video'] - F - 0.15)}
 {row_in("#r3", T['komen'] - F - 0.15)}
 """)
