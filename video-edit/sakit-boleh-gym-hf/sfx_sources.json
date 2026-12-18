@@ -1,0 +1,9 @@
+{
+ "write": "Sonniss GDC 2024 / UberDuo - The School Audio Playset / Whiteboard, marker, write, cursive.wav (8.0-8.9 s, high-pass 300 Hz)",
+ "tap": "Sonniss GDC 2024 / UberDuo - The School Audio Playset / Whiteboard, marker, write, cursive.wav (4.52-4.92 s, marker tap)",
+ "check": "Sonniss GDC 2023 / CB Sound Design - Essential Sounds Vol.02 Pencils / marker_2.wav (whole, high-pass 250 Hz)",
+ "plate": "house set: Sonniss GDC 2019 / BlueZone - Heavy Metal Impact / Bluezone_BC0251_heavy_metal_impact_metal_plate_medium.wav (STOP stamps)",
+ "denied": "house set: Sonniss GDC / David Dumais Audio - Access_Denied_High_DDM16 (NO)",
+ "pop, whoosh_a, swipe, ping, click": "house set",
+ "pyin_80_180Hz_voiced_frames": {"write": 0, "tap": 0, "check": 0, "plate": 0, "denied": 0}
+}
