@@ -188,15 +188,15 @@ STAMP_CSS = """
 F = 0.0
 HK_END = film("A", 1.30)
 add("hook", 0, HK_END, STAMP_CSS + f"""
-    #st {{ position: absolute; left: {CX - 150}px; top: 296px; width: 300px; height: 290px; opacity: 0; }}
-    #st svg {{ position: absolute; inset: 0; }}
-    #st .tx {{ position: absolute; left: 0; top: 70px; width: 300px; text-align: center; color: #E5232B; }}
-    #st .a {{ font-size: 32px; line-height: 1; color: #0E1A3A; }}
-    #st .b {{ font-size: 30px; line-height: 1.05; color: #0E1A3A; }}
-    #st .c {{ font-size: 62px; line-height: 1; }}
+    #st {{ position: absolute; left: {CX - 200}px; top: 298px; width: 400px; height: 290px; opacity: 0; }}
+    #st svg {{ position: absolute; left: 0; top: 0; width: 400px; height: 290px; }}
+    #st .tx {{ position: absolute; left: 0; top: 78px; width: 400px; text-align: center; color: #E5232B; }}
+    #st .a {{ font-size: 46px; line-height: 1; color: #0E1A3A; }}
+    #st .b {{ font-size: 30px; line-height: 1.1; color: #0E1A3A; }}
+    #st .c {{ font-size: 46px; line-height: 1; }}
     #gk {{ left: {CX - 290}px; top: 380px; width: 580px; text-align: center; font-size: 92px; line-height: 1; }}
 """, f"""
-    <div id="st"><svg viewBox="0 0 300 290" data-layout-allow-overflow><path d="{STAR}" fill="#FFD60A" stroke="#0E1A3A" stroke-width="6" stroke-linejoin="round"/></svg>
+    <div id="st"><svg viewBox="0 0 300 290" preserveAspectRatio="none" data-layout-allow-overflow><path d="{STAR}" fill="#FFD60A" stroke="#0E1A3A" stroke-width="6" stroke-linejoin="round"/></svg>
       <div class="tx bg"><div class="a">SEMBUH</div><div class="b">DALAM</div><div class="c">1 SESI!</div></div></div>
     <div class="stp bg" id="gk" data-layout-allow-overlap>GIMMICK!</div>
 """, f"""
@@ -413,18 +413,18 @@ add("endcard", BODY, TOTAL, f"""
     #e1 b {{ display: inline-block; margin-top: 8px; font-size: 104px; font-weight: 400; color: #FFD60A; }}
     #e2 {{ top: 530px; font-size: 40px; font-weight: 800; opacity: 0; }}
     #e3 {{ top: 610px; opacity: 0; }}
-    #e3 span {{ display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 6px 12px; border-radius: 16px; background: #fff; color: #0E1A3A; font-size: 42px; }}
-    #e3 img {{ width: 64px; height: 64px; }}
-    #e4 {{ top: 730px; opacity: 0; }}
+    #e3 span {{ display: inline-flex; align-items: center; gap: 16px; padding: 12px 28px 8px 14px; border-radius: 16px; background: #fff; color: #0E1A3A; font-size: 40px; line-height: 1.02; text-align: left; }}
+    #e3 img {{ width: 80px; height: 80px; }}
+    #e4 {{ top: 770px; opacity: 0; }}
     #e4 .pb {{ display: inline-block; padding: 18px 36px 10px; border-radius: 26px; background: #FFD60A; color: #0E1A3A; box-shadow: 0 0 0 6px #E5232B, 0 14px 30px rgba(0,0,0,0.4); }}
-    #e4 .pb .a {{ font-size: 36px; line-height: 1; color: #E5232B; }}
-    #e4 .pb .b {{ margin-top: 8px; font-size: 36px; line-height: 1; white-space: nowrap; }}
-    #e5 {{ top: 920px; font-size: 32px; line-height: 1.25; font-weight: 700; color: #C9D0E6; opacity: 0; }}
+    #e4 .pb .a {{ font-size: 40px; line-height: 1; color: #E5232B; }}
+    #e4 .pb .b {{ margin-top: 8px; font-size: 38px; line-height: 1; white-space: nowrap; }}
+    #e5 {{ top: 970px; font-size: 32px; line-height: 1.25; font-weight: 700; color: #C9D0E6; opacity: 0; }}
 """, """
     <div id="bg"></div>
     <div class="ec bg" id="e1">BUKAN<br><b>GIMMICK</b></div>
     <div class="ec on" id="e2">Rawatan ikut tahap sakit anda.</div>
-    <div class="ec bg" id="e3"><span><img src="assets/logo_urban.png" alt="">URBAN SPORTS &amp; REHAB CENTRE</span></div>
+    <div class="ec bg" id="e3"><span><img src="assets/logo_urban.png" alt="">URBAN SPORTS<br>&amp; REHAB CENTRE</span></div>
     <div class="ec bg" id="e4"><div class="pb"><div class="a">HUBUNGI SEKARANG!</div><div class="b">WhatsApp 017-800 8083</div></div></div>
     <div class="ec on" id="e5">Taman Mount Austin, Johor Bahru<br>link di bio</div>
 """, """
