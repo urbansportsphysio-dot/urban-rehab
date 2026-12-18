@@ -1,0 +1,8 @@
+{
+ "horn": "Sonniss GDC 2020 / Pole Position - Fiat Abarth 595 2016 / fiat_500_t17_ext_horn_short_XY_RSM191.wav (0-1.0 s)",
+ "honk2": "Sonniss GDC 2024 / Justsoundeffects - Renault R4 / VEHHorn_Renault R4 GTL Horn Signal 01 Interior_JSE_RR4_Mono.wav (0-1.15 s, high-pass 200 Hz)",
+ "signal": "Sonniss GDC 2020 / Soundholder - Car Foley / bmw 530d e60 foley turn signal mono.wav (0-1.45 s)",
+ "carby": "Sonniss GDC 2020 / Soundholder - Cars In Motion II / Toyota Corolla Verso 1.6 exterior passby fast whoosh mono.wav (5.5-7.3 s, high-pass 120 Hz)",
+ "pop, tick, ping, click, whoosh_a, swipe": "house set (same files as sciatica-amirul-hf)",
+ "pyin_80_180Hz_voiced_frames": {"horn": 0, "honk2": 0, "signal": 0, "carby": 0}
+}
