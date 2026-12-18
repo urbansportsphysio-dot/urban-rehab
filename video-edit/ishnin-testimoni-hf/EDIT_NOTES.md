@@ -1,7 +1,8 @@
 # Testimoni pesakit "Abah" (Ishnin): edit notes
 
-**Status:** PREVIEW v1 (540x960, "PREVIEW" watermark). Waiting for "Render final".
-51.66 s. HyperFrames check passed with 0 warnings. Face audit: 0 of 517 frames. TikTok safe sheet clean. Whole-film transcript: every sentence whole.
+**Status:** FINAL delivered. `UrbanRehab_TestimoniIshnin_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 51.67 s, -13.8 LUFS,
+peak -4.6 dBFS. HyperFrames check passed with 0 warnings. Face audit: 0 of 517 frames. TikTok safe sheet clean. Whole-film
+transcript: every sentence whole. (The preview v1 cut is unchanged; the final adds "Mac" to the caption and his name to the card headers.)
 
 **Source:**
 - Drive `13cBTAsoJzgXRVK56JWsE6aF9Dv0iviIs`: `IMG_9941.MOV`, a 4K HEVC portrait clip, 153 s. His daughter speaks; Abah sits beside her in his wheelchair.
@@ -14,7 +15,7 @@ Every piece ends 0.15-0.25 s after the last word dies away (40 ms RMS < -55 dB).
 | Piece | Source (IMG_9941) | Line |
 |---|---|---|
 | h1-h3 (hook) | 66.68-71.80, 77.48-79.06, 79.74-83.86 | Sebelum ni nak berdiri dia macam memang tak boleh berdiri langsung. So sekarang dia boleh. Kalau kita kira sampai 10, dia boleh berdiri tanpa tumbang lah. |
-| s1 | 11.14-19.06 | Sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas [?] dia jatuh tu, terus dia tak boleh jalan. |
+| s1 | 11.14-19.06 | Sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas Mac dia jatuh tu, terus dia tak boleh jalan. |
 | s2 | 39.46-45.66 | Tak ada confidence untuk dia, takut dia jatuh semula. |
 | s3-s6 | 45.96-47.38, 50.72-52.40, 52.74-53.68, 54.22-56.36 | So bila dia kat sini, staf fizio buat semua exercise yang sesuai untuk Abah saya. (The long pauses inside the sentence are removed.) |
 | t1-t4 | 89.88-92.62, 94.40-96.12, 96.76-98.24, 100.00-101.04 | Tangan kanan dia sebelum ni memang sangat ketat. Tapi sekarang ni dia dah boleh angkat tinggi lah. Dah kurang ketat. |
@@ -37,9 +38,9 @@ Every piece ends 0.15-0.25 s after the last word dies away (40 ms RMS < -55 dB).
 - "sekiranya sesiapa ... banyak masalah"
 - the home-exercise closing
 
-**Flag to the client:**
-- The word after "Tapi lepas" (about 15.84-16.32 s) is unclear. Whisper heard "match", "masjid" or "Mac". The audio is kept as is, and the caption leaves the word out.
-- We assumed every B-roll clip shows Abah.
+**Client answers and notes:**
+- Client confirmed: the word after "Tapi lepas" is "Mac", and the patient is Pakcik Ishnin (every B-roll clip shows him).
+  Card headers: TESTIMONI / KISAH / KATA ANAK PAKCIK ISHNIN. Captions keep her word "Abah".
 - The B-roll is WhatsApp quality (464x832). The original files would be sharper.
 
 ## Look: "Kad Kemajuan Pesakit" (patient progress card)
@@ -48,11 +49,11 @@ Every piece ends 0.15-0.25 s after the last word dies away (40 ms RMS < -55 dB).
 - Graphics:
   - hook card "DULU: TAK BOLEH BERDIRI LANGSUNG -> SEKARANG? BOLEH!"
   - 10 SAAT ring counter
-  - "KISAH ABAH" timeline (tongkat -> tak boleh jalan -> takut jatuh)
+  - "KISAH PAKCIK ISHNIN" timeline (tongkat -> tak boleh jalan -> takut jatuh)
   - "DI URBAN" card
   - "TANGAN KANAN" stiffness bar (coral -> green)
-  - "KATA ANAK ABAH" 5-star card with SKILL / PROFESIONAL / EFEKTIF chips
+  - "KATA ANAK PAKCIK ISHNIN" 5-star card with SKILL / PROFESIONAL / EFEKTIF chips
   - end card with WhatsApp 017-800 8083
-- Music: Heartwarming (Kevin MacLeod, incompetech.com, CC BY 4.0). It plays at 0.10 under her voice and rises to 0.45 on the end card. It starts at 11.68 s into the track, so its natural ending lands on the end card.
+- Music: Heartwarming (Kevin MacLeod, incompetech.com, CC BY 4.0). It plays at 0.10 under her voice and rises to 0.45 on the end card. It starts at 11.34 s into the track, so its natural ending lands on the end card.
 - SFX: 17 cues at volume 0.04-0.10, listed in `sfx_sources.json`. The Sonniss page turn and chime both scored pyin 0 (no voicing in 80-180 Hz).
 - Captions and cards sit inside the TikTok safe zone and clear of the heads (measured with head_union).

@@ -10,7 +10,7 @@ Sources (Drive):
   the wheelchair, WA0069 arm work on the board (close-up).
 
 Transcript (faster-whisper large-v3, BM; she speaks slowly, with long pauses):
-  "Saya datang ke sini sebab... sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas [Mac?] dia jatuh tu, terus dia tak
+  "Saya datang ke sini sebab... sebelum ni Abah boleh jalan dengan tongkat. Tapi lepas Mac dia jatuh tu, terus dia tak
   boleh jalan. Selepas ni saya cuba usahakan untuk mungkin perlu fizio. So sebenarnya sebab saya tak tahu kenapa selepas
   jatuh tu tak boleh jalan. Takut... tak pasti sama ada dia tak boleh jalan sebab jatuh tu, efek daripada brain ataupun
   confidence level dia tu. Terus tak ada confidence untuk dia, takut dia jatuh semula. So bila dia kat sini, staf fizio kat
@@ -22,8 +22,8 @@ Transcript (faster-whisper large-v3, BM; she speaks slowly, with long pauses):
   So saya sangat recommend sekiranya sesiapa yang ada masalah yang perlukan fizioterapi dekat sini, boleh membantu banyak
   masalah. Dan mereka beri dengan penuh skill, dengan profesional dan efektif. Saya tengok sangat berkesan apa yang dia
   ajarkan, dan sikit sebanyak dekat rumah nanti dia ada bagi saya idea untuk saya teruskan lagi lah kat rumah."
-  Unsure: the word after "Tapi lepas" (15.84-16.32 s; Whisper: "match", "masjid", "Mac"). The edit keeps her audio as is,
-  and the caption leaves the word out.
+  The word after "Tapi lepas" (15.84-16.32 s) is "Mac" (confirmed by the client). The patient is Pakcik Ishnin; his
+  daughter calls him "Abah" and the captions keep her words.
 
 Edit (about 51 s): every voice piece was transcribed on its own and as a joined run (concat_check): all words whole.
 - Hook: the before/after of standing, "Sebelum ni nak berdiri dia macam memang tak boleh berdiri langsung. So sekarang dia
@@ -122,7 +122,7 @@ CAP_RUNS = {
     "a": ("h1", "h3", [("h1", 66.68, "Sebelum ni nak <em>berdiri</em>,"), ("h1", 68.72, "dia macam memang <em>tak boleh berdiri langsung</em>."),
                        ("h2", 77.48, "So <em>sekarang dia boleh</em>."), ("h3", 79.74, "Kalau kita kira <em>sampai 10</em>,"),
                        ("h3", 81.26, "dia boleh berdiri <em>tanpa tumbang</em> lah.")]),
-    "b": ("s1", "s6", [("s1", 11.14, "Sebelum ni Abah boleh jalan <em>dengan tongkat</em>."), ("s1", 14.30, "Tapi lepas dia <em>jatuh</em> tu,"),
+    "b": ("s1", "s6", [("s1", 11.14, "Sebelum ni Abah boleh jalan <em>dengan tongkat</em>."), ("s1", 14.30, "Tapi lepas Mac dia <em>jatuh</em> tu,"),
                        ("s1", 17.00, "terus dia <em>tak boleh jalan</em>."), ("s2", 39.46, "Tak ada <em>confidence</em> untuk dia, takut dia <em>jatuh semula</em>."), ("s2", 42.36, "So bila dia kat sini,"),
                        ("s2", 44.40, "staf fizio buat <em>semua exercise</em>"), ("s5", 52.74, "yang <em>sesuai</em> untuk Abah saya.")]),
     "c": ("t1", "t4", [("t1", 89.88, "Tangan kanan dia sebelum ni"), ("t1", 91.84, "memang <em>sangat ketat</em>."),
@@ -212,7 +212,7 @@ add("hook", 0, S["h3"] + 0.2, f"""
     #hk .t1 b {{ font-weight: 700; color: {CO}; }}
     #hk .t2 {{ margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 58px; line-height: 1; color: {GN}; opacity: 0; }}
 """, f"""
-    <div class="kd" id="hk"><div class="hd hg">{HEART}TESTIMONI PESAKIT</div>
+    <div class="kd" id="hk"><div class="hd hg">{HEART}TESTIMONI PAKCIK ISHNIN</div>
       <div class="bd"><div class="t1 fd" id="k1">DULU: <b>TAK BOLEH BERDIRI</b> LANGSUNG</div>
         <div class="t2 fd" id="k2">SEKARANG? BOLEH! {TICK}</div></div></div>
 """, f"""
@@ -258,7 +258,7 @@ add("story", F, end_story + 0.25, f"""
     #st .rw:first-child {{ margin-top: 0; }}
     #st .tg {{ display: inline-flex; align-items: center; gap: 6px; }}
 """, f"""
-    <div class="kd" id="st"><div class="hd hg">KISAH ABAH</div>
+    <div class="kd" id="st"><div class="hd hg">KISAH PAKCIK ISHNIN</div>
       <div class="bd"><div class="rw" id="r1"><span class="tg hg" style="background:{TL}">{CANE}SEBELUM</span><span class="fd">Jalan dengan tongkat</span></div>
         <div class="rw" id="r2"><span class="tg hg" style="background:{CO}">LEPAS JATUH</span><span class="fd no">Tak boleh jalan</span>{CROSS}</div>
         <div class="rw" id="r3"><span class="tg hg" style="background:#B7791F">HILANG YAKIN</span><span class="fd">Takut jatuh semula</span></div></div></div>
@@ -339,7 +339,7 @@ add("recommend", F, BODY + 0.3, f"""
                    font-size: 30px; line-height: 1; opacity: 0; }}
     #rc .q {{ margin-top: 14px; font-size: 40px; line-height: 1.1; color: {INK}; opacity: 0; }}
 """, f"""
-    <div class="kd" id="rc"><div class="hd hg">{HEART}KATA ANAK ABAH</div>
+    <div class="kd" id="rc"><div class="hd hg">{HEART}KATA ANAK PAKCIK ISHNIN</div>
       <div class="bd"><div class="st">{stars}</div><div class="t fd" id="rt">SANGAT RECOMMEND!</div>
         <div class="ch hg"><span id="c1">&#10003; SKILL</span><span id="c2">&#10003; PROFESIONAL</span><span id="c3">&#10003; EFEKTIF</span></div>
         <div class="q lo" id="rq">&ldquo;Saya tengok sangat berkesan.&rdquo;</div></div></div>
