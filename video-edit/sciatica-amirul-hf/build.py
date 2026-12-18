@@ -234,11 +234,11 @@ add("maksud", F, E_["A1"], """
     #mk .h b { font-weight: 900; color: #3DF2FF; }
     #mk .dg { position: relative; margin-top: 18px; height: 150px; }
     #mk .w { position: absolute; left: 0; top: 64px; width: 600px; height: 14px; border-radius: 7px; background: #E39A4C; box-shadow: 0 0 10px rgba(227,154,76,0.6); }
-    #mk .v { position: absolute; left: 220px; width: 160px; height: 54px; border-radius: 10px; background: #D5DEDA; border: 3px solid #8FA19A; }
+    #mk .v { position: absolute; left: 210px; width: 160px; height: 54px; border-radius: 10px; background: #D5DEDA; border: 3px solid #8FA19A; }
     #mk .v1 { top: 0; }
     #mk .v2 { top: 96px; }
     #mk .nl { position: absolute; left: 0; top: 30px; font-size: 24px; line-height: 1; color: #E39A4C; opacity: 0; }
-    #mk .st { position: absolute; left: 396px; top: 40px; padding: 8px 14px 6px; border-radius: 8px; background: #FF3D3D; color: #fff; font-size: 34px; line-height: 1;
+    #mk .st { position: absolute; left: 400px; top: 42px; padding: 8px 12px 6px; border-radius: 8px; background: #FF3D3D; color: #fff; font-size: 30px; white-space: nowrap; line-height: 1;
               transform: rotate(-4deg); opacity: 0; }
 """, """
     <div class="cd" id="mk"><div class="h ob">SCIATICA <b>=</b></div>
@@ -247,8 +247,8 @@ add("maksud", F, E_["A1"], """
 """, f"""
 {card_in("#mk", 0.04)}
 {row_in("#nl", T['nerve'] - F - 0.1, 0)}
-    tl.to("#vb1", {{ y: 26, duration: 0.18, ease: "power3.in" }}, {r(T['tersepit'] - F - 0.12)});
-    tl.to("#vb2", {{ y: -26, duration: 0.18, ease: "power3.in" }}, {r(T['tersepit'] - F - 0.12)});
+    tl.to("#vb1", {{ y: 14, duration: 0.18, ease: "power3.in" }}, {r(T['tersepit'] - F - 0.12)});
+    tl.to("#vb2", {{ y: -14, duration: 0.18, ease: "power3.in" }}, {r(T['tersepit'] - F - 0.12)});
     tl.to("#wr", {{ backgroundColor: "#FF3D3D", boxShadow: "0 0 18px #FF3D3D", scaleY: 0.6, duration: 0.12 }}, {r(T['tersepit'] - F + 0.04)});
     tl.fromTo("#st", {{ opacity: 0, scale: 1.8 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }}, {r(T['tersepit'] - F)});
 {jolt("#mk .dg", T['tersepit'] - F + 0.08, 8)}
