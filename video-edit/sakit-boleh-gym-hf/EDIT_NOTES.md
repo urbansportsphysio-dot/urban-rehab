@@ -1,6 +1,7 @@
 # "Saya ada sakit, boleh tak saya pergi gym?" (Ms Yamuna): edit notes
 
-**Status:** PREVIEW v3 sent (540x960, watermark): P4 ending fixed, clearer graphics font. Waiting for "Render final".
+**Status:** FINAL delivered (v3 cut). `UrbanRehab_SakitBolehGym_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 59.97 s,
+-13.8 LUFS, peak -2.4 dBFS. HyperFrames check passed, face audit 0/600 frames, TikTok safe sheet clean.
 
 **Source:** Drive folder `1ImYlf9zD4ppmtC8THbaKDmqlawvhkYF1`, clips WA0016-WA0019 and WA0048.
 - WA0016/18/19 are landscape files with a -90 rotation tag; ffmpeg auto-rotates them.
