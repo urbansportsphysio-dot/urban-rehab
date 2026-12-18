@@ -96,3 +96,10 @@ A printed circuit board.
 - **SFX:** 25 cues at 0.06–0.12, including two new Sonniss GDC sounds (zap, arc). The arc was high-passed at 300 Hz to
   remove its mains hum: pyin found 80–180 Hz voicing in 26/26 frames before the filter and 0/26 after. See
   `sfx_sources.json`.
+
+## Preview checks
+- **HyperFrames check:** passed (no errors or warnings).
+- **Face audit** (full vs clean render, every 3rd frame, end card skipped): **0 / 469 frames** with graphics on a head.
+- **Safe-zone sheet** (`tiktok_safe.py`, 10 frames): all text, cards, captions and the logo are inside. Only the PREVIEW
+  watermark is in a red zone.
+- **Loudness:** -13.9 LUFS, peak -1.8 dBFS.
