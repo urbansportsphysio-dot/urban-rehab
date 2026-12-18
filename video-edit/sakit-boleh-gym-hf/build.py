@@ -47,7 +47,7 @@ Look (new): "Papan WOD Gym", a gym whiteboard with marker writing and magnets.
 - Transition at every clip change: a whip zoom (the frame blurs and zooms out, the next one zooms in sharp) with a swoosh.
   Jump cuts inside a clip alternate a 1.00 / 1.06 punch-in.
 Palette: board #F8F9F7, frame silver, marker black #1B1F24, red #D62828, blue #1F5FBF, green #1E8E3E, magnet yellow #FFC300.
-Fonts (not used before): Permanent Marker (board writing), Andika (captions and small text).
+Fonts (not used before): Lilita One (board writing; v3, replacing Permanent Marker for legibility), Andika (captions and small text).
 
 usage: python build.py <hyperframes_project_dir> [--preview] [--clean]
 """
@@ -67,21 +67,22 @@ def r(x):
 
 
 # ------------------------------------------------------------------ edit (film timeline)
+# P4 runs to 19.50: "sakit" ends with a soft "-kit tu" burst at 19.34-19.44 (cut at 19.32 Whisper heard "satu").
 # every piece ends 0.15-0.25 s after her last word has fully died away (40 ms RMS < -55 dB), so no sentence is clipped
 # by the cut or the whip zoom; clip changes also get a short silent pre-roll on the incoming clip (E2, E3).
 # "Kami sedia membantu anda." (WA0017 8.04-9.5) is left out: E2 says the same ("akan bantu anda") and it keeps us < 60 s.
-EDIT = [("P1", "WA0048", 0.66, 4.52), ("P2", "WA0048", 4.98, 7.02), ("P3", "WA0048", 9.08, 13.42), ("P4", "WA0048", 13.62, 19.32),
-        ("P5a", "WA0048", 20.32, 26.46), ("P5b", "WA0048", 26.70, 33.68),
+EDIT = [("P1", "WA0048", 0.66, 4.52), ("P2", "WA0048", 4.98, 7.02), ("P3", "WA0048", 9.08, 13.42), ("P4", "WA0048", 13.62, 19.50),
+        ("P5a", "WA0048", 20.20, 26.46), ("P5b", "WA0048", 26.70, 33.68),
         ("P7a", "WA0048", 34.10, 39.16), ("P7b", "WA0048", 39.30, 42.02), ("P7c", "WA0048", 42.18, 45.62),
         ("P8", "WA0048", 57.46, 60.88),
-        ("E1a", "WA0017", 4.30, 6.24), ("E1b", "WA0017", 6.44, 8.00),
-        ("E2", "WA0019", 0.04, 5.06),
+        ("E1a", "WA0017", 4.30, 6.24), ("E1b", "WA0017", 6.44, 8.02),
+        ("E2", "WA0019", 0.08, 5.06),
         ("E3", "WA0018", 0.30, 4.64)]
 SEG, ORDER, t = {}, [], 0.0
 for k, clip, a, b in EDIT:
     SEG[k] = dict(clip=clip, src=a, start=r(t), dur=r(b - a)); t += b - a; ORDER.append(k)
 BODY = r(t)
-END = 3.2
+END = 3.1
 HOLD = 0.6          # a card whose last beat lands at a cut stays this long into the next piece
 TOTAL = r(BODY + END)
 S = {k: v["start"] for k, v in SEG.items()}
@@ -134,7 +135,7 @@ CAP_RUNS = {
 BK, RD, BL, GR, YL = "#1B1F24", "#D62828", "#1F5FBF", "#1E8E3E", "#FFC300"
 FONT_FACE = " ".join(
     f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{f}-latin-{w}-normal.woff2') format('woff2'); font-weight: {w}; font-display: block; }}"
-    for fam, f, ws in (("PM", "permanent-marker", (400,)), ("AN", "andika", (400, 700))) for w in ws)
+    for fam, f, ws in (("PM", "lilita-one", (400,)), ("AN", "andika", (400, 700))) for w in ws)
 BASE_CSS = f"""
     .pm {{ font-family: 'PM', sans-serif; font-weight: 400; }}
     .an {{ font-family: 'AN', sans-serif; font-weight: 700; }}
@@ -214,13 +215,13 @@ CROSS = f'<svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10 L50 50
 F = 0.0
 add("hook", 0, S["P3"] + HOLD, f"""
     #hk {{ text-align: center; }}
-    #hk .q {{ font-size: 48px; line-height: 1.05; white-space: nowrap; }}
+    #hk .q {{ font-size: 56px; line-height: 1.05; white-space: nowrap; }}
     #hk .q b {{ font-weight: 400; color: {BL}; }}
     #hk .yn {{ margin-top: 22px; display: flex; justify-content: center; gap: 46px; }}
     #hk .yn div {{ display: flex; align-items: center; gap: 8px; font-size: 96px; line-height: 1; opacity: 0; }}
     #hk #y {{ color: {GR}; }}
     #hk #n {{ color: {RD}; }}
-    #hk .an2 {{ position: absolute; left: 0; right: 0; top: 108px; font-size: 34px; color: #59606A; opacity: 0; }}
+    #hk .an2 {{ position: absolute; left: 0; right: 0; top: 108px; font-size: 38px; color: #3F454D; opacity: 0; }}
 """, f"""
     <div class="cd" id="hk">{MAGNETS}<div class="q pm wr" id="q1">SAKIT... BOLEH PERGI <b>GYM?</b></div>
       <div class="yn"><div class="pm" id="y">YES {TICK}</div><div class="pm" id="n">NO {CROSS}</div></div></div>
@@ -237,10 +238,10 @@ CAPS = (f'<svg width="150" height="70" viewBox="0 0 150 70"><rect x="4" y="6" wi
         f'<path d="M75 6 L46 6 A29 29 0 0 0 46 64 L75 64 Z" fill="{RD}" stroke="{BK}" stroke-width="6"/></svg>')
 add("ubat", F, E_["P3"], f"""
     #ub {{ text-align: center; }}
-    #ub .l1 {{ font-size: 54px; line-height: 1; color: {BL}; }}
-    #ub .l2 {{ margin-top: 10px; font-size: 50px; line-height: 1.0; white-space: nowrap; }}
+    #ub .l1 {{ font-size: 60px; line-height: 1; color: {BL}; }}
+    #ub .l2 {{ margin-top: 10px; font-size: 56px; line-height: 1.0; white-space: nowrap; }}
     #ub .l2 b {{ font-weight: 400; color: {RD}; }}
-    #ub .cp {{ margin-top: 12px; display: inline-flex; align-items: center; gap: 18px; font-size: 40px; opacity: 0; }}
+    #ub .cp {{ margin-top: 12px; display: inline-flex; align-items: center; gap: 18px; font-size: 44px; opacity: 0; }}
 """, f"""
     <div class="cd" id="ub">{MAGNETS}<div class="l1 pm wr" id="u1">GERAK = MOVEMENT</div>
       <div class="l2 pm wr" id="u2">IS THE <b>BEST MEDICINE</b></div>
@@ -259,9 +260,9 @@ DB = (f'<svg width="150" height="70" viewBox="0 0 150 70"><rect x="10" y="12" wi
       f'<rect x="42" y="30" width="66" height="10" fill="{BK}"/><rect x="108" y="20" width="12" height="30" rx="3" fill="{BK}"/><rect x="120" y="12" width="20" height="46" rx="5" fill="{BK}"/></svg>')
 add("modify", F, E_["P4"], f"""
     #md {{ text-align: center; }}
-    #md .h {{ display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 64px; line-height: 1; color: {BL}; }}
+    #md .h {{ display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 68px; line-height: 1; color: {BL}; }}
     #md .h svg {{ opacity: 0; }}
-    #md .l2 {{ margin-top: 26px; font-size: 40px; line-height: 1; white-space: nowrap; }}
+    #md .l2 {{ margin-top: 26px; font-size: 46px; line-height: 1; white-space: nowrap; }}
     #md .l2 b {{ font-weight: 400; color: {RD}; }}
     #md .ok {{ display: inline-block; vertical-align: -14px; opacity: 0; }}
 """, f"""
@@ -280,13 +281,13 @@ F = S["P5a"]
 BALL = (f'<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="{BL}" stroke="{BK}" stroke-width="5"/>'
         f'<path d="M14 46 Q60 70 106 46 M20 86 Q60 60 100 86" fill="none" stroke="#fff" stroke-width="5" opacity="0.7"/></svg>')
 add("lutut", F, S["P7a"] + HOLD, f"""
-    #lt .h {{ font-size: 56px; line-height: 1; white-space: nowrap; }}
+    #lt .h {{ font-size: 60px; line-height: 1; white-space: nowrap; }}
     #lt .h b {{ font-weight: 400; color: {BL}; }}
     #lt .r2 {{ margin-top: 16px; display: flex; align-items: center; gap: 20px; }}
-    #lt .bk {{ display: flex; align-items: center; gap: 4px; font-size: 50px; color: {GR}; opacity: 0; }}
+    #lt .bk {{ display: flex; align-items: center; gap: 4px; font-size: 54px; color: {GR}; opacity: 0; }}
     #lt .bl {{ display: flex; align-items: center; gap: 14px; opacity: 0; }}
-    #lt .bl span {{ font-size: 40px; line-height: 1.02; }}
-    #lt .q2 {{ position: absolute; left: 22px; bottom: 16px; font-size: 34px; color: #59606A; opacity: 0; }}
+    #lt .bl span {{ font-size: 42px; line-height: 1.02; }}
+    #lt .q2 {{ position: absolute; left: 22px; bottom: 16px; font-size: 36px; color: #3F454D; opacity: 0; }}
     #lt .stamp {{ right: 26px; bottom: 26px; }}
 """, f"""
     <div class="cd" id="lt">{MAGNETS}<div class="h pm wr" id="l1">SAKIT LUTUT &#8594; <b>SQUAT?</b></div>
@@ -308,10 +309,10 @@ add("lutut", F, S["P7a"] + HOLD, f"""
 F = S["P7a"]
 add("bahu", F, S["P8"] + HOLD, f"""
     {STRIKE_CSS}
-    #bh .h {{ font-size: 56px; line-height: 1; color: {BL}; }}
+    #bh .h {{ font-size: 60px; line-height: 1; color: {BL}; }}
     #bh .rw {{ margin-top: 20px; display: flex; align-items: center; gap: 40px; }}
     #bh .kg {{ font-size: 96px; line-height: 1; opacity: 0; }}
-    #bh .ar {{ font-size: 60px; color: #59606A; opacity: 0; }}
+    #bh .ar {{ font-size: 60px; color: #3F454D; opacity: 0; }}
     #bh .stamp {{ right: 26px; bottom: 26px; }}
 """, f"""
     <div class="cd" id="bh">{MAGNETS}<div class="h pm wr" id="b1">ANGKAT BERAT: SHOULDER</div>
@@ -333,9 +334,9 @@ add("bahu", F, S["P8"] + HOLD, f"""
 F = S["P8"]
 add("pro", F, E_["P8"], f"""
     #pr {{ text-align: center; }}
-    #pr .h {{ margin-top: 30px; font-size: 52px; line-height: 1.05; white-space: nowrap; }}
+    #pr .h {{ margin-top: 30px; font-size: 58px; line-height: 1.05; white-space: nowrap; }}
     #pr .h b {{ font-weight: 400; color: {GR}; }}
-    #pr .s {{ margin-top: 18px; font-size: 38px; color: #59606A; opacity: 0; }}
+    #pr .s {{ margin-top: 18px; font-size: 42px; color: #3F454D; opacity: 0; }}
 """, f"""
     <div class="cd" id="pr">{MAGNETS}<div class="h pm wr" id="p1">JUMPA <b>PROFESIONAL</b></div>
       <div class="s an" id="p2">bila masih sakit</div></div>
@@ -349,11 +350,11 @@ add("pro", F, E_["P8"], f"""
 F = S["E1a"]
 add("urban", F, E_["E1b"], f"""
     #ur {{ text-align: center; }}
-    #ur .jb {{ font-size: 50px; line-height: 1; color: {BL}; }}
+    #ur .jb {{ font-size: 56px; line-height: 1; color: {BL}; }}
     #ur .pl {{ margin: 18px auto 0; display: inline-flex; align-items: center; gap: 16px; padding: 8px 22px 8px 10px; border-radius: 12px; background: #fff;
               border: 4px solid {BK}; opacity: 0; }}
     #ur .pl img {{ width: 72px; height: 72px; }}
-    #ur .pl span {{ text-align: left; font-size: 36px; line-height: 1.04; color: {GR}; }}
+    #ur .pl span {{ text-align: left; font-size: 40px; line-height: 1.04; color: {GR}; }}
 """, f"""
     <div class="cd" id="ur">{MAGNETS}<div class="jb pm wr" id="r1">DI JOHOR BAHRU?</div>
       <div class="pl pm" id="r2"><img src="assets/logo_urban.png" alt=""><span>URBAN SPORTS<br>&amp; REHAB CENTRE</span></div></div>
@@ -366,7 +367,7 @@ add("urban", F, E_["E1b"], f"""
 # ================================================================== 8. PERIKSA DULU -> RETURN TO SPORT / GYM (checklist)
 F = S["E2"]
 add("periksa", F, E_["E2"], f"""
-    #pk .rw {{ margin-top: 18px; display: flex; align-items: center; gap: 18px; font-size: 46px; line-height: 1; white-space: nowrap; }}
+    #pk .rw {{ margin-top: 18px; display: flex; align-items: center; gap: 18px; font-size: 50px; line-height: 1; white-space: nowrap; }}
     #pk .rw:first-child {{ margin-top: 30px; }}
     #pk .bx {{ position: relative; flex: none; width: 58px; height: 58px; border: 6px solid {BK}; border-radius: 8px; }}
     #pk .bx svg {{ position: absolute; left: -2px; top: -14px; opacity: 0; }}
@@ -386,8 +387,8 @@ add("periksa", F, E_["E2"], f"""
 F = S["E3"]
 add("smart", F, BODY + 0.5, f"""
     #sm {{ text-align: center; }}
-    #sm .l1 {{ margin-top: 10px; font-size: 54px; line-height: 1; color: #59606A; }}
-    #sm .l2 {{ position: relative; display: inline-block; margin-top: 16px; font-size: 80px; line-height: 1; color: {GR}; opacity: 0; }}
+    #sm .l1 {{ margin-top: 10px; font-size: 58px; line-height: 1; color: #3F454D; }}
+    #sm .l2 {{ position: relative; display: inline-block; margin-top: 16px; font-size: 88px; line-height: 1; color: {GR}; opacity: 0; }}
     #sm .l2 i {{ position: absolute; left: 0; right: 0; bottom: -14px; height: 10px; border-radius: 5px; background: {RD}; transform-origin: 0 50%; }}
 """, f"""
     <div class="cd" id="sm">{MAGNETS}<div class="l1 pm wr" id="h1">NOT JUST TRAIN HARD...</div>
@@ -434,9 +435,9 @@ add("endcard", BODY, TOTAL, f"""
     #bg {{ position: absolute; inset: 0; background: linear-gradient(160deg, #FFFFFF 0%, #EEF1EE 60%, #E3E7E3 100%); }}
     #fr {{ position: absolute; inset: 0; border: 26px solid #B8BEC4; box-shadow: inset 0 0 0 4px #8D949B; }}
     .ec {{ position: absolute; left: {CX - 330}px; width: 660px; text-align: center; color: {BK}; }}
-    #e1 {{ top: 330px; font-size: 88px; line-height: 1; color: {GR}; white-space: nowrap; }}
+    #e1 {{ top: 330px; font-size: 96px; line-height: 1; color: {GR}; white-space: nowrap; }}
     #e1u {{ position: absolute; left: {CX - 300}px; top: 436px; width: 600px; height: 14px; border-radius: 7px; background: {RD}; transform-origin: 0 50%; }}
-    #e2 {{ top: 482px; font-size: 44px; line-height: 1.1; white-space: nowrap; }}
+    #e2 {{ top: 482px; font-size: 48px; line-height: 1.1; white-space: nowrap; }}
     #e3 {{ top: 620px; opacity: 0; }}
     #e3 span {{ display: inline-flex; align-items: center; gap: 16px; padding: 12px 28px 10px 14px; border-radius: 14px; background: #fff; border: 4px solid {BK};
                 color: {GR}; font-size: 36px; line-height: 1.06; text-align: left; }}
@@ -458,8 +459,7 @@ add("endcard", BODY, TOTAL, f"""
 {write("#e2", 0.75, 0.45)}
     tl.fromTo("#e3", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }}, 0.9);
     tl.fromTo("#e4", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, 1.0);
-    tl.fromTo("#e5", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, 0.92);
-    tl.to("#e4 span", {{ scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }}, 2.6);
+    tl.fromTo("#e5", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, 0.85);
 """, z=9)
 
 # ================================================================== SFX (Sonniss GDC premium + house set), few and quiet

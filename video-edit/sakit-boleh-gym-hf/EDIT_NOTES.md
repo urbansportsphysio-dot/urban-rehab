@@ -1,12 +1,21 @@
 # "Saya ada sakit, boleh tak saya pergi gym?" (Ms Yamuna): edit notes
 
-**Status:** PREVIEW v2 sent (540x960, watermark): sentence endings fixed. Waiting for "Render final".
+**Status:** PREVIEW v3 sent (540x960, watermark): P4 ending fixed, clearer graphics font. Waiting for "Render final".
 
 **Source:** Drive folder `1ImYlf9zD4ppmtC8THbaKDmqlawvhkYF1`, clips WA0016-WA0019 and WA0048.
 - WA0016/18/19 are landscape files with a -90 rotation tag; ffmpeg auto-rotates them.
 - The full transcript is in the `build.py` docstring. Word timestamps are in `words.json`.
 
-## Cut (59.8 s), v2: every sentence finishes before the cut
+## v3 (client: "15-16 second pun ayat tu terpotong. Lepastu ubah font yg graphic supaya lebih jelas")
+- P4 now ends at 19.50. "sakit" ends in a soft "-kit tu" burst at 19.34-19.44. At the old 19.32 cut Whisper heard
+  "satu", and in the full film it ran into "katakan". P5a now starts at 20.20 (0.16 s silent lead-in).
+- Every piece was re-checked by transcribing only its last 1.6 s: each ends on a whole word.
+- Graphics font: Permanent Marker -> **Lilita One** (heavy, rounded, much clearer). Card text is 8-15% bigger, and the grey
+  sub-lines are darker (#3F454D).
+- END 3.1 s. The WhatsApp pulse was removed: it ran into the last frame and the check counted the end card as still moving.
+- E2 pre-roll 0.08 and E1b end 8.02. Total 59.94 s.
+
+## Cut (v2), every sentence finishes before the cut
 Client feedback on preview 1: "Setiap hujung transition tu, ayat mesti tak full. Bagi aku habis cakap dulu baru masuk
 next part." Each piece end was re-measured on a 40 ms RMS envelope and now sits 0.15-0.25 s after her last word has died
 away (below -55 dB). Where the next word starts at once (P4 "sakit" -> "Macam", E1b "Centre" -> "Kami"), the cut sits in
@@ -19,8 +28,8 @@ and the swoosh lands in that gap.
 | P1 | WA0048 | 0.66-4.52 | Ramai orang tanya saya, saya ada sakit, boleh tak saya pergi gym untuk buat senaman? (hook) |
 | P2 | WA0048 | 4.98-7.02 | The answer is yes and no. |
 | P3 | WA0048 | 9.08-13.42 | Tapi penting pergi gym sebab movement is the best medicine for the body. |
-| P4 | WA0048 | 13.62-19.32 | Tapi kita kena tahu macam mana modify exercises itu supaya tak rasa beban dekat tempat yang sakit. |
-| P5a/b | WA0048 | 20.32-26.46, 26.70-33.68 | Katakan saya ada sakit dekat lutut ... then you have to stop. |
+| P4 | WA0048 | 13.62-19.50 (v3) | Tapi kita kena tahu macam mana modify exercises itu supaya tak rasa beban dekat tempat yang sakit. |
+| P5a/b | WA0048 | 20.20 (v3)-26.46, 26.70-33.68 | Katakan saya ada sakit dekat lutut ... then you have to stop. |
 | P7a/b/c | WA0048 | 34.10-39.16, 39.30-42.02, 42.18-45.62 | Katakan saya angkat berat untuk shoulder ... then we have to stop. |
 | P8 | WA0048 | 57.46-60.88 | So maknanya kita kena pergi tengok orang profesional. |
 | E1a/b | WA0017 | 4.30-6.24, 6.44-8.00 | Kalau anda berada di Johor Bahru, datang ke Urban Sports & Rehab Centre. |
@@ -45,7 +54,7 @@ Every piece was transcribed on its own (v2 cuts too): all words whole, and every
 - "The answer": Whisper sometimes hears a short "Okay," just before it
 
 ## Look: "Papan WOD Gym" (gym whiteboard, marker writing, magnets)
-- Fonts: Permanent Marker + Andika. Neither font was used before.
+- Fonts: Lilita One (v3; v1-v2 used Permanent Marker) + Andika. Neither was used before.
 - Music: Take a Chance (Kevin MacLeod, CC BY 4.0). It is 37 s long, so it is looped with a 3 s crossfade. It plays at 0.022
   under the voice (about -41 LUFS) and at 0.3 on the end card.
 - Transitions: a whip zoom at every clip change. Jump cuts inside WA0048 alternate a 1.00 / 1.06 punch-in around the top
@@ -57,8 +66,8 @@ Every piece was transcribed on its own (v2 cuts too): all words whole, and every
 
 ## Checks (preview)
 - HyperFrames check: passed, 0 warnings.
-- Face audit (selfie_multiclass, full vs clean render): 0/598 frames with graphics on a head (v2).
+- Face audit (selfie_multiclass, full vs clean render): 0/600 frames with graphics on a head (v3).
 - TikTok safe sheet: clean.
-- Loudness: -13.8 LUFS, peak -2.5 dBFS (v2 preview, 59.8 s).
+- Loudness: -13.8 LUFS, peak -2.4 dBFS (v3 preview, 59.9 s).
 - Bug fixed: a GSAP `filter` tween from "none" starts at brightness(0), which flashed black at the cuts. Every filter tween
   is now a fromTo with explicit values.
