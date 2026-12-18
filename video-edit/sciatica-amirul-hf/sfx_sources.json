@@ -1,0 +1,16 @@
+{
+ "zap": "Sonniss GDC 2024 / Rescopic Sound - Parallax: SCIMisc_Zap Short 14, 0-0.9 s, fade out 0.35 s: the spark on 'electric shock', 'segera', and odd clip changes",
+ "arc": "Sonniss GDC 2024 / BluezoneCorp - High Voltage: Bluezone_BC0299_electricity_surge_discharge_electrical_arc_crackling_002_01, 1.05-1.85 s, high-passed at 300 Hz (the raw file's mains hum was voiced 80-180 Hz in 26/26 pyin frames; after the filter 0/26): short circuit on 'tersepit'",
+ "glitch": "house set: even clip changes",
+ "beep": "house set: PINGGANG / KAKI LEDs",
+ "tick": "house set: symptom LEDs",
+ "pop": "house set: SCIATICA?, components, CTA chips",
+ "scan": "house set: diagnostic scan bar",
+ "ping": "house set: TAHU PUNCA SEBENAR",
+ "click": "house set: FOLLOW button",
+ "swipe": "house set: VIDEO / KOMEN rows",
+ "whoosh_a": "house set: end card in",
+ "powerup": "house set: end-card trace completes",
+ "data": "copied with the set, not used",
+ "twinkle": "copied with the set, not used"
+}
