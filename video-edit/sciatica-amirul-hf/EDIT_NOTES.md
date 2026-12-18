@@ -1,6 +1,7 @@
 # "Sakit pinggang macam kena electric shock sampai ke kaki: sciatica ke?" (Amirul)
 
-**Status:** PREVIEW (540x960, "PREVIEW" watermark). Waiting for "Render final".
+**Status:** FINAL. `UrbanRehab_SciaticaAmirul_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 50.6 s, -13.9 LUFS, peak -1.8 dBFS.
+The client approved the preview with "Render final". Rendered `-q delivery` with no watermark (`id="wm"` count 0).
 
 **Source:** Drive folder `1clNMJx2GqrWxgn_gIVcZTA10R4GPhLf4` ("Sciatica amirul"), four 720x1280 phone clips (WA0018-21,
 8.7 / 19.6 / 17.5 / 16.7 s). The physio stands in the gym, full body, holding a small mic at his chin.
@@ -103,3 +104,8 @@ A printed circuit board.
 - **Safe-zone sheet** (`tiktok_safe.py`, 10 frames): all text, cards, captions and the logo are inside. Only the PREVIEW
   watermark is in a red zone.
 - **Loudness:** -13.9 LUFS, peak -1.8 dBFS.
+
+## Final checks
+- HyperFrames check: passed.
+- Face audit on the final: **0 / 469 frames**.
+- Safe-zone sheet on the final (9 frames): clean.
