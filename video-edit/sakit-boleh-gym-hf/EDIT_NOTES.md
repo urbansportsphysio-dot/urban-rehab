@@ -1,6 +1,6 @@
 # "Saya ada sakit, boleh tak saya pergi gym?" (Ms Yamuna): edit notes
 
-**Status:** FINAL delivered (v3 cut). `UrbanRehab_SakitBolehGym_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 59.97 s,
+**Status:** FINAL delivered (v3 cut), plus caption and covers (`CAPTIONS.md`, `thumbnail.py`). `UrbanRehab_SakitBolehGym_FINAL.mp4`: 1080x1920, 30 fps, x264 CRF 16, 59.97 s,
 -13.8 LUFS, peak -2.4 dBFS. HyperFrames check passed, face audit 0/600 frames, TikTok safe sheet clean.
 
 **Source:** Drive folder `1ImYlf9zD4ppmtC8THbaKDmqlawvhkYF1`, clips WA0016-WA0019 and WA0048.
