@@ -1,6 +1,7 @@
 """Exact face audit for render_full.py output. The full and clean renders are separate CRF encodes, so a pixel diff
 between them flags compression noise in hair and skin. Here the graphics mask is drawn directly instead:
-subtitles = the same subs.ass burned on black (any lit pixel, outline included), badges = the overlay layer's alpha.
+subtitles = the same subs.ass burned on black (any lit pixel, outline included), badges = the overlay layer's alpha
+times that frame's badge opacity (badge_alpha.npy, written by render_full.py next to subs.ass).
 Each 3rd frame of the clean render gets a MediaPipe head mask (HeadSeg); a hit is any graphics pixel on a head.
 
 usage: python audit_overlay.py clean.mp4 subs.ass selfie_multiclass.tflite out_dir   (preview size 540x960)
@@ -34,6 +35,7 @@ def main(clean, ass, model, out):
     os.makedirs(out, exist_ok=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clean],
                                capture_output=True, text=True).stdout)
+    balpha = np.load(os.path.join(os.path.dirname(ass), "badge_alpha.npy"))
     oy, _, a = RF.overlay_layer()
     badge = np.zeros((H, W), bool); badge[oy:oy + a.shape[0]] = a[..., 0] > 0.15
     seg = HeadSeg(model)
@@ -46,7 +48,7 @@ def main(clean, ass, model, out):
         if not m.any():
             continue
         n += 1
-        g = badge | (s.max(-1) > 24)
+        g = (badge if i < len(balpha) and balpha[i] > 0.02 else np.zeros_like(badge)) | (s.max(-1) > 24)
         o = int((g & m).sum()); worst = max(worst, o)
         if o > 0:
             t = i / 30; hits.append((round(t, 2), o))

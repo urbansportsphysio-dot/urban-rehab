@@ -9,7 +9,9 @@ usage: python render_full.py <mezz_all.mp4> <voice48k.wav> <words.json> <edl.jso
 
 Timeline: cold open (teaser) -> title card -> cleaned conversation -> end card.
 Layout (1080x1920 coords, safe zone x 108-929, y 230-1382, centre x 518):
-- Healing Mic badge top-left at (119, 240), Urban badge under it
+- Healing Mic badge top-left at (119, 240), Urban badge under it; the badges fade out (6 frames) while any head comes
+  within 40 px of their corner in the next/previous 0.5 s (per-head boxes from the head map, after the punch-in), so a
+  close-up of Puga, whose hair rises into that corner, never has a logo on it
 - subtitles: 2 lines max, centred on x 518, top at y 1190 (ending ~1340); when a head reaches lower than that in the
   event's shots (head map + punch-in), the subtitle moves down to sit 30 px under the head
 - title and end cards: centred on x 518, all content above y 1382
@@ -151,6 +153,22 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
+BADGE_ZONE = (119 - 40, 240 - 40, 231 + 40, 466 + 40)  # badges' box + 40 px (1080x1920)
+
+
+def badge_clear(heads, t, z):
+    """True when no head box (after the punch-in) touches the badge zone in source time t-0.5 .. t+0.5."""
+    ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.5), np.searchsorted(ts, t + 0.5)
+    bx0, by0, bx1, by1 = BADGE_ZONE
+    for i in range(i0, min(i1 + 1, len(ts))):
+        for x0, y0, x1, y1 in heads["boxes"][i]:
+            X0, X1 = 540 + (x0 - 540) * z, 540 + (x1 - 540) * z
+            Y0, Y1 = punch_y(y0, z), punch_y(y1, z)
+            if X0 < bx1 and X1 > bx0 and Y0 < by1 and Y1 > by0:
+                return False
+    return True
+
+
 def head_bottom(heads, t0, t1, z):
     """Lowest head pixel (1080x1920, after punch-in) in source time t0..t1 (head map has 3 samples/s)."""
     ts = heads["t"]; i0, i1 = np.searchsorted(ts, t0 - 0.2), np.searchsorted(ts, t1 + 0.2)
@@ -275,7 +293,8 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
     words = [w for w in json.load(open(words_path)) if w["s"] is not None]
     segs = json.load(open(edl_path))["segments"]
     hm = json.load(open(heads_path))
-    heads = {"t": np.array([r[0] for r in hm]), "y1": [r[4] if len(r) > 1 else 0 for r in hm]}
+    heads = {"t": np.array([r[0] for r in hm]), "y1": [r[4] if len(r) > 1 else 0 for r in hm],
+             "boxes": [r[5] if len(r) > 5 else [] for r in hm]}
     cold = [s for s in segs if s["kind"] == "cold"]; mainl = [s for s in segs if s["kind"] == "main"]
 
     # ---- output timeline (zoom decided here so subtitles can follow the punch-ins)
@@ -356,8 +375,10 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
         ImageDraw.Draw(wmi).text((0, 0), "PREVIEW", font=F(FB, S(38)), fill=(200, 200, 200, 150))
         wa = np.asarray(wmi).astype(np.float32); wm = (wa[..., :3], wa[..., 3:] / 255.0)
     seq, last = None, None
+    ba, balpha = 0.0, []  # badge opacity (eased), one value per output frame
     for seg in timeline:
         if seg["kind"] == "title":
+            balpha += [0.0] * seg["n"]
             for i in range(seg["n"]):
                 a = min(1.0, i / 8, (seg["n"] - i) / 8)
                 fr = (title_img.astype(np.float32) * a + (last.astype(np.float32) if last is not None else 0) * (1 - a)).astype(np.uint8)
@@ -369,13 +390,18 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
             seq = SeqReader(mezz, seg["f0"])
         for i in range(seg["n"]):
             fr = np.array(punch(seq.frame(seg["f0"] + i), seg["z"]))
-            if not CLEAN:
-                fr[oy:oy + oh] = (fr[oy:oy + oh].astype(np.float32) * (1 - ov_a) + ov_rgb * ov_a).astype(np.uint8)
+            target = 1.0 if badge_clear(heads, seg["src_in"] + i / FPS, seg["z"]) else 0.0
+            ba = min(1.0, max(0.0, ba + max(-1 / 6, min(1 / 6, target - ba)))); balpha.append(ba)
+            if not CLEAN and ba > 0:
+                aa = ov_a * ba
+                fr[oy:oy + oh] = (fr[oy:oy + oh].astype(np.float32) * (1 - aa) + ov_rgb * aa).astype(np.uint8)
             if wm is not None:
                 hh, ww = wm[0].shape[:2]; y0, x0 = S(1400), S(CX) - ww // 2 + S(40)
                 reg = fr[y0:y0 + hh, x0:x0 + ww].astype(np.float32)
                 fr[y0:y0 + hh, x0:x0 + ww] = (reg * (1 - wm[1]) + wm[0] * wm[1]).astype(np.uint8)
             last = fr; ff.stdin.write(fr.tobytes())
+    balpha += [0.0] * (total - end_f0)
+    np.save(os.path.join(build, "badge_alpha.npy"), np.array(balpha, np.float32))
     for i in range(total - end_f0):
         a = min(1.0, i / 10)
         ff.stdin.write((end_img.astype(np.float32) * a + last.astype(np.float32) * (1 - a)).astype(np.uint8).tobytes())

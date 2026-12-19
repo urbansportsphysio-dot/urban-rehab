@@ -1,5 +1,6 @@
 """Head boxes over the whole joined mezzanine, every 10th frame (3 per second), for caption placement.
-Writes [[t, x0, y0, x1, y1] or [t]] in 1080x1920 coordinates (union of all heads: hair + face, HeadSeg rules).
+Writes [[t, x0, y0, x1, y1, [[bx0, by0, bx1, by1], ...]] or [t]] in 1080x1920 coordinates: the union box of the head
+mask (hair + face, HeadSeg rules), then one box per head (the face blob grown for hair, as HeadSeg.boxes).
 usage: python headmap.py mezz_all.mp4 selfie_multiclass.tflite out.json
 """
 import json, os, subprocess, sys
@@ -22,10 +23,12 @@ def main(mezz, model, out):
         buf = p.stdout.read(w * h * 3)
         if len(buf) < w * h * 3:
             break
-        m = seg.head_mask(Image.fromarray(np.frombuffer(buf, np.uint8).reshape(h, w, 3)))
+        im = Image.fromarray(np.frombuffer(buf, np.uint8).reshape(h, w, 3))
+        p_ = seg.probs(im); m = seg.head_mask(im)
+        bx = [[int(max(0, a) * 1080), int(max(0, b) * 1920), int(min(1, c) * 1080), int(min(1, d) * 1920)] for a, b, c, d in seg.boxes(im, p_)]
         t = round(k * STEP / 30, 3); k += 1
         ys, xs = np.nonzero(m)
-        res.append([t] if len(ys) == 0 else [t, int(xs.min() * 4), int(ys.min() * 4), int(xs.max() * 4 + 4), int(ys.max() * 4 + 4)])
+        res.append([t] if len(ys) == 0 else [t, int(xs.min() * 4), int(ys.min() * 4), int(xs.max() * 4 + 4), int(ys.max() * 4 + 4), bx])
         if k % 600 == 0:
             print(f"{t:.0f}s", flush=True)
     json.dump(res, open(out, "w"))
