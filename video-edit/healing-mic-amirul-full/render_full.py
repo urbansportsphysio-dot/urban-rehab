@@ -24,13 +24,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FINAL, CLEAN = "--final" in sys.argv, "--clean" in sys.argv
 W, H = (1080, 1920) if FINAL else (540, 960)
 FPS, SR = 30, 48000
-TITLE, END = 3.4, 5.0
+TITLE, END = 4.0, 5.0
 JUMP_GAP, PUNCH = 0.45, 1.08  # source gap that counts as a visible jump cut, punch-in factor
 OFF = 31443 / 30              # IMG_9815 starts here in the joined timeline
 CX = 518                      # centre line (1080 coords)
 SUB_TOP, SUB_MAX_TOP, LINE_H = 1190, 1440, 72
 WHATSAPP = "017-800 8083"
-EPISODE = ["KENALI SPORTS", "THERAPIST KAMI"]
+EPISODE = ["DI SEBALIK SEORANG", "SPORTS THERAPIST"]  # client's title (19 Dec)
+EPISODE_SUB = "Minat, Cabaran & Impian"
 FB = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FBOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (46, 139, 44), (37, 211, 102)
@@ -49,7 +50,7 @@ PHRASE_FIX = [("day acl", "ACL"), ("dia acl", "dia ACL"), ("jadi penyusup", "jad
               ("johor baru", "Johor Bahru"), ("untuk pekerja", "untuk bekerja"), ("punya masa", "punya muscle"), ("form file", "form five"),
               ("kita patience", "kita patient"), ("boleh rate", "boleh relate"), ("access patient", "assess patient"),
               ("cik amirul", "Encik Amirul"), ("treatment kebersemangat", "treatment"), ("sebab punya injury-injury", "sports punya injury-injury"),
-              ("urban sport", "Urban Sports"), ("so maksudnya", "So, maksudnya"), ("punya asi tu", "punya activity tu")]
+              ("urban sport", "Urban Sports"), ("amirul rahmal", "Amirul Akmal"), ("so maksudnya", "So, maksudnya"), ("punya asi tu", "punya activity tu")]
 # line-level regex fixes (case-insensitive)
 SUB_FIX = [(r"\b(support|sports?) (therapist|terapis|therapy|terapi|terapin)\b", r"sports therapist"),
            (r"\bsports therapists\b", "sports therapist"), (r"\bUrban Sports Sports\b", "Urban Sports"),
@@ -90,14 +91,18 @@ def card(kind):
     im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
     cx = S(CX)
     if kind == "title":
-        mic = rgba("badge_mic.png", S(500)); im.paste(mic, (cx - mic.width // 2, S(250)), mic)
-        d.text((cx, S(800)), "EPISOD", font=F(FBOLD, S(38)), fill=(110, 125, 140), anchor="mm")
+        mic = rgba("badge_mic.png", S(420)); im.paste(mic, (cx - mic.width // 2, S(240)), mic)
+        d.text((cx, S(700)), "EPISOD", font=F(FBOLD, S(36)), fill=(110, 125, 140), anchor="mm")
+        size = 76  # one size for both title lines, shrunk until the longer one fits the safe width (788 px)
+        while max(F(FB, S(size)).getlength(x) for x in EPISODE) > S(788):
+            size -= 2
         for k, line in enumerate(EPISODE):
-            d.text((cx, S(872 + 84 * k)), line, font=F(FB, S(76)), fill=MIC_BLUE if k == 0 else NAVY, anchor="mm")
-        d.text((cx, S(1060)), "bersama Amirul (Sports Therapist)", font=F(FBOLD, S(38)), fill=(70, 90, 110), anchor="mm")
-        d.text((cx, S(1108)), "& Puga (Fisioterapis)", font=F(FBOLD, S(38)), fill=(70, 90, 110), anchor="mm")
-        d.text((cx, S(1172)), "dipersembahkan oleh", font=F(FBOLD, S(30)), fill=(120, 130, 145), anchor="mm")
-        urb = rgba("badge_urban.png", S(180)); im.paste(urb, (cx - urb.width // 2, S(1196)), urb)
+            d.text((cx, S(772 + int(size * 1.08) * k)), line, font=F(FB, S(size)), fill=MIC_BLUE if k == 0 else NAVY, anchor="mm")
+        d.text((cx, S(772 + int(size * 1.08) + 82)), EPISODE_SUB, font=F(FB, S(52)), fill=MIC_GREEN, anchor="mm")
+        d.text((cx, S(1010)), "bersama Amirul (Sports Therapist)", font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
+        d.text((cx, S(1054)), "& Puga (Fisioterapis)", font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
+        d.text((cx, S(1112)), "dipersembahkan oleh", font=F(FBOLD, S(28)), fill=(120, 130, 145), anchor="mm")
+        urb = rgba("badge_urban.png", S(170)); im.paste(urb, (cx - urb.width // 2, S(1134)), urb)
     else:
         mic = rgba("badge_mic.png", S(330)); im.paste(mic, (cx - mic.width // 2, S(250)), mic)
         d.text((cx, S(660)), "Terima kasih kerana menonton!", font=F(FB, S(56)), fill=NAVY, anchor="mm")
