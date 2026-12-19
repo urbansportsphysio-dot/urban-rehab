@@ -103,3 +103,9 @@ Proxy: `P15.mp4` = IMG_9815 148.0-222.1 s, 1080x1920 lanczos, `eq=contrast=1.06:
 - Whole-film transcript of the preview: 18 sentences, all complete, no repeats. Whisper writes "Dari Isnin" as
   "Di Ismail" and "dia" as "L.A." (both are the speaker's own clear words; captions use "Isnin" and "dia").
 - Preview: 540x960, 52.4 s, -13.8 LUFS, peak -4.3 dBTP.
+
+## Final (19 Dec 2026)
+- Client: "Render final" on preview v1. The final keeps the preview's choices; the two word questions
+  ("Dia seorang uncle", "Isnin") were not answered.
+- 1080x1920 30fps, CRF 16, 52.4 s, -13.8 LUFS, peak -4.3 dBFS. No watermark.
+- Face audit: 0 of 523 content frames (the 48.60 s hit is the opaque end card). Safe-zone sheet clean.
