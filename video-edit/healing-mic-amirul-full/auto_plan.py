@@ -5,20 +5,44 @@ pauses > MAXGAP (compressed). Manual edits live in cuts.json, addressed by PHRAS
   {"drop":      [{"near": 615, "from": "just out of this topic", "to": "extra cautious on what", "why": "..."}],
    "cold_open": [{"near": 460, "from": "you don't have", "to": "what's going on", "why": "..."}]}
   "from" matches the first words of the range, "to" the last words (inclusive).
-usage: python auto_plan.py words.json cuts.json edl.json
+Pauses: Whisper word times run over most pauses, so the pauses are taken from the audio instead (sil.txt = ffmpeg
+silencedetect "end duration" lines, -36 dB, >= 0.4 s). Inside the conversation each one is shortened to SIL_KEEP.
+usage: python auto_plan.py words.json cuts.json edl.json [sil.txt]
 """
 import json, sys
 
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "eh", "hmm", "mm", "emm"}
 MAXGAP, PRE, POST, SENT_POST = 0.35, 0.06, 0.09, 0.22
 FPS = 30
+SIL_KEEP = 0.24  # seconds of each detected pause that stay (half on each side)
 
 
 def norm(w):
     return w.lower().strip(".,?!\"'")
 
 
-def main(aligned, cuts_path, out_path):
+def split_pauses(segs, W, sil):
+    """Cut each main segment at the detected pauses inside it; words go to the piece their start time falls in."""
+    out = []
+    for g in segs:
+        pieces, a = [], g["in"]
+        for end, dur in sil:
+            s0, s1 = end - dur, end
+            if s0 - a > 0.25 and s1 < g["out"] - 0.15:
+                pieces.append((a, round(round((s0 + SIL_KEEP / 2) * FPS) / FPS, 3)))
+                a = round(round((s1 - SIL_KEEP / 2) * FPS) / FPS, 3)
+        pieces.append((a, g["out"]))
+        idx = list(range(g["w0"], g["w1"] + 1))
+        for k, (pi, po) in enumerate(pieces):
+            nxt = pieces[k + 1][0] if k + 1 < len(pieces) else 1e9
+            ws = [i for i in idx if (k == 0 or W[i]["s"] >= pi) and W[i]["s"] < nxt]
+            if not ws:  # no word starts here: fold the audio into the previous piece's words (keeps the sound, no subtitle)
+                ws = [out[-1]["w1"]] if out else [g["w0"]]
+            out.append({"kind": "main", "in": pi, "out": po, "w0": ws[0], "w1": ws[-1], "text": " ".join(W[i]["w"] for i in ws)})
+    return out
+
+
+def main(aligned, cuts_path, out_path, sil_path=None):
     W = [w for w in json.load(open(aligned)) if w["s"] is not None]  # keep transcript order (aligned times can overlap)
     cuts = json.load(open(cuts_path))
     n = len(W); drop = [False] * n; why = [""] * n
@@ -32,6 +56,10 @@ def main(aligned, cuts_path, out_path):
             A, B = idx[j:j + L], idx[j + L:j + 2 * L]
             a = [norm(W[i]["w"]) for i in A]; b = [norm(W[i]["w"]) for i in B]
             if a == b and all(a) and not any(drop[i] for i in A + B) and W[B[0]]["s"] - W[A[-1]]["e"] < 1.2:
+                if W[A[-1]]["w"].endswith((".", "?", "!")):
+                    continue  # the first copy ends a sentence: a new sentence (or an answer) repeats it on purpose
+                if L >= 3 and W[B[0]]["w"][:1].isupper():
+                    continue  # "macam sebelum ni. Macam sebelum ni pun ada..." : rhetorical restart, keep both
                 if L == 1 and a[0] in {"very", "no", "yes", "correct", "okay", "betul", "ya", "sangat", "jalan"}:
                     continue  # intentional emphasis / back-channel ("very very", "new new", "correct correct")
                 for i in A:
@@ -89,6 +117,12 @@ def main(aligned, cuts_path, out_path):
         print(f"cold {W[a]['s']:.1f}-{W[b]['e']:.1f}s: " + " ".join(W[i]["w"] for i in range(a, b + 1)))
         cold += segments([i for i in range(a, b + 1) if norm(W[i]["w"]) not in FILLERS and why[i] != "stutter"], "cold")
     main_segs = segments([i for i in range(n) if not drop[i]], "main")
+    if sil_path:
+        import numpy as np
+        sil = [tuple(r) for r in np.loadtxt(sil_path, ndmin=2) if r[1] >= 0.4]
+        before = sum(s["out"] - s["in"] for s in main_segs)
+        main_segs = split_pauses(main_segs, W, sil)
+        print(f"pauses: {before - sum(s['out'] - s['in'] for s in main_segs):.1f}s removed")
     edl = {"fps": FPS, "segments": cold + main_segs}
     json.dump(edl, open(out_path, "w"), indent=0)
     tot = lambda k: sum(s["out"] - s["in"] for s in edl["segments"] if s["kind"] == k)
@@ -100,4 +134,4 @@ def main(aligned, cuts_path, out_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

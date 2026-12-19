@@ -16,12 +16,18 @@ OFF = N14 / FPS      # IMG_9815 starts here in the joined timeline
 
 def main(work, txdir):
     W = []
-    for clip, off in (("IMG_9814", 0.0), ("IMG_9815", OFF)):
+    for clip, off in (("IMG_9814_m", 0.0), ("IMG_9815", OFF)):
         for seg in json.load(open(os.path.join(work, f"tx_{clip}.json"))):
             for w in seg["words"]:
-                if w["w"]:
-                    W.append(dict(w=w["w"], s=round(w["s"] + off, 3), e=round(w["e"] + off, 3), p=w["p"]))
+                if not w["w"]:
+                    continue
+                if W and (w["w"].startswith("-") or w["w"] in ("%", "%.", "%,")):  # re-join split hyphenated words ("kadang" "-kadang")
+                    W[-1]["w"] += w["w"]; W[-1]["e"] = round(w["e"] + off, 3)
+                    continue
+                W.append(dict(w=w["w"], s=round(w["s"] + off, 3), e=round(w["e"] + off, 3), p=w["p"]))
     json.dump(W, open(os.path.join(work, "words.json"), "w"), ensure_ascii=False)
+    if "--words-only" in sys.argv:
+        return print(f"{len(W)} words")
     a, sr = sf.read(os.path.join(txdir, "IMG_9814_48k.wav"), dtype="float32")
     b, _ = sf.read(os.path.join(txdir, "IMG_9815_48k.wav"), dtype="float32")
     a = a.mean(1) if a.ndim > 1 else a; b = b.mean(1) if b.ndim > 1 else b
@@ -29,6 +35,8 @@ def main(work, txdir):
     raw = os.path.join(work, "joined_raw48k.wav"); sf.write(raw, np.concatenate([a, b]), sr)
     pre = "highpass=f=80,afftdn=nf=-30,acompressor=threshold=-30dB:ratio=3:attack=5:release=120:makeup=8"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", pre, "-ar", "48000", "-ac", "1", os.path.join(work, "voice48k.wav")], check=True)
+    if "--no-video" in sys.argv:
+        return print(f"{len(W)} words, audio only")
     lst = os.path.join(work, "mezz.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(os.path.join(work, f'mezz_{c}.mp4'))}'\n" for c in ("IMG_9814", "IMG_9815")))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", os.path.join(work, "mezz_all.mp4")], check=True)

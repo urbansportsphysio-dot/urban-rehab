@@ -34,11 +34,23 @@ FBOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (46, 139, 44), (37, 211, 102)
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "eh", "hmm", "mm", "emm"}
 WORD_FIX = {"i": "I", "i'm": "I'm", "acl": "ACL", "uitm": "UiTM", "tiktok": "TikTok", "youtube": "YouTube", "ok": "okay",
-            "okey": "okay", "instagram": "Instagram", "tens": "TENS"}
+            "okey": "okay", "instagram": "Instagram", "tens": "TENS", "spot": "sport", "pasien": "pesakit", "pokas": "podcast",
+            "commonweal": "Komanwel", "fizioterapist": "fisioterapis", "fisioterapist": "fisioterapis", "medialist": "medialis",
+            "intermediate": "intermedius", "lateralist": "lateralis", "re-sports": "sports", "strok": "stroke", "sel": "ACL",
+            "ismail": "Isnin"}
 # word-sequence fixes for Whisper mishearings (lower-case, punctuation stripped), applied before line splitting
-PHRASE_FIX = []
+PHRASE_FIX = [("day acl", "ACL"), ("dia acl", "dia ACL"), ("jadi penyusup", "jadi pemain bola sepak"), ("kadang-kadang yang kelimpahan", "kadang-kadang"),
+              ("joint morph", "joint mob"), ("manufacture release", "myofascial release"), ("small size", "sport massage"),
+              ("sport size", "sport massage"), ("dalam musim", "dalam diam"), ("virus atau malaysia itu", "viral satu Malaysia"),
+              ("dia yang agak berat", "dia angkat berat"), ("raffi fire", "rapid fire"), ("ori canai", "roti canai"),
+              ("woke up morning", "Workout morning"), ("has a physiotherapist", "as a physiotherapist"), ("kota tinggi", "Kota Tinggi"),
+              ("johor baru", "Johor Bahru"), ("untuk pekerja", "untuk bekerja"), ("punya masa", "punya muscle"), ("form file", "form five"),
+              ("kita patience", "kita patient"), ("boleh rate", "boleh relate"), ("access patient", "assess patient"),
+              ("cik amirul", "Encik Amirul"), ("treatment kebersemangat", "treatment"), ("sebab punya injury-injury", "sports punya injury-injury"),
+              ("urban sport", "Urban Sports"), ("so maksudnya", "So, maksudnya"), ("punya asi tu", "punya activity tu")]
 # line-level regex fixes (case-insensitive)
-SUB_FIX = [(r"\bsupport (therapist|terapis|therapy|terapi)\b", r"sports therapist"), (r"\bsport terapis\b", "sports therapist"),
+SUB_FIX = [(r"\b(support|sports?) (therapist|terapis|therapy|terapi|terapin)\b", r"sports therapist"),
+           (r"\bsports therapists\b", "sports therapist"), (r"\bUrban Sports Sports\b", "Urban Sports"),
            (r"\bsupport science\b", "sports science"), (r"\burban sports? (and|&) rehab cent(er|re)\b", "Urban Sports & Rehab Centre")]
 
 
@@ -154,13 +166,11 @@ def build_subs(words, timeline, heads, path):
         for w in words[seg["w0"]:seg["w1"] + 1]:
             if w["w"].lower().strip(".,?!") in FILLERS:
                 continue
-            t = seg["out_start"] + w["s"] - seg["src_in"]
-            if t < seg["out_start"] - 0.05 or t > seg["out_end"]:
-                continue
+            t = min(max(seg["out_start"] + w["s"] - seg["src_in"], seg["out_start"]), seg["out_end"] - 0.05)
             txt = w["w"].strip(); key = txt.lower().strip(".,?!")
             if key in WORD_FIX:
                 txt = txt.lower().replace(key, WORD_FIX[key])
-            ow.append({"w": txt, "s": t, "e": seg["out_start"] + w["e"] - seg["src_in"], "kind": seg["kind"], "src": w["s"],
+            ow.append({"w": txt, "s": t, "e": min(seg["out_start"] + w["e"] - seg["src_in"], seg["out_end"]), "kind": seg["kind"], "src": w["s"],
                        "z": seg["z"]})
     nz = lambda x: x.lower().strip(".,?!")
     i = 0

@@ -1,0 +1,14 @@
+{
+ "_note": "times are on the joined timeline (IMG_9815 starts at 1048.1 s)",
+ "cold_open": [
+  {"near": 1234, "from": "daripada dulu sekarang datang", "to": "sekarang dah boleh jalan", "why": "hook: wheelchair -> walking (stroke patient)"},
+  {"near": 847, "from": "yang paling kita kena tahu", "to": "penuh pada mesin", "why": "hook: don't rely fully on machines"},
+  {"near": 712, "from": "kita sport terapi pun", "to": "tak boleh kena injury", "why": "hook: therapists get injured too"},
+  {"near": 1333, "from": "kadang orang tu macam", "to": "lagi happy lah", "why": "hook: patients pray for us"}
+ ],
+ "drop": [
+  {"near": 1212, "from": "memang buah dia kata", "to": "memang buah dia kata", "why": "false start before 'Memang setiap hari kena angkat'"},
+  {"near": 1625, "from": "boy", "to": "boy", "why": "stray word in the rapid fire"},
+  {"near": 1655, "from": "so with that we are signing off", "to": "so with that we are signing off", "why": "said twice: keep the last 'So, with this, bye. We are signing off.'"}
+ ]
+}
