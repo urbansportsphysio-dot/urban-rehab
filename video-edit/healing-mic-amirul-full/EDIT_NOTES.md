@@ -76,3 +76,14 @@ plus the badge alpha times each frame's badge opacity (`badge_alpha.npy`), again
 - 540x960, 26:07, -14.0 LUFS, peak -1.1 dBFS, 839 subtitle events.
 - Face audit (`audit_overlay.py`): 0 of 15,578 frames with a head have graphics on it. Badges visible ~45% of the time.
 - TikTok safe sheet clean (badges, subtitles, title and end cards inside x 0.10-0.86, y 0.12-0.72).
+
+## Final (19 Dec 2026)
+- Client answers: the guest's name is **Amirul Akmal** (PHRASE_FIX "amirul rahmal"); the episode title is
+  **"Di Sebalik Seorang Sports Therapist: Minat, Cabaran & Impian"** (title card: 2-line title + green subtitle line).
+  "ASI" was not confirmed, so the subtitle keeps "activity".
+- Master `HealingMic_Full_Amirul_FINAL_master.mp4`: 1080x1920 30fps, x264 CRF 17, 1567.5 s (26:07), 1.7 GB,
+  -14.0 LUFS, true peak -1.3 dBTP. 839 subtitle events, cold open 20.2 s.
+- Send copy `HealingMic_Full_Amirul_FINAL.mp4`: HEVC 1600k (max 2400k), AAC 160k, ~330 MB, made from the master.
+- Face audit (`audit_overlay.py` on a fresh 540 clean render with build_final/subs.ass): 0 of 15,578 frames with a
+  head have graphics on it (max 0 px). TikTok safe sheet clean.
+- Final, clean render and audit together run past the 2 h background limit; run the HEVC encode as a separate step.
