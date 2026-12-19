@@ -156,8 +156,15 @@ def ass_time(t):
 BADGE_ZONE = (119 - 60, 240 - 60, 231 + 60, 466 + 60)  # badges' box + 60 px (1080x1920)
 
 
+# source-time ranges where the badges stay off by hand: the head mask at full resolution sees Puga's hair reach the
+# badges here, the 3-per-second head map does not (first second of IMG_9815)
+BADGE_OFF_SRC = [(1047.6, 1050.4)]
+
+
 def badge_clear(heads, t, z):
     """True when no head-mask cell (20 px grid, after the punch-in) touches the badge zone in source time t-0.7 .. t+0.7."""
+    if any(a <= t <= b for a, b in BADGE_OFF_SRC):
+        return False
     ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.7), np.searchsorted(ts, t + 0.7)
     bx0, by0, bx1, by1 = BADGE_ZONE
     for i in range(i0, min(i1 + 1, len(ts))):
