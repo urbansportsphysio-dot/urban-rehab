@@ -71,3 +71,8 @@ QA: `tiktok_safe.py` sheet clean. Face audit: `audit_overlay.py clean.mp4 build/
 generic `sesi-fisio-hf/face_audit.py` diffs the full and clean renders, and with two separate CRF 26 encodes it flags
 compression noise in hair and skin (2856 false hits), so this audit draws the graphics directly: subs.ass burned on black
 plus the badge alpha times each frame's badge opacity (`badge_alpha.npy`), against the head mask of every 3rd clean frame.
+
+## Preview QA (19 Dec 2026)
+- 540x960, 26:07, -14.0 LUFS, peak -1.1 dBFS, 839 subtitle events.
+- Face audit (`audit_overlay.py`): 0 of 15,578 frames with a head have graphics on it. Badges visible ~45% of the time.
+- TikTok safe sheet clean (badges, subtitles, title and end cards inside x 0.10-0.86, y 0.12-0.72).
