@@ -66,3 +66,9 @@ The two jump cuts that stay on her face get a zoom-blur punch.
 - Music: Upbeat Forever (Kevin MacLeod, incompetech.com, CC BY 4.0). It is about -11.4 LUFS and plays at 0.045 under her voice and 0.22 on the end card. It starts so that its own ending lands on the end card.
 - SFX: 24 cues at volume 0.03-0.07, listed in `sfx_sources.json`.
 - Captions and cards sit inside the TikTok safe zone and clear of the heads (measured with head_union).
+
+## Final (19 Dec 2026)
+- Client: "Render final" on preview v2 (Ishnin format).
+- 1080x1920 30fps, CRF 16, 39.6 s, -13.9 LUFS, peak -2.3 dBFS. No watermark.
+- Face audit: 0 of 396 frames. Safe-zone sheet clean.
+- Open questions are still unanswered (therapist names, Lala/Suhaila, tongkat/walker); the final keeps the preview's choices.
