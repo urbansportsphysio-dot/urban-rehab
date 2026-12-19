@@ -157,16 +157,25 @@ BADGE_ZONE = (119 - 40, 240 - 40, 231 + 40, 466 + 40)  # badges' box + 40 px (10
 
 
 def badge_clear(heads, t, z):
-    """True when no head box (after the punch-in) touches the badge zone in source time t-0.5 .. t+0.5."""
+    """True when no head-mask cell (20 px grid, after the punch-in) touches the badge zone in source time t-0.5 .. t+0.5."""
     ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.5), np.searchsorted(ts, t + 0.5)
     bx0, by0, bx1, by1 = BADGE_ZONE
     for i in range(i0, min(i1 + 1, len(ts))):
-        for x0, y0, x1, y1 in heads["boxes"][i]:
-            X0, X1 = 540 + (x0 - 540) * z, 540 + (x1 - 540) * z
-            Y0, Y1 = punch_y(y0, z), punch_y(y1, z)
-            if X0 < bx1 and X1 > bx0 and Y0 < by1 and Y1 > by0:
-                return False
+        ys, xs = heads["cells"][i]
+        if len(ys) == 0:
+            continue
+        X0, X1 = 540 + (xs * 20 - 540) * z, 540 + (xs * 20 + 20 - 540) * z
+        Y0, Y1 = punch_y(ys * 20, z), punch_y(ys * 20 + 20, z)
+        if np.any((X0 < bx1) & (X1 > bx0) & (Y0 < by1) & (Y1 > by0)):
+            return False
     return True
+
+
+def cells(hexm):
+    if not hexm:
+        return np.array([], int), np.array([], int)
+    m = np.unpackbits(np.frombuffer(bytes.fromhex(hexm), np.uint8))[:96 * 54].reshape(96, 54).astype(bool)
+    return np.nonzero(m)
 
 
 def head_bottom(heads, t0, t1, z):
@@ -294,7 +303,7 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
     segs = json.load(open(edl_path))["segments"]
     hm = json.load(open(heads_path))
     heads = {"t": np.array([r[0] for r in hm]), "y1": [r[4] if len(r) > 1 else 0 for r in hm],
-             "boxes": [r[5] if len(r) > 5 else [] for r in hm]}
+             "cells": [cells(r[6] if len(r) > 6 else "") for r in hm]}
     cold = [s for s in segs if s["kind"] == "cold"]; mainl = [s for s in segs if s["kind"] == "main"]
 
     # ---- output timeline (zoom decided here so subtitles can follow the punch-ins)
