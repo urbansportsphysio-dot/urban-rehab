@@ -156,15 +156,8 @@ def ass_time(t):
 BADGE_ZONE = (119 - 60, 240 - 60, 231 + 60, 466 + 60)  # badges' box + 60 px (1080x1920)
 
 
-# source-time ranges where the badges stay off by hand: the head mask at full resolution sees Puga's hair reach the
-# badges here, the 3-per-second head map does not (first second of IMG_9815)
-BADGE_OFF_SRC = [(1047.6, 1050.4)]
-
-
 def badge_clear(heads, t, z):
     """True when no head-mask cell (20 px grid, after the punch-in) touches the badge zone in source time t-0.7 .. t+0.7."""
-    if any(a <= t <= b for a, b in BADGE_OFF_SRC):
-        return False
     ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.7), np.searchsorted(ts, t + 0.7)
     bx0, by0, bx1, by1 = BADGE_ZONE
     for i in range(i0, min(i1 + 1, len(ts))):
@@ -392,10 +385,22 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
         ImageDraw.Draw(wmi).text((0, 0), "PREVIEW", font=F(FB, S(38)), fill=(200, 200, 200, 150))
         wa = np.asarray(wmi).astype(np.float32); wm = (wa[..., :3], wa[..., 3:] / 255.0)
     seq, last = None, None
-    ba, balpha = 0.0, []  # badge opacity (eased), one value per output frame
+    # badge opacity per output frame: head check per frame, blocked stretches widened by 7 frames in OUTPUT time (so the
+    # fade is finished before a cut to a shot where a head is in the corner), then eased 1/6 per frame
+    clear = np.zeros(total, bool)
+    for seg in timeline:
+        if seg["kind"] in ("cold", "main"):
+            for i in range(seg["n"]):
+                clear[seg["start_frame"] + i] = badge_clear(heads, seg["src_in"] + i / FPS, seg["z"])
+    blocked = ~clear
+    for k in range(1, 8):
+        blocked[:-k] |= ~clear[k:]; blocked[k:] |= ~clear[:-k]
+    balpha, ba = np.zeros(total, np.float32), 0.0
+    for f in range(total):
+        ba = min(1.0, max(0.0, ba + max(-1 / 6, min(1 / 6, (0.0 if blocked[f] else 1.0) - ba)))); balpha[f] = ba
+    np.save(os.path.join(build, "badge_alpha.npy"), balpha)
     for seg in timeline:
         if seg["kind"] == "title":
-            balpha += [0.0] * seg["n"]
             for i in range(seg["n"]):
                 a = min(1.0, i / 8, (seg["n"] - i) / 8)
                 fr = (title_img.astype(np.float32) * a + (last.astype(np.float32) if last is not None else 0) * (1 - a)).astype(np.uint8)
@@ -407,8 +412,7 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
             seq = SeqReader(mezz, seg["f0"])
         for i in range(seg["n"]):
             fr = np.array(punch(seq.frame(seg["f0"] + i), seg["z"]))
-            target = 1.0 if badge_clear(heads, seg["src_in"] + i / FPS, seg["z"]) else 0.0
-            ba = min(1.0, max(0.0, ba + max(-1 / 6, min(1 / 6, target - ba)))); balpha.append(ba)
+            ba = balpha[seg["start_frame"] + i]
             if not CLEAN and ba > 0:
                 aa = ov_a * ba
                 fr[oy:oy + oh] = (fr[oy:oy + oh].astype(np.float32) * (1 - aa) + ov_rgb * aa).astype(np.uint8)
@@ -417,8 +421,6 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
                 reg = fr[y0:y0 + hh, x0:x0 + ww].astype(np.float32)
                 fr[y0:y0 + hh, x0:x0 + ww] = (reg * (1 - wm[1]) + wm[0] * wm[1]).astype(np.uint8)
             last = fr; ff.stdin.write(fr.tobytes())
-    balpha += [0.0] * (total - end_f0)
-    np.save(os.path.join(build, "badge_alpha.npy"), np.array(balpha, np.float32))
     for i in range(total - end_f0):
         a = min(1.0, i / 10)
         ff.stdin.write((end_img.astype(np.float32) * a + last.astype(np.float32) * (1 - a)).astype(np.uint8).tobytes())

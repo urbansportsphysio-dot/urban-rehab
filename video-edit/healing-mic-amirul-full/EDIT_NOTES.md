@@ -13,8 +13,9 @@ one handheld camera panning between the two-shot and close-ups of Puga (physio, 
   subtitle moves down to 30 px under the head (1 of 839 events).
 - Healing Mic badge top-left at (119, 240) with the Urban badge under it (inside the TikTok/IG safe zone). Puga's
   close-ups put her hair in that corner, so the badges fade out (6 frames) whenever the head mask (head map: 3 samples/s,
-  20 px grid, after the punch-in) comes within 60 px in the next or previous 0.7 s, plus one hand-set range at the start
-  of IMG_9815 (`BADGE_OFF_SRC`). They show for about half of the conversation.
+  20 px grid, after the punch-in) comes within 60 px in the next or previous 0.7 s; blocked stretches are widened by 7 frames
+  in output time, so the fade is over before a cut to a shot with a head in that corner. They show for about half of
+  the conversation.
 - Title card: Healing Mic logo, "EPISOD / KENALI SPORTS THERAPIST KAMI / bersama Amirul (Sports Therapist) & Puga
   (Fisioterapis) / dipersembahkan oleh" + Urban logo. End card: "Terima kasih kerana menonton!", Urban logo, WhatsApp
   017-800 8083, Taman Mount Austin. Everything centred on x 518 and above y 1382.
