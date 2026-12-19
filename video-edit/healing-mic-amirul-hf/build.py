@@ -382,7 +382,7 @@ add("progress", F, E_["P15"], f"""
 # ================================================================== 9. PALING MENYENTUH HATI (P16)
 F = S["P16"]
 t_mh = T("menyentuh", 218.61)
-add("hati", F, BODY + 0.1, f"""
+add("hati", F, BODY, f"""
     #ht {{ position: absolute; left: {LX}px; width: {LW}px; top: {GY + 20}px; text-align: center; }}
 """, f"""
     <div id="ht"><span class="chip red" id="t1">{ic(HEART, 40, WH)}PALING MENYENTUH HATI</span></div>
@@ -488,7 +488,7 @@ add("endcard", BODY, TOTAL, f"""
     <div class="ec bk" id="e3"><span>WhatsApp 017-800 8083</span></div>
     <div class="ec bd7" id="e4">Taman Mount Austin, Johor Bahru<br>link di bio</div>
 """, f"""
-    tl.fromTo("#bg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.0);
+    tl.set("#bg", {{ opacity: 1 }}, 0.0);
 {pop_in("#e0", 0.15, 0.5)}
     tl.fromTo("#e1", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }}, 0.4);
     tl.fromTo("#e3", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, 0.6);
@@ -530,7 +530,7 @@ for i, k in enumerate(ORDER):
     if k in STORY_CUTS:
         js.append(f'tl.fromTo("#v{i}", {{ scale: 1.12, filter: "blur(10px) brightness(1.25)" }}, {{ scale: 1, filter: "blur(0px) brightness(1)", duration: 0.26, ease: "power3.out" }}, {s["start"]});')
     if i == len(ORDER) - 1:
-        js.append(f'tl.fromTo("#p{i}", {{ filter: "brightness(1)" }}, {{ filter: "brightness(0.35)", duration: 0.3, ease: "power2.in", immediateRender: false }}, {r(BODY - 0.3)});')
+        js.append(f'tl.fromTo("#p{i}", {{ filter: "brightness(1)" }}, {{ filter: "brightness(0)", duration: 0.3, ease: "power2.in", immediateRender: false }}, {r(BODY - 0.3)});')
 
 QUIET = 0.22    # Lasting Hope is about -17 LUFS: 0.22 puts the bed near -30 LUFS under a -13 LUFS voice
 MDUR = 143.93
