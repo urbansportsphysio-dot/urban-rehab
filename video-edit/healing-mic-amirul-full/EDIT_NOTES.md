@@ -1,0 +1,65 @@
+# The Healing Mic: full episode "Kenali Sports Therapist Kami" (Puga & Amirul)
+
+**Status:** preview (540x960, PREVIEW watermark), waiting for "Render final".
+**Source:** Drive folder "podcast sports therapist": `IMG_9814.MOV` (17:28) + `IMG_9815.MOV` (10:15), iPhone 4K HLG portrait,
+one handheld camera panning between the two-shot and close-ups of Puga (physio, blue scrubs) and Amirul (sports therapist, black scrubs).
+**Result:** 27:43 → **26:07** (cold open 0:20 + title card 0:03 + conversation 25:38 + end card 0:05). Audio -14.0 LUFS.
+
+## Format (same as the ACL full episode, plus the house safe zone)
+- Podcast style: **subtitles + logos only**, no motion graphics.
+- Subtitles in the speakers' own words (BM with their English), white Inter Display Bold, black outline, 2 lines max,
+  centred on x 518 with the top at y 1190. If a head reaches lower in that moment's shot (head map + punch-in), the
+  subtitle moves down to 30 px under the head (2 of 708 events).
+- Healing Mic badge top-left at (119, 240) with the Urban badge under it (inside the TikTok/IG safe zone).
+- Title card: Healing Mic logo, "EPISOD / KENALI SPORTS THERAPIST KAMI / bersama Amirul (Sports Therapist) & Puga
+  (Fisioterapis) / dipersembahkan oleh" + Urban logo. End card: "Terima kasih kerana menonton!", Urban logo, WhatsApp
+  017-800 8083, Taman Mount Austin. Everything centred on x 518 and above y 1382.
+- Subtle 1.08x punch-in on alternate jump cuts (anchored at 0.42 H, so heads move up away from the subtitles).
+- Look: the shorts' light lift (`eq=contrast=1.06:saturation=1.06`) baked into the mezzanine.
+
+## Cold open (20 s)
+1. Amirul (9815 3:05): "Daripada dulu sekarang datang dengan wheelchair je, sekarang dah boleh jalan."
+2. Amirul (9814 14:06): "Yang paling kita kena tahu, kita tak boleh bergantung penuh pada mesin."
+3. Amirul (9814 11:50): "Kita sports therapist pun, kita still boleh kena injury juga. Bukan kita treat orang tapi kita tak boleh kena injury."
+4. Amirul (9815 4:43): "Kadang orang tu macam dalam diam dia doakan kita balik, so itu yang buat kita rasa lagi happy lah."
+
+## What was cut
+| Type | Amount | Notes |
+|---|---|---|
+| Fillers | uh, um, eh... | automatic |
+| Immediate repeats | 19 | "untuk untuk", "nak nak", "So, So,", "certain certain", "accident accident"... A repeat is kept when the first copy ends a sentence ("jatuh. Jatuh dia...", "ke malam? Malam") or a 3+ word phrase restarts a sentence. |
+| Pauses | 66 s | silences ≥ 0.4 s found in the audio (-36 dB) shortened to 0.24 s |
+| Manual | 3 | false start "Memang buah dia kata"; stray "Boy." in the rapid fire; the first of two "So, with that, we are signing off." |
+Everything else of the conversation stays (it is the full episode).
+
+## Transcript
+- faster-whisper large-v3, per-segment language detection (`multilingual=True`) so Puga's English stays English.
+  The long IMG_9814 run still translated some of Puga's questions into formal BM ("pelatih", "penyembahan"), so those
+  windows were transcribed again on their own (`merge_tx.py`: 348-388, 534-580, 646-665, 718-751, 928-944 s) with a short
+  vocabulary prompt. The sport massage part (995-1027 s) was also redone ("tak 100%", "muscle knot tu deep", "quads", "massage gun").
+- Subtitle fixes for mishearings: `WORD_FIX`, `PHRASE_FIX`, `SUB_FIX` in `render_full.py`, e.g. SEL/day SEL → ACL,
+  penyusup → pemain bola sepak, manufacture release → myofascial release, joint morph → joint mob, sport size → sport massage,
+  dalam musim → dalam diam (dia doakan), virus atau Malaysia → viral satu Malaysia, commonweal → Komanwel, Ismail → Isnin,
+  Raffi Fire → rapid fire, ori canai → roti canai, woke up morning → workout morning, form file → form five, support/sport terapi → sports therapist.
+- Unsure (flagged to the client): "Amirul Rahmal" (surname), "kalau kita punya ASI tu high intense" (written as "activity"),
+  "accident putus dengan tangan", "rasa akut dekat position".
+
+## Audio
+- Voice: joined 48 kHz track, high-pass 80 Hz, light FFT denoise, gentle compression; loudnorm -14 LUFS at the end.
+- Music: "Lasting Hope" (Kevin MacLeod, CC BY 4.0), only under the cold open, title card, first 3 s of the conversation
+  and the end card, ducked under the voice. No music under the conversation (same as the ACL full episode).
+- SFX (premium files from the short, quiet): whoosh + ping into the title card and the end card, soft swipes between the
+  cold-open lines, into the conversation and at the IMG_9814 → IMG_9815 change.
+
+## Pipeline
+```bash
+# 4K HLG -> 1080x1920 30fps mezzanines (see mezz.sh in the scratchpad), then:
+python tx_ml.py tx_IMG_981x.json IMG_981x.wav            # scratchpad scripts/: multilingual large-v3
+python merge_tx.py WORK                                   # IMG_9814 question windows -> tx_IMG_9814_m.json
+python prep.py WORK TXDIR                                 # words.json, voice48k.wav, mezz_all.mp4
+ffmpeg -i voice48k.wav -af silencedetect=noise=-36dB:d=0.4 -f null - 2>&1 | grep silence_end | ... > sil.txt
+python headmap.py mezz_all.mp4 selfie_multiclass.tflite heads.json
+python auto_plan.py words.json cuts.json edl.json sil.txt
+python render_full.py mezz_all.mp4 voice48k.wav words.json edl.json heads.json HF_ASSETS build out.mp4 [--final] [--clean]
+```
+QA: `tiktok_safe.py` sheet clean; face audit `sesi-fisio-hf/face_audit.py preview clean model outdir`.

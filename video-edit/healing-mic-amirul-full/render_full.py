@@ -201,7 +201,8 @@ def build_subs(words, timeline, heads, path):
         txt = " ".join(x["w"] for x in ev)
         for pat, rep in SUB_FIX:
             txt = re.sub(pat, rep, txt, flags=re.I)
-        new_thought = k == 0 or ev[0]["kind"] != events[k - 1][-1]["kind"] or ev[0]["s"] - events[k - 1][-1]["e"] > 0.5
+        new_thought = (k == 0 or ev[0]["kind"] != events[k - 1][-1]["kind"] or ev[0]["s"] - events[k - 1][-1]["e"] > 0.5
+                       or abs(ev[0]["src"] - events[k - 1][-1]["src"]) > 3.0)
         if new_thought:
             txt = txt[0].upper() + txt[1:]
         nl = 1
