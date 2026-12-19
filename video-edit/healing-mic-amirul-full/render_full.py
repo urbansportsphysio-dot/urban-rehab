@@ -10,7 +10,7 @@ usage: python render_full.py <mezz_all.mp4> <voice48k.wav> <words.json> <edl.jso
 Timeline: cold open (teaser) -> title card -> cleaned conversation -> end card.
 Layout (1080x1920 coords, safe zone x 108-929, y 230-1382, centre x 518):
 - Healing Mic badge top-left at (119, 240), Urban badge under it; the badges fade out (6 frames) while any head comes
-  within 40 px of their corner in the next/previous 0.5 s (per-head boxes from the head map, after the punch-in), so a
+  within 60 px of their corner in the next/previous 0.7 s (per-head boxes from the head map, after the punch-in), so a
   close-up of Puga, whose hair rises into that corner, never has a logo on it
 - subtitles: 2 lines max, centred on x 518, top at y 1190 (ending ~1340); when a head reaches lower than that in the
   event's shots (head map + punch-in), the subtitle moves down to sit 30 px under the head
@@ -153,12 +153,12 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-BADGE_ZONE = (119 - 40, 240 - 40, 231 + 40, 466 + 40)  # badges' box + 40 px (1080x1920)
+BADGE_ZONE = (119 - 60, 240 - 60, 231 + 60, 466 + 60)  # badges' box + 60 px (1080x1920)
 
 
 def badge_clear(heads, t, z):
-    """True when no head-mask cell (20 px grid, after the punch-in) touches the badge zone in source time t-0.5 .. t+0.5."""
-    ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.5), np.searchsorted(ts, t + 0.5)
+    """True when no head-mask cell (20 px grid, after the punch-in) touches the badge zone in source time t-0.7 .. t+0.7."""
+    ts = heads["t"]; i0, i1 = np.searchsorted(ts, t - 0.7), np.searchsorted(ts, t + 0.7)
     bx0, by0, bx1, by1 = BADGE_ZONE
     for i in range(i0, min(i1 + 1, len(ts))):
         ys, xs = heads["cells"][i]
@@ -198,6 +198,7 @@ def build_subs(words, timeline, heads, path):
             if key in WORD_FIX:
                 txt = txt.lower().replace(key, WORD_FIX[key])
             ow.append({"w": txt, "s": t, "e": min(seg["out_start"] + w["e"] - seg["src_in"], seg["out_end"]), "kind": seg["kind"], "src": w["s"],
+                       "ss": w.get("ss", 0),
                        "z": seg["z"]})
     nz = lambda x: x.lower().strip(".,?!")
     i = 0
@@ -215,7 +216,7 @@ def build_subs(words, timeline, heads, path):
         ow[k]["e"] = max(ow[k]["e"], ow[k]["s"])
     events, cur = [], []
     for w in ow:
-        if cur and (w["s"] - cur[-1]["e"] > 0.6 or w["kind"] != cur[-1]["kind"] or abs(w["src"] - cur[-1]["src"]) > 3.0
+        if cur and (w["s"] - cur[-1]["e"] > 0.6 or (w["ss"] and len(" ".join(x["w"] for x in cur)) > 8) or w["kind"] != cur[-1]["kind"] or abs(w["src"] - cur[-1]["src"]) > 3.0
                     or len(" ".join(x["w"] for x in cur + [w])) > 42 or len(cur) >= 9):
             events.append(cur); cur = []
         cur.append(w)

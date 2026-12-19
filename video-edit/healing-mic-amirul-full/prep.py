@@ -18,13 +18,14 @@ def main(work, txdir):
     W = []
     for clip, off in (("IMG_9814_m", 0.0), ("IMG_9815", OFF)):
         for seg in json.load(open(os.path.join(work, f"tx_{clip}.json"))):
-            for w in seg["words"]:
+            for k, w in enumerate(seg["words"]):
+                ss = w.get("ss", int(k == 0))  # first word of a Whisper segment (merged files carry it per word)
                 if not w["w"]:
                     continue
                 if W and (w["w"].startswith("-") or w["w"] in ("%", "%.", "%,")):  # re-join split hyphenated words ("kadang" "-kadang")
                     W[-1]["w"] += w["w"]; W[-1]["e"] = round(w["e"] + off, 3)
                     continue
-                W.append(dict(w=w["w"], s=round(w["s"] + off, 3), e=round(w["e"] + off, 3), p=w["p"]))
+                W.append(dict(w=w["w"], s=round(w["s"] + off, 3), e=round(w["e"] + off, 3), p=w["p"], ss=ss))
     json.dump(W, open(os.path.join(work, "words.json"), "w"), ensure_ascii=False)
     if "--words-only" in sys.argv:
         return print(f"{len(W)} words")

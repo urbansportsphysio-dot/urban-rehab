@@ -16,7 +16,12 @@ ECHO = (347.8, 348.2)
 
 
 def words(path):
-    return [w for s in json.load(open(path)) for w in s["words"]]
+    """All words; the first word of each Whisper segment gets ss=1 (used to start a new subtitle there)."""
+    out = []
+    for s in json.load(open(path)):
+        for k, w in enumerate(s["words"]):
+            out.append(dict(w, ss=int(k == 0)))
+    return out
 
 
 def main(work):
