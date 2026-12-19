@@ -95,3 +95,11 @@ python build.py <hf_project> --clean            # index_clean.html: video only, 
 python build.py <hf_project>                    # final
 ```
 Proxy: `P15.mp4` = IMG_9815 148.0-222.1 s, 1080x1920 lanczos, `eq=contrast=1.06:saturation=1.06`, CRF 15, voice prep.
+
+## Preview QA (v1)
+- `hyperframes check`: 0 warnings. TikTok safe sheet: clean.
+- Face audit: 0 of 523 content frames. The one flagged frame (48.60 s) is the first frame of the opaque end card;
+  the video is already cut to black there, so nothing sits on a face.
+- Whole-film transcript of the preview: 18 sentences, all complete, no repeats. Whisper writes "Dari Isnin" as
+  "Di Ismail" and "dia" as "L.A." (both are the speaker's own clear words; captions use "Isnin" and "dia").
+- Preview: 540x960, 52.4 s, -13.8 LUFS, peak -4.3 dBTP.
