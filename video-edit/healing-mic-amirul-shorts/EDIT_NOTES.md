@@ -131,7 +131,7 @@ Only the graphics, transitions, grade and SFX are new, and every short uses this
 | Hook | 1–2 tilted sticker cards (white, then yellow) stacked under the tag, `impact` + `click_b` |
 | Captions | 2–3 word groups (DP chunker, never past , . ? !), uppercase Inter Display Black, 12 px ink stroke; the spoken word turns yellow and scales 1.12 |
 | Chips / name | Tilted yellow/white stickers; name is a black lower-third with a growing yellow underline |
-| Cards | White cards with a title bar and coloured row dots (compact 70+44n when space is tight) |
+| Cards | White cards with a title bar and coloured row dots; rows 44 px (height 92+64n), compact 37 px (78+52n) when space is tight, 2-column grid only from 5 rows |
 | Stat / bar / VS | White cards: big number with yellow highlight, green gradient bar, VS boxes where the winner turns green with a tick |
 | Cuts | Whip pan: hook→story and story cuts slide in 0.30 W with motion blur (5 frames in, 3 out) |
 | Camera | Slow push per piece + a 3.5 % bump on emphasis words (at least 1.4 s apart) |
@@ -145,7 +145,9 @@ Layout: every graphic sits at `max(row, head bottom + 34..36)` from the per-fram
 captions stack under any visible card, then shrink (to 44 px min) so nothing passes y 1362 (0.71 H).
 
 Captions: the words have a 0.15 em margin each side, because the 12 px stroke and the 1.12 scale otherwise
-swallow the space ("MAYBENAK").
+swallow the space ("MAYBENAK"). Each group is hidden 0.04 s before the next one pops in (the pop starts at
+a-0.04), otherwise one frame shows both groups on top of each other ("PUKITA KENALE.").
+The hook tag font is fitted (30 px down to 22 px) so long topics stay inside the safe width.
 
 Batch: `$S/shorts2/render2.sh <ids>` (build + HyperFrames PNGs, one at a time) and two `$S/shorts2/comp2.sh <ids>`
 lanes (comp + face audit) → `$S/out/HM2_Short_<id>_PREVIEW.mp4`.

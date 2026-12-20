@@ -39,8 +39,8 @@ HEIGHT = {"chip": 80, "name": 132, "stat": 214, "bar": 184, "vs": 142}
 
 def height(b):
     if b["type"] == "card":
-        n = len(b["rows"]); n = n if n < 4 else (n + 1) // 2
-        return (70 + 44 * n) if b.get("compact") else (84 + 54 * n)
+        n = len(b["rows"]); n = n if n < 5 else (n + 1) // 2      # 2-column grid only from 5 rows
+        return (78 + 52 * n) if b.get("compact") else (92 + 64 * n)
     return HEIGHT[b["type"]]
 
 
@@ -168,7 +168,7 @@ BASE2 = f"""
     .band {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; }}
     .wc {{ position: absolute; left: {LX}px; width: {CW}px; border-radius: 24px; background: rgba(255,255,255,0.97); color: {INK}; opacity: 0;
           box-shadow: 0 18px 40px rgba(0,0,0,0.38); padding: 18px 24px 20px; }}
-    .ttl {{ display: inline-flex; align-items: center; gap: 12px; font-family: 'IDB', sans-serif; font-weight: 900; font-size: 32px; line-height: 1;
+    .ttl {{ display: inline-flex; align-items: center; gap: 12px; font-family: 'IDB', sans-serif; font-weight: 900; font-size: 36px; line-height: 1;
            letter-spacing: 0.05em; color: {INK}; }}
     .ttl i {{ display: inline-block; width: 14px; height: 30px; border-radius: 4px; }}
     .stk {{ display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px 12px 14px; border-radius: 18px; font-family: 'IDB', sans-serif;
@@ -278,21 +278,21 @@ def build2(P, proj):
         elif b["type"] == "card":
             lc = COL[b.get("label_color", "grn")]
             rows = "\n".join(
-                f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{COL[r["color"]]}">{ic(r["icon"], 28, ON.get(r["color"], WH))}</span><span>{r["text"]}</span></div>'
+                f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{COL[r["color"]]}">{ic(r["icon"], 32, ON.get(r["color"], WH))}</span><span>{r["text"]}</span></div>'
                 for i, r in enumerate(b["rows"]))
             add(nm, F, E, f"""
     #cd {{ top: {top}px; }}
-    #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 36px; line-height: 1.1; opacity: 0; }}
+    #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 44px; line-height: 1.1; opacity: 0; }}
     #cd .rw b {{ font-family: 'IDB', sans-serif; font-weight: 900; background: {YEL}; padding: 0 8px; border-radius: 6px; }}
-    #cd .ib {{ flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
+    #cd .ib {{ flex: none; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
     #cd .gr {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }}
-    #cd .gr .rw {{ font-size: 32px; gap: 10px; }}
+    #cd .gr .rw {{ font-size: 38px; gap: 10px; }}
     #cd.cmp {{ padding: 14px 22px 16px; }}
-    #cd.cmp .ttl {{ font-size: 28px; }}
-    #cd.cmp .rw {{ font-size: 31px; margin-top: 8px; }}
-    #cd.cmp .ib {{ width: 36px; height: 36px; }}
+    #cd.cmp .ttl {{ font-size: 32px; }}
+    #cd.cmp .rw {{ font-size: 37px; margin-top: 9px; }}
+    #cd.cmp .ib {{ width: 42px; height: 42px; }}
 """, f"""    <div class="wc{' cmp' if b.get('compact') else ''}" id="cd"><span class="ttl"><i style="background:{lc}"></i>{b['label']}</span>
-{('<div class="gr">' + rows + '</div>') if len(b['rows']) >= 4 else rows}
+{('<div class="gr">' + rows + '</div>') if len(b['rows']) >= 5 else rows}
     </div>""", rise_in("#cd", b["t"] - F) + "\n" + "\n".join(slide(f"#r{i}", r["t"] - F - 0.08, -30) for i, r in enumerate(b["rows"]))
                 + "\n" + fade_out("#cd", b["t_end"] - F))
         elif b["type"] == "stat":
@@ -364,7 +364,8 @@ def build2(P, proj):
             js.append(f'    tl.to("#w{j}_{i}", {{ color: "{hi}", scale: 1.12, duration: 0.06, ease: "power2.out" }}, {r3(max(c["a"], w["s"] - 0.02))});')
             if w["e"] < c["e"] - 0.01:
                 js.append(f'    tl.to("#w{j}_{i}", {{ color: "{base}", scale: 1, duration: 0.08 }}, {r3(w["e"] - 0.02)});')
-        js.append(f'    tl.set("#cp{j}", {{ opacity: 0 }}, {r3(c["e"])});')
+        nxt = P["caps"][j + 1]["a"] - 0.04 if j + 1 < len(P["caps"]) else 1e9   # gone before the next group pops in
+        js.append(f'    tl.set("#cp{j}", {{ opacity: 0 }}, {r3(min(c["e"], nxt))});')
     add("captions", 0, body_t, f"""
     .cp {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; opacity: 0; line-height: {CAP_LH}px; white-space: nowrap; }}
     .cp .w {{ display: inline-block; paint-order: stroke fill; -webkit-text-stroke: 12px {INK}; text-shadow: 0 7px 0 rgba(0,0,0,0.35); letter-spacing: 0.01em; margin: 0 0.15em; }}
