@@ -51,7 +51,16 @@ EXTRA_PHRASE = [("tempoh pekerja", "tempoh bekerja"), ("hands on", "hands-on"), 
                 ("sports therapist", "sports therapist"), ("korang kadang", "mereka kadang-kadang"), ("sangat saja", "suggest")]
 # single words fixed by their source start time (speaker turns Whisper ran together, mis-heard words); None drops the word
 SRC_FIX = {664.59: None, 1607.75: "sedikit,", 1608.23: "okay?", 1611.85: "lemak.", 1614.85: "Malam.", 1615.43: "Okay,",
-           1618.49: "Jogging.", 1620.89: "Football.", 1621.21: "Okay,", 1623.90: "Football."}
+           1618.49: "Jogging.", 1620.89: "Football.", 1621.21: "Okay,", 1623.90: ("Football.", 1624.36, 1624.74),
+           1624.48: None, 1611.27: ("Nasi", 1611.82, 1611.97), 1611.85: ("lemak.", 1611.97, 1612.26),
+           1628.18: ("Okay.", 1628.76, 1629.0)}
+# piece edges set by hand where Whisper's word times are off (checked on the waveform): spec time -> source time
+A_FIX = {1605.85: 1606.16,          # "kan" really ends at 1606.10, "So," is 1606.18-1606.42
+         275.40: 275.14}            # "walaupun kita" is 275.16-275.60 (Whisper: 274.90-275.64)
+B_FIX = {1624.48: 1624.733,         # the last "Football" answer is 1624.38-1624.75, Whisper put it at 1623.90
+         715.98: 715.97}            # "...tak boleh kena" then Puga's "tadi" starts at once ("injury" was a phantom word)
+# EDL main segments patched for the shorts: in -> (new in, new out)
+SEG_FIX = {1623.833: (1624.28, 1624.733)}
 
 
 def r3(x):
@@ -62,12 +71,60 @@ def r3(x):
 def load():
     words = [w for w in json.load(open(os.path.join(WORK, "words.json"))) if w["s"] is not None]
     segs = [s for s in json.load(open(os.path.join(WORK, "edl.json")))["segments"] if s["kind"] == "main"]
+    for s in segs:
+        if s["in"] in SEG_FIX:
+            s["in"], s["out"] = SEG_FIX[s["in"]]
     hm = [r for r in json.load(open(os.path.join(WORK, "heads3.json")))]
     y1 = np.array([r[4] if len(r) > 4 and r[4] else 0 for r in hm], float)
     y1 = np.median(np.stack([np.r_[y1[:1], y1[:-1]], y1, np.r_[y1[1:], y1[-1:]]]), axis=0)   # 3-sample median: drops 1-sample spikes (a hand read as skin)
     heads = {"t": np.array([r[0] for r in hm]), "y1": y1,
              "cells": [RF.cells(r[6] if len(r) > 6 else "") for r in hm]}
     return words, segs, heads
+
+
+_ENV = None
+
+
+def env_db():
+    """Voice level in dBFS on a 10 ms grid (joined timeline), used to put cut edges on real silence."""
+    global _ENV
+    if _ENV is None:
+        import soundfile as sf
+        x, sr = sf.read(os.path.join(WORK, "voice48k.wav"), dtype="float32")
+        x = x.mean(1) if x.ndim > 1 else x
+        h = sr // 100; n = len(x) // h
+        _ENV = 10 * np.log10((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
+    return _ENV
+
+
+QUIET = -42.0                       # dBFS: silence
+DIP = -35.0                         # dBFS: a gap between two words
+
+
+def edge_end(t):
+    """Put a piece end on silence: keep it if already quiet, else the first silence in the next 0.15 s,
+    else the deepest gap within -0.12/+0.15 s."""
+    E = env_db(); i = int(round(t * 100))
+    if E[i - 1:i + 2].max() < QUIET:
+        return t
+    for j in range(i, i + 15):
+        if E[j:j + 3].max() < QUIET:
+            return j / 100 + 0.02
+    j = i - 12 + int(np.argmin(E[i - 12:i + 15]))
+    return j / 100 + 0.01 if E[j] < DIP else t
+
+
+def edge_start(t):
+    """Put a piece start on silence: keep it if already quiet, else the last silence in the 0.15 s before,
+    else the deepest gap within -0.15/+0.12 s."""
+    E = env_db(); i = int(round(t * 100))
+    if E[i - 1:i + 2].max() < QUIET:
+        return t
+    for j in range(i, i - 15, -1):
+        if E[j - 3:j].max() < QUIET:
+            return j / 100 - 0.02
+    j = i - 15 + int(np.argmin(E[i - 15:i + 12]))
+    return j / 100 if E[j] < DIP else t
 
 
 def word_at(words, t):
@@ -92,8 +149,20 @@ def plan(spec, words, segs, heads):
         B = words[ib]["e"] + 0.10
         if ib + 1 < len(words):
             B = max(min(B, words[ib + 1]["s"] - 0.02), words[ib]["e"] - 0.02)
+        A, B = A_FIX.get(a, A), B_FIX.get(b, B)
         subs = [(max(A, s["in"]), min(B, s["out"])) for s in segs if min(B, s["out"]) - max(A, s["in"]) >= 0.12]
         assert subs, (spec["id"], a, b)
+        # Whisper's word edges are often 0.1-0.2 s early or late: move every edge onto the real silence next to it
+        ref = []
+        for k, (x0, x1) in enumerate(subs):
+            if not (k == 0 and a in A_FIX):
+                x0 = edge_start(x0)
+            if not (k == len(subs) - 1 and b in B_FIX):
+                x1 = edge_end(x1)
+            if ref and x0 < ref[-1][1]:
+                x0 = ref[-1][1]
+            ref.append((x0, x1))
+        subs = ref
         for k, (x0, x1) in enumerate(subs):
             cut = "start" if prev is None else ("hook2story" if kind == "story" and pieces[-1]["kind"] == "hook" and k == 0
                                                 else "story" if k == 0 and pieces[-1]["group"] != gi
@@ -111,25 +180,44 @@ def plan(spec, words, segs, heads):
         for p in pieces:
             if p["src"] - 0.08 <= src < p["src"] + p["n"] / FPS + 0.02:
                 return r3(p["t0"] + max(0.0, src - p["src"]))
+        k = min(range(len(pieces)), key=lambda k: min(abs(src - pieces[k]["src"]), abs(src - pieces[k]["src"] - pieces[k]["n"] / FPS)))
+        p = pieces[k]; e = p["src"] + p["n"] / FPS
+        if p["src"] - 0.3 <= src <= e + 0.3:        # just outside a piece after the edges moved onto silence
+            return r3(p["t0"] if src < p["src"] else p["t1"] - 0.02)
         raise ValueError(f"{spec['id']}: source time {src} is not in the cut")
 
     # ---- caption words (film times), with the full episode's transcript fixes
     ow = []
-    for p in pieces:
-        x0, x1 = p["src"], p["src"] + p["n"] / FPS
-        for w in words:
-            if w["e"] > x0 + 0.06 and w["s"] < x1 - 0.05 and w["w"].lower().strip(".,?!") not in RF.FILLERS and \
-                    not any(o["src"] == w["s"] for o in ow):
+    span = [(p["src"], p["src"] + p["n"] / FPS) for p in pieces]
+    ovl = lambda w, k: max(0.0, min(w["e"], span[k][1]) - max(w["s"], span[k][0]))
+    lo, hi = min(a for a, _ in span) - 1, max(b for _, b in span) + 1
+    near = []
+    for w in words:
+        if lo < w["s"] < hi:
+            fx = next((v for k, v in SRC_FIX.items() if abs(k - w["s"]) < 0.01), w["w"])
+            if fx is None:
+                continue
+            w = dict(w, src0=w["s"])
+            if isinstance(fx, tuple):
+                fx, w["s"], w["e"] = fx
+            near.append(dict(w, w=fx) if fx != w["w"] else w)
+    for pi, p in enumerate(pieces):
+        x0, x1 = span[pi]
+        for w in near:
+            ov = ovl(w, pi)
+            if ov <= 0:
+                continue
+            mine = [k for k in range(len(pieces)) if pieces[k]["group"] == p["group"]]
+            best = max(mine, key=lambda k: ovl(w, k))
+            tot = sum(ovl(w, k) for k in mine)       # a word the EDL split over two pieces counts as a whole
+            if best == pi and tot > 0.06 and tot >= 0.5 * min(w["e"] - w["s"], 0.5) and \
+                    w["w"].lower().strip(".,?!") not in RF.FILLERS and not any(o["src"] == w["src0"] for o in ow):
                 txt = w["w"].strip(); key = txt.lower().strip(".,?!")
-                if key in RF.WORD_FIX:
+                if key in RF.WORD_FIX and w["w"] == next(x["w"] for x in words if x["s"] == w["src0"]):
                     txt = txt.lower().replace(key, RF.WORD_FIX[key])
                 txt = EXTRA_FIX.get(txt, txt)
-                fx = next((v for k, v in SRC_FIX.items() if abs(k - w["s"]) < 0.01), txt)
-                if fx is None:
-                    continue
-                txt = fx
                 ow.append(dict(w=txt, s=r3(p["t0"] + max(0.0, w["s"] - x0)), e=r3(p["t0"] + min(x1, w["e"]) - x0), g=p["group"],
-                               src=w["s"], ss=w.get("ss", 0)))
+                               src=w["src0"], ss=w.get("ss", 0)))
     nz = lambda x: x.lower().strip(".,?!")
     for table in (RF.PHRASE_FIX, EXTRA_PHRASE):
         i = 0
