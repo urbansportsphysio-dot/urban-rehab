@@ -129,7 +129,7 @@ Only the graphics, transitions, grade and SFX are new, and every short uses this
 |---|---|
 | Top tag | Black pill, mic icon + "HEALING MIC · <topic>", under the heads, shown through the hook |
 | Hook | 1–2 tilted sticker cards (white, then yellow) stacked under the tag, `impact` + `click_b` |
-| Captions | 2–3 word groups (DP chunker, never past , . ? !), uppercase Inter Display Black, 12 px ink stroke; the spoken word turns yellow and scales 1.12 |
+| Captions | 2–3 word groups (DP chunker, never past , . ? !), uppercase Inter Display Black, 12 px ink stroke; the spoken word turns yellow and pops up to 1.12 (less for long words, so it never touches its neighbour) |
 | Chips / name | Tilted yellow/white stickers; name is a black lower-third with a growing yellow underline |
 | Cards | White cards with a title bar and coloured row dots; rows 44 px (height 92+64n), compact 37 px (78+52n) when space is tight, 2-column grid only from 5 rows |
 | Stat / bar / VS | White cards: big number with yellow highlight, green gradient bar, VS boxes where the winner turns green with a tick |

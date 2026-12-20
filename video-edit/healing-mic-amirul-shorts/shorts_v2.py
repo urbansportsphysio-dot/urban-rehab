@@ -361,7 +361,8 @@ def build2(P, proj):
         for i, w in enumerate(c["words"]):
             base = COL[w["k"]] if w["k"] and w["k"] != "nav" else WH
             hi = YEL if base == WH else base
-            js.append(f'    tl.to("#w{j}_{i}", {{ color: "{hi}", scale: 1.12, duration: 0.06, ease: "power2.out" }}, {r3(max(c["a"], w["s"] - 0.02))});')
+            sc = round(max(1.03, min(1.12, 1 + 0.24 * c["fs"] / font(c["fs"]).getlength(w["w"]))), 3)   # pop stays inside the word margins
+            js.append(f'    tl.to("#w{j}_{i}", {{ color: "{hi}", scale: {sc}, duration: 0.06, ease: "power2.out" }}, {r3(max(c["a"], w["s"] - 0.02))});')
             if w["e"] < c["e"] - 0.01:
                 js.append(f'    tl.to("#w{j}_{i}", {{ color: "{base}", scale: 1, duration: 0.08 }}, {r3(w["e"] - 0.02)});')
         nxt = P["caps"][j + 1]["a"] - 0.04 if j + 1 < len(P["caps"]) else 1e9   # gone before the next group pops in
