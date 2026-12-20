@@ -285,11 +285,18 @@ def build2(P, proj):
                 fade_out("#nt", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "card":
             lc = COL[b.get("label_color", "grn")]
+            grid = len(b["rows"]) >= 5
+            rfs = 38 if grid else (37 if b.get("compact") else 44)            # shrink the rows if the longest one would wrap
+            avail = ((CW - 62) / 2 - 60) if grid else (CW - 48 - 64)
+            while rfs > 30 and max(font(rfs).getlength(re.sub("<[^>]+>", "", r["text"])) + 16 * r["text"].count("<b>")
+                                   for r in b["rows"]) > avail:
+                rfs -= 1
             rows = "\n".join(
                 f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{COL[r["color"]]}">{ic(r["icon"], 32, ON.get(r["color"], WH))}</span><span>{r["text"]}</span></div>'
                 for i, r in enumerate(b["rows"]))
             add(nm, F, E, f"""
     #cd {{ top: {top}px; }}
+    #cd .rw, #cd.cmp .rw, #cd .gr .rw {{ font-size: {rfs}px !important; }}
     #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 44px; line-height: 1.1; opacity: 0; }}
     #cd .rw b {{ font-family: 'IDB', sans-serif; font-weight: 900; background: {YEL}; padding: 0 8px; border-radius: 6px; }}
     #cd .ib {{ flex: none; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
