@@ -118,3 +118,35 @@ Found in the full episode while doing this: its EDL keeps only 1623.83–1624.47
 client a fix.
 
 "Render final" = `python shorts.py comp <id> $S/shorts/<id>/hf $S/shorts/<id>/png <out> --final --audit` (same PNGs).
+
+---
+
+# Format 2 "Studio Pop" (`shorts_v2.py`): the client asked for a re-edit of all 10 in a new style
+Same cuts, hooks and audio pieces as format 1 (`V1.plan`, so the verified transcripts and cut edges carry over).
+Only the graphics, transitions, grade and SFX are new, and every short uses this one format.
+
+| Element | Format 2 |
+|---|---|
+| Top tag | Black pill, mic icon + "HEALING MIC · <topic>", under the heads, shown through the hook |
+| Hook | 1–2 tilted sticker cards (white, then yellow) stacked under the tag, `impact` + `click_b` |
+| Captions | 2–3 word groups (DP chunker, never past , . ? !), uppercase Inter Display Black, 12 px ink stroke; the spoken word turns yellow and scales 1.12 |
+| Chips / name | Tilted yellow/white stickers; name is a black lower-third with a growing yellow underline |
+| Cards | White cards with a title bar and coloured row dots (compact 70+44n when space is tight) |
+| Stat / bar / VS | White cards: big number with yellow highlight, green gradient bar, VS boxes where the winner turns green with a tick |
+| Cuts | Whip pan: hook→story and story cuts slide in 0.30 W with motion blur (5 frames in, 3 out) |
+| Camera | Slow push per piece + a 3.5 % bump on emphasis words (at least 1.4 s apart) |
+| Grade | Contrast 1.06, saturation 1.10, slight warmth, vignette |
+| End card | Footage blurs out; white card with logo, "PODCAST OLEH", WhatsApp pill, address, "Full episod: link di bio", "Follow untuk part seterusnya" |
+| Progress | 6 px yellow bar under the caption zone + index badge |
+| SFX (premium bank) | click, impact, click_b, gwhoosh, whoosh_c, swish, tick, scan, shimmer, twinkle; cut to 1.6 s with fades |
+| Mix | Voice -16 LUFS; music 13 LU under, ducked another 6 dB under speech, lifted on the end card; loudnorm -14 / TP -1.5 |
+
+Layout: every graphic sits at `max(row, head bottom + 34..36)` from the per-frame head boxes (zoom/bump included), and
+captions stack under any visible card, then shrink (to 44 px min) so nothing passes y 1362 (0.71 H).
+
+Captions: the words have a 0.15 em margin each side, because the 12 px stroke and the 1.12 scale otherwise
+swallow the space ("MAYBENAK").
+
+Batch: `$S/shorts2/render2.sh <ids>` (build + HyperFrames PNGs, one at a time) and two `$S/shorts2/comp2.sh <ids>`
+lanes (comp + face audit) → `$S/out/HM2_Short_<id>_PREVIEW.mp4`.
+"Render final" = `python shorts_v2.py comp <id> $S/shorts2/<id>/hf $S/shorts2/<id>/png <out> --final --audit`.
