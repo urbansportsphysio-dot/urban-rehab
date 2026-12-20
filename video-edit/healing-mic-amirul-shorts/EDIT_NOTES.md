@@ -185,3 +185,12 @@ Client said "Render final". `$S/out/HealingMic_Short_<id>_FINAL.mp4` (scratchpad
 preview PNGs (`$S/shorts2/final2.sh`). Loudness -13.8 to -14.9 LUFS, true peak -1.5 dBFS (07: -1.4).
 Face audits are identical to the preview table above (0 everywhere except the explained false positives in 05, 07, 09).
 tiktok_safe sheets checked on the finals: nothing readable in the red zones.
+
+## Format 2 covers (`covers_v2.py`)
+
+20 covers (`HealingMic_Short_<id>_cover_34.jpg` 1080x1440, `_cover_916.jpg` 1080x1920), same look as the videos.
+
+- **Frames:** picked from the 4K originals within ±1 s of each candidate. Selection used the smallest lip gap (landmarks 13/14), eyes open and face sharpness. 08 moved to 1164.217 s, a solo shot (the earlier frame was looking up mid-word).
+- **3:4 crop:** puts the highest guest head near y 110. Heads = selfie-mask blobs touching a landmarker face, or large blobs (>1.2% of the frame) so a turned-away guest still counts. The photo is pre-cropped to the canvas (no second offset in the HTML).
+- **Badge:** top-left, or top-right if heads are there. Dropped on 07/10 3:4, where both corners hold heads.
+- **Audit:** overlay alpha vs head mask, head mask + 30 px and the raw mask is **0 px on all 20 covers**.
