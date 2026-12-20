@@ -1,0 +1,827 @@
+"""Healing Mic shorts engine: TikTok shorts from the full episode "Di Sebalik Seorang Sports Therapist" (Amirul & Puga).
+
+Specs (pieces, hook, graphics beats, key words, music) live in specs.py. Pipeline per short:
+  plan   cut the spec's pieces against the full episode's EDL (fillers, stutters and pauses over 0.4 s stay out), build
+         the film timeline (hook first, jump cuts with alternating 1.00/1.08 punch-ins, zoom-blur flash on story cuts),
+         word-by-word captions with the episode's transcript fixes, and place every graphic under the heads
+  build  write a HyperFrames project with ONLY the graphics (transparent): Healing Mic badge (fades while a head is near
+         it), progress bar, hook plate and chips, name tags, cards, stat / bar / vs cards, kinetic captions, end card.
+         Render it with `hyperframes render --format png-sequence` (graphics only renders ~10x faster than with video)
+  comp   composite footage (mezzanine of the full episode) + graphics PNGs + audio (voice, music bed, SFX) with Python;
+         preview = 540x960 with a PREVIEW watermark, --final = 1080x1920 CRF 16. --audit runs the exact face audit:
+         graphics alpha vs the MediaPipe head mask (hair + face) of the clean frame, every 3rd frame
+
+Layout (1080x1920; TikTok safe zone x 108-929, y 230-1382, centre x 518): graphics band from y 870 or 36 px under the
+lowest head while the graphic is on screen; captions from y 1176 or under the head / the graphic; all of it above y 1362
+(progress bar at 1372). Badge top-left at (119, 240).
+
+usage:
+  python shorts.py plan  <id|all>
+  python shorts.py build <id> <hf_project_dir>
+  python shorts.py comp  <id> <hf_project_dir> <png_dir> <out.mp4> [--final] [--audit]
+"""
+import json, os, re, shutil, subprocess, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "healing-mic-amirul-full"))
+import render_full as RF          # transcript fixes, head-mask cells, SFX loader, ducking  # noqa: E402
+from specs import SHORTS          # noqa: E402
+
+S = os.environ.get("S", "/tmp/claude-0/s/957686053644/scratchpad")
+WORK = os.path.join(S, "full13")            # mezz_all.mp4, voice48k.wav, words.json, edl.json, heads3.json
+ASSETS = os.path.join(S, "hf", "v13", "assets")
+MUSIC = os.path.join(S, "shorts", "music")
+FPS, SR, W, H = 30, 48000, 1080, 1920
+CX, LX, RX = 518, 124, 912
+CW = RX - LX
+GY0, CAP0, CAP_MAX, PBAR_Y = 870, 1176, 1362, 1372
+PY = 0.42                                   # punch-in anchor (fraction of height), same as the full episode
+JUMP_GAP, PUNCH = 0.45, 1.08
+END = 3.8
+NAVY, BLUE, GREEN, YEL, RED, WH = "#0A1C36", "#104E8C", "#2E8B2C", "#FFD23F", "#D93030", "#FFFFFF"
+COL = {"red": RED, "grn": GREEN, "yel": YEL, "blu": BLUE, "nav": "rgba(10,28,54,0.92)"}
+FG = {"yel": NAVY}
+BADGE = (119, 240, 78)                      # x, y, size
+EXTRA_FIX = {"terselio.": "terseliuh.", "terselio": "terseliuh", "Kerjaya": "kerjaya"}
+EXTRA_PHRASE = [("tempoh pekerja", "tempoh bekerja"), ("hands on", "hands-on"), ("sport therapy", "sports therapist"),
+                ("sport terapi", "sports therapist"), ("support therapist", "sports therapist"), ("support terapi", "sports therapist"),
+                ("sports terapis", "sports therapist"), ("support science", "sports science"), ("sport science", "sports science"),
+                ("sports therapist", "sports therapist"), ("korang kadang", "mereka kadang-kadang"), ("sangat saja", "suggest")]
+# single words fixed by their source start time (speaker turns Whisper ran together, mis-heard words); None drops the word
+SRC_FIX = {664.59: None, 1607.75: "sedikit,", 1608.23: "okay?", 1611.85: "lemak.", 1614.85: "Malam.", 1615.43: "Okay,",
+           1618.49: "Jogging.", 1620.89: "Football.", 1621.21: "Okay,", 1623.90: "Football."}
+
+
+def r3(x):
+    return round(float(x), 3)
+
+
+# ====================================================================================================== data
+def load():
+    words = [w for w in json.load(open(os.path.join(WORK, "words.json"))) if w["s"] is not None]
+    segs = [s for s in json.load(open(os.path.join(WORK, "edl.json")))["segments"] if s["kind"] == "main"]
+    hm = [r for r in json.load(open(os.path.join(WORK, "heads3.json")))]
+    y1 = np.array([r[4] if len(r) > 4 and r[4] else 0 for r in hm], float)
+    y1 = np.median(np.stack([np.r_[y1[:1], y1[:-1]], y1, np.r_[y1[1:], y1[-1:]]]), axis=0)   # 3-sample median: drops 1-sample spikes (a hand read as skin)
+    heads = {"t": np.array([r[0] for r in hm]), "y1": y1,
+             "cells": [RF.cells(r[6] if len(r) > 6 else "") for r in hm]}
+    return words, segs, heads
+
+
+def word_at(words, t):
+    i = min(range(len(words)), key=lambda k: abs(words[k]["s"] - t))
+    assert abs(words[i]["s"] - t) < 0.03, (t, words[i])
+    return i
+
+
+# ====================================================================================================== plan
+def plan(spec, words, segs, heads):
+    groups = [("hook", r) for r in spec["hook"]] + [("story", r) for r in spec["story"]]
+    pieces, f, zoom, prev = [], 0, 1.0, None
+    gid = -1
+    for kind, (a, b, *flag) in groups:
+        if not (flag and flag[0] == "join"):
+            gid += 1
+        gi = gid
+        ia, ib = word_at(words, a), word_at(words, b)
+        A = words[ia]["s"] - 0.05
+        if ia > 0 and words[ia - 1]["e"] < words[ia]["s"]:
+            A = max(A, words[ia - 1]["e"] + 0.01)
+        B = words[ib]["e"] + 0.10
+        if ib + 1 < len(words):
+            B = max(min(B, words[ib + 1]["s"] - 0.02), words[ib]["e"] - 0.02)
+        subs = [(max(A, s["in"]), min(B, s["out"])) for s in segs if min(B, s["out"]) - max(A, s["in"]) >= 0.12]
+        assert subs, (spec["id"], a, b)
+        for k, (x0, x1) in enumerate(subs):
+            cut = "start" if prev is None else ("hook2story" if kind == "story" and pieces[-1]["kind"] == "hook" and k == 0
+                                                else "story" if k == 0 and pieces[-1]["group"] != gi
+                                                else "jump" if x0 - prev > JUMP_GAP else "cont")
+            if cut in ("jump", "story", "hook2story"):
+                zoom = PUNCH if zoom == 1.0 else 1.0
+            n = max(1, round((x1 - x0) * FPS))
+            pieces.append(dict(kind=kind, group=gi, src=r3(x0), n=n, f0=f, t0=r3(f / FPS), t1=r3((f + n) / FPS), z=zoom, cut=cut,
+                               flash=cut in ("story", "hook2story")))
+            f += n; prev = x1
+    body = f / FPS
+    total = r3(body + END)
+
+    def film(src):
+        for p in pieces:
+            if p["src"] - 0.08 <= src < p["src"] + p["n"] / FPS + 0.02:
+                return r3(p["t0"] + max(0.0, src - p["src"]))
+        raise ValueError(f"{spec['id']}: source time {src} is not in the cut")
+
+    # ---- caption words (film times), with the full episode's transcript fixes
+    ow = []
+    for p in pieces:
+        x0, x1 = p["src"], p["src"] + p["n"] / FPS
+        for w in words:
+            if w["e"] > x0 + 0.06 and w["s"] < x1 - 0.05 and w["w"].lower().strip(".,?!") not in RF.FILLERS and \
+                    not any(o["src"] == w["s"] for o in ow):
+                txt = w["w"].strip(); key = txt.lower().strip(".,?!")
+                if key in RF.WORD_FIX:
+                    txt = txt.lower().replace(key, RF.WORD_FIX[key])
+                txt = EXTRA_FIX.get(txt, txt)
+                fx = next((v for k, v in SRC_FIX.items() if abs(k - w["s"]) < 0.01), txt)
+                if fx is None:
+                    continue
+                txt = fx
+                ow.append(dict(w=txt, s=r3(p["t0"] + max(0.0, w["s"] - x0)), e=r3(p["t0"] + min(x1, w["e"]) - x0), g=p["group"],
+                               src=w["s"], ss=w.get("ss", 0)))
+    nz = lambda x: x.lower().strip(".,?!")
+    for table in (RF.PHRASE_FIX, EXTRA_PHRASE):
+        i = 0
+        while i < len(ow):
+            for frm, to in table:
+                fw = frm.split()
+                if [nz(x["w"]) for x in ow[i:i + len(fw)]] == fw and len({x["g"] for x in ow[i:i + len(fw)]}) == 1:
+                    tail = ow[i + len(fw) - 1]["w"]; punct = tail[len(nz(tail)):] if tail.lower().startswith(nz(tail)) else ""
+                    ow[i]["w"] = to + punct; ow[i]["e"] = ow[i + len(fw) - 1]["e"]
+                    del ow[i + 1:i + len(fw)]
+                    break
+            i += 1
+    PROPER = {"Amirul", "Akmal", "Puga", "Encik", "UiTM", "Perlis", "TikTok", "Instagram", "YouTube", "Urban", "Malaysia", "Johor",
+              "Bahru", "Kota", "Tinggi", "Isnin", "Jumaat", "Komanwel", "I", "I'm", "Okay", "Okay,", "Alright", "Amir"}
+    for k, w in enumerate(ow):          # Whisper capitalises its segment starts mid-sentence: lower-case them, comma before
+        if k and w["g"] == ow[k - 1]["g"] and w["w"][:1].isupper() and not ow[k - 1]["w"].endswith((".", "?", "!")):
+            core = w["w"].rstrip(".,?!")
+            if core not in PROPER and core.rstrip("s") not in PROPER and not core.isupper():
+                w["w"] = w["w"][0].lower() + w["w"][1:]
+                if not ow[k - 1]["w"].endswith((",", ":")) and w["s"] - ow[k - 1]["e"] > 0.3:
+                    ow[k - 1]["w"] += ","
+    for k, w in enumerate(ow):          # capitals: start of each group and after a sentence end
+        if k == 0 or w["g"] != ow[k - 1]["g"] or ow[k - 1]["w"].endswith((".", "?", "!")):
+            w["w"] = w["w"][0].upper() + w["w"][1:]
+        if k + 1 < len(ow) and ow[k + 1]["g"] != w["g"] and not w["w"].endswith((".", "?", "!")):
+            w["w"] = w["w"].rstrip(",") + "."
+    if ow and not ow[-1]["w"].endswith((".", "?", "!")):
+        ow[-1]["w"] = ow[-1]["w"].rstrip(",") + "."
+
+    # ---- caption chunks
+    chunks, cur = [], []
+    for w in ow:
+        if cur and (w["g"] != cur[-1]["g"] or w["s"] - cur[-1]["e"] > 0.5 or len(" ".join(x["w"] for x in cur + [w])) > 24
+                    or len(cur) >= 5):
+            chunks.append(cur); cur = []
+        cur.append(w)
+        if w["w"].endswith((".", "?", "!")) or (w["w"].endswith(",") and len(" ".join(x["w"] for x in cur)) > 12):
+            chunks.append(cur); cur = []
+    if cur:
+        chunks.append(cur)
+    k = 0
+    while k < len(chunks):              # no lonely single short words: join to the previous chunk of the same group
+        c = chunks[k]
+        if len(c) == 1 and len(c[0]["w"]) < 7 and k > 0 and chunks[k - 1][-1]["g"] == c[0]["g"] and \
+                len(" ".join(x["w"] for x in chunks[k - 1] + c)) <= 34 and not chunks[k - 1][-1]["w"].endswith((".", "?", "!")):
+            chunks[k - 1] += c; del chunks[k]; continue
+        k += 1
+
+    # ---- head bottom (1080x1920, after the punch-in) over a film interval
+    def hb(t0, t1):
+        y = 0
+        for p in pieces:
+            a, b = max(t0, p["t0"]), min(t1, p["t1"])
+            if b <= a:
+                continue
+            s0, s1 = p["src"] + a - p["t0"], p["src"] + b - p["t0"]
+            i0, i1 = np.searchsorted(heads["t"], s0 - 0.25), np.searchsorted(heads["t"], s1 + 0.25)
+            ys = heads["y1"][i0:i1]
+            if len(ys) and ys.max() > 0:
+                z = p["z"] + 0.02
+                y = max(y, 1920 * PY + (ys.max() - 1920 * PY) * z)
+        return y
+
+    # ---- beats: film times, band order, ends
+    beats = []
+    for b in spec["beats"]:
+        b = dict(b); b["t"] = film(b["at"])
+        if "until" in b:
+            b["t_end"] = film(b["until"])
+        if b["type"] == "card":
+            b["rows"] = [dict(icon=i, color=c, text=t, t=film(a)) for i, c, t, a in b["rows"]]
+        if b["type"] == "vs":
+            b["t2"] = film(b["at2"]) if "at2" in b else b["t"]
+            if "win" in b:
+                b["tw"] = film(b["win"][1])
+        beats.append(b)
+    hook_end = pieces[[p["kind"] for p in pieces].index("story")]["t0"] if spec["hook"] else 0.0
+    plate_end = body if spec.get("plate_persist") else (hook_end if spec["hook"] else 2.6)
+    band = sorted([b for b in beats if b.get("band") not in ("hook", "hook2")], key=lambda b: b["t"])
+    for k, b in enumerate(band):
+        nxt = band[k + 1]["t"] - 0.08 if k + 1 < len(band) else body - 0.05
+        dflt = min(b["t"] + 2.6, nxt) if b["type"] == "name" else nxt
+        b["t_end"] = min(b.get("t_end", dflt), nxt)
+        b["t0"] = b["t"] - 0.12 if b["type"] != "card" else b["t"] - 0.1
+        if b["type"] == "vs":
+            b["t0"] = b["t"] - 0.12
+    for b in beats:
+        if b.get("band") in ("hook", "hook2"):
+            b["t0"], b["t_end"] = b["t"] - 0.08, hook_end - 0.1
+    est = {"chip": 72, "name": 112, "stat": 196, "bar": 176, "vs": 132}
+
+    def height(b):
+        if b["type"] == "card":
+            return 84 + 52 * (len(b["rows"]) if len(b["rows"]) < 4 else (len(b["rows"]) + 1) // 2)
+        return est[b["type"]]
+
+    plate_h = 56
+    hook_top = int(max(GY0, hb(0, hook_end) + 36)) if spec["hook"] else None
+    persist_top = int(max(GY0, hb(0, body) + 36)) if spec.get("plate_persist") else None
+    warn = []
+    for b in beats:
+        if b.get("band") == "hook":
+            b["top"] = hook_top + plate_h + 14
+        elif b.get("band") == "hook2":
+            b["top"] = hook_top + plate_h + 14 + 72 + 12
+        else:
+            top = max(GY0, hb(b["t0"], b["t_end"]) + 36)
+            if persist_top:
+                top = max(top, persist_top + plate_h + 14)
+            if not spec["hook"] and not spec.get("plate_persist") and b["t0"] < plate_end:
+                top = max(top, max(GY0, hb(0, plate_end) + 36) + plate_h + 14)
+            b["top"] = int(top)
+        b["h"] = height(b)
+        if b["top"] + b["h"] > CAP_MAX - 70:
+            warn.append(f"beat {b['type']} {b.get('text', b.get('label', ''))!r} at {b['t']:.1f}s bottom {b['top'] + b['h']}")
+    plate_top = hook_top if spec["hook"] else (persist_top if persist_top else max(GY0, hb(0, plate_end) + 36))
+
+    # ---- caption placement
+    from PIL import ImageFont
+    font = ImageFont.truetype(os.path.join(ASSETS, "fonts", "InterDisplay-Black.otf"), 52)
+    caps = []
+    for j, c in enumerate(chunks):
+        a = c[0]["s"]; nxt = chunks[j + 1][0]["s"] if j + 1 < len(chunks) else body
+        e = min(nxt, max(a + 0.45 + 0.2 * len(c), c[-1]["e"] + 0.6))
+        if j + 1 < len(chunks) and nxt - e < 0.25:
+            e = nxt
+        wsum = sum(font.getlength(x["w"]) + (28 if spec["emph"].get(nz(x["w"]) + x["w"][len(nz(x["w"])):], None) or
+                                              spec["emph"].get(x["w"].lower()) else 0) for x in c) + font.getlength(" ") * (len(c) - 1)
+        lines = 1 if wsum <= CW - 10 else 2
+        top = max(CAP0, hb(a, e) + 34)
+        for b in beats:
+            vis_a, vis_b = b["t0"], b["t_end"] + 0.2
+            if vis_a < e and vis_b > a:
+                top = max(top, b["top"] + b["h"] + 16)
+        if a < plate_end and spec["hook"] is not None:
+            pass
+        caps.append(dict(words=[dict(w=x["w"], s=x["s"]) for x in c], a=r3(a), e=r3(e), top=int(top), lines=lines))
+        if top + lines * 66 > CAP_MAX:
+            warn.append(f"caption {' '.join(x['w'] for x in c)!r} at {a:.1f}s top {int(top)} lines {lines}")
+
+    # ---- badge opacity: hidden while a head-mask cell (after the punch-in) is within 50 px of it
+    nf = int(round(total * FPS)); clear = np.ones(nf, bool)
+    bx, by, bs = BADGE; zone = (bx - 50, by - 50, bx + bs + 50, by + bs + 50)
+    for p in pieces:
+        for i in range(p["n"]):
+            t = p["src"] + i / FPS; z = p["z"] + 0.02 * i / p["n"]
+            k0, k1 = np.searchsorted(heads["t"], t - 0.4), np.searchsorted(heads["t"], t + 0.4)
+            for k in range(k0, min(k1 + 1, len(heads["t"]))):
+                ys, xs = heads["cells"][k]
+                if len(ys) == 0:
+                    continue
+                X0, X1 = 540 + (xs * 20 - 540) * z, 540 + (xs * 20 + 20 - 540) * z
+                Y0, Y1 = 1920 * PY + (ys * 20 - 1920 * PY) * z, 1920 * PY + (ys * 20 + 20 - 1920 * PY) * z
+                if np.any((X0 < zone[2]) & (X1 > zone[0]) & (Y0 < zone[3]) & (Y1 > zone[1])):
+                    clear[p["f0"] + i] = False; break
+    clear[int(body * FPS):] = False
+    blocked = ~clear
+    for k in range(1, 8):
+        blocked[:-k] |= ~clear[k:]; blocked[k:] |= ~clear[:-k]
+    badge = []                          # (t, target opacity) change points
+    state = None
+    for i in range(nf):
+        v = 0 if blocked[i] else 1
+        if v != state:
+            badge.append((r3(i / FPS), v)); state = v
+
+    return dict(id=spec["id"], spec=spec, pieces=pieces, body=r3(body), total=total, caps=caps, beats=beats,
+                hook_end=r3(hook_end), plate_top=int(plate_top), plate_end=r3(plate_end), badge=badge, warn=warn,
+                badge_visible=float(clear[:int(body * FPS)].mean()))
+
+
+# ====================================================================================================== HTML
+ICONS = {
+    "tick": '<path d="M8 32 L24 48 L52 12" fill="none" stroke="{c}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+    "cross": '<path d="M14 14 L46 46 M46 14 L14 46" fill="none" stroke="{c}" stroke-width="11" stroke-linecap="round"/>',
+    "heart": '<path d="M30 54s-22-13.7-22-29.8C8 15 14.4 9 21.8 9c3.9 0 6.8 2 8.2 4.6C31.4 11 34.3 9 38.2 9 45.6 9 52 15 52 24.2 52 40.3 30 54 30 54z" fill="{c}"/>',
+    "arrow": '<path d="M6 30 H46 M32 14 L50 30 L32 46" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+    "down": '<path d="M30 6 V46 M14 32 L30 50 L46 32" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+    "up": '<path d="M6 48 L22 30 L32 38 L52 14 M38 14 H52 V28" fill="none" stroke="{c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "q": '<path d="M20 20 C20 8 40 8 40 20 C40 30 30 30 30 40" fill="none" stroke="{c}" stroke-width="8" stroke-linecap="round"/><circle cx="30" cy="52" r="5" fill="{c}"/>',
+    "warn": '<path d="M30 6 L56 52 H4 Z" fill="none" stroke="{c}" stroke-width="7" stroke-linejoin="round"/><path d="M30 22 V36" stroke="{c}" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="45" r="4" fill="{c}"/>',
+    "bolt": '<path d="M34 4 L12 34 H28 L24 56 L48 24 H32 Z" fill="{c}"/>',
+    "clock": '<circle cx="30" cy="30" r="22" fill="none" stroke="{c}" stroke-width="7"/><path d="M30 17 V31 L40 37" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+    "ball": '<circle cx="30" cy="30" r="23" fill="none" stroke="{c}" stroke-width="6"/><path d="M30 19 L40 26 L36 38 H24 L20 26 Z" fill="{c}"/><path d="M30 19 V8 M40 26 L51 22 M36 38 L42 48 M24 38 L18 48 M20 26 L9 22" stroke="{c}" stroke-width="4"/>',
+    "run": '<circle cx="36" cy="9" r="6" fill="{c}"/><path d="M33 18 L24 34 L36 40 L32 56 M24 34 L14 52 M30 22 L44 30 L52 26 M30 22 L18 24 L12 32" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    "grad": '<path d="M4 22 L30 10 L56 22 L30 34 Z" fill="{c}"/><path d="M14 28 V40 C14 46 46 46 46 40 V28" fill="none" stroke="{c}" stroke-width="6"/><path d="M52 24 V40" stroke="{c}" stroke-width="4" stroke-linecap="round"/>',
+    "hand": '<path d="M18 30 V14 a4 4 0 0 1 8 0 V28 V10 a4 4 0 0 1 8 0 V28 V13 a4 4 0 0 1 8 0 V32 V22 a4 4 0 0 1 8 0 V38 C50 50 42 56 32 56 C24 56 18 52 14 44 L8 34 a4 4 0 0 1 7-4 Z" fill="{c}"/>',
+    "stop": '<path d="M20 4 H40 L56 20 V40 L40 56 H20 L4 40 V20 Z" fill="{c}"/><path d="M20 30 H40" stroke="#D93030" stroke-width="7" stroke-linecap="round"/>',
+    "shield": '<path d="M30 4 L52 12 V30 C52 44 42 52 30 56 C18 52 8 44 8 30 V12 Z" fill="{c}"/><path d="M20 30 L27 37 L41 22" fill="none" stroke="#2E8B2C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    "star": '<path d="M30 4 L37 22 L56 22 L41 34 L47 53 L30 42 L13 53 L19 34 L4 22 L23 22 Z" fill="{c}"/>',
+    "whistle": '<circle cx="24" cy="36" r="16" fill="none" stroke="{c}" stroke-width="7"/><path d="M30 22 H54 V32 H38" fill="none" stroke="{c}" stroke-width="7" stroke-linejoin="round"/><circle cx="24" cy="36" r="5" fill="{c}"/>',
+    "shuttle": '<path d="M20 44 L8 10 M30 42 V6 M40 44 L52 10 M14 26 H46" fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round"/><path d="M16 42 H44 L40 52 C36 58 24 58 20 52 Z" fill="{c}"/>',
+    "cane": '<circle cx="24" cy="8" r="5.5" fill="{c}"/><path d="M24 17 L22 34 L16 54 M22 34 L28 54 M24 21 L36 30" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 30 L42 56 M36 30 C36 24 44 24 44 30" fill="none" stroke="{c}" stroke-width="4.5" stroke-linecap="round"/>',
+    "knee": '<path d="M22 4 V24 C22 30 26 32 30 32 C34 32 38 34 38 40 V56" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round"/><circle cx="31" cy="31" r="6" fill="#FFD23F"/>',
+    "mic": '<rect x="21" y="5" width="18" height="30" rx="9" fill="{c}"/><path d="M13 28 A17 17 0 0 0 47 28 M30 45 V55 M20 55 H40" fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round"/>',
+    "fire": '<path d="M30 4 C34 16 46 22 46 38 C46 49 39 56 30 56 C21 56 14 49 14 38 C14 30 18 25 22 21 C22 28 25 31 28 31 C26 22 26 12 30 4 Z" fill="{c}"/>',
+}
+
+
+def ic(name, s, c):
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 60 60">{ICONS[name].format(c=c)}</svg>' if name else ""
+
+
+FONT_FACE = " ".join(
+    f"@font-face {{ font-family: '{fam}'; src: url('assets/fonts/{f}') format('opentype'); font-weight: {w}; font-display: block; }}"
+    for fam, f, w in (("IDB", "InterDisplay-Black.otf", 900), ("IDX", "InterDisplay-ExtraBold.otf", 800), ("IB", "Inter-Bold.otf", 700)))
+BASE_CSS = f"""
+    .bk {{ font-family: 'IDB', sans-serif; font-weight: 900; }}
+    .xb {{ font-family: 'IDX', sans-serif; font-weight: 800; }}
+    .bd7 {{ font-family: 'IB', sans-serif; font-weight: 700; }}
+    .cd {{ position: absolute; left: {LX}px; width: {CW}px; border-radius: 24px; background: rgba(10,28,54,0.9); opacity: 0;
+          box-shadow: 0 18px 40px rgba(0,0,0,0.42), inset 0 0 0 2px rgba(255,255,255,0.12); padding: 18px 24px 20px; }}
+    .lab {{ display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 7px; border-radius: 10px; background: {GREEN};
+           font-family: 'IDB', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0.04em; color: {WH}; }}
+    .band {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; }}
+    .chip {{ display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 12px; border-radius: 18px; font-family: 'IDB', sans-serif;
+            font-weight: 900; font-size: 42px; line-height: 1; color: {WH}; box-shadow: 0 10px 24px rgba(0,0,0,0.38); opacity: 0; white-space: nowrap; }}
+    .red {{ background: {RED}; }} .grn {{ background: {GREEN}; }} .blu {{ background: {BLUE}; }} .yel {{ background: {YEL}; color: {NAVY}; }}
+    .nav {{ background: rgba(10,28,54,0.92); }}
+"""
+
+
+def scene(cid, dur, css, body, js):
+    return f"""<template>
+  <style>
+    {FONT_FACE}
+    #root {{ position: absolute; inset: 0; color: {WH}; }}
+{BASE_CSS}
+{css}
+  </style>
+  <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}" data-duration="{dur}">
+{body}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+{js}
+    window.__timelines["{cid}"] = tl;
+  </script>
+</template>
+"""
+
+
+def at(x):
+    return r3(max(0.02, x))
+
+
+def slam(sel, t, s0=1.6):
+    return f'    tl.fromTo("{sel}", {{ opacity: 0, scale: {s0} }}, {{ opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }}, {at(t)});'
+
+
+def pop_in(sel, t, s0=0.5):
+    return f'    tl.fromTo("{sel}", {{ opacity: 0, scale: {s0} }}, {{ opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.6)" }}, {at(t)});'
+
+
+def card_in(sel, t):
+    return f'    tl.fromTo("{sel}", {{ opacity: 0, y: 40, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }}, {at(t)});'
+
+
+def slide(sel, t, dx=-40):
+    return f'    tl.fromTo("{sel}", {{ opacity: 0, x: {dx} }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }}, {at(t)});'
+
+
+def fade_out(sel, t, d=0.18):
+    return f'    tl.fromTo("{sel}", {{ opacity: 1 }}, {{ opacity: 0, duration: {d}, ease: "power2.in", immediateRender: false }}, {r3(t)});'
+
+
+def chip_html(id_, b, size=42):
+    fg = FG.get(b["color"], WH)
+    return f'<span class="chip {b["color"]}" id="{id_}" style="font-size:{size}px">{ic(b.get("icon"), int(size * 1.05), fg)}{b["text"]}</span>'
+
+
+def chip_size(text, icon=True):
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(ASSETS, "fonts", "InterDisplay-Black.otf"), 42)
+    w = f.getlength(text) + (56 if icon else 0) + 48
+    return 42 if w <= CW else int(42 * CW / w)
+
+
+def build(P, proj):
+    spec = P["spec"]
+    if os.path.isdir(proj):
+        shutil.rmtree(proj)
+    os.makedirs(os.path.join(proj, "compositions")); os.makedirs(os.path.join(proj, "assets"))
+    shutil.copytree(os.path.join(ASSETS, "fonts"), os.path.join(proj, "assets", "fonts"))
+    for f in ("healing_mic.png", "logo_urban.png"):
+        shutil.copy(os.path.join(ASSETS, f), os.path.join(proj, "assets", f))
+    SC = []
+
+    def add(name, a, b, css, body, js, z=7):
+        SC.append((name, r3(a), r3(b - a), z))
+        open(os.path.join(proj, "compositions", f"{name}.html"), "w").write(scene(name, r3(b - a), css, body, js))
+
+    body_t, total = P["body"], P["total"]
+    # ---- hook plate (+ hook chips)
+    pk, ptxt = spec["plate"]
+    F = 0.0
+    hook_chips = [b for b in P["beats"] if b.get("band") in ("hook", "hook2")]
+    pe = P["plate_end"]
+    hb_html, hb_js = [], []
+    for k, b in enumerate(hook_chips):
+        sz = chip_size(b["text"])
+        hb_html.append(f'<div class="band" style="top:{b["top"]}px">{chip_html(f"hc{k}", b, sz)}</div>')
+        hb_js.append(slam(f"#hc{k}", b["t"] - 0.06 - F))
+    add("plate", 0, pe + 0.25, f"""
+    #pl {{ position: absolute; left: {LX}px; width: {CW}px; top: {P['plate_top']}px; text-align: center; opacity: 0; }}
+    #pl span {{ display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 10px; border-radius: 14px; background: rgba(10,28,54,0.92);
+               font-size: 32px; line-height: 1; letter-spacing: 0.03em; box-shadow: 0 10px 24px rgba(0,0,0,0.35); white-space: nowrap; }}
+""", f"""
+    <div id="pl"><span class="bk">{ic(pk, 36, YEL)}{ptxt}</span></div>
+    {chr(10).join(hb_html)}
+""", f"""
+{pop_in("#pl", 0.06, 0.6)}
+{chr(10).join(hb_js)}
+{fade_out("#pl" + "".join(f", #hc{k}" for k in range(len(hook_chips))), pe - 0.05)}
+""")
+
+    # ---- band beats
+    for k, b in enumerate([b for b in P["beats"] if b.get("band") not in ("hook", "hook2")]):
+        F, E = b["t0"] - 0.05, b["t_end"] + 0.22
+        nm = f"b{k:02d}_{b['type']}"
+        top = b["top"]
+        if b["type"] == "chip":
+            sz = chip_size(b["text"])
+            add(nm, F, E, "", f'    <div class="band" style="top:{top}px">{chip_html("c", b, sz)}</div>',
+                slam("#c", b["t"] - 0.06 - F) + "\n" + fade_out("#c", b["t_end"] - F))
+        elif b["type"] == "name":
+            n, s = ("AMIRUL AKMAL", "Sports Therapist") if b["who"] == "amirul" else ("PUGA", "Fisioterapis")
+            add(nm, F, E, f"""
+    #nt {{ position: absolute; left: {LX}px; top: {top}px; display: flex; align-items: stretch; border-radius: 18px; overflow: hidden; background: #fff;
+          box-shadow: 0 14px 30px rgba(0,0,0,0.4); opacity: 0; }}
+    #nt .bar {{ width: 16px; background: {GREEN if b['who'] == 'amirul' else BLUE}; }}
+    #nt .tx {{ padding: 16px 26px 16px 20px; }}
+    #nt .n {{ font-size: 54px; line-height: 1; color: {BLUE}; }}
+    #nt .s {{ margin-top: 10px; font-size: 30px; line-height: 1; color: #46586B; }}
+""", f'    <div id="nt"><div class="bar"></div><div class="tx"><div class="n bk">{n}</div><div class="s bd7">{s}</div></div></div>',
+                slide("#nt", b["t"] - F, -60) + "\n" + fade_out("#nt", b["t_end"] - F))
+        elif b["type"] == "card":
+            lc = COL[b.get("label_color", "grn")]
+            rows = "\n".join(
+                f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{COL[r["color"]]}">{ic(r["icon"], 32, FG.get(r["color"], WH))}</span><span>{r["text"]}</span></div>'
+                for i, r in enumerate(b["rows"]))
+            add(nm, F, E, f"""
+    #cd {{ top: {top}px; padding: 16px 22px 18px; }}
+    #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 36px; line-height: 1.1; opacity: 0; }}
+    #cd .rw b {{ font-family: 'IDB', sans-serif; font-weight: 900; color: {YEL}; }}
+    #cd .ib {{ flex: none; width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }}
+    #cd .gr {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }}
+    #cd .gr .rw {{ font-size: 32px; gap: 10px; }}
+""", f"""    <div class="cd" id="cd"><span class="lab" style="background:{lc}{';color:' + NAVY if b.get('label_color') == 'yel' else ''}">{b['label']}</span>
+{('<div class="gr">' + rows + '</div>') if len(b['rows']) >= 4 else rows}
+    </div>""", card_in("#cd", b["t"] - F) + "\n" + "\n".join(slide(f"#r{i}", r["t"] - F - 0.08) for i, r in enumerate(b["rows"]))
+                + "\n" + fade_out("#cd", b["t_end"] - F))
+        elif b["type"] == "stat":
+            add(nm, F, E, f"""
+    #st {{ top: {top}px; text-align: center; padding: 18px 24px 22px; }}
+    #st .big {{ margin-top: 12px; font-size: 92px; line-height: 1; color: {YEL}; opacity: 0; }}
+    #st .sm {{ margin-top: 8px; font-size: 34px; line-height: 1; letter-spacing: 0.06em; color: #fff; opacity: 0; }}
+""", f"""    <div class="cd" id="st"><span class="lab">{b['label']}</span><div class="big bk" id="sb">{b['big']}</div><div class="sm bk" id="ss">{b['small']}</div></div>""",
+                card_in("#st", b["t"] - F - 0.25) + "\n" + slam("#sb", b["t"] - F - 0.05, 1.8) + "\n" +
+                f'    tl.fromTo("#ss", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }}, {at(b["t"] - F + 0.25)});' + "\n" +
+                fade_out("#st", b["t_end"] - F))
+        elif b["type"] == "bar":
+            add(nm, F, E, f"""
+    #br {{ top: {top}px; padding: 18px 24px 24px; }}
+    #br .hd {{ display: flex; justify-content: space-between; align-items: center; }}
+    #br .pc {{ font-size: 72px; line-height: 1; color: {YEL}; }}
+    #br .tr {{ margin-top: 16px; height: 34px; border-radius: 17px; background: rgba(255,255,255,0.16); overflow: hidden; }}
+    #br .fl {{ width: 0%; height: 100%; border-radius: 17px; background: linear-gradient(90deg, {GREEN}, #5DD35A); }}
+""", f"""    <div class="cd" id="br"><div class="hd"><span class="lab">{b['label']}</span><span class="pc bk" id="pc">{b['pct']}%</span></div>
+      <div class="tr"><div class="fl" id="fl"></div></div></div>""",
+                card_in("#br", b["t"] - F - 0.3) + "\n" +
+                f'    tl.fromTo("#fl", {{ width: "0%" }}, {{ width: "{b["pct"]}%", duration: 0.8, ease: "power2.out" }}, {at(b["t"] - F - 0.15)});' + "\n" +
+                slam("#pc", b["t"] - F - 0.05, 1.5) + "\n" + fade_out("#br", b["t_end"] - F))
+        elif b["type"] == "vs":
+            (lk, lv, lc, li), (rk, rv, rc, ri) = b["left"], b["right"]
+            mid = ic("arrow", 40, WH) if lk else '<span class="bk" style="font-size:34px;color:#FFD23F">VS</span>'
+
+            def box(id_, k_, v_, c_, i_):
+                kk = f'<div class="k bk">{k_}</div>' if k_ else ""
+                return f'<div class="bx" id="{id_}" style="background:{COL[c_]}">{kk}<div class="v bk">{ic(i_, 34, WH)}<span>{v_}</span></div></div>'
+            js = [f'    tl.fromTo("#vs", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.01 }}, {at(b["t"] - F - 0.1)});',
+                  slam("#L", b["t"] - F - 0.06, 1.4), slam("#R", (b["t2"] if lk else b["t"] + 0.35) - F - 0.06, 1.4),
+                  f'    tl.fromTo("#M", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {at(b["t"] - F + 0.15)});']
+            if "win" in b:
+                win, lose = ("#L", "#R") if b["win"][0] == "L" else ("#R", "#L")
+                js += [f'    tl.to("{win}", {{ backgroundColor: "{GREEN}", scale: 1.06, duration: 0.18, ease: "back.out(3)" }}, {at(b["tw"] - F - 0.05)});',
+                       f'    tl.to("{lose}", {{ opacity: 0.35, scale: 0.94, duration: 0.18 }}, {at(b["tw"] - F - 0.05)});',
+                       f'    tl.fromTo("{win} .tk", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.6)" }}, {at(b["tw"] - F)});']
+            js.append(fade_out("#vs", b["t_end"] - F))
+            add(nm, F, E, f"""
+    #vs {{ position: absolute; left: {LX}px; width: {CW}px; top: {top}px; display: flex; align-items: center; justify-content: space-between; gap: 12px; opacity: 0; }}
+    #vs .bx {{ position: relative; flex: 1; border-radius: 20px; padding: 18px 12px 18px; text-align: center; opacity: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+              min-height: 112px; display: flex; flex-direction: column; justify-content: center; }}
+    #vs .k {{ font-size: 26px; line-height: 1; letter-spacing: 0.08em; opacity: 0.92; margin-bottom: 10px; }}
+    #vs .v {{ display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; line-height: 1.1; }}
+    #vs .tk {{ position: absolute; right: -10px; top: -14px; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex;
+              align-items: center; justify-content: center; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }}
+    #vs #M {{ flex: none; opacity: 0; }}
+""", f"""    <div id="vs">{box("L", lk, lv, lc, li).replace('</div></div>', '</div><span class="tk">' + ic("tick", 30, GREEN) + '</span></div>', 1) if "win" in b else box("L", lk, lv, lc, li)}<span id="M">{mid}</span>{box("R", rk, rv, rc, ri).replace('</div></div>', '</div><span class="tk">' + ic("tick", 30, GREEN) + '</span></div>', 1) if "win" in b else box("R", rk, rv, rc, ri)}</div>""",
+                "\n".join(js))
+
+    # ---- captions
+    emph = spec["emph"]
+    body, js = [], []
+    nz = lambda x: re.sub(r"[^a-z0-9%-]", "", x.lower())
+    for j, c in enumerate(P["caps"]):
+        spans = []
+        for i, w in enumerate(c["words"]):
+            key = emph.get(w["w"].lower()) or emph.get(nz(w["w"]))
+            if key:
+                spans.append(f'<span class="w em" id="w{j}_{i}" style="background:{COL[key]};color:{FG.get(key, WH)}">{w["w"]}</span>')
+            else:
+                spans.append(f'<span class="w" id="w{j}_{i}">{w["w"]}</span>')
+        body.append(f'    <div class="cp bk" id="cp{j}" style="top:{c["top"]}px">{" ".join(spans)}</div>')
+        js.append(f'    tl.set("#cp{j}", {{ opacity: 1 }}, {r3(c["a"])});')
+        for i, w in enumerate(c["words"]):
+            js.append(f'    tl.fromTo("#w{j}_{i}", {{ opacity: 0, scale: 0.6, y: 14 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.4)" }}, {r3(max(c["a"], w["s"] - 0.03))});')
+        js.append(f'    tl.set("#cp{j}", {{ opacity: 0 }}, {r3(c["e"])});')
+    add("captions", 0, body_t, f"""
+    .cp {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; opacity: 0; font-size: 52px; line-height: 66px; }}
+    .cp .w {{ display: inline-block; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 8px #000; text-shadow: 0 6px 14px rgba(0,0,0,0.5); opacity: 0; }}
+    .cp .em {{ -webkit-text-stroke: 0; text-shadow: none; padding: 2px 14px 0; border-radius: 12px; line-height: 58px; box-shadow: 0 8px 18px rgba(0,0,0,0.4); }}
+""", "\n".join(body), "\n".join(js), z=8)
+
+    # ---- end card
+    add("endcard", body_t, total, f"""
+    #bg {{ position: absolute; inset: 0; background: radial-gradient(circle at 50% 32%, #16457A 0%, {NAVY} 62%, #050E1C 100%); }}
+    .ec {{ position: absolute; left: {CX - 380}px; width: 760px; text-align: center; }}
+    #e0 {{ top: 250px; opacity: 0; }}
+    #e0 img {{ width: 290px; height: 290px; border-radius: 50%; box-shadow: 0 18px 44px rgba(0,0,0,0.5); }}
+    #e1 {{ top: 580px; font-size: 40px; line-height: 1.15; color: {WH}; opacity: 0; }}
+    #e1 b {{ color: #7CD67A; }}
+    #e3 {{ top: 700px; opacity: 0; }}
+    #e3 span {{ display: inline-block; padding: 18px 34px 14px; border-radius: 18px; background: {GREEN}; color: #fff; font-size: 46px; line-height: 1; white-space: nowrap; }}
+    #e4 {{ top: 806px; font-size: 32px; line-height: 1.4; color: #C9D4E0; opacity: 0; }}
+    #e5 {{ top: 920px; opacity: 0; }}
+    #e5 span {{ display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px 12px; border-radius: 14px; background: {RED}; color: #fff; font-size: 34px; line-height: 1; }}
+""", f"""
+    <div id="bg"></div>
+    <div class="ec" id="e0"><img src="assets/healing_mic.png" alt="The Healing Mic"></div>
+    <div class="ec xb" id="e1">Podcast oleh <b>Urban Sports &amp; Rehab Centre</b></div>
+    <div class="ec bk" id="e3"><span>WhatsApp 017-800 8083</span></div>
+    <div class="ec bd7" id="e4">Taman Mount Austin, Johor Bahru</div>
+    <div class="ec bk" id="e5"><span>{ic("mic", 34, WH)}Full episod: link di bio</span></div>
+""", f"""
+    tl.fromTo("#bg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, 0.0);
+{pop_in("#e0", 0.15)}
+    tl.fromTo("#e1", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }}, 0.4);
+{pop_in("#e3", 0.6, 0.6)}
+    tl.fromTo("#e4", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, 0.75);
+{pop_in("#e5", 0.95, 0.6)}
+""", z=9)
+
+    # ---- index: badge (with head fade), progress bar, sub-compositions
+    js = [f'tl.fromTo("#pfill", {{ width: 0 }}, {{ width: {CW}, duration: {body_t}, ease: "none" }}, 0);',
+          'tl.set("#mic", { opacity: 0 }, 0);']
+    for t, v in P["badge"]:
+        js.append(f'tl.to("#mic", {{ opacity: {v}, duration: 0.2, ease: "none" }}, {t});')
+    hosts = [f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '
+             f'data-track-index="{4 + k}" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index: {z};"></div>'
+             for k, (n, s, d, z) in enumerate(SC)]
+    bx, by, bs = BADGE
+    index = f"""<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={W}, height={H}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      {FONT_FACE}
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: transparent; }}
+      #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: transparent; }}
+      #mic {{ position: absolute; left: {bx}px; top: {by}px; width: {bs}px; height: {bs}px; z-index: 7; border-radius: 50%; box-shadow: 0 6px 16px rgba(0,0,0,0.4); opacity: 0; }}
+      #pbar {{ position: absolute; left: {LX}px; top: {PBAR_Y}px; width: {CW}px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); z-index: 7; overflow: hidden; }}
+      #pfill {{ position: absolute; left: 0; top: 0; height: 8px; width: 0; border-radius: 4px; background: #5DD35A; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
+      <img id="mic" class="clip" src="assets/healing_mic.png" alt="The Healing Mic" data-start="0" data-duration="{body_t}" data-track-index="3">
+      <div id="pbar" class="clip" data-start="0" data-duration="{body_t}" data-track-index="2"><i id="pfill"></i></div>
+{chr(10).join(hosts)}
+    </div>
+    <script>
+      const tl = gsap.timeline({{ paused: true }});
+{chr(10).join('      ' + j for j in js)}
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+"""
+    open(os.path.join(proj, "index.html"), "w").write(index)
+    json.dump({k: v for k, v in P.items() if k != "spec"}, open(os.path.join(proj, "plan.json"), "w"), indent=0, default=float)
+    return len(SC)
+
+
+# ====================================================================================================== audio
+def sfx_cues(P):
+    cues = []
+    for p in P["pieces"]:
+        if p["cut"] == "hook2story":
+            cues.append((p["t0"] - 0.25, "whoosh_a", 0.10))
+        elif p["cut"] == "story":
+            cues.append((p["t0"] - 0.12, "swipe", 0.06))
+    cues.append((0.06, "pop", 0.06))
+    for b in P["beats"]:
+        t = b["t"]
+        if b["type"] == "chip":
+            cues.append((t - 0.06, "tap", 0.07))
+        elif b["type"] == "name":
+            cues.append((t, "pop", 0.05))
+        elif b["type"] == "card":
+            cues.append((t - 0.1, "pop", 0.06))
+            cues += [(r["t"] - 0.08, "tap", 0.05) for r in b["rows"]]
+        elif b["type"] == "stat":
+            cues.append((t - 0.05, "confirm", 0.07))
+        elif b["type"] == "bar":
+            cues.append((t - 0.1, "success", 0.06))
+        elif b["type"] == "vs":
+            cues.append((t - 0.06, "tap", 0.06))
+            if "win" in b:
+                cues.append((b["tw"] - 0.05, "confirm", 0.07))
+    cues += [(P["body"] - 0.3, "whoosh_a", 0.09), (P["body"] + 0.6, "ping", 0.05)]
+    return cues
+
+
+def lufs(x):
+    import tempfile, soundfile as sf
+    with tempfile.NamedTemporaryFile(suffix=".wav") as t:
+        sf.write(t.name, x, SR)
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-i", t.name, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float([l for l in out.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+
+
+def mix_audio(P, out_wav):
+    import soundfile as sf
+    src, sr = sf.read(os.path.join(WORK, "voice48k.wav"), dtype="float32")
+    src = src.mean(1) if src.ndim > 1 else src
+    T = P["total"]; n_all = int(T * SR) + SR
+    voice = np.zeros(n_all, np.float32)
+    fade = int(0.012 * SR); ramp = np.linspace(0, 1, fade, dtype=np.float32)
+    for p in P["pieces"]:
+        a0 = int(round(p["src"] * SR)); n = int(round(p["n"] / FPS * SR))
+        x = src[a0:a0 + n].copy()
+        x[:fade] *= ramp; x[-fade:] *= ramp[::-1]
+        o = int(round(p["t0"] * SR)); voice[o:o + len(x)] += x
+    voice *= 10 ** ((-16 - lufs(voice[:int(P["body"] * SR)])) / 20)      # voice at -16 LUFS before the final loudnorm
+    mix = voice.copy()
+    bank = {}
+    for t, name, g in sfx_cues(P):
+        s_ = bank.setdefault(name, RF.load_sfx(ASSETS, name)); i0 = max(0, int(t * SR))
+        mix[i0:i0 + len(s_)] += s_[:len(mix) - i0] * g * 2.0
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(MUSIC, P["spec"]["music"] + ".mp3"), "-ac", "1", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    mus = np.frombuffer(raw, np.float32).copy()
+    need = n_all
+    if len(mus) < need:
+        mus = np.tile(mus, need // len(mus) + 1)
+    mus = mus[:need]
+    mus *= 10 ** ((-16 - 13 - lufs(mus[:int(min(len(mus), 60 * SR))])) / 20)    # bed ~13 LU under the voice ("fairly loud")
+    body = P["body"]
+    tt = np.arange(need) / SR
+    env = np.interp(tt, [0, 0.4, body - 0.2, body + 0.5, T - 1.2, T], [0, 1, 1, 2.4, 2.4, 0]).astype(np.float32)
+    mix += RF.duck(mus, voice, floor_db=-6.0) * env
+    mix = mix[:int(T * SR)]
+    sf.write(out_wav, np.stack([mix, mix], 1), SR)
+
+
+# ====================================================================================================== compositor
+def punch(fr, z):
+    import cv2
+    if z <= 1.001:
+        return fr
+    cw, ch = int(W / z), int(H / z)
+    x0, y0 = (W - cw) // 2, int(H * PY - ch * PY)
+    return cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
+
+
+def comp(P, png_dir, out, final=False, audit=False):
+    import cv2
+    from PIL import Image, ImageDraw, ImageFont
+    build = os.path.join(os.path.dirname(os.path.abspath(out)), "build_" + P["id"])
+    os.makedirs(build, exist_ok=True)
+    mix_audio(P, os.path.join(build, "mix.wav"))
+    pngs = sorted(f for f in os.listdir(png_dir) if f.endswith(".png"))
+    nf = int(round(P["total"] * FPS))
+    assert len(pngs) >= nf - 2, (len(pngs), nf)
+    OW, OH = (1080, 1920) if final else (540, 960)
+    tmp = os.path.join(build, "video.mp4")
+    enc = ["-c:v", "libx264", "-preset", "medium" if final else "veryfast", "-crf", "16" if final else "23", "-pix_fmt", "yuv420p"]
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-vf", f"scale={OW}:{OH}:flags=lanczos" if not final else "null"] + enc + [tmp], stdin=subprocess.PIPE)
+    wm = None
+    if not final:
+        wmi = Image.new("RGBA", (330, 70), (0, 0, 0, 0))
+        ImageDraw.Draw(wmi).text((0, 0), "PREVIEW", font=ImageFont.truetype(os.path.join(ASSETS, "fonts", "InterDisplay-Black.otf"), 52),
+                                 fill=(255, 255, 255, 140))
+        wa = np.asarray(wmi).astype(np.float32); wm = (wa[..., :3], wa[..., 3:] / 255.0)
+    seg = None
+    if audit:
+        import mediapipe as mp
+        from mediapipe.tasks.python import vision, BaseOptions
+        seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
+            base_options=BaseOptions(model_asset_path=os.path.join(S, "models", "selfie_multiclass.tflite")), output_category_mask=True))
+    checked, hits, worst = 0, [], 0
+    last = np.zeros((H, W, 3), np.uint8)
+    f = 0
+    for p in P["pieces"]:
+        rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{p['src']:.3f}", "-i", os.path.join(WORK, "mezz_all.mp4"), "-frames:v", str(p["n"]),
+                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        for i in range(p["n"]):
+            buf = rd.stdout.read(W * H * 3)
+            fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3) if len(buf) == W * H * 3 else last
+            z = p["z"] + 0.02 * i / p["n"]
+            img = punch(fr, z)
+            if p["flash"] and i < 8:
+                e = 1 - (1 - i / 8) ** 3
+                img = punch(img, 1.12 - 0.12 * e)
+                sig = 10 * (1 - e)
+                if sig > 0.3:
+                    img = cv2.GaussianBlur(img, (0, 0), sig)
+                img = np.clip(img.astype(np.float32) * (1.25 - 0.25 * e), 0, 255).astype(np.uint8)
+            if f >= int(P["body"] * FPS) - 9:            # fade to black into the end card
+                k = (int(P["body"] * FPS) - f) / 9
+                img = (img.astype(np.float32) * max(0.0, k)).astype(np.uint8)
+            last = fr
+            f = write(ff, img, png_dir, pngs, f, wm, seg, audit, hits, final)
+            if audit and (f - 1) % 3 == 0:
+                checked += 1
+        rd.stdout.close(); rd.wait()
+    while f < nf:
+        f = write(ff, np.zeros((H, W, 3), np.uint8), png_dir, pngs, f, wm, None, False, hits, final)
+    ff.stdin.close(); ff.wait()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", os.path.join(build, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    if audit:
+        nh = sum(1 for h in hits if h[1] >= 0)
+        bad = [h for h in hits if h[1] > 0]
+        print(f"AUDIT {P['id']}: {nh} frames with a head checked, {len(bad)} with graphics on a head"
+              + (f" (max {max(h[1] for h in bad)} px at {[round(h[0] / FPS, 2) for h in bad[:8]]})" if bad else " (max 0 px)"))
+    print(f"wrote {out} {P['total']:.1f}s {OW}x{OH}")
+
+
+def write(ff, img, png_dir, pngs, f, wm, seg, audit, hits, final):
+    from PIL import Image
+    import cv2
+    ov = np.asarray(Image.open(os.path.join(png_dir, pngs[min(f, len(pngs) - 1)])).convert("RGBA"))
+    a = ov[..., 3:4].astype(np.float32) / 255.0
+    if audit and seg is not None and f % 3 == 0:
+        import mediapipe as mp
+        small = cv2.resize(img, (540, 960), interpolation=cv2.INTER_AREA)
+        m = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(small))).category_mask.numpy_view().squeeze()
+        head = np.isin(m, [1, 3])
+        if head.any():
+            ga = cv2.resize(ov[..., 3], (540, 960), interpolation=cv2.INTER_AREA) > 40
+            hits.append((f, int((ga & head).sum())))
+        else:
+            hits.append((f, -1))
+    out = (img.astype(np.float32) * (1 - a) + ov[..., :3].astype(np.float32) * a)
+    if wm is not None:
+        hh, ww = wm[0].shape[:2]; y0, x0 = 1430, CX - ww // 2
+        reg = out[y0:y0 + hh, x0:x0 + ww]
+        out[y0:y0 + hh, x0:x0 + ww] = reg * (1 - wm[1]) + wm[0] * wm[1]
+    ff.stdin.write(out.astype(np.uint8).tobytes())
+    return f + 1
+
+
+# ====================================================================================================== CLI
+def show(P):
+    print(f"== {P['id']}: {P['total']:.1f}s (body {P['body']:.1f}s), {len(P['pieces'])} pieces, {len(P['caps'])} captions, "
+          f"badge visible {P['badge_visible']:.0%}, plate top {P['plate_top']}")
+    for b in P["beats"]:
+        print(f"   {b['type']:5s} {b['t']:6.2f}-{b['t_end']:6.2f} top {b['top']:4d} h {b['h']:3d}  {b.get('text', b.get('label', b.get('who', '')))}")
+    for c in P["caps"]:
+        print(f"   {c['a']:6.2f} {c['top']:4d} {c['lines']} | {' '.join(w['w'] for w in c['words'])}")
+    for w in P["warn"]:
+        print("   WARN", w)
+
+
+if __name__ == "__main__":
+    cmd, sid = sys.argv[1], sys.argv[2]
+    words, segs, heads = load()
+    ids = sorted(SHORTS) if sid == "all" else [sid]
+    for i in ids:
+        P = plan(SHORTS[i], words, segs, heads)
+        if cmd == "plan":
+            show(P)
+        elif cmd == "build":
+            n = build(P, sys.argv[3]); print(f"built {i}: {n} compositions, {P['total']}s, warnings {len(P['warn'])}")
+            for w in P["warn"]:
+                print("   WARN", w)
+        elif cmd == "comp":
+            comp(P, sys.argv[4], sys.argv[5], final="--final" in sys.argv, audit="--audit" in sys.argv)

@@ -1,0 +1,71 @@
+# Healing Mic: 10 TikTok shorts from "Di Sebalik Seorang Sports Therapist"
+
+Source: the full episode in `video-edit/healing-mic-amirul-full` (Amirul Akmal with Puga). The joined IMG_9814 + IMG_9815
+timeline, its word transcript (`words.json`), its EDL and its head masks (`heads3.json`) are reused. The stroke uncle story
+is already its own short (`video-edit/healing-mic-amirul-hf`), so it is not cut again.
+
+## The 10 shorts
+
+| id | Topic | Hook (played first) | Music (Kevin MacLeod) | Length |
+|---|---|---|---|---|
+| 01_bola | Why he became a sports therapist | "Maybe nak jadi atlet tu tak boleh... so at least kita boleh tolong atlet." | Inspired | 51.3 s |
+| 02_lifestyle | Many have started exercising, but... | "kita still kena ada knowledge untuk recovery" | Fresh Air | 41.6 s |
+| 03_coach | Coach vs sports therapist | "Bila player dia ada injury, berapa lama dia nak kena rehat..." | Fearless First | 56.8 s |
+| 04_cedera | A sports therapist can get injured too | "Kita sports therapist pun, kita still boleh kena injury juga." | Carefree | 51.7 s |
+| 05_student | Advice for students | "Kena betul-betul master daripada segi anatomi..." | Exhilarate | 65.1 s |
+| 06_mesin | Don't depend fully on machines | "kita tak boleh bergantung penuh pada mesin" | Dreamer | 45.2 s |
+| 07_massage | What sport massage is for | "Sport massage ni bukan untuk kurangkan muscle tightness je..." | Easy Lemon | 55.9 s |
+| 08_acl | His first ACL patient, back to badminton | "Dia kata tolong sangat, saya nak main badminton balik." | Lasting Hope | 52.1 s |
+| 09_giveup | Ever wanted to give up? | "dalam diam dia doakan kita balik" | Heartwarming | 52.5 s |
+| 10_rapid | Rapid fire | (none, opens on the "RAPID FIRE" plate) | Daily Beetle | 24.1 s |
+
+The hook is taken out of its place in the story, so nothing is heard twice. Each piece runs from the start of a word
+to the end of a word and is then cut against the full episode's EDL, so fillers, stutters and long pauses stay out and no
+sentence is cut off.
+
+## How it is built (`shorts.py`, cuts and graphics in `specs.py`)
+
+```
+python shorts.py plan <id|all>                     # cut list, caption chunks, beat layout, overflow warnings
+python shorts.py build <id> <hf_dir>               # HyperFrames project: graphics only, transparent background
+cd <hf_dir> && npx --yes hyperframes@0.10.11 render --format png-sequence -o ../png
+python shorts.py comp <id> <hf_dir> <png_dir> <out.mp4> [--final] [--audit]
+```
+
+- HyperFrames renders only the graphics layer, as RGBA PNGs. That is about 10x faster than rendering with the footage
+  inside the page. Python then reads the mezzanine for each piece, adds the punch-in (1.08), a slow drift, a zoom-blur
+  flash on story cuts and the fade to the end card, and composites the PNGs on top. The preview and the final reuse
+  the same PNGs, so "Render final" is only `comp --final`.
+- Layout (house TikTok safe zone): logo badge at (0.11 W, 0.125 H), and it fades out whenever a head comes within 50 px.
+  All text is centred on x = 518 and stays inside 124–912 px. The topic plate and graphics sit in the band under the
+  heads (from y 870). Captions sit under them (y 1176–1362), with a thin progress bar at y 1372. Nothing goes below
+  0.72 H.
+- Captions: the speaker's own words, word-by-word highlight, max 24 characters per line, keywords coloured. Fixes on
+  top of the full episode's ones:
+  - "sports therapist" (Whisper wrote sport therapy / support terapi ...), "sports science", "hands-on", "terseliuh",
+    "tempoh bekerja".
+  - The rapid-fire turns, which Whisper ran together, are split ("Malam. / Okay, jogging ke pergi gym?").
+- Sizes: captions 52 px and chips 42 px, as in the approved stroke short. The plate and card labels went from 28 to
+  34 px, and card rows from 32 to 36 px (32 px in the 2-column cards), for clearer graphics.
+- Audio:
+  - Voice pieces with 12 ms fades, at -16 LUFS.
+  - SFX at mix level: whoosh into the story, swipe on story cuts, pop / tap / confirm / success on graphics, ping on
+    the end card.
+  - Music bed 13 LU under the voice, ducked a further 6 dB under speech, lifted on the end card, then faded.
+  - loudnorm to -14 LUFS, true peak -1.5 dB.
+- End card (3.8 s): Healing Mic logo, "Podcast oleh Urban Sports & Rehab Centre", WhatsApp 017-800 8083,
+  Taman Mount Austin, "Full episod: link di bio".
+
+## QA per short
+- `--audit`: every 3rd frame, overlay alpha > 40 against the MediaPipe hair + face mask of the clean frame.
+  Result: 0 frames with graphics on a head (see the table in the Preview section).
+- `python video-edit/tiktok_safe.py out.mp4 sheet.png ...`: nothing readable in the red zones.
+
+## Unsure words (asked the client)
+- 04_cedera: "mereka kadang-kadang tahu saya sebagai sports therapist" (first pass heard "korang kadang tahu").
+- 04_cedera: "Ada." (Whisper heard "Adik ada", which is a short blip before "Ada").
+- 07_massage: "memang kita suggest untuk buat self massage". Whisper heard "sangat saja" and could not settle it on
+  a second pass. "suggest" is how he says it elsewhere. It could also be "sport massage".
+
+## Music credit (put in the TikTok caption)
+"<track>" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0
