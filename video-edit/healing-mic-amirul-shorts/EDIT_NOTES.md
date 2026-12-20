@@ -93,3 +93,28 @@ python shorts.py comp <id> <hf_dir> <png_dir> <out.mp4> [--final] [--audit]
 
 ## Music credit (put in the TikTok caption)
 "<track>" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0
+
+## Preview (540x960, PREVIEW watermark): 20 Dec 2026
+Files: `$S/out/HM_Short_<id>_PREVIEW.mp4` (scratchpad, not in git).
+
+| id | Length | Face audit (every 3rd frame) |
+|---|---|---|
+| 01_bola | 51.9 s | 0 / 481 |
+| 02_lifestyle | 42.0 s | 0 / 382 |
+| 03_coach | 56.5 s | 0 / 527 |
+| 04_cedera | 51.9 s | 0 / 480 |
+| 05_student | 65.1 s | 1 / 612: 5 px on Puga's fingers, which the model read as face skin at 12.0 s. Her face is ~200 px above the caption. |
+| 06_mesin | 45.2 s | 0 / 414 |
+| 07_massage | 56.4 s | 0 / 526 |
+| 08_acl | 52.0 s | 0 / 482 |
+| 09_giveup | 53.2 s | 0 / 494 |
+| 10_rapid | 23.4 s | 0 / 196 |
+
+- tiktok_safe sheets: nothing readable in the red zones.
+- Every preview was re-transcribed, and the words around each cut were checked. No clipped or repeated words remain.
+
+Found in the full episode while doing this: its EDL keeps only 1623.83–1624.47 of the last rapid-fire answer
+"Football" (spoken 1624.38–1624.75), so in the full YouTube video that answer is clipped to a blip. Offered the
+client a fix.
+
+"Render final" = `python shorts.py comp <id> $S/shorts/<id>/hf $S/shorts/<id>/png <out> --final --audit` (same PNGs).
