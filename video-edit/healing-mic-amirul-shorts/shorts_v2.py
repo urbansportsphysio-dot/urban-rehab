@@ -237,10 +237,13 @@ def build2(P, proj):
         rot = -2.0 if k % 2 == 0 else 1.6
         hh.append(f'<div class="band" style="top:{b["top"]}px">{sticker(f"hs{k}", b, rot, yellow=(k % 2 == 1))}</div>')
         hj.append(stick_in(f"#hs{k}", b["t"] - 0.08, rot))
+    ttxt, tfs = "HEALING MIC · " + ptxt, 30                # fit the pill inside the safe width (icon + gap + padding = 90 px)
+    while tfs > 22 and font(tfs).getlength(ttxt) + 0.05 * tfs * len(ttxt) + 90 > CW - 8:
+        tfs -= 1
     add("tag", 0, te + 0.25, f"""
     #tg {{ position: absolute; left: {LX}px; width: {CW}px; top: {P['tag_top']}px; text-align: center; opacity: 0; }}
     #tg span {{ display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 11px; border-radius: 30px; background: rgba(11,18,32,0.94);
-               font-size: 30px; line-height: 1; letter-spacing: 0.05em; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.35); white-space: nowrap; }}
+               font-size: {tfs}px; line-height: 1; letter-spacing: 0.05em; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.35); white-space: nowrap; }}
     #tg em {{ font-style: normal; color: {YEL}; }}
 """, f"""
     <div id="tg"><span class="bk">{ic(pk, 34, YEL)}<em>HEALING MIC</em> · {ptxt}</span></div>
