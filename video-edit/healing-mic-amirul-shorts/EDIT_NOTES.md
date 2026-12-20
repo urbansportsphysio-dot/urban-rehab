@@ -148,6 +148,13 @@ Captions: the words have a 0.15 em margin each side, because the 12 px stroke an
 swallow the space ("MAYBENAK"). Each group is hidden 0.04 s before the next one pops in (the pop starts at
 a-0.04), otherwise one frame shows both groups on top of each other ("PUKITA KENALE.").
 The hook tag font is fitted (30 px down to 22 px) so long topics stay inside the safe width.
+Band graphics never stack: when the next one is due, the current one takes a quick 0.1 s fade that ends 0.02 s before
+the next one comes in (rapid-fire VS pairs included). A card comes in 0.6 s before its first row (whoosh moved with it),
+so it is never on screen empty.
+
+Face audit and whip pans: the first whip frame is a heavy motion blur, and MediaPipe sometimes labels blurred arms/chest
+as face there (05 at 12.3 s, 07 at 5.0 s). `$S/scripts/audit_view2.py <id> out.png <frames>` rebuilds the exact frame;
+checked against the real head mask (segmented before the whip, then shifted by the whip dx), both have 0 px overlap.
 
 Batch: `$S/shorts2/render2.sh <ids>` (build + HyperFrames PNGs, one at a time) and two `$S/shorts2/comp2.sh <ids>`
 lanes (comp + face audit) → `$S/out/HM2_Short_<id>_PREVIEW.mp4`.

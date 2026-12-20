@@ -37,6 +37,11 @@ BUMP = 0.035                            # zoom bump on key words
 HEIGHT = {"chip": 80, "name": 132, "stat": 214, "bar": 184, "vs": 142}
 
 
+def card_in(b):
+    """A card comes in 0.6 s before its first row, so it never sits on screen empty."""
+    return r3(max(b["t"], b["rows"][0]["t"] - 0.6)) if b.get("rows") else b["t"]
+
+
 def height(b):
     if b["type"] == "card":
         n = len(b["rows"]); n = n if n < 5 else (n + 1) // 2      # 2-column grid only from 5 rows
@@ -256,13 +261,16 @@ def build2(P, proj):
 
     # ---- band beats
     rot_k = 0
-    for k, b in enumerate([b for b in P["beats"] if b.get("band") not in ("hook", "hook2")]):
+    bl = sorted([b for b in P["beats"] if b.get("band") not in ("hook", "hook2")], key=lambda b: b["t0"])
+    for k, b in enumerate(bl):
+        if k + 1 < len(bl) and bl[k + 1]["t0"] - 0.2 < b["t_end"]:      # quick fade, gone before the next band graphic comes in
+            b = dict(b, t_end=r3(bl[k + 1]["t0"] - 0.12), fd=0.1)
         F, E = b["t0"] - 0.05, b["t_end"] + 0.22
         nm, top = f"b{k:02d}_{b['type']}", b["top"]
         if b["type"] == "chip":
             rot = -1.5 if rot_k % 2 == 0 else 1.5; rot_k += 1
             add(nm, F, E, "", f'    <div class="band" style="top:{top}px">{sticker("c", b, rot, yellow=(b.get("color") == "yel"))}</div>',
-                stick_in("#c", b["t"] - 0.06 - F, rot) + "\n" + fade_out("#c", b["t_end"] - F))
+                stick_in("#c", b["t"] - 0.06 - F, rot) + "\n" + fade_out("#c", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "name":
             n, s = ("AMIRUL AKMAL", "SPORTS THERAPIST") if b["who"] == "amirul" else ("PUGA", "FISIOTERAPIS")
             add(nm, F, E, f"""
@@ -274,7 +282,7 @@ def build2(P, proj):
 """, f'    <div id="nt"><div class="n bk">{n}</div><div class="u" id="u"></div><div class="s bk">{s}</div></div>',
                 slide("#nt", b["t"] - F, -70) + "\n" +
                 f'    tl.fromTo("#u", {{ width: 0 }}, {{ width: "100%", duration: 0.4, ease: "power3.out" }}, {at(b["t"] - F + 0.15)});' + "\n" +
-                fade_out("#nt", b["t_end"] - F))
+                fade_out("#nt", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "card":
             lc = COL[b.get("label_color", "grn")]
             rows = "\n".join(
@@ -293,8 +301,8 @@ def build2(P, proj):
     #cd.cmp .ib {{ width: 42px; height: 42px; }}
 """, f"""    <div class="wc{' cmp' if b.get('compact') else ''}" id="cd"><span class="ttl"><i style="background:{lc}"></i>{b['label']}</span>
 {('<div class="gr">' + rows + '</div>') if len(b['rows']) >= 5 else rows}
-    </div>""", rise_in("#cd", b["t"] - F) + "\n" + "\n".join(slide(f"#r{i}", r["t"] - F - 0.08, -30) for i, r in enumerate(b["rows"]))
-                + "\n" + fade_out("#cd", b["t_end"] - F))
+    </div>""", rise_in("#cd", card_in(b) - F) + "\n" + "\n".join(slide(f"#r{i}", r["t"] - F - 0.08, -30) for i, r in enumerate(b["rows"]))
+                + "\n" + fade_out("#cd", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "stat":
             add(nm, F, E, f"""
     #st {{ top: {top}px; text-align: center; }}
@@ -305,7 +313,7 @@ def build2(P, proj):
                 rise_in("#st", b["t"] - F - 0.25) + "\n" +
                 f'    tl.fromTo("#sb", {{ opacity: 0, scale: 1.8 }}, {{ opacity: 1, scale: 1, duration: 0.24, ease: "power4.out" }}, {at(b["t"] - F - 0.05)});' + "\n" +
                 f'    tl.fromTo("#ss", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }}, {at(b["t"] - F + 0.25)});' + "\n" +
-                fade_out("#st", b["t_end"] - F))
+                fade_out("#st", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "bar":
             add(nm, F, E, f"""
     #br {{ top: {top}px; }}
@@ -318,7 +326,7 @@ def build2(P, proj):
                 rise_in("#br", b["t"] - F - 0.3) + "\n" +
                 f'    tl.fromTo("#fl", {{ width: "0%" }}, {{ width: "{b["pct"]}%", duration: 0.8, ease: "power2.out" }}, {at(b["t"] - F - 0.15)});' + "\n" +
                 f'    tl.fromTo("#pc", {{ opacity: 0, scale: 1.5 }}, {{ opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }}, {at(b["t"] - F - 0.05)});' + "\n" +
-                fade_out("#br", b["t_end"] - F))
+                fade_out("#br", b["t_end"] - F, b.get("fd", 0.18)))
         elif b["type"] == "vs":
             (lk, lv, lc, li), (rk, rv, rc, ri) = b["left"], b["right"]
 
@@ -336,7 +344,7 @@ def build2(P, proj):
                 js += [f'    tl.to("{win}", {{ backgroundColor: "#E6F7EC", borderTopColor: "{GRN}", scale: 1.06, duration: 0.18, ease: "back.out(3)" }}, {at(b["tw"] - F - 0.05)});',
                        f'    tl.to("{lose}", {{ opacity: 0.35, scale: 0.94, duration: 0.18 }}, {at(b["tw"] - F - 0.05)});',
                        f'    tl.fromTo("{win} .tk", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.6)" }}, {at(b["tw"] - F)});']
-            js.append(fade_out("#vs", b["t_end"] - F))
+            js.append(fade_out("#vs", b["t_end"] - F, b.get("fd", 0.18)))
             add(nm, F, E, f"""
     #vs {{ position: absolute; left: {LX}px; width: {CW}px; top: {top}px; display: flex; align-items: center; justify-content: space-between; gap: 14px; opacity: 0; }}
     #vs .bx {{ position: relative; flex: 1; border-radius: 18px; padding: 16px 12px 18px; text-align: center; opacity: 0; background: #fff; color: {INK};
@@ -477,7 +485,7 @@ def sfx2(P):
         elif b["type"] == "name":
             cues.append((t - 0.02, "swish", 0.12))
         elif b["type"] == "card":
-            cues.append((t - 0.08, "whoosh_c", 0.09))
+            cues.append((card_in(b) - 0.08, "whoosh_c", 0.09))
             cues += [(r["t"] - 0.08, "tick", 0.12) for r in b["rows"]]
         elif b["type"] == "stat":
             cues.append((t - 0.05, "impact", 0.15))
