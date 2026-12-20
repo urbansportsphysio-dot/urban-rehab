@@ -159,3 +159,23 @@ checked against the real head mask (segmented before the whip, then shifted by t
 Batch: `$S/shorts2/render2.sh <ids>` (build + HyperFrames PNGs, one at a time) and two `$S/shorts2/comp2.sh <ids>`
 lanes (comp + face audit) → `$S/out/HM2_Short_<id>_PREVIEW.mp4`.
 "Render final" = `python shorts_v2.py comp <id> $S/shorts2/<id>/hf $S/shorts2/<id>/png <out> --final --audit`.
+
+## Format 2 preview (540x960, PREVIEW watermark): 20 Dec 2026
+Files: `$S/out/HM2_Short_<id>_PREVIEW.mp4` (scratchpad, not in git). Audio pieces are the same as format 1, so the
+transcript checks carry over. Loudness about -14 LUFS, true peak -1.5 dBFS.
+
+| id | Length | Face audit (every 3rd frame) |
+|---|---|---|
+| 01_bola | 51.9 s | 0 / 476 |
+| 02_lifestyle | 42.0 s | 0 / 378 |
+| 03_coach | 56.5 s | 0 / 517 |
+| 04_cedera | 51.9 s | 0 / 474 |
+| 05_student | 65.1 s | 2 / 601, both false positives: 12.0 s is 4 px on Puga's fingers (same as format 1); 12.3 s is the first whip frame, 0 px against the real head mask |
+| 06_mesin | 45.2 s | 0 / 408 |
+| 07_massage | 56.4 s | 1 / 519: first whip frame at 5.0 s, 0 px against the real head mask |
+| 08_acl | 52.0 s | 0 / 467 |
+| 09_giveup | 53.2 s | 2 / 484: first whip frames at 6.6 s and 12.5 s, both 0 px against the real head mask |
+| 10_rapid | 23.4 s | 0 / 194 |
+
+Whip-frame check: `$S/scripts/whip_check.py <id> <frames>` segments the unblurred frame and shifts the mask by the whip dx.
+tiktok_safe sheets for all 10: nothing readable in the red zones.
