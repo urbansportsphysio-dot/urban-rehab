@@ -179,3 +179,9 @@ transcript checks carry over. Loudness about -14 LUFS, true peak -1.5 dBFS.
 
 Whip-frame check: `$S/scripts/whip_check.py <id> <frames>` segments the unblurred frame and shifts the mask by the whip dx.
 tiktok_safe sheets for all 10: nothing readable in the red zones.
+
+## Format 2 FINAL (1080x1920, 30 fps, x264 CRF 16): 20 Dec 2026
+Client said "Render final". `$S/out/HealingMic_Short_<id>_FINAL.mp4` (scratchpad), comp `--final --audit` from the
+preview PNGs (`$S/shorts2/final2.sh`). Loudness -13.8 to -14.9 LUFS, true peak -1.5 dBFS (07: -1.4).
+Face audits are identical to the preview table above (0 everywhere except the explained false positives in 05, 07, 09).
+tiktok_safe sheets checked on the finals: nothing readable in the red zones.
