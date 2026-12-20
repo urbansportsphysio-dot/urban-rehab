@@ -48,15 +48,21 @@ EXTRA_FIX = {"terselio.": "terseliuh.", "terselio": "terseliuh", "Kerjaya": "ker
 EXTRA_PHRASE = [("tempoh pekerja", "tempoh bekerja"), ("hands on", "hands-on"), ("sport therapy", "sports therapist"),
                 ("sport terapi", "sports therapist"), ("support therapist", "sports therapist"), ("support terapi", "sports therapist"),
                 ("sports terapis", "sports therapist"), ("support science", "sports science"), ("sport science", "sports science"),
-                ("sports therapist", "sports therapist"), ("korang kadang", "mereka kadang-kadang"), ("sangat saja", "suggest")]
+                ("sports therapist", "sports therapist"), ("korang kadang", "mereka kadang-kadang")]
 # single words fixed by their source start time (speaker turns Whisper ran together, mis-heard words); None drops the word
 SRC_FIX = {664.59: None, 1607.75: "sedikit,", 1608.23: "okay?", 1611.85: "lemak.", 1614.85: "Malam.", 1615.43: "Okay,",
            1618.49: "Jogging.", 1620.89: "Football.", 1621.21: "Okay,", 1623.90: ("Football.", 1624.36, 1624.74),
            1624.48: None, 1611.27: ("Nasi", 1611.82, 1611.97), 1611.85: ("lemak.", 1611.97, 1612.26),
-           1628.18: ("Okay.", 1628.76, 1629.0)}
+           1628.18: ("Okay.", 1628.76, 1629.0),
+           710.56: ("Kita", 710.58, 710.76), 710.70: None,     # "ke" + "Kita" is one quick "kita"
+           970.89: "sarankan", 971.17: None, 971.77: "sport",  # "sangat saja ... self massage" (Whisper) = "sarankan ... sport massage"
+           846.0: ("Tapi", 846.33, 846.45)}   # the hook of 06 opens on the end of "tapi": show it
 # piece edges set by hand where Whisper's word times are off (checked on the waveform): spec time -> source time
 A_FIX = {1605.85: 1606.16,          # "kan" really ends at 1606.10, "So," is 1606.18-1606.42
-         275.40: 275.14}            # "walaupun kita" is 275.16-275.60 (Whisper: 274.90-275.64)
+         275.40: 275.14,            # "walaupun kita" is 275.16-275.60 (Whisper: 274.90-275.64)
+         330.21: 330.13,            # "Kalau": 330.11 is the k closure, not a gap; start on the burst
+         819.78: 819.90,            # "kena" starts 819.92 after a silence; 819.74-819.79 is the "-pun" of "ataupun"
+         509.32: 509.34}            # skip the "-pun" of "Ataupun" (all re-transcriptions heard it), start on "bila"
 B_FIX = {1624.48: 1624.733,         # the last "Football" answer is 1624.38-1624.75, Whisper put it at 1623.90
          715.98: 715.97}            # "...tak boleh kena" then Puga's "tadi" starts at once ("injury" was a phantom word)
 # EDL main segments patched for the shorts: in -> (new in, new out)
@@ -76,7 +82,8 @@ def load():
             s["in"], s["out"] = SEG_FIX[s["in"]]
     hm = [r for r in json.load(open(os.path.join(WORK, "heads3.json")))]
     y1 = np.array([r[4] if len(r) > 4 and r[4] else 0 for r in hm], float)
-    y1 = np.median(np.stack([np.r_[y1[:1], y1[:-1]], y1, np.r_[y1[1:], y1[-1:]]]), axis=0)   # 3-sample median: drops 1-sample spikes (a hand read as skin)
+    nb = np.maximum(np.r_[y1[:1], y1[:-1]], np.r_[y1[1:], y1[-1:]])
+    y1 = np.where(y1 > nb + 150, nb, y1)   # drop 1-sample jumps of 150+ px (a hand read as skin), keep real head-down moments
     heads = {"t": np.array([r[0] for r in hm]), "y1": y1,
              "cells": [RF.cells(r[6] if len(r) > 6 else "") for r in hm]}
     return words, segs, heads
@@ -161,7 +168,14 @@ def plan(spec, words, segs, heads):
                 x1 = edge_end(x1)
             if ref and x0 < ref[-1][1]:
                 x0 = ref[-1][1]
-            ref.append((x0, x1))
+            for q in pieces:                        # never play the same source twice (edges of two groups that touch)
+                qs, qe = q["src"], q["src"] + q["n"] / FPS
+                if qs <= x0 < qe:
+                    x0 = qe
+                if x0 < qs < x1:
+                    x1 = qs
+            if x1 - x0 >= 0.1:
+                ref.append((x0, x1))
         subs = ref
         for k, (x0, x1) in enumerate(subs):
             cut = "start" if prev is None else ("hook2story" if kind == "story" and pieces[-1]["kind"] == "hook" and k == 0
@@ -278,6 +292,8 @@ def plan(spec, words, segs, heads):
             ys = heads["y1"][i0:i1]
             if len(ys) and ys.max() > 0:
                 z = p["z"] + 0.02
+                if p["flash"] and a < p["t0"] + 8 / FPS:      # the zoom-blur flash starts 12% further in
+                    z = max(z, p["z"] * 1.12)
                 y = max(y, 1920 * PY + (ys.max() - 1920 * PY) * z)
         return y
 
@@ -297,6 +313,10 @@ def plan(spec, words, segs, heads):
     hook_end = pieces[[p["kind"] for p in pieces].index("story")]["t0"] if spec["hook"] else 0.0
     plate_end = body if spec.get("plate_persist") else (hook_end if spec["hook"] else 2.6)
     band = sorted([b for b in beats if b.get("band") not in ("hook", "hook2")], key=lambda b: b["t"])
+    if spec["hook"]:
+        for b in band:                  # the hook plate and chips fade out on the cut: let them clear first
+            if b["t"] < hook_end + 0.32:
+                b["t"] = r3(hook_end + 0.32)
     for k, b in enumerate(band):
         nxt = band[k + 1]["t"] - 0.08 if k + 1 < len(band) else body - 0.05
         dflt = min(b["t"] + 2.6, nxt) if b["type"] == "name" else nxt
@@ -531,7 +551,7 @@ def build(P, proj):
 """, f"""
 {pop_in("#pl", 0.06, 0.6)}
 {chr(10).join(hb_js)}
-{fade_out("#pl" + "".join(f", #hc{k}" for k in range(len(hook_chips))), pe - 0.05)}
+{fade_out("#pl" + "".join(f", #hc{k}" for k in range(len(hook_chips))), pe - 0.2)}
 """)
 
     # ---- band beats
@@ -912,4 +932,8 @@ if __name__ == "__main__":
             for w in P["warn"]:
                 print("   WARN", w)
         elif cmd == "comp":
+            saved = json.load(open(os.path.join(sys.argv[3], "plan.json")))
+            now = json.loads(json.dumps({k: P[k] for k in ("pieces", "caps", "beats")}, default=float))
+            if any(saved[k] != now[k] for k in now):     # the PNG overlay was rendered from this plan.json
+                sys.exit(f"{i}: the plan changed since the graphics were built; run build and render again")
             comp(P, sys.argv[4], sys.argv[5], final="--final" in sys.argv, audit="--audit" in sys.argv)

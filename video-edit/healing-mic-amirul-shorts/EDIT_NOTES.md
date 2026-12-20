@@ -23,6 +23,29 @@ The hook is taken out of its place in the story, so nothing is heard twice. Each
 to the end of a word and is then cut against the full episode's EDL, so fillers, stutters and long pauses stay out and no
 sentence is cut off.
 
+## Cut edges (why no word is clipped)
+Whisper's word times are often 0.1–0.2 s off in fast speech, so a cut placed on them can clip a word ("sports
+scien-") or catch the start of the next one. Every piece edge is therefore moved onto the real gap in the voice
+track (10 ms level envelope of `voice48k.wav`):
+- An edge that is already silent (< -42 dBFS) stays.
+- Otherwise the end moves to the first silence in the next 0.15 s (the start: the last silence in the 0.15 s before).
+  Failing that, it moves to the deepest gap (< -35 dB) nearby.
+- No source time is ever played twice, so two pieces that touch can't repeat a syllable ("game. game.").
+- Hand-fixed spots from the waveform, in `A_FIX` / `B_FIX` / `SEG_FIX` / `SRC_FIX` in `shorts.py`:
+  - rapid-fire start after "kan";
+  - the last "Football" answer, which the full episode's EDL also clips (1623.83–1624.47);
+  - "walaupun kita" in 01;
+  - 04's hook end: "injury" there was a phantom word, and he stops at "...tak boleh kena" as Puga starts talking.
+- Every preview is re-transcribed (`verify_short.py`), and the words around each cut are
+  checked by eye.
+
+Graphics never reach a head:
+- Head bottoms come from `heads3.json`. Only one-sample jumps of 150+ px are dropped (a hand read as skin); real
+  head-down moments are kept.
+- During the 8-frame zoom-blur flash the 1.12 zoom is included.
+- The first story graphic waits 0.32 s after the hook cut, so it doesn't land on the hook plate as that fades out.
+- `comp` refuses to run if the plan no longer matches the `plan.json` the PNG overlay was built from.
+
 ## How it is built (`shorts.py`, cuts and graphics in `specs.py`)
 
 ```
@@ -64,6 +87,7 @@ python shorts.py comp <id> <hf_dir> <png_dir> <out.mp4> [--final] [--audit]
 ## Unsure words (asked the client)
 - 04_cedera: "mereka kadang-kadang tahu saya sebagai sports therapist" (first pass heard "korang kadang tahu").
 - 04_cedera: "Ada." (Whisper heard "Adik ada", which is a short blip before "Ada").
+- 04_cedera hook: "Bukan kita treat orang tapi kita tak boleh kena." (two passes hear no "injury" after "kena").
 - 07_massage: "memang kita suggest untuk buat self massage". Whisper heard "sangat saja" and could not settle it on
   a second pass. "suggest" is how he says it elsewhere. It could also be "sport massage".
 
