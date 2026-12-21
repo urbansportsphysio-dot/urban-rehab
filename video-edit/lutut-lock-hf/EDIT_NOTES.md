@@ -1,7 +1,10 @@
 # "Lutut tiba-tiba terlock? Apa nak buat?" (Amirul): edit notes
 
-**Status:** PREVIEW v1 sent (21 Dec 2026). The file is `UrbanRehab_LututLock_PREVIEW.mp4`: 540x960, PREVIEW watermark,
-24.0 s, -14.3 LUFS, peak -1.9 dBFS. It is in the scratchpad, not in git. Waiting for "Render final".
+**Status:** FINAL rendered after the client said "Render final" (no changes from preview v1): `UrbanRehab_LututLock_FINAL.mp4`,
+1080x1920, 30 fps, 24.0 s, HyperFrames `-q delivery` then x264 CRF 16. Loudness -14.3 LUFS, peak -1.9 dBFS. No watermark
+(`id="wm"` count 0). The render is in the scratchpad, not in git.
+Final QA: face audit **0 / 204 frames** (full vs clean delivery render) and a clean TikTok safe sheet.
+The unsure words (below) were not corrected by the client, so the captions stay as in the preview.
 
 **Source:** Drive folder `1BmSX6f6crEd7QSD2zK1i_Zz3Ss-MHGPq` ("Lutut lock"), clips WA0076 / 78 / 79 / 81.
 - 720x1280 with -90 rotation, 30 fps.
