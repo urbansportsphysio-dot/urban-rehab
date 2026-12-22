@@ -5,16 +5,21 @@ Sizes:
 - 34:  1080x1440 (3:4, the clinic's usual cover)
 - 916: 1080x1920 (9:16). Key text sits inside the centre 3:4 band (y 240-1680), with brand and WhatsApp pills below.
 
-Photo: the original WA0121 (720x1280, rotated) at 1.133 s, picked from every 2nd frame of all four clips with face
-landmarks (cov_pick: mouth closed, eyes open, facing the camera, sharp) with a bonus for the yellow knee model in shot.
-He stands in the gym holding the knee model. It is scaled straight from the original with lanczos (no proxy).
+Photo (v2, the client asked for a smiling one): the original WA0119 (720x1280, rotated) at 10.300 s.
+- Picked from every 2nd frame of all four clips with face landmarks, scored on the smile blendshape, eyes open, facing
+  the camera and sharpness, with a bonus for the yellow knee model in shot.
+- Then refined frame by frame around the best moment: smile 0.40, blink 0.06, the sharpest frame of that smile.
+- He smiles (teeth showing) in the gym, holding the knee model at the left.
+- The model's base reaches low in the frame, so both covers stack the bib and a two-line stamp in the column right of
+  the model.
+v1 used WA0121 at 1.133 s (mouth closed, neutral). It is scaled straight from the original with lanczos (no proxy).
 
 Nothing may cover the face or the knee model (the client asked for the model to stay clear in the video too):
 - head mask: hair + face skin (selfie_multiclass.tflite) on the final canvas, also grown by 30 px;
 - model mask: model3lib.mmask (the yellow model + its white base), also grown by 20 px.
 The overlay is rendered again on a transparent background and checked against all four masks (all must be 0 px).
 
-usage: python thumbnail.py <WA0121.mp4> <assets_dir> <selfie_multiclass.tflite> <work_dir> out.jpg [34|916]
+usage: python thumbnail.py <WA0119.mp4> <assets_dir> <selfie_multiclass.tflite> <work_dir> out.jpg [34|916]
 """
 import io, os, subprocess, sys
 import numpy as np
@@ -25,11 +30,11 @@ sys.path.insert(0, HERE)
 from model3lib import mmask  # noqa: E402
 
 W = 1080
-T_PHOTO = 1.133
+T_PHOTO = 10.300
 LAYOUTS = {
     # zoom on the 1080x1920 fit; hx/hy: where the head centre goes; cd: top of the side bib; st: top of the stamp; brand: pills
-    "34": dict(H=1440, zoom=1.45, hx=518, hy=330, cd=600, st=1214, brand=None),
-    "916": dict(H=1920, zoom=1.30, hx=518, hy=560, cd=830, st=1390, brand=1716),
+    "34": dict(H=1440, zoom=1.25, hx=518, hy=330, cd=640, st=1096, brand=None),
+    "916": dict(H=1920, zoom=1.15, hx=518, hy=560, cd=850, st=1306, brand=1716),
 }
 TRK, INK, LIM, RED2 = "#D9472B", "#111418", "#C6F432", "#E5332A"
 RUN = ('<circle cx="62" cy="14" r="10" fill="{c}"/><path d="M58 28 L46 56 L28 62 M46 56 L58 72 L50 94 M54 34 L34 40 L24 54 M56 34 L72 48 L86 46" '
@@ -83,9 +88,9 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {'trans
 #cd .l {{ display: block; font-size: 84px; line-height: 0.98; white-space: nowrap; }}
 #cd .l.rd {{ color: {TRK}; font-size: 66px; margin-top: 6px; }}
 #cd .k {{ display: inline-block; margin-top: 18px; padding: 12px 16px 9px; border-radius: 12px; background: {INK}; color: {LIM}; font-size: 36px; line-height: 1; white-space: nowrap; }}
-#st {{ position: absolute; left: 0; width: {W - 44}px; top: {st}px; text-align: center; }}
-#st span {{ display: inline-flex; align-items: center; gap: 18px; padding: 18px 34px 12px; border: 10px solid {TRK}; border-radius: 20px; background: #fff;
-            color: {TRK}; font-size: 86px; line-height: 1; white-space: nowrap; transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }}
+#st {{ position: absolute; left: 560px; width: 470px; top: {st}px; text-align: center; }}
+#st span {{ display: inline-flex; align-items: center; gap: 12px; padding: 16px 22px 10px; border: 10px solid {TRK}; border-radius: 20px; background: #fff;
+            color: {TRK}; font-size: 62px; line-height: 0.98; white-space: nowrap; text-align: left; transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }}
 #brand {{ position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 12px; padding-right: 40px; }}
 #brand .pl {{ display: flex; align-items: center; gap: 10px; padding: 12px 24px 10px; border-radius: 999px; background: #fff; color: {INK};
               font: italic 900 27px/1 'AY'; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.35); }}
@@ -95,7 +100,7 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {'trans
   <div id="cd"><div class="bn ay">TIPS FISIO · <b>LARI</b></div>{pins}
     <span class="l ay">SAKIT</span><span class="l ay">LUTUT</span><span class="l rd ay">LEPAS LARI?</span>
     <span class="k ay">3 PUNCA + NASIHAT</span></div>
-  <div id="st"><span class="ay"><svg width="80" height="80" viewBox="0 0 100 100">{RUN.replace("{c}", TRK)}</svg>RUNNER'S KNEE!</span></div>
+  <div id="st"><span class="ay"><svg width="80" height="80" viewBox="0 0 100 100">{RUN.replace("{c}", TRK)}</svg><span style="transform:none;border:0;padding:0;box-shadow:none;background:none">RUNNER'S<br>KNEE!</span></span></div>
   {brand}
 </body></html>"""
 
@@ -110,6 +115,12 @@ def main(src, assets, model, work, out, fmt="34"):
     canvas = Image.new("RGB", (W, H)); canvas.paste(big, (ox, oy))
     photo = os.path.join(work, f"photo_{fmt}.png"); canvas.save(photo)
     head = head_mask(canvas, model); mdl, _ = mmask(np.asarray(canvas))
+    from scipy import ndimage           # keep only the model itself: blobs of the mask that touch the yellow (drops white wall bits)
+    lab, _ = ndimage.label(ndimage.binary_closing(mdl, iterations=3))
+    f_ = np.asarray(canvas).astype(np.float32) / 255; mx_ = f_.max(-1); s_ = (mx_ - f_.min(-1)) / (mx_ + 1e-6)
+    yel = (s_ > 0.62) & (f_[..., 0] > 0.6) & (f_[..., 1] > 0.55 * f_[..., 0]) & (f_[..., 2] < 0.35 * f_[..., 0])
+    keep = [k for k in np.unique(lab[yel]) if k and (yel & (lab == k)).sum() > 500]
+    mdl = np.isin(lab, keep)
     ys, xs = np.nonzero(head); my, mx = np.nonzero(mdl)
     print("head box", xs.min(), xs.max(), ys.min(), ys.max(), "| model box", mx.min(), mx.max(), my.min(), my.max())
     shots = {}
