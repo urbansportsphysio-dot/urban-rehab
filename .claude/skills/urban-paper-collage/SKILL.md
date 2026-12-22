@@ -15,13 +15,13 @@ Read `/hyperframes` first for the render contract; this skill only says what the
 | --- | --- |
 | Canvas | 1080×1920, 30 fps, talk cut first, brand end card last (~3.9 s) |
 | Ground | crumpled cream paper `#F3EBD8`/`#EEE7D8`, ink `#17140F` |
-| Typewriter | Special Elite (`kit/assets/fonts/specialelite.woff2`), lowercase, typed on with `steps(n)` clip reveal in sync with the words, typing sound under it |
+| Type (owner asked for clearer fonts, 2026-12-22) | Montserrat 800 for slips, typed lines and captions (was Special Elite — too hard to read); lowercase; typed lines still reveal with `steps(n)` in sync with the words. Shared CSS: `kit/scripts/scene_common.py` |
 | Highlighter | yellow `#F7D417` bar sweeps behind the key words (`.hl` with `--hx` 0→1); orange `#FF7A1A` for the single strongest word |
-| Marker words | Permanent Marker (`permanentmarker.woff2`), uppercase, white + orange, rotated −6° to −9°, 9 px ink stroke, a drawn underline or arrow |
+| Marker words | Oswald 700 (was Permanent Marker), uppercase, white + orange, rotated −6° to −9°, 9 px ink stroke, a drawn underline or arrow |
 | Paper slips | cream slips with a strip of masking tape, slapped on (scale 1.3→1, expo.out), key words highlighted |
 | Cut-out scenes | 1–2 beats per video: speaker cut out (`hyperframes remove-background`) over (a) the paper ground with a hand-drawn risograph illustration above the head, (b) a torn B&W halftone collage made from the clinic's OWN footage |
 | Transitions | paper only: torn sheet drops from the top, page flick across a cut, page torn in two, photo flash into the collage, white page slides up into the end card. No whip zooms, no glow, no white pill captions (those are v2) |
-| Captions | typewriter on a cream paper strip, alternating −1.2°/+1° tilt, words ink from grey to black as said (`kit/compositions/captions.tpl.html`) |
+| Captions | Montserrat 800 on a cream paper strip, alternating −1.2°/+1° tilt, words ink from grey to black as said (`kit/compositions/captions.tpl.html`) |
 | Camera | hard punch-ins 1.0 ↔ 1.2 on phrases, origin on the face; back to 1.0 while text sits above the head |
 | Sound | lo-fi / boom-bap bed (MusicGen, `kit/scripts/musicgen.py`) at 0.14 under the voice, up to 0.4 on the end card; sfx = typewriter keys, typewriter bell, paper crumple, scribble, page turn, paper rip, shutter, pop (all in `kit/assets/sfx`, all CC0/Pixabay) |
 | End card | `kit/compositions/endcard.html` unchanged: URBAN logo, "Sakit dah lama? Jangan tunggu lagi.", "Lagi lama tunggu, lagi lama nak pulih.", WhatsApp 017-800 8083 |

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #sm-flash { position: absolute; inset: 0; background: #fffdf6; opacity: 0; }
+    .sm-page { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="seams" data-width="1080" data-height="1920">
+    <div id="sm-flash" data-layout-ignore></div>
+    <img id="sm-p1" class="sm-page" src="assets/plate-paper.jpg" alt="" data-layout-ignore />
+    <img id="sm-p2" class="sm-page" src="assets/plate-paper.jpg" alt="" data-layout-ignore />
+    <img id="sm-l" class="sm-page" src="assets/rip-left.png" alt="" data-layout-ignore />
+    <img id="sm-r" class="sm-page" src="assets/rip-right.png" alt="" data-layout-ignore />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 4.27: a page is flicked across from the right
+    tl.fromTo("#sm-p1", { x: 1160, rotation: 6 }, { x: 0, rotation: 0, duration: 0.15, ease: "power3.in" }, 4.12);
+    tl.to("#sm-p1", { x: -1160, rotation: -5, duration: 0.2, ease: "power3.out" }, 4.27);
+    // 8.53: a photo is taken — paper-white flash into the collage
+    tl.fromTo("#sm-flash", { opacity: 0 }, { opacity: 0.9, duration: 0.03, ease: "none" }, 8.5);
+    tl.to("#sm-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 8.54);
+    // 14.43: the collage page is torn in two
+    tl.fromTo(["#sm-l", "#sm-r"], { y: -1960 }, { y: 0, duration: 0.16, ease: "power3.in" }, 14.27);
+    tl.to("#sm-l", { x: -1150, rotation: -8, duration: 0.32, ease: "power3.out" }, 14.43);
+    tl.to("#sm-r", { x: 1150, rotation: 8, duration: 0.32, ease: "power3.out" }, 14.43);
+    // 23.2: a page is pushed up from below and slides away
+    tl.fromTo("#sm-p2", { y: 2000, rotation: 4 }, { y: 0, rotation: 0, duration: 0.15, ease: "power3.in" }, 23.05);
+    tl.to("#sm-p2", { y: -2000, rotation: -3, duration: 0.22, ease: "power3.out" }, 23.2);
+    window.__timelines["seams"] = tl;
+  </script>
+</template>

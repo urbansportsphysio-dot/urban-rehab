@@ -34,3 +34,7 @@ lutut-berat-badan/renders/
 ankle-sprain/.hyperframes/
 ankle-sprain/renders/
 !ankle-sprain/assets/**
+.media-in6/
+groin-strain/.hyperframes/
+groin-strain/renders/
+!groin-strain/assets/**
