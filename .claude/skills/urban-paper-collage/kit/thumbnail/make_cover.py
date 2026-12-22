@@ -1,7 +1,7 @@
 """House thumbnail (owner's reference, 2026-12-22): face on top, dark fade at the bottom,
 orange episode tag + series name, big condensed two-line headline (white, then orange), short rule.
 
-usage: python3 make_cover.py OUT_DIR FRAME.jpg FACE_X FACE_Y EP "SERIES" "LINE 1" "LINE 2"
+usage: python3 make_cover.py OUT_DIR FRAME.jpg FACE_X FACE_Y EP "SERIES" "LINE 1" "LINE 2"   (EP = "" for no number)
   FACE_X/FACE_Y: face centre in the 1080x1920 frame. Writes OUT_DIR/thumb.html; shoot with shoot.js
   to get cover_916.jpg (1080x1920) and cover_34.jpg (1080x1440).
 """
@@ -18,6 +18,7 @@ os.makedirs(out, exist_ok=True)
 if os.path.abspath(frame) != os.path.abspath(os.path.join(out, 'frame.jpg')):
     shutil.copy(frame, os.path.join(out, 'frame.jpg'))
 e = html.escape
+badge = f'<b>{html.escape(ep)}</b>' if ep.strip() else ''   # owner asked for no episode number (2026-12-22): pass ""
 page = f'''<!doctype html>
 <html lang="ms"><head><meta charset="UTF-8" />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@700;800&display=block" rel="stylesheet" />
@@ -50,7 +51,7 @@ page = f'''<!doctype html>
 <body>
 <div id="c">
   <div id="bg"></div><div id="fade"></div>
-  <div id="tag"><b>{e(ep)}</b><span>{e(series)}</span></div>
+  <div id="tag">{badge}<span>{e(series)}</span></div>
   <div id="l1" class="hl">{e(l1)}</div>
   <div id="l2" class="hl">{e(l2)}</div>
   <div id="rule"></div>

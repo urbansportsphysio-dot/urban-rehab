@@ -47,13 +47,13 @@ real on-screen moments; show a draft preview before the final render; reply in s
 Every video gets two covers, `thumbnail/cover_916.jpg` (1080×1920) and `thumbnail/cover_34.jpg` (1080×1440), made with
 `kit/thumbnail/make_cover.py` + `kit/thumbnail/shoot.js` (Playwright):
 face of the therapist in the upper half (frame from `assets/talk.mp4`, mouth open, eyes on camera), dark fade to
-`#080A10` across the lower third, a centred row with an orange episode tag (`01`, `02`, …) and the series name
-`FISIO BERSAMA URBAN` in white caps, then a two-line Oswald 700 headline — line 1 white (the question / problem),
+`#080A10` across the lower third, the series name `FISIO BERSAMA URBAN` centred in white caps (no episode number — the owner asked for it
+to be removed; pass `""` as EP), then a two-line Oswald 700 headline — line 1 white (the question / problem),
 line 2 orange `#F39A3C` (the answer / warning) — and a short white rule under it. Headlines auto-shrink to 960 px.
-Episodes so far: 01 lutut-berat-badan, 02 ankle-sprain. Write a TikTok caption to `CAPTION-TIKTOK.md` too.
+Write a TikTok caption to `CAPTION-TIKTOK.md` too.
 
 ```bash
-python3 kit/thumbnail/make_cover.py <project>/thumbnail <frame.jpg> <faceX> <faceY> "03" "FISIO BERSAMA URBAN" "LINE 1" "LINE 2"
+python3 kit/thumbnail/make_cover.py <project>/thumbnail <frame.jpg> <faceX> <faceY> "" "FISIO BERSAMA URBAN" "LINE 1" "LINE 2"
 node kit/thumbnail/shoot.js /abs/path/<project>/thumbnail
 ```
 
