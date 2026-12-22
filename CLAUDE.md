@@ -13,4 +13,5 @@ Standing preferences from the owner (apply to every video):
 - Cut repeated takes and awkward pauses; open with the strongest hook.
 - Use good-quality sound effects, placed where something happens on screen.
 - Show a preview before the final render.
+- Thumbnails: the owner's "FISIO BERSAMA URBAN" episode format (face on top, dark fade, orange episode tag, two-line white + orange headline) — see the `urban-paper-collage` skill, Thumbnail section.
 - Reply to the owner in simple Bahasa Melayu; don't ask technical questions.
