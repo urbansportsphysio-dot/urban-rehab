@@ -38,3 +38,7 @@ ankle-sprain/renders/
 groin-strain/.hyperframes/
 groin-strain/renders/
 !groin-strain/assets/**
+.media-in7/
+hamstring-strain/.hyperframes/
+hamstring-strain/renders/
+!hamstring-strain/assets/**
