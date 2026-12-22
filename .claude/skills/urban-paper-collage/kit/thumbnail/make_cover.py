@@ -1,14 +1,15 @@
 """House thumbnail (owner's reference, 2026-12-22): face on top, dark fade at the bottom,
 orange episode tag + series name, big condensed two-line headline (white, then orange), short rule.
 
-usage: python3 make_cover.py OUT_DIR FRAME.jpg FACE_X FACE_Y EP "SERIES" "LINE 1" "LINE 2"   (EP = "" for no number)
+usage: python3 make_cover.py OUT_DIR FRAME.jpg FACE_X FACE_Y EP "SERIES" "LINE 1" "LINE 2"   (EP = "" for no number) [ZOOM, default 1.15]
   FACE_X/FACE_Y: face centre in the 1080x1920 frame. Writes OUT_DIR/thumb.html; shoot with shoot.js
   to get cover_916.jpg (1080x1920) and cover_34.jpg (1080x1440).
 """
 import sys, shutil, os, html
 out, frame, fx, fy, ep, series, l1, l2 = sys.argv[1:9]
+ZOOM = float(sys.argv[9]) if len(sys.argv) > 9 else 1.15   # optional: zoom more on wide shots
 fx, fy = float(fx), float(fy)
-S = 1.15                       # zoom on the frame
+S = ZOOM                       # zoom on the frame
 W = 1080 * S
 def pos(tx, ty):               # put the face centre at (tx, ty), never leaving a gap at the edges
     x = min(0, max(1080 - W, tx - fx * S))

@@ -12,3 +12,7 @@ Topic: groin strain (sakit pangkal peha). 4 takes → 33.0 s talk + 3.9 s end ca
 ## Measured, not heard
 - check: 0 errors. Mix -13.1 LUFS, peak -1.1 dB; voice ~ -15 dB mean, music ~ -32 dB.
 - Music: MusicGen "bright upbeat lo-fi funk groove, slap bass…, 96 bpm", seed 71, looped to 50 s.
+
+## Delivered
+- renders/groin-strain-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 36.9 s, -13.1 LUFS, peak -1.1 dB.
+- thumbnail/cover_916.jpg, thumbnail/cover_34.jpg (house cover, no episode number); CAPTION-TIKTOK.md.
