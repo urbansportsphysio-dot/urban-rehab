@@ -18,7 +18,7 @@
     #lg-h { left: 130px; top: 300px; font-size: 48px; }
     #lg-ill { position: absolute; left: 150px; top: 380px; width: 760px; height: 380px; overflow: visible; }
     .lg-tag { font-family: "Special Elite", monospace; font-size: 34px; fill: #17140f; }
-    #lg-atfl-a, #lg-atfl-b { transform-box: fill-box; transform-origin: 50% 50%; }
+    
   </style>
   <div id="root" data-composition-id="lig" data-width="1080" data-height="1920">
     <div id="lg-h" class="slip">ligament <span id="lg-hh" class="hl">ankle</span>:</div>
@@ -39,7 +39,7 @@
       <g id="lg-t1"><path d="M392 212 L470 120" stroke="#17140f" stroke-width="3" fill="none" /><rect x="430" y="86" width="104" height="44" fill="#ffffff" stroke="#17140f" stroke-width="3" /><text x="482" y="118" text-anchor="middle" class="lg-tag">ATFL</text></g>
       <g id="lg-t2"><path d="M205 214 L120 150" stroke="#17140f" stroke-width="3" fill="none" /><rect x="40" y="110" width="104" height="44" fill="#ffffff" stroke="#17140f" stroke-width="3" /><text x="92" y="142" text-anchor="middle" class="lg-tag">PTFL</text></g>
       <g id="lg-t3"><path d="M262 268 L120 330" stroke="#17140f" stroke-width="3" fill="none" /><rect x="40" y="306" width="90" height="44" fill="#ffffff" stroke="#17140f" stroke-width="3" /><text x="85" y="338" text-anchor="middle" class="lg-tag">CFL</text></g>
-      <g class="mk"><path id="lg-rip" d="M330 160 l14 26 l-12 10 l16 28" stroke="#17140f" stroke-width="6" pathLength="1" /></g>
+      <g class="mk"><path id="lg-rip" d="M334 172 l12 14 l-10 8 l14 16 l-8 8" stroke="#e0342b" stroke-width="7" pathLength="1" /></g>
       <g id="lg-k"><rect x="560" y="140" width="150" height="54" fill="#ff7a1a" stroke="#17140f" stroke-width="3" transform="rotate(-6 635 167)" /><text x="635" y="179" text-anchor="middle" class="lg-tag" style="fill:#ffffff" transform="rotate(-6 635 167)">koyak!</text></g>
     </svg>
   </div>
@@ -59,8 +59,7 @@
     tl.fromTo("#lg-t2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 3.63);
     tl.fromTo("#lg-t3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 4.51);
     // "koyak": the ATFL band tears apart
-    tl.to("#lg-atfl-a", { x: -10, y: -6, rotation: -14, duration: 0.18, ease: "power3.out" }, 5.19);
-    tl.to("#lg-atfl-b", { x: 10, y: 6, rotation: 14, duration: 0.18, ease: "power3.out" }, 5.19);
+    tl.to(["#lg-atfl-a", "#lg-atfl-b"], { keyframes: { opacity: [1, 0.25, 1, 0.45] }, duration: 0.3, ease: "none" }, 5.19);
     draw("#lg-rip", 5.19, 0.14);
     tl.fromTo("#lg-k", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out" }, 5.24);
     window.__timelines["lig"] = tl;
