@@ -30,3 +30,7 @@ physio-otot-tegang-v3/renders/
 lutut-berat-badan/.hyperframes/
 lutut-berat-badan/renders/
 !lutut-berat-badan/assets/**
+.media-in5/
+ankle-sprain/.hyperframes/
+ankle-sprain/renders/
+!ankle-sprain/assets/**
