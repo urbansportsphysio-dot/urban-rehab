@@ -60,7 +60,7 @@ FPS, W, H = 30, 1080, 1920
 CX = 518            # 0.48 W
 CY0 = 905           # card top
 CH = 270            # card height
-CAPY = 1196         # caption top
+CAPX, CAPY, CAPW = 198, 236, 728   # v2 captions: top band right of the logo, x 198-926, bottom <= 334 (head top >= 345)
 CXL, CW = 450, 644  # cards/captions span x 128-772
 
 
@@ -276,54 +276,65 @@ add("hook", 0, E_["H"], f"""
 {stamp("#rk", T['runner'] - F - 0.1)}
 """)
 
-# ================================================================== 2. DEFINE: RUNNER'S KNEE = PATELLOFEMORAL PAIN + knee diagram
+# ================================================================== side bib (v2): the knee model fills x 150-690, y 700-1450 in WA0121/WA0119/WA0118,
+# so the section cards are tall bibs in the free column right of it (x 692-926, y 900-1376), clear of the head (bottom <= 887 with punch-in)
+VX, VY, VW, VH = 692, 900, 234, 476
+SIDE_CSS = f"""
+    .cv {{ position: absolute; left: {VX}px; top: {VY}px; width: {VW}px; height: {VH}px; border-radius: 14px; overflow: hidden; background: #fff; color: {INK};
+          box-shadow: 0 16px 34px rgba(0,0,0,0.45); padding: 54px 12px 12px; opacity: 0; }}
+    .cv .bn {{ position: absolute; left: 0; right: 0; top: 0; height: 40px; background: {TRK}; color: #fff; font-size: 28px; line-height: 42px; text-align: center;
+              letter-spacing: 0.08em; }}
+    .cv .bn b {{ font-weight: 900; color: {LIM}; }}
+    .cv .ph {{ position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #D7DADF; box-shadow: inset 0 2px 2px rgba(0,0,0,0.35); }}
+    .cv .l {{ display: block; font-size: 34px; line-height: 1.04; white-space: nowrap; }}
+    .cv .l.rd {{ color: {TRK}; }}
+    .cv .k {{ display: block; width: fit-content; max-width: 222px; margin-top: 8px; padding: 8px 7px 6px; border-radius: 9px; background: {INK}; color: #fff;
+             font-size: 28px; line-height: 1.04; white-space: nowrap; letter-spacing: -0.015em; }}
+    .cv .k.lm {{ background: {LIM}; color: {INK}; }}
+    .cv .k.rd {{ background: {RED2}; color: #fff; }}
+"""
+
+
+def vbib(cid, num, body):
+    pins = "".join(f'<i class="ph" style="{p}"></i>' for p in ("left:10px;top:14px", "right:10px;top:14px", "left:10px;bottom:10px", "right:10px;bottom:10px"))
+    return f'<div class="cv" id="{cid}"><div class="bn ay">RUN <b>{num}</b></div>{pins}{body}</div>'
+
+
+# ================================================================== 2. DEFINE: RUNNER'S KNEE = PATELLOFEMORAL PAIN, arrow chips point at the real model
 F = S["D1"]
-KNEE = f"""<svg class="kn" width="140" height="200" viewBox="40 -6 120 200" overflow="visible">
-        <path d="M70 0 L78 92" stroke="#D8C7A8" stroke-width="44" stroke-linecap="round"/>
-        <path d="M80 104 L72 190" stroke="#D8C7A8" stroke-width="38" stroke-linecap="round"/>
-        <circle id="rp" cx="118" cy="96" r="22" fill="none" stroke="{RED2}" stroke-width="6" opacity="0"/>
-        <ellipse id="pt" cx="112" cy="96" rx="16" ry="24" fill="#BFAE8F" stroke="{INK}" stroke-width="4"/>
-        <path d="M58 98 Q78 106 100 98" fill="none" stroke="{INK}" stroke-width="4" opacity="0.5"/></svg>"""
-add("define", F, E_["D2"], f"""
-    #df .hd {{ font-size: 36px; opacity: 0; }}
-    #df .eq {{ margin-top: 10px; font-size: 38px; line-height: 1; color: {TRK}; white-space: nowrap; opacity: 0; }}
-    #df .kn {{ position: absolute; right: 22px; top: 52px; }}
-    #df .lb {{ position: absolute; left: 26px; top: 160px; opacity: 0; }}
-    #df .lb2 {{ position: absolute; left: 26px; top: 160px; opacity: 0; }}
-""", bib("df", "URBAN RUN", "#002", f"""
-      <div class="hd ay" id="d1">RUNNER'S KNEE <b>=</b></div>
-      <div class="eq ay" id="d2">PATELLOFEMORAL PAIN</div>
-      {KNEE}
-      <div class="lb" id="lb"><span class="chip ay">SAKIT DI <span style="color:{LIM}">&nbsp;PATELLA</span></span></div>
-      <div class="lb2" id="lb2"><span class="chip rd ay">DALAM TEMPURUNG LUTUT</span></div>"""), f"""
+add("define", F, E_["D2"], SIDE_CSS + f"""
+    #d1, #d2 {{ opacity: 0; }}
+    #d2 {{ margin-top: 10px; }}
+    #d2 .l {{ font-size: 36px; }}
+    #lb, #lb2 {{ position: absolute; left: 12px; top: 318px; margin: 0; opacity: 0; }}
+""", vbib("df", "#002", f"""
+      <div id="d1" class="ay"><span class="l">RUNNER'S</span><span class="l">KNEE <b style="color:{TRK}">=</b></span></div>
+      <div id="d2" class="ay"><span class="l rd">PATELLO-</span><span class="l rd">FEMORAL</span><span class="l rd">PAIN</span></div>
+      <span class="k ay" id="lb">&#9664; SAKIT DI<br><span style="color:{LIM}">PATELLA</span></span>
+      <span class="k rd ay" id="lb2">&#9664; DALAM<br>TEMPURUNG<br>LUTUT</span>"""), f"""
 {card_in("#df", 0.04)}
 {row_in("#d1", 0.12, 0)}
 {row_in("#d2", T['pfp'] - F - 0.1, 0)}
-    tl.set("#rp", {{ opacity: 0 }}, 0);
 {pop_in("#lb", T['sakit2'] - F - 0.1, 0.6)}
-    tl.to("#pt", {{ attr: {{ fill: "{RED2}" }}, duration: 0.15 }}, {r(T['patella'] - F - 0.05)});
-    tl.fromTo("#rp", {{ opacity: 1, attr: {{ r: 20 }} }}, {{ opacity: 0, attr: {{ r: 50 }}, duration: 0.6, ease: "power2.out", repeat: 1 }}, {r(T['patella'] - F)});
+    tl.to("#lb", {{ x: -8, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {r(T['patella'] - F)});
 {out("#lb", T['kepala'] - F - 0.15, 0.1)}
 {pop_in("#lb2", T['kepala'] - F, 0.6)}
-    tl.fromTo("#rp", {{ opacity: 1, attr: {{ r: 20 }} }}, {{ opacity: 0, attr: {{ r: 50 }}, duration: 0.6, ease: "power2.out", repeat: 2 }}, {r(T['dalam'] - F)});
-{shake("#df .kn", T['sakit3'] - F)}
+    tl.to("#lb2", {{ x: -8, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }}, {r(T['dalam'] - F)});
 """)
 
 # ================================================================== 3. PUNCA: 01 intensiti / 02 otot lemah / 03 salah kasut
 F = S["C1"]
-add("punca", F, E_["C3"], f"""
-    #pc {{ padding-top: 46px; }}
-    #pc .hd {{ font-size: 34px; opacity: 0; }}
-    #pc .rw {{ display: flex; align-items: center; gap: 14px; height: 56px; margin-top: 6px; opacity: 0.25; }}
-    #pc .rw .n {{ width: 64px; height: 50px; border-radius: 8px; background: {INK}; color: {LIM}; font-size: 32px; line-height: 52px; text-align: center; font-style: normal; }}
-    #pc .rw .t {{ font-size: 34px; line-height: 1; white-space: nowrap; }}
-    #pc .rw .t small {{ font-size: 28px; color: #4A515B; }}
-    #pc .rw svg {{ margin-left: auto; }}
-""", bib("pc", "URBAN RUN", "#003", f"""
-      <div class="hd ay" id="p0">PUNCA <b>RUNNER'S KNEE</b></div>
-      <div class="rw" id="r1"><span class="n ay">01</span><span class="t ay">INTENSITI NAIK MENDADAK</span>{icon("bars", 46)}</div>
-      <div class="rw" id="r2"><span class="n ay">02</span><span class="t ay">OTOT PAHA LEMAH</span>{icon("leg", 46)}</div>
-      <div class="rw" id="r3"><span class="n ay">03</span><span class="t ay">SALAH KASUT</span>{icon("shoe", 52)}</div>"""), f"""
+add("punca", F, E_["C3"], SIDE_CSS + f"""
+    #p0 {{ font-size: 38px; line-height: 1; color: {TRK}; opacity: 0; }}
+    #pc .rw {{ margin-top: 12px; opacity: 0.25; }}
+    #pc .rw .top {{ display: flex; align-items: center; gap: 10px; height: 40px; }}
+    #pc .rw .n {{ width: 54px; height: 38px; border-radius: 8px; background: {INK}; color: {LIM}; font-size: 30px; line-height: 40px; text-align: center; font-style: normal; }}
+    #pc .rw .l {{ font-size: 30px; }}
+""", vbib("pc", "#003", f"""
+      <div class="ay" id="p0">PUNCA</div>
+      <div class="rw ay" id="r1"><div class="top"><span class="n">01</span>{icon("bars", 38)}</div><span class="l">INTENSITI</span><span class="l rd">MELAMPAU</span></div>
+      <div class="rw ay" id="r2"><div class="top"><span class="n">02</span>{icon("leg", 38)}</div><span class="l">OTOT PAHA</span><span class="l rd">LEMAH</span></div>
+      <div class="rw ay" id="r3"><div class="top"><span class="n">03</span>{icon("shoe", 40)}</div><span class="l">SALAH</span><span class="l rd">KASUT</span></div>"""), f"""
 {card_in("#pc", 0.04)}
 {row_in("#p0", 0.12, 0)}
     tl.to("#pc .rw", {{ opacity: 0.25, duration: 0.2 }}, 0.25);
@@ -338,20 +349,22 @@ add("punca", F, E_["C3"], f"""
 
 # ================================================================== 4. NASIHAT: JANGAN TUNGGU LAMA / ASSESSMENT + RAWATAN / JANGAN LARI DENGAN SAKIT
 F = S["A1"]
-add("nasihat", F, E_["A1"], f"""
-    #ns .hd {{ position: absolute; left: 26px; top: 54px; display: flex; align-items: center; gap: 10px; font-size: 38px; opacity: 0; }}
-    #ns .sw {{ display: inline-block; }}
-    #ns .ck {{ position: absolute; left: 26px; top: 124px; display: flex; gap: 12px; }}
-    #ns .ck span {{ opacity: 0; }}
-    #ns .no {{ position: absolute; left: 26px; right: 26px; top: 190px; display: flex; align-items: center; gap: 14px; opacity: 0; }}
-    #ns .no .ring {{ position: relative; width: 58px; height: 58px; border-radius: 50%; border: 6px solid {RED2}; display: flex; align-items: center;
-                    justify-content: center; }}
-    #ns .no .ring:after {{ content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 6px; margin-top: -3px; background: {RED2}; transform: rotate(-45deg); }}
-    #ns .no .t {{ font-size: 32px; line-height: 1; color: {RED2}; white-space: nowrap; }}
-""", bib("ns", "URBAN RUN", "#004", f"""
-      <div class="hd ay" id="n1"><span class="sw" id="sw">{icon("watch", 54)}</span><span>JANGAN <b>TUNGGU LAMA!</b></span></div>
-      <div class="ck"><span class="chip ay" id="k1">ASSESSMENT</span><span class="chip lm ay" id="k2">+ RAWATAN SEGERA</span></div>
-      <div class="no" id="no"><span class="ring">{icon("run", 40)}</span><span class="t ay">JANGAN LARI DENGAN SAKIT</span></div>"""), f"""
+add("nasihat", F, E_["A1"], SIDE_CSS + f"""
+    #ns {{ left: 680px; width: 246px; }}    /* WA0118: the model ends at x 672 even at the 1.06 punch-in */
+    #n1 {{ opacity: 0; }}
+    #n1 .top {{ display: flex; align-items: center; gap: 8px; }}
+    #ns .k {{ opacity: 0; }}
+    #no {{ margin-top: 12px; opacity: 0; }}
+    #no .top {{ display: flex; align-items: center; gap: 8px; }}
+    #no .ring {{ position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; border: 5px solid {RED2}; display: flex; align-items: center; justify-content: center; }}
+    #no .ring:after {{ content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 5px; margin-top: -2.5px; background: {RED2}; transform: rotate(-45deg); }}
+    #no .l {{ font-size: 30px; color: {RED2}; }}
+""", vbib("ns", "#004", f"""
+      <div class="ay" id="n1"><div class="top"><span id="sw" style="display:inline-block">{icon("watch", 40)}</span><span class="l">JANGAN</span></div>
+        <span class="l rd">TUNGGU</span><span class="l rd">LAMA!</span></div>
+      <span class="k ay" id="k1">ASSESSMENT</span>
+      <span class="k lm ay" id="k2">+ RAWATAN<br>SEGERA</span>
+      <div class="ay" id="no"><div class="top"><span class="ring">{icon("run", 30)}</span><span class="l">JANGAN</span></div><span class="l">LARI DENGAN</span><span class="l">SAKIT</span></div>"""), f"""
 {card_in("#ns", 0.04)}
 {row_in("#n1", T['jangan'] - F - 0.15, 16)}
     tl.to("#sw", {{ keyframes: [{{ rotation: 12, duration: 0.08 }}, {{ rotation: -10, duration: 0.1 }}, {{ rotation: 8, duration: 0.1 }}, {{ rotation: -5, duration: 0.1 }}, {{ rotation: 0, duration: 0.1 }}] }}, {r(T['tunggu'] - F)});
@@ -363,22 +376,23 @@ add("nasihat", F, E_["A1"], f"""
 
 # ================================================================== 5. CTA: TEKAN LINK DI BIO, + FOLLOW, TIPS RUNNERS
 F = S["A2"]
-add("cta", F, E_["A3"], f"""
-    #ct {{ text-align: center; padding-top: 58px; }}
-    #ct .bt {{ position: relative; margin: 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px 12px; border-radius: 16px;
-              background: {TRK}; color: #fff; font-size: 44px; line-height: 1; box-shadow: 0 8px 0 #8E2A17; opacity: 0; }}
-    #ct .tp {{ position: absolute; right: -40px; bottom: -50px; opacity: 0; }}
-    #ct .rw {{ margin-top: 30px; display: flex; justify-content: center; gap: 16px; }}
-    #ct .fb {{ display: inline-block; padding: 12px 24px 10px; border-radius: 12px; background: {INK}; color: #fff; font-size: 38px; line-height: 1; white-space: nowrap; opacity: 0; }}
-    #ct .vd {{ opacity: 0; }}
-""", bib("ct", "URBAN RUN", "#005", f"""
-      <div class="bt ay" id="bt">TEKAN LINK DI BIO <div class="tp" id="tp">{icon("tap", 80, INK)}</div></div>
-      <div class="rw"><span class="fb ay" id="fb">+ FOLLOW</span><span class="chip lm ay vd" id="vd">TIPS RUNNERS &#127939;</span></div>"""), f"""
+add("cta", F, E_["A3"], SIDE_CSS + f"""
+    #ct {{ left: 680px; width: 246px; }}
+    #bt {{ position: relative; display: block; padding: 14px 4px 10px; border-radius: 14px; background: {TRK}; color: #fff; text-align: center;
+          box-shadow: 0 7px 0 #8E2A17; opacity: 0; }}
+    #bt .l {{ font-size: 31px; letter-spacing: -0.01em; }}
+    #tp {{ position: absolute; right: -6px; bottom: -44px; opacity: 0; }}
+    #fb {{ margin-top: 40px; font-size: 30px; opacity: 0; }}
+    #vd {{ margin-top: 12px; font-size: 30px; opacity: 0; }}
+""", vbib("ct", "#005", f"""
+      <div class="ay" id="bt"><span class="l">TEKAN LINK</span><span class="l">DI BIO</span><div id="tp">{icon("tap", 64, INK)}</div></div>
+      <span class="k ay" id="fb">+ FOLLOW</span>
+      <span class="k lm ay" id="vd">TIPS<br>RUNNERS &#127939;</span>"""), f"""
 {card_in("#ct", 0.04)}
 {pop_in("#bt", T['tekan'] - F - 0.3, 0.6)}
     tl.fromTo("#tp", {{ opacity: 0, x: 30, y: 30 }}, {{ opacity: 1, x: 0, y: 0, duration: 0.2 }}, {r(T['tekan'] - F - 0.05)});
-    tl.to("#bt", {{ y: 6, boxShadow: "0 2px 0 #8E2A17", duration: 0.07, yoyo: true, repeat: 1 }}, {r(T['tekan'] - F + 0.15)});
-    tl.to("#bt", {{ y: 6, boxShadow: "0 2px 0 #8E2A17", duration: 0.07, yoyo: true, repeat: 1 }}, {r(T['bio'] - F + 0.05)});
+    tl.to("#bt", {{ y: 6, boxShadow: "0 1px 0 #8E2A17", duration: 0.07, yoyo: true, repeat: 1 }}, {r(T['tekan'] - F + 0.15)});
+    tl.to("#bt", {{ y: 6, boxShadow: "0 1px 0 #8E2A17", duration: 0.07, yoyo: true, repeat: 1 }}, {r(T['bio'] - F + 0.05)});
 {out("#tp", T['follow'] - F - 0.4, 0.12)}
 {pop_in("#fb", T['follow'] - F - 0.15, 0.6)}
     tl.to("#fb", {{ scale: 0.9, duration: 0.08, yoyo: true, repeat: 1 }}, {r(T['follow'] - F + 0.35)});
@@ -387,20 +401,8 @@ add("cta", F, E_["A3"], f"""
 {pop_in("#vd", T['tips'] - F - 0.1, 0.6)}
 """)
 
-# ================================================================== 6. TOPIC PILL (top, beside the logo)
-add("topic", 0, BODY, f"""
-    #tpc {{ position: absolute; left: 198px; top: 238px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 22px 6px 12px; border-radius: 14px;
-          background: {TRK}; font-size: 40px; line-height: 1; white-space: nowrap; opacity: 0; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }}
-    #tpc b {{ color: {LIM}; }}
-""", f"""
-    <div id="tpc" class="ay">{icon("run", 46, "#fff")} RUNNER'S <b>KNEE</b></div>
-""", f"""
-    tl.fromTo("#tpc", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }}, 0.05);
-{out("#tpc", BODY - 0.25, 0.2)}
-""", z=7)
 
-
-# ================================================================== 7. CAPTIONS (band y 1196-1330)
+# ================================================================== 7. CAPTIONS (v2: top band y 236-334 beside the logo, above every head)
 def floor_(txt):
     import re
     return 0.45 + 0.225 * len(re.sub("<[^>]+>", "", txt).split())
@@ -425,9 +427,9 @@ for name, (k0, k1, chunks) in CAP_RUNS.items():
         if j < len(chunks) - 1:
             js.append(f'    tl.set("#c{j}", {{ opacity: 0 }}, {b});')
     add(f"caps_{name}", a0, a1, f"""
-    .cpn {{ position: absolute; left: {CXL - CW // 2}px; top: {CAPY}px; width: {CW}px; text-align: center; opacity: 0; }}
-    .cpn span {{ display: inline-block; max-width: {CW}px; padding: 8px 20px 10px; border-radius: 12px; background: rgba(17,20,24,0.9);
-                 border-bottom: 6px solid {LIM}; font-size: 42px; line-height: 1.14; color: #fff; }}
+    .cpn {{ position: absolute; left: {CAPX}px; top: {CAPY}px; width: {CAPW}px; text-align: center; opacity: 0; }}
+    .cpn span {{ display: inline-block; max-width: {CAPW}px; padding: 6px 18px 7px; border-radius: 12px; background: rgba(17,20,24,0.9);
+                 border-bottom: 5px solid {LIM}; font-size: 36px; line-height: 1.1; color: #fff; }}
     .cpn em {{ font-style: normal; color: {LIM}; }}
 """, "\n".join(body), "\n".join(js), z=8)
 
@@ -492,13 +494,13 @@ for n, (f, t_pic, vol) in enumerate(sorted(CUES, key=lambda c: c[1])):
                     f'data-track-index="{20 + lane}" data-audio-group="sfx"></audio>')
 
 # ================================================================== ROOT
-OX, OY = 550, 600      # punch-in origin: head centre
+OX, OY = 550, 340      # punch-in origin on the head top, so a punch-in never pushes the head into the caption band
 SL = 0.2               # sprint out / in
 vids, js = [], []
 for i, k in enumerate(ORDER):
     s = SEG[k]
     n_in_clip = sum(1 for kk in ORDER[:i] if SEG[kk]["clip"] == s["clip"])
-    zoom = 1.06 if n_in_clip % 2 else 1.0
+    zoom = 1.04 if n_in_clip % 2 else 1.0
     vids.append(f'''      <div id="w{i}" class="vw"><div id="p{i}" class="pi" style="transform-origin: {OX}px {OY}px;">
         <video id="v{i}" class="clip" src="assets/footage/{s['clip']}.mp4" data-start="{s['start']}" data-duration="{s['dur']}" data-media-start="{s['src']}"
                data-track-index="0" data-has-audio="true" data-volume="1" data-audio-group="voice" playsinline></video>

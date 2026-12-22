@@ -1,6 +1,7 @@
 # "Runner's knee" (Amirul): edit notes
 
-**Status:** PREVIEW v1 sent (22 Dec 2026). File: `UrbanRehab_RunnerKnee_PREVIEW.mp4`, 540x960 with a PREVIEW watermark,
+**Status:** PREVIEW v2 sent (22 Dec 2026), after the client's note on v1: "Graphic dan wording tu halang model lutut tu, ubah dia".
+v2 file: `UrbanRehab_RunnerKnee_PREVIEW_v2.mp4`. v1 was sent the same day. File: `UrbanRehab_RunnerKnee_PREVIEW.mp4`, 540x960 with a PREVIEW watermark,
 40.3 s, -14.2 LUFS, peak -1.8 dBFS. It lives in the scratchpad, not in git. Waiting for "Render final".
 
 **Source:** Drive folder `1ZDK3c4geWcp8l1MCtxq3yyZX7XhF4MQz` ("Runner knee"), clips WA0118-WA0121.
@@ -62,3 +63,22 @@ Every piece was transcribed on its own (`cutcheck_ms.py`): all words whole.
 - It also gave a "text_over_face" hint at 33.5 s for the CTA button. The selfie_multiclass head mask in that frame ends at y 854, and the button starts at y 963, so the hint is not a real overlap.
 - **Face audit** (`sesi-fisio-hf/face_audit.py`, full vs clean, every 3rd frame, end card skipped): **0 / 367 frames**.
 - **TikTok safe sheet:** all text is inside the safe zone. Only the PREVIEW watermark falls in a red zone.
+
+## v2 layout: clear of the knee model
+The client asked for nothing to cover the knee model he holds. It is measured with `model3lib.mmask`, which takes the
+yellow model plus its white base.
+- **Model position:** x 150-690, y 700-1450 in WA0121, WA0119 and WA0118. WA0120 (the hook) has no model.
+- **Captions:** moved into a top band right of the logo, x 198-926, y 236-334, 36px. All heads start at y 345 or lower.
+  The topic pill was dropped to make room.
+- **Section cards:** now tall bibs in the free column right of the model.
+  - Position: x 692-926, y 900-1376. The WA0118 cards use x 680-926.
+  - The text was re-set in short stacked lines: PATELLO- / FEMORAL / PAIN, INTENSITI MELAMPAU, and so on.
+  - The knee diagram was removed, since the real model is in shot. The SAKIT DI PATELLA and DALAM TEMPURUNG LUTUT chips
+    now carry a ◀ arrow that points at the model.
+- **Hook card:** stays centred under the head, because there is no model in that clip.
+- **Punch-ins:** at most 1.06, with the origin on the head top (550, 340). The head can't rise into the captions, and the
+  model can't grow into the cards.
+- **Model audit** (`model_audit.py full clean dir`, 10 fps): **0 / 307 frames** with graphics on the model. The worst
+  frame is at 0.77%, which is edge noise.
+- **Face audit:** 0 / 367 frames.
+- **HyperFrames check:** 0 errors.
