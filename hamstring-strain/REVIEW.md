@@ -13,3 +13,7 @@ Topic: hamstring strain. 5 takes → 37.7 s talk + 3.9 s end card = 41.6 s.
 - check: 0 errors. Mix -13.2 LUFS, peak -1.0 dB; voice ~ -15.7 dB mean, music ~ -31 dB.
 - Music: MusicGen "driving lo-fi drum and bass lite… 87 bpm half-time", seed 89, looped to 50 s.
 - A wall clock beside the head leaked through the hook cut-out matte; masked with a clip-path.
+
+## Delivered
+- renders/hamstring-strain-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 41.6 s, -13.2 LUFS, peak -1.0 dB.
+- thumbnail/cover_916.jpg, thumbnail/cover_34.jpg (house cover, no episode number); CAPTION-TIKTOK.md.
