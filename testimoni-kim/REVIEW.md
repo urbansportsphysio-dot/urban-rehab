@@ -13,3 +13,7 @@ real footage throughout, clean review cards (Nunito, Urban green/teal, gold star
 
 ## Measured, not heard
 - check: 0 errors, 0 warnings left. Mix -13.2 LUFS, peak -1.0 dB; voice ~ -15.5 dB mean, music ~ -31 dB.
+
+## Delivered
+- renders/testimoni-kim-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 36.4 s, -13.2 LUFS, peak -1.0 dB.
+- thumbnail/cover_916.jpg, thumbnail/cover_34.jpg (house cover, no episode number); CAPTION-TIKTOK.md.
