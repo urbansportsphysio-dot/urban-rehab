@@ -1,18 +1,15 @@
-# Review — draft
+# Review — draft 2 (new testimonial style)
 
 Patient testimonial (Kim, Mandarin). One 63 s take → 32.5 s talk + 3.9 s end card = 36.4 s.
+Owner asked for a different design for testimonials, so this one does not use the paper-collage house format:
+real footage throughout, clean review cards (Nunito, Urban green/teal, gold stars), brand-colour wipes, UI sounds.
 
 ## Edit
-- Hook: the result first — "物理治疗里面第四次,我的手就可以关了" (by the 4th physio session my hand could close),
-  then "之前我的手是这样子的" (before, my hand was like this), then the intro, the therapist, friends,
-  and the recommendation of Urban Sports as the closing line.
+- Hook: the result first — "物理治疗里面第四次,我的手就可以关了" (by the 4th session my hand could close/grip),
+  then "之前我的手是这样子的", the intro, the therapist, friends, and "推荐 Urban Sports" to close.
 - Cut: pauses, "我觉得我是在", a false start + "对不起" before the praise line, "嗯", "只是看他们要不要来而已",
   "就有把我的信息给他们知道", and the mumbled tail.
-- Captions are a Malay translation (not a transcript), timed per sentence.
-
-## To confirm with the owner
-- Therapist name spelt "Miss Pooja" from the audio.
-- "我的手就可以关了" read as "tangan dah boleh genggam" from her gestures (open stiff hand → fist).
+- Captions are a Malay translation, timed per sentence. Therapist name: Miss Puga (confirmed by the owner).
 
 ## Measured, not heard
-- check: 0 errors. Mix -13.2 LUFS, peak -1.0 dB; voice ~ -15.5 dB mean, music ~ -31 dB.
+- check: 0 errors, 0 warnings left. Mix -13.2 LUFS, peak -1.0 dB; voice ~ -15.5 dB mean, music ~ -31 dB.

@@ -15,3 +15,5 @@ No credit is required for anything used in this video.
 
 Background music: generated locally with MusicGen (facebook/musicgen-small).
 - stamp.mp3: synthesised locally with ffmpeg (sine thud + filtered noise slap), no licence needed.
+- chime, click-soft, notification, ping, sparkle, whoosh-short, pop-ui: HyperFrames bundled library (Pixabay) — Pixabay Content License.
+- Fonts: Nunito 800/900 from @fontsource/nunito (SIL Open Font License).

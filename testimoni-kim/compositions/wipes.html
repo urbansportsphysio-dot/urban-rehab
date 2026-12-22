@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/nunito-900.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito", sans-serif; }
+    .card { position: absolute; background: #ffffff; border-radius: 30px; box-shadow: 0 16px 36px rgba(8, 28, 18, 0.30); color: #13241b; }
+    .chip { position: absolute; border-radius: 999px; padding: 10px 26px 11px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      box-shadow: 0 10px 24px rgba(8, 28, 18, 0.26); }
+    .av { position: absolute; border-radius: 50%; color: #ffffff; font-weight: 900; text-align: center; }
+    .t { position: absolute; white-space: nowrap; line-height: 1.1; }
+    .ico path, .ico circle, .ico rect { vector-effect: non-scaling-stroke; }
+    .wp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #wp1 { background: #17a05d; border-radius: 0 120px 120px 0; }
+    #wp2 { background: #14a3c7; border-radius: 120px 0 0 120px; }
+    #wp3 { background: #17a05d; border-radius: 120px 120px 0 0; }
+    .wl { position: absolute; left: 340px; top: 830px; width: 400px; height: auto; opacity: 0.0; }
+  </style>
+  <div id="root" data-composition-id="wipes" data-width="1080" data-height="1920">
+    <div id="wp1" class="wp" data-layout-ignore></div>
+    <div id="wp2" class="wp" data-layout-ignore></div>
+    <div id="wp3" class="wp" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slideIn = (sel, t, dx) => tl.fromTo(sel, { opacity: 0, x: dx || -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, t);
+    const popIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, t);
+    const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.2, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.3, ease: "power2.out" }, t);
+    // 6.54: green panel sweeps left to right
+    tl.fromTo("#wp1", { x: -1200 }, { x: 0, duration: 0.17, ease: "power3.in" }, 6.37);
+    tl.to("#wp1", { x: 1200, duration: 0.24, ease: "power3.out" }, 6.54);
+    // 13.01: teal panel sweeps right to left
+    tl.fromTo("#wp2", { x: 1200 }, { x: 0, duration: 0.17, ease: "power3.in" }, 12.84);
+    tl.to("#wp2", { x: -1200, duration: 0.24, ease: "power3.out" }, 13.01);
+    // 25.43: green panel rises from below
+    tl.fromTo("#wp3", { y: 2000 }, { y: 0, duration: 0.17, ease: "power3.in" }, 25.26);
+    tl.to("#wp3", { y: -2000, duration: 0.24, ease: "power3.out" }, 25.43);
+    window.__timelines["wipes"] = tl;
+  </script>
+</template>
