@@ -1,0 +1,9 @@
+{
+ "whistle": "Sonniss GDC 2019 / InspectorJ - 44.1 General Library / Whistle_Finger_Moderate_02.wav (0-0.85 s, high-pass 300 Hz)",
+ "beep": "Sonniss GDC 2019 / BlueZone - Sci-Fi Interface Sound Effects / Bluezone_BC0241_interface_beep_transmission_004.wav",
+ "beep2": "Sonniss GDC 2024 / BluezoneCorp - Futuristic User Interface / Bluezone_BC0303_futuristic_user_interface_high_tech_beep_038.wav",
+ "heart": "Sonniss GDC 2019 / Sound Spark LLC - Forge Sound Design Toolkit / Heart_Beat_02.wav (0.72-2.34 s, two beats)",
+ "run": "Sonniss GDC 2019 / PMSFX - STEPS Dirt & Gravel / PM_SDNG_Single_Step_Footstep_19.wav + _46.wav, four steps 0.17 s apart",
+ "pop, tick, ping, click, swipe, thud, impact, whoosh_a": "house set (same files as earlier HyperFrames projects)",
+ "archive": "https://archive.org/download/sonniss-gdc-<year>-game-audio-bundle-normalized/<path>; all peaks normalised to -3 dBFS, 48 kHz stereo"
+}
