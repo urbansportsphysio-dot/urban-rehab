@@ -42,3 +42,7 @@ groin-strain/renders/
 hamstring-strain/.hyperframes/
 hamstring-strain/renders/
 !hamstring-strain/assets/**
+.media-in8/
+testimoni-kim/.hyperframes/
+testimoni-kim/renders/
+!testimoni-kim/assets/**
