@@ -17,3 +17,7 @@ Topic: ankle terseliuh (sprain). 5 takes → 42.0 s talk + 3.9 s brand end card 
 - Mix -13.6 LUFS, peak -1.2 dB; voice ~ -16.7 dB mean, music ~ -36 dB under it; effects at the softer levels the
   owner asked for on the knee video.
 - Music: MusicGen "upbeat lo-fi house groove, sporty… 100 bpm", seed 53, looped with a crossfade to 50 s.
+
+## Delivered
+- renders/ankle-sprain-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 45.9 s, -13.6 LUFS, peak -1.2 dB.
+- thumbnail/cover_916.jpg, thumbnail/cover_34.jpg; CAPTION-TIKTOK.md.
