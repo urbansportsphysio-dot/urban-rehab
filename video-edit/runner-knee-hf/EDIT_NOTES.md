@@ -1,6 +1,8 @@
 # "Runner's knee" (Amirul): edit notes
 
-**Status:** PREVIEW v2 sent (22 Dec 2026), after the client's note on v1: "Graphic dan wording tu halang model lutut tu, ubah dia".
+**Status:** FINAL rendered 22 Dec 2026: `UrbanRehab_RunnerKnee_FINAL.mp4`, 1080x1920 30 fps, x264 CRF 16, 40.3 s,
+-14.2 LUFS, peak -1.8 dBFS (scratchpad). The final passed the face audit (0/367 frames), the model audit (0/307) and the safe sheet.
+Earlier: PREVIEW v2 sent (22 Dec 2026), after the client's note on v1: "Graphic dan wording tu halang model lutut tu, ubah dia".
 v2 file: `UrbanRehab_RunnerKnee_PREVIEW_v2.mp4`. v1 was sent the same day. File: `UrbanRehab_RunnerKnee_PREVIEW.mp4`, 540x960 with a PREVIEW watermark,
 40.3 s, -14.2 LUFS, peak -1.8 dBFS. It lives in the scratchpad, not in git. Waiting for "Render final".
 
