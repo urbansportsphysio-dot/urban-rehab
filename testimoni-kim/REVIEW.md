@@ -17,3 +17,9 @@ real footage throughout, clean review cards (Nunito, Urban green/teal, gold star
 ## Delivered
 - renders/testimoni-kim-final.mp4 — 1080×1920, 30 fps, H.264/AAC, 36.4 s, -13.2 LUFS, peak -1.0 dB.
 - thumbnail/cover_916.jpg, thumbnail/cover_34.jpg (house cover, no episode number); CAPTION-TIKTOK.md.
+
+## Face blurred (owner request, 2026-12-23)
+- Kim's face is blurred in every frame: YuNet face detection on all 974 frames (0 missed), box smoothed within each cut,
+  padded to cover hair and chin, pixelated + Gaussian blur with a feathered oval edge, baked into assets/talk.mp4
+  (script: .work/v8/blur/blur.py). end-still.jpg and the thumbnail frame were rebuilt from the blurred footage.
+- Final re-rendered: renders/testimoni-kim-final.mp4 — 36.4 s, -13.2 LUFS, peak -1.0 dB.
