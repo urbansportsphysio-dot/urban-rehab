@@ -51,3 +51,4 @@ sakit-bahu/.hyperframes/
 sakit-bahu/renders/
 sakit-bahu/.media/
 !sakit-bahu/assets/**
+__pycache__/
