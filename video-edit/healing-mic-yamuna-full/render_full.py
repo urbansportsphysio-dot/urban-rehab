@@ -464,7 +464,7 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", mix_path, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k" if FINAL else "128k", "-shortest", "-movflags", "+faststart", out_path], check=True)
     print(f"wrote {out_path} {T:.1f}s ({T / 60:.1f} min) {W}x{H}; cold open {title_t:.1f}s, main {end_t - main_t:.1f}s, "
-          f"{nsubs} subtitle events ({moved} moved down under a head)")
+          f"{nsubs} subtitle events ({moved} moved up above a head)")
 
 
 if __name__ == "__main__":
