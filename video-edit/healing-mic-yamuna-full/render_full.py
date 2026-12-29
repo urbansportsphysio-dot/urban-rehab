@@ -31,9 +31,9 @@ CLIP_STARTS = []              # start of every take on the joined timeline (offs
 CX = 518                      # centre line (1080 coords)
 SUB_BOTTOM, SUB_MIN_BOTTOM, LINE_H = 830, 640, 72  # subtitles sit ABOVE the heads (heads span y ~850-1400 here)
 WHATSAPP = "017-800 8083"
-EPISODE = ["WANITA DI SEBALIK", "URBAN SPORTS & REHAB"]  # proposed title, to confirm with the client
-EPISODE_SUB = "Perjalanan, Cabaran & Impian"
-GUESTS = ["bersama Puan Yamuna (Pengasas)", "& Puga (Fisioterapis)"]
+EPISODE = ["FOUNDER OF", "URBAN SPORTS &", "REHAB CENTRE"]  # client's title (29 Dec)
+EPISODE_SUB = "Perjalanan, Cabaran dan Impian"
+GUESTS = ["bersama Puan Yamuna (Pengasas)", "& Puganesheswary (Fisioterapis)"]
 FB = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FBOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (46, 139, 44), (37, 211, 102)
@@ -42,10 +42,10 @@ WORD_FIX = {"i": "I", "i'm": "I'm", "i'll": "I'll", "i've": "I've", "i'd": "I'd"
             "youtube": "YouTube", "youtubes": "YouTube", "instagram": "Instagram", "facebook": "Facebook", "google": "Google",
             "fizio": "fisio", "fizioterapi": "fisioterapi", "fizioterapis": "fisioterapis", "penasas": "pengasas", "yamuna": "Yamuna",
             "jb": "JB", "kl": "KL", "spm": "SPM", "stpm": "STPM", "spf": "SPM", "singapore": "Singapore", "singapura": "Singapura",
-            "malaysia": "Malaysia", "covid": "COVID", "ceos": "CEOs", "amirudh": "Amirul", "amira": "Amirul", "roshani": "Roshni",
-            "afifa": "Afifah", "uganese": "Puganes", "kandinaitis": "tendinitis", "praise": "prayers", "thalys": "field", "elder's": "eldest",
+            "malaysia": "Malaysia", "covid": "COVID", "ceos": "CEOs", "amirudh": "Amirul", "amira": "Amirul", "roshani": "Roshini",
+            "afifa": "Afifah", "uganese": "Puganesheswary", "roshni": "Roshini", "kandinaitis": "tendinitis", "praise": "prayers", "thalys": "field", "elder's": "eldest",
             "rehearsal": "Rehab", "india": "India", "indian": "Indian", "muslim": "Muslim", "trimmed": "trained", "abhifa": "Afifah",
-            "craft": "grab", "ganesan": "Ganesan", "pugneshwari": "Pugneswari"}
+            "craft": "grab", "ganesan": "Ganesan", "pugneshwari": "Puganesheswary"}
 # word-sequence fixes for Whisper mishearings (lower-case, punctuation stripped), applied before line splitting
 PHRASE_FIX = [("puan myam", "Puan Yamuna"), ("ms yamuna", "Ms Yamuna"), ("miss yamuna", "Ms Yamuna"), ("madam yamuna", "Madam Yamuna"),
               ("missing you told me", "Ms Yamuna told me"), ("she's one yamuna", "she's Puan Yamuna"),
@@ -74,7 +74,7 @@ PHRASE_FIX = [("puan myam", "Puan Yamuna"), ("ms yamuna", "Ms Yamuna"), ("miss y
               ("this feel this physio feel", "this field this physio field"), ("the physio fight first", "the physio side first"),
               ("very relaxed grunted", "very relaxed, take for granted"), ("they just look with the flow", "I just go with the flow"),
               ("we got signers to help", "we are assigned to help"), ("it like blew to this way", "it like grew this way"),
-              ("go for these causes", "go for these courses"), ("puganes with the amirul", "Puganes, without Amirul"),
+              ("go for these causes", "go for these courses"), ("puganesheswary with the army role", "Puganesheswary, without Amirul"),
               ("in your throat of your journey", "throughout your journey"), ("none god teaches", "no God teaches"),
               ("i rather you the truth", "I'd rather tell you the truth"), ("after designing things", "after deciding things"),
               ("rehab center podcast", "Rehab Centre Podcast")]
@@ -119,17 +119,20 @@ def card(kind):
     cx = S(CX)
     if kind == "title":
         mic = rgba("badge_mic.png", S(420)); im.paste(mic, (cx - mic.width // 2, S(240)), mic)
-        d.text((cx, S(700)), "EPISOD", font=F(FBOLD, S(36)), fill=(110, 125, 140), anchor="mm")
-        size = 76  # one size for both title lines, shrunk until the longer one fits the safe width (788 px)
+        d.text((cx, S(690)), "EPISOD", font=F(FBOLD, S(36)), fill=(110, 125, 140), anchor="mm")
+        size = 76  # one size for all title lines, shrunk until the longest fits the safe width (788 px)
         while max(F(FB, S(size)).getlength(x) for x in EPISODE) > S(788):
             size -= 2
+        lh = int(size * 1.06); y = 752
         for k, line in enumerate(EPISODE):
-            d.text((cx, S(772 + int(size * 1.08) * k)), line, font=F(FB, S(size)), fill=MIC_BLUE if k == 0 else NAVY, anchor="mm")
-        d.text((cx, S(772 + int(size * 1.08) + 82)), EPISODE_SUB, font=F(FB, S(52)), fill=MIC_GREEN, anchor="mm")
+            d.text((cx, S(y + lh * k)), line, font=F(FB, S(size)), fill=MIC_BLUE if k == 0 else NAVY, anchor="mm")
+        y += lh * (len(EPISODE) - 1) + 74
+        d.text((cx, S(y)), EPISODE_SUB, font=F(FB, S(48)), fill=MIC_GREEN, anchor="mm"); y += 66
         for k, g in enumerate(GUESTS):
-            d.text((cx, S(1010 + 44 * k)), g, font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
-        d.text((cx, S(1112)), "dipersembahkan oleh", font=F(FBOLD, S(28)), fill=(120, 130, 145), anchor="mm")
-        urb = rgba("badge_urban.png", S(170)); im.paste(urb, (cx - urb.width // 2, S(1134)), urb)
+            d.text((cx, S(y + 44 * k)), g, font=F(FBOLD, S(34)), fill=(70, 90, 110), anchor="mm")
+        y += 44 * len(GUESTS) + 16
+        d.text((cx, S(y)), "dipersembahkan oleh", font=F(FBOLD, S(28)), fill=(120, 130, 145), anchor="mm")
+        urb = rgba("badge_urban.png", S(150)); im.paste(urb, (cx - urb.width // 2, S(y + 20)), urb)
     else:
         mic = rgba("badge_mic.png", S(330)); im.paste(mic, (cx - mic.width // 2, S(250)), mic)
         d.text((cx, S(660)), "Terima kasih kerana menonton!", font=F(FB, S(56)), fill=NAVY, anchor="mm")

@@ -1,6 +1,6 @@
 # The Healing Mic: full episode with Puan Yamuna (founder), host Puga
 
-**Status:** preview (540x960, PREVIEW watermark), waiting for "Render final".
+**Status:** final rendering (client: "Betulkan dan render final", 29 Dec 2026).
 **Source:** Drive folder "podcast about Ms Yamuna": `IMG_0126`, `0127`, `0128`, `0129`, `0130`, `0132` (.MOV, 56:24 in all;
 there is no IMG_0131 in the folder). iPhone 4K HLG portrait (0126-0130 59.94 fps stereo, 0132 30 fps mono), one camera
 moving between the two-shot and close-ups of Ms Yamuna. Host: Puga (fisioterapis), mostly BM with English; guest: Malaysian English with some BM.
@@ -12,9 +12,9 @@ moving between the two-shot and close-ups of Ms Yamuna. Host: Puga (fisioterapis
   Amirul layout (under the heads) would sit outside the TikTok safe zone (y ≤ 1382). The subtitles are bottom-anchored
   at y 830, in the band between the badges and the heads, and move up when a head rises (head map + punch-in).
 - Healing Mic + Urban badges top-left at (119, 240); they fade when a head comes within 60 px (never happens here: heads start at y ~850).
-- Title card: Healing Mic logo, "EPISOD / WANITA DI SEBALIK / URBAN SPORTS & REHAB / Perjalanan, Cabaran & Impian /
-  bersama Puan Yamuna (Pengasas) & Puga (Fisioterapis)". The title is a proposal, from Puga's own words ("the lady behind
-  Urban Sports and Rehab Centre"), to confirm with the client. End card as before (WhatsApp 017-800 8083, Taman Mount Austin).
+- Title card: Healing Mic logo, "EPISOD / FOUNDER OF / URBAN SPORTS & / REHAB CENTRE / Perjalanan, Cabaran dan Impian /
+  bersama Puan Yamuna (Pengasas) & Puganesheswary (Fisioterapis)" (client's title, 29 Dec). End card as before
+  (WhatsApp 017-800 8083, Taman Mount Austin).
 - 1.08x punch-in on alternate jump cuts, eq look baked into the mezzanine, music only on intro and outro.
 
 ## Cold open (17 s)
@@ -43,9 +43,16 @@ moving between the two-shot and close-ups of Ms Yamuna. Host: Puga (fisioterapis
   cry", "people ask me how I'm so active") and `WORD_FIX` / `PHRASE_FIX` in render_full.py (fizio → fisio, penasas →
   pengasas, Urban Sports and Rehearsal Centre → Urban Sports & Rehab Centre, army role / Amirudh / Amira → Amirul,
   care → KL, craft it → grab it, physio feel/fee → field, the trapeze → sports therapist, ...).
-- Unsure, asked to the client: staff names "Puganes" (0132 1:55, "nothing without Puganes, without Amirul..."),
-  "Afifah", "Arif", "Roshni"; Puga's full name at the sign-off (written "Pugneswari"); "pukul nang I go gym" (written
-  "pukul enam"); "United Arab Emirates ladies match team"; "bank CEOs".
+- Client answers (29 Dec): the host is **Puganesheswary**, staff **Roshini**, **Arif**, **Afifah**; there is no IMG_0131.
+  Not answered (kept as written): "pukul nang I go gym" (written "pukul enam"), "United Arab Emirates ladies match team", "bank CEOs".
+
+## Audio (final)
+- Client (29 Dec): "Kurangkan bunyi bergema dan make sure suara lebih jelas". The iPhone-mic takes (0126-0130) are
+  roomy; 0132 (mono, other mic) is much drier. `clean_voice.py` rebuilds the voice track from the originals:
+  WPE dereverberation (nara_wpe) + late-reverb spectral suppression (`late_reverb.py`, RT60 0.8 s, floor -12 dB;
+  0132 lighter), level matched per take, then high-pass, light denoise, EQ (-3 dB 300 Hz, +3 dB 3.2 kHz, +1.5 dB air) and the same compression.
+  Tail-drop proxy (level 60-200 ms after a word ends, 30 s excerpt from 0128, full chain): 6.3 dB → 9.0 dB.
+- Tried DeepFilterNet: needs torchaudio and pins numpy < 2 (it downgraded numpy); removed, numpy back to 2.5.5.
 
 ## Pipeline
 ```bash
@@ -56,6 +63,7 @@ python prep.py WORK ORIGINALS             # words.json, voice48k.wav, offsets.js
 ffmpeg -i voice48k.wav -af silencedetect=noise=-30dB:d=0.4 -f null - 2>&1 | grep -o "silence_end.*" | awk '{print $2, $5}' > sil.txt
 python headmap.py mezz_all.mp4 selfie_multiclass.tflite heads.json
 python auto_plan.py words.json cuts.json edl.json sil.txt      # also writes words_fixed.json (retext)
-python render_full.py mezz_all.mp4 voice48k.wav words_fixed.json edl.json heads.json HF_ASSETS build out.mp4 [--final] [--clean]
+python clean_voice.py WORK ORIGINALS voice48k_v2.wav             # final voice (dereverb + EQ)
+python render_full.py mezz_all.mp4 voice48k_v2.wav words_fixed.json edl.json heads.json HF_ASSETS build out.mp4 [--final] [--clean]
 python audit_overlay.py clean.mp4 build/subs.ass selfie_multiclass.tflite outdir
 ```
