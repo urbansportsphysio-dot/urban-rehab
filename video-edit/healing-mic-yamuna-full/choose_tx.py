@@ -37,18 +37,29 @@ def choose(ch):
     en_in_ms = sum(t in EN and t not in BM for t in tm); bm_in_en = sum(t in BM and t not in EN for t in te)
     ev_en = en_in_ms >= 2 and en_in_ms >= 0.12 * len(tm)
     ev_bm = bm_in_en >= 2 and bm_in_en >= 0.12 * len(te)
+    col, frm = sum(t in COLLOQ for t in tm), sum(t in FORMAL for t in tm)
+    if frm >= 3 and frm >= 2 * col and not ev_bm:
+        return ("en", en, "translationese")  # long formal-BM translation with an English tail ("... Do not do that")
     if ev_en and ev_bm:
         return ("ms", ms, "mix") if lp(ms) >= lp(en) else ("en", en, "mix")
     if ev_en:
         return ("ms", ms, "ms keeps EN")
     if ev_bm:
         return ("en", en, "en keeps BM")
-    col, frm = sum(t in COLLOQ for t in tm), sum(t in FORMAL for t in tm)
     if col >= 1 and col >= frm:
         return ("ms", ms, "colloquial BM")
     if frm >= 1:
         return ("en", en, "translationese")
     return ("ms", ms, "lp") if lp(ms) >= lp(en) else ("en", en, "lp")
+
+
+def suspicious(ch):
+    """A chunk where the chosen decode may still be a translation (mixed speakers / languages inside one chunk)."""
+    r = choose(ch); tm = toks(" ".join(s["t"] for s in ch["alts"].get("ms", [])))
+    tc = toks(" ".join(s["t"] for s in r[1]))
+    if r[0] == "ms":
+        return sum(t in FORMAL for t in tc) >= 2
+    return sum(t in COLLOQ for t in tm) >= 2
 
 
 def main(inp, out):
