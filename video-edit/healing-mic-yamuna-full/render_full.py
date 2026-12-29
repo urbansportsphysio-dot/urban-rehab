@@ -12,8 +12,9 @@ Layout (1080x1920 coords, safe zone x 108-929, y 230-1382, centre x 518):
 - Healing Mic badge top-left at (119, 240), Urban badge under it; the badges fade out (6 frames) while any head comes
   within 60 px of their corner in the next/previous 0.7 s (per-head boxes from the head map, after the punch-in), so a
   close-up whose hair rises into that corner never has a logo on it
-- subtitles: 2 lines max, centred on x 518, top at y 1190 (ending ~1340); when a head reaches lower than that in the
-  event's shots (head map + punch-in), the subtitle moves down to sit 30 px under the head
+- subtitles: 2 lines max, centred on x 518, bottom-anchored at y 830, in the band between the badges and the heads
+  (the two guests sit low in frame: heads span y ~850-1400, so under them would be outside the safe zone); when a
+  head rises higher in the event's shots (head map + punch-in), the subtitle moves up to end 30 px above it
 - title and end cards: centred on x 518, all content above y 1382
 """
 import json, os, re, subprocess, sys
@@ -28,33 +29,59 @@ TITLE, END = 4.0, 5.0
 JUMP_GAP, PUNCH = 0.45, 1.08  # source gap that counts as a visible jump cut, punch-in factor
 CLIP_STARTS = []              # start of every take on the joined timeline (offsets.json next to the mezzanine, read in main)
 CX = 518                      # centre line (1080 coords)
-SUB_TOP, SUB_MAX_TOP, LINE_H = 1190, 1440, 72
+SUB_BOTTOM, SUB_MIN_BOTTOM, LINE_H = 830, 640, 72  # subtitles sit ABOVE the heads (heads span y ~850-1400 here)
 WHATSAPP = "017-800 8083"
-EPISODE = ["DI SEBALIK SEORANG", "SPORTS THERAPIST"]  # client's title (19 Dec)
-EPISODE_SUB = "Minat, Cabaran & Impian"
+EPISODE = ["WANITA DI SEBALIK", "URBAN SPORTS & REHAB"]  # proposed title, to confirm with the client
+EPISODE_SUB = "Perjalanan, Cabaran & Impian"
+GUESTS = ["bersama Puan Yamuna (Pengasas)", "& Puga (Fisioterapis)"]
 FB = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FBOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 NAVY, MIC_BLUE, MIC_GREEN, WA_GREEN = (10, 28, 54), (16, 78, 140), (46, 139, 44), (37, 211, 102)
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "eh", "hmm", "mm", "emm"}
-WORD_FIX = {"i": "I", "i'm": "I'm", "acl": "ACL", "uitm": "UiTM", "tiktok": "TikTok", "youtube": "YouTube", "ok": "okay",
-            "okey": "okay", "instagram": "Instagram", "tens": "TENS", "spot": "sport", "pasien": "pesakit", "pokas": "podcast",
-            "commonweal": "Komanwel", "fizioterapist": "fisioterapis", "fisioterapist": "fisioterapis", "medialist": "medialis",
-            "intermediate": "intermedius", "lateralist": "lateralis", "re-sports": "sports", "strok": "stroke", "sel": "ACL",
-            "ismail": "Isnin"}
+WORD_FIX = {"i": "I", "i'm": "I'm", "i'll": "I'll", "i've": "I've", "i'd": "I'd", "ok": "okay", "okey": "okay", "tiktok": "TikTok",
+            "youtube": "YouTube", "youtubes": "YouTube", "instagram": "Instagram", "facebook": "Facebook", "google": "Google",
+            "fizio": "fisio", "fizioterapi": "fisioterapi", "fizioterapis": "fisioterapis", "penasas": "pengasas", "yamuna": "Yamuna",
+            "jb": "JB", "kl": "KL", "spm": "SPM", "stpm": "STPM", "spf": "SPM", "singapore": "Singapore", "singapura": "Singapura",
+            "malaysia": "Malaysia", "covid": "COVID", "ceos": "CEOs", "amirudh": "Amirul", "amira": "Amirul", "roshani": "Roshni",
+            "afifa": "Afifah", "uganese": "Puganes", "kandinaitis": "tendinitis", "praise": "prayers", "thalys": "field", "elder's": "eldest",
+            "rehearsal": "Rehab", "india": "India", "indian": "Indian", "muslim": "Muslim", "trimmed": "trained", "abhifa": "Afifah",
+            "craft": "grab", "ganesan": "Ganesan", "pugneshwari": "Pugneswari"}
 # word-sequence fixes for Whisper mishearings (lower-case, punctuation stripped), applied before line splitting
-PHRASE_FIX = [("day acl", "ACL"), ("dia acl", "dia ACL"), ("jadi penyusup", "jadi pemain bola sepak"), ("kadang-kadang yang kelimpahan", "kadang-kadang"),
-              ("joint morph", "joint mob"), ("manufacture release", "myofascial release"), ("small size", "sport massage"),
-              ("sport size", "sport massage"), ("dalam musim", "dalam diam"), ("virus atau malaysia itu", "viral satu Malaysia"),
-              ("dia yang agak berat", "dia angkat berat"), ("raffi fire", "rapid fire"), ("ori canai", "roti canai"),
-              ("woke up morning", "Workout morning"), ("has a physiotherapist", "as a physiotherapist"), ("kota tinggi", "Kota Tinggi"),
-              ("johor baru", "Johor Bahru"), ("untuk pekerja", "untuk bekerja"), ("punya masa", "punya muscle"), ("form file", "form five"),
-              ("kita patience", "kita patient"), ("boleh rate", "boleh relate"), ("access patient", "assess patient"),
-              ("cik amirul", "Encik Amirul"), ("treatment kebersemangat", "treatment"), ("sebab punya injury-injury", "sports punya injury-injury"),
-              ("urban sport", "Urban Sports"), ("amirul rahmal", "Amirul Akmal"), ("so maksudnya", "So, maksudnya"), ("punya asi tu", "punya activity tu")]
+PHRASE_FIX = [("puan myam", "Puan Yamuna"), ("ms yamuna", "Ms Yamuna"), ("miss yamuna", "Ms Yamuna"), ("madam yamuna", "Madam Yamuna"),
+              ("missing you told me", "Ms Yamuna told me"), ("she's one yamuna", "she's Puan Yamuna"),
+              ("the nagatagapal main journey", "the main journey"), ("settle down in care", "settle down in KL"),
+              ("from care to jb", "from KL to JB"), ("from jb yes i don't care to jb", "from KL to JB"), ("2092 2026", "2019 to 2026"),
+              ("chat gpt", "ChatGPT"), ("army role", "Amirul"), ("the trapeze", "sports therapist"), ("vd training", "did training"),
+              ("ha ni air boleh tidur tau air tak ada sakit", "hari ni I boleh tidur tau, I tak ada sakit"),
+              ("kalau you rasa air boleh ke", "kalau you rasa, eh, boleh ke"), ("but then tashola", "but then let's say"),
+              ("the bachan", "the bacaan"), ("terbal sports", "Urban Sports"), ("herbal spas demo", "Urban Sports & Rehab Centre"),
+              ("herbal spas rehab", "Urban Sports & Rehab Centre"), ("urban spots", "Urban Sports"), ("urban spot", "Urban Sports"),
+              ("urban sports study health center", "Urban Sports & Rehab Centre"), ("has a physio", "as a physio"),
+              ("urban links", "urban means"), ("lady boss", "lady boss"), ("gen z", "Gen Z"), ("i have arab", "I have Arif"),
+              ("urban sports and rehab center", "Urban Sports & Rehab Centre"), ("urban sports & rehab center", "Urban Sports & Rehab Centre"),
+              ("urban sports and rehab centre", "Urban Sports & Rehab Centre"), ("urban sports & rehab centre", "Urban Sports & Rehab Centre"),
+              ("being a fresh it's fresh great it swears it's very big", "being a fresh grad, it's very big"),
+              ("being a physical okay rather than saying being a physiotherapy", "being a physio okay rather than saying being a physio"),
+              ("but then he was an on-field", "but then I was an on-field"), ("to open open spots", "to open Urban Sports"),
+              ("then roja b c", "then rojak"), ("came in english actually like", "came in actually, like"),
+              ("with the styles and everyone", "with the staff and everyone"), ("the sales party", "the sales part"),
+              ("marketing party", "marketing part"), ("is my patience because", "is my patients because"),
+              ("with your patience", "with your patients"), ("pay with your son", "play with your son"),
+              ("pukul nang", "pukul enam"), ("how long the cat the problem", "how long they had the problem"),
+              ("as what physio access so my access", "as what physio assess so my assessment"),
+              ("doing incentive so we don't have feet", "doing in centre so we don't have field"), ("don't have fee", "don't have field"),
+              ("a big feel", "a big field"), ("other physical centers", "other physio centres"),
+              ("this feel this physio feel", "this field this physio field"), ("the physio fight first", "the physio side first"),
+              ("very relaxed grunted", "very relaxed, take for granted"), ("they just look with the flow", "I just go with the flow"),
+              ("we got signers to help", "we are assigned to help"), ("it like blew to this way", "it like grew this way"),
+              ("go for these causes", "go for these courses"), ("puganes with the amirul", "Puganes, without Amirul"),
+              ("in your throat of your journey", "throughout your journey"), ("none god teaches", "no God teaches"),
+              ("i rather you the truth", "I'd rather tell you the truth"), ("after designing things", "after deciding things"),
+              ("rehab center podcast", "Rehab Centre Podcast")]
 # line-level regex fixes (case-insensitive)
-SUB_FIX = [(r"\b(support|sports?) (therapist|terapis|therapy|terapi|terapin)\b", r"sports therapist"),
-           (r"\bsports therapists\b", "sports therapist"), (r"\bUrban Sports Sports\b", "Urban Sports"),
-           (r"\bsupport science\b", "sports science"), (r"\burban sports? (and|&) rehab cent(er|re)\b", "Urban Sports & Rehab Centre")]
+SUB_FIX = [(r"\burban sports? (and|&) (rehab|rehabilitation) cent(er|re)\b", "Urban Sports & Rehab Centre"),
+           (r"\bUrban Sports Sports\b", "Urban Sports"), (r"\bsports? (and|&) rehab cent(er|re)\b", "Sports & Rehab Centre"),
+           (r"\b(support|sports?) (therapist|terapis)\b", "sports therapist")]
 
 
 def px(v):
@@ -99,8 +126,8 @@ def card(kind):
         for k, line in enumerate(EPISODE):
             d.text((cx, S(772 + int(size * 1.08) * k)), line, font=F(FB, S(size)), fill=MIC_BLUE if k == 0 else NAVY, anchor="mm")
         d.text((cx, S(772 + int(size * 1.08) + 82)), EPISODE_SUB, font=F(FB, S(52)), fill=MIC_GREEN, anchor="mm")
-        d.text((cx, S(1010)), "bersama Amirul (Sports Therapist)", font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
-        d.text((cx, S(1054)), "& Puga (Fisioterapis)", font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
+        for k, g in enumerate(GUESTS):
+            d.text((cx, S(1010 + 44 * k)), g, font=F(FBOLD, S(36)), fill=(70, 90, 110), anchor="mm")
         d.text((cx, S(1112)), "dipersembahkan oleh", font=F(FBOLD, S(28)), fill=(120, 130, 145), anchor="mm")
         urb = rgba("badge_urban.png", S(170)); im.paste(urb, (cx - urb.width // 2, S(1134)), urb)
     else:
@@ -183,11 +210,11 @@ def cells(hexm):
     return np.nonzero(m)
 
 
-def head_bottom(heads, t0, t1, z):
-    """Lowest head pixel (1080x1920, after punch-in) in source time t0..t1 (head map has 3 samples/s)."""
+def head_top(heads, t0, t1, z):
+    """Highest head pixel (1080x1920, after punch-in) in source time t0..t1 (head map has 3 samples/s)."""
     ts = heads["t"]; i0, i1 = np.searchsorted(ts, t0 - 0.2), np.searchsorted(ts, t1 + 0.2)
-    ys = [heads["y1"][i] for i in range(i0, i1) if heads["y1"][i] > 0]
-    return punch_y(max(ys), z) if ys else 0
+    ys = [heads["y0"][i] for i in range(i0, i1) if heads["y1"][i] > 0]
+    return punch_y(min(ys), z) if ys else 1920
 
 
 def build_subs(words, timeline, heads, path):
@@ -245,13 +272,13 @@ def build_subs(words, timeline, heads, path):
         end = ev[-1]["e"] + 0.35
         if k + 1 < len(events):
             end = min(end, events[k + 1][0]["s"] - 0.02)
-        # placement: under the lowest head seen while this subtitle is on screen
-        hb = max(head_bottom(heads, x["src"] - 0.1, x["src"] + 0.4, x["z"]) for x in ev)
-        top = max(SUB_TOP, int(hb + 30))
-        if top > SUB_TOP:
+        # placement: bottom of the text block 30 px above the highest head seen while this subtitle is on screen
+        ht = min(head_top(heads, x["src"] - 0.1, x["src"] + 0.4, x["z"]) for x in ev)
+        bot = min(SUB_BOTTOM, int(ht - 30))
+        if bot < SUB_BOTTOM:
             moved += 1
-        top = min(top, SUB_MAX_TOP)
-        lines.append(f"Dialogue: 0,{ass_time(ev[0]['s'])},{ass_time(max(end, ev[-1]['e']))},Sub,,0,0,0,,{{\\pos({CX},{top})}}{txt}")
+        bot = max(bot, SUB_MIN_BOTTOM)
+        lines.append(f"Dialogue: 0,{ass_time(ev[0]['s'])},{ass_time(max(end, ev[-1]['e']))},Sub,,0,0,0,,{{\\pos({CX},{bot})}}{txt}")
     head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -261,7 +288,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter Display,60,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,6,2,8,0,0,0,1
+Style: Sub,Inter Display,60,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,6,2,2,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -310,7 +337,7 @@ def main(mezz, audio, words_path, edl_path, heads_path, assets, build, out_path)
     words = [w for w in json.load(open(words_path)) if w["s"] is not None]
     segs = json.load(open(edl_path))["segments"]
     hm = json.load(open(heads_path))
-    heads = {"t": np.array([r[0] for r in hm]), "y1": [r[4] if len(r) > 1 else 0 for r in hm],
+    heads = {"t": np.array([r[0] for r in hm]), "y0": [r[2] if len(r) > 1 else 1920 for r in hm], "y1": [r[4] if len(r) > 1 else 0 for r in hm],
              "cells": [cells(r[6] if len(r) > 6 else "") for r in hm]}
     cold = [s for s in segs if s["kind"] == "cold"]; mainl = [s for s in segs if s["kind"] == "main"]
 

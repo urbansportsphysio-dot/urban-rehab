@@ -1,4 +1,9 @@
-"""Build edl.json for the full Healing Mic episode (Puga & Amirul) from the joined word list (prep.py).
+"""Build edl.json for the full Healing Mic episode (Puga & Yamuna) from the joined word list (prep.py).
+Same as healing-mic-amirul-full/auto_plan.py plus:
+  "retext": [{"near", "from", "to", "text"}] replaces a misheard / Whisper-translated word range with the spoken words
+  (times spread evenly over the range); the corrected list is written as words_fixed.json next to edl.json and is
+  what render_full.py must be given (edl word indices refer to it).
+  A pause with a whole word inside it (a quiet word under the -30 dB threshold) is not cut.
 
 Automatic clean-up: fillers (uh/um/...), immediate stutters ("most of most of" -> "most of"),
 pauses > MAXGAP (compressed). Manual edits live in cuts.json, addressed by PHRASE near an approximate source time:
@@ -45,6 +50,25 @@ def split_pauses(segs, W, sil):
 def main(aligned, cuts_path, out_path, sil_path=None):
     W = [w for w in json.load(open(aligned)) if w["s"] is not None]  # keep transcript order (aligned times can overlap)
     cuts = json.load(open(cuts_path))
+    for c in cuts.get("retext", []):
+        n = len(W)
+        def find0(phrase, near, start=0, win=40):
+            p = [norm(x) for x in phrase.split()]
+            best = None
+            for i in range(start, n - len(p) + 1):
+                if abs(W[i]["s"] - near) <= win and [norm(W[i + k]["w"]) for k in range(len(p))] == p:
+                    if best is None or abs(W[i]["s"] - near) < abs(W[best]["s"] - near):
+                        best = i
+            assert best is not None, f"retext phrase not found near {near}s: {phrase!r}"
+            return best
+        a = find0(c["from"], c["near"]); b = find0(c["to"], c["near"], start=a) + len(c["to"].split()) - 1
+        t0, t1, new = W[a]["s"], W[b]["e"], c["text"].split()
+        d = (t1 - t0) / len(new)
+        W[a:b + 1] = [dict(w=x, s=round(t0 + k * d, 3), e=round(t0 + (k + 1) * d - 0.02, 3), p=1.0, ss=int(k == 0 and W[a].get("ss", 0)))
+                      for k, x in enumerate(new)]
+        print(f"retext {t0:.1f}-{t1:.1f}s: {c['text'][:70]}")
+    import os
+    json.dump(W, open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "words_fixed.json"), "w"), ensure_ascii=False)
     n = len(W); drop = [False] * n; why = [""] * n
     for i, w in enumerate(W):
         if norm(w["w"]) in FILLERS:
@@ -120,6 +144,8 @@ def main(aligned, cuts_path, out_path, sil_path=None):
     if sil_path:
         import numpy as np
         sil = [tuple(r) for r in np.loadtxt(sil_path, ndmin=2) if r[1] >= 0.4]
+        ws_ = np.array([(w["s"], w["e"]) for w in W])
+        sil = [(e, d) for e, d in sil if not np.any((ws_[:, 0] >= e - d) & (ws_[:, 1] <= e))]  # a whole word inside: quiet word, keep
         before = sum(s["out"] - s["in"] for s in main_segs)
         main_segs = split_pauses(main_segs, W, sil)
         print(f"pauses: {before - sum(s['out'] - s['in'] for s in main_segs):.1f}s removed")

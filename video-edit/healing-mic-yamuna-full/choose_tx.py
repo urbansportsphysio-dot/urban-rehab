@@ -21,7 +21,7 @@ BM = set("saya kami kita dia awak nak tak tidak ni tu kan lah dengan dekat ada y
          "kenapa macam mana sikit dulu sekarang".split())
 COLLOQ = set("nak tak ni tu kan lah dekat dah pun macam pasal kat lepas punya memang camne cakap".split())
 FORMAL = set("anda kemudian setelah bagaimana mempunyai bahawa tersebut sehingga mereka sedang telah ingin ibu ayah pekerjaan "
-             "sebenarnya selepas apabila kerana".split())
+             "sebenarnya selepas apabila kerana mengapa tetapi adalah berkata baiklah lakukan lakukannya menjadi seperti".split())
 
 
 def toks(t):

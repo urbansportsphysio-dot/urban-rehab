@@ -1,0 +1,94 @@
+{
+ "_note": "times are on the joined timeline (offsets.json: 0127 at 400.3 s, 0128 741.2, 0129 1987.2, 0130 2303.4, 0132 2462.3)",
+ "retext": [
+  {
+   "near": 45,
+   "from": "kami nak membuat",
+   "to": "choose Urban Sports and Rehab Centre.",
+   "text": "kami nak membuat ataupun nak tanya dia sebab soalan about her journey in the opening of Urban Sports & Rehab Centre and then serba sedikit berkaitan dengan her background and then why she became a physio and what makes her to choose Urban Sports & Rehab Centre."
+  },
+  {
+   "near": 62,
+   "from": "So with us, let's welcome",
+   "to": "Miss Nyamuna.",
+   "text": "So with us, let's welcome Puan Yamuna, the founder of Urban Sports & Rehab Centre. Ms Yamuna,"
+  },
+  {
+   "near": 1960,
+   "from": "how to be active for like the past",
+   "to": "start with baby step",
+   "text": "how to be active for like the past so many years, people ask me how I'm so active, then I tell them start with baby step"
+  },
+  {
+   "near": 266,
+   "from": "Dia kata, baiklah.",
+   "to": "dia menangis.",
+   "text": "He said okay fine, but still cry."
+  }
+ ],
+ "cold_open": [
+  {
+   "near": 231,
+   "from": "every day I call my father",
+   "to": "cannot take it this job",
+   "why": "hook: crying to her father every day in her first job"
+  },
+  {
+   "near": 2133,
+   "from": "the more you complain,",
+   "to": "negativity you attract",
+   "why": "hook: complaining attracts negativity"
+  },
+  {
+   "near": 3066,
+   "from": "it's okay to feel down you are human",
+   "to": "snap up. Come on.",
+   "why": "hook: it's okay to feel down, then snap up"
+  },
+  {
+   "near": 906,
+   "from": "always remember why we started",
+   "to": "why we started this",
+   "why": "hook: always remember why we started"
+  }
+ ],
+ "drop": [
+  {
+   "near": 6,
+   "from": "Terima kasih.",
+   "to": "Terima kasih.",
+   "why": "Whisper hallucination on room tone before the intro"
+  },
+  {
+   "near": 350,
+   "from": "So, kalau macam nak open",
+   "to": "look at this. Cut.",
+   "why": "take stopped ('Cut'); the house-call question is asked again at the start of IMG_0127"
+  },
+  {
+   "near": 728,
+   "from": "Okay, so now Ms. Yamuna said",
+   "to": "that I have... Okay.",
+   "win": 30,
+   "why": "question re-asked at the start of IMG_0128"
+  },
+  {
+   "near": 1983,
+   "from": "See you in a bit.",
+   "to": "See you in a bit.",
+   "why": "aside at the end of the take"
+  },
+  {
+   "near": 2285,
+   "from": "i have this stuff called",
+   "to": "zero, possible, possible.",
+   "why": "false start (name slip); the story starts again in IMG_0130"
+  },
+  {
+   "near": 2450,
+   "from": "okay i like to give another",
+   "to": "this one all right",
+   "why": "example is started again at the start of IMG_0132"
+  }
+ ]
+}
