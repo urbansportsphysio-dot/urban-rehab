@@ -1,10 +1,19 @@
 # The Healing Mic: full episode with Puan Yamuna (founder), host Puga
 
-**Status:** final rendering (client: "Betulkan dan render final", 29 Dec 2026).
+**Status:** FINAL delivered 29 Dec 2026 (client: "Betulkan dan render final").
 **Source:** Drive folder "podcast about Ms Yamuna": `IMG_0126`, `0127`, `0128`, `0129`, `0130`, `0132` (.MOV, 56:24 in all;
 there is no IMG_0131 in the folder). iPhone 4K HLG portrait (0126-0130 59.94 fps stereo, 0132 30 fps mono), one camera
 moving between the two-shot and close-ups of Ms Yamuna. Host: Puga (fisioterapis), mostly BM with English; guest: Malaysian English with some BM.
-**Result:** 56:24 → about 50:35 (cold open 0:17 + title card 0:04 + conversation 50:17 + end card 0:05).
+**Result:** 56:24 → 50:43 (cold open 0:17 + title card 0:04 + conversation + end card 0:05).
+
+## Final (29 Dec 2026)
+- `HealingMic_Full_Yamuna_FINAL_master.mp4`: 1080x1920 30 fps x264 CRF 17, 3042.6 s, -13.6 LUFS integrated, 3.0 GB.
+  Send copy `HealingMic_Full_Yamuna_FINAL.mp4`: HEVC 1600k (max 2400k) + AAC 160k.
+- Title "Founder of Urban Sports & Rehab Centre: Perjalanan, Cabaran dan Impian"; guests line
+  "bersama Puan Yamuna (Pengasas) & Puganesheswary (Fisioterapis)". Names fixed in subs: Puganesheswary, Roshini, Arif, Afifah.
+- 1457 subtitle events, 287 moved up above a head. Face audit (final subs on the 540 clean render): 0 of 30,319 head frames.
+- tiktok_safe sheet at 5 14 19 25 120 900 1800 2400 2700 3000 3038 s: clean.
+- Still unconfirmed by ear: "pukul enam", "UAE ladies match team", "bank CEOs".
 
 ## Format (same as `healing-mic-amirul-full`, with one layout change)
 - Podcast style: subtitles + logos only, no motion graphics. Subtitles in the speakers' own words.
