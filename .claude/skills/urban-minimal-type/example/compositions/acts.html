@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ffc83d; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ffc83d; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    #a1i { top: 290px; width: 140px; height: 140px; }
+    #a1n { top: 300px; left: 290px; }
+    #a1t { top: 446px; font-size: 72px; }
+    #a2i { top: 290px; width: 140px; height: 140px; }
+    #a2n { top: 300px; left: 290px; }
+    #a2t { top: 446px; font-size: 72px; }
+    #a3i { top: 290px; width: 140px; height: 140px; }
+    #a3n { top: 300px; left: 290px; }
+    #a3t { top: 446px; font-size: 62px; }
+  </style>
+  <div id="root" data-composition-id="acts" data-width="1080" data-height="1920">
+    <svg id="a1i" class="ic" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M10 40 L130 40 L130 62 L10 62 Z" /><path pathLength="1" d="M22 62 L22 92 M40 62 L40 92 M58 62 L58 92 M76 62 L76 92 M94 62 L94 92 M112 62 L112 92" /></svg>
+    <div id="a1n" class="k">01 / 03</div>
+    <div id="a1t" class="t">sikat rambut</div>
+    <svg id="a2i" class="ic" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M20 50 L70 26 L120 50 L120 104 L70 128 L20 104 Z" /><path pathLength="1" d="M20 50 L70 74 L120 50 M70 74 L70 128" /></svg>
+    <div id="a2n" class="k">02 / 03</div>
+    <div id="a2t" class="t">angkat barang</div>
+    <svg id="a3i" class="ic" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M8 30 L132 30 M8 76 L132 76" /><path pathLength="1" d="M70 136 L70 92 M52 110 L70 92 L88 110" /><path pathLength="1" d="M92 30 L92 6 L122 6 L122 30" /></svg>
+    <div id="a3n" class="k">03 / 03</div>
+    <div id="a3t" class="t">ambil barang<br>di tempat tinggi</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    up("#a1n", 0.79); draw("#a1i path", 0.79, 0.5); up("#a1t", 0.8500000000000001);
+    out(["#a1i", "#a1n", "#a1t"], 1.51);
+    up("#a2n", 1.73); draw("#a2i path", 1.73, 0.5); up("#a2t", 1.79);
+    out(["#a2i", "#a2n", "#a2t"], 2.77);
+    up("#a3n", 2.99); draw("#a3i path", 2.99, 0.5); up("#a3t", 3.0500000000000003);
+    out(["#a3i", "#a3n", "#a3t"], 5.6);
+    window.__timelines["acts"] = tl;
+  </script>
+</template>

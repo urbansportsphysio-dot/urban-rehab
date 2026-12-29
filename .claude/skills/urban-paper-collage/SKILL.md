@@ -1,6 +1,6 @@
 ---
 name: urban-paper-collage
-description: Urban Sports & Rehab Centre house video format — the "paper collage / typewriter" edit (first used on physio-otot-tegang-v3). Use for every new Urban Rehab talking-head video unless the owner asks for another style. Covers the whole job from Google Drive footage to preview and render, with a reusable kit (fonts, sounds, plates, captions, end card).
+description: Urban Sports & Rehab Centre house video format — the "paper collage / typewriter" edit (first used on physio-otot-tegang-v3). Was the house format until 2026-12-29; tips videos now use urban-minimal-type. Use this only when the owner asks for the paper collage look. Covers the whole job from Google Drive footage to preview and render, with a reusable kit (fonts, sounds, plates, captions, end card).
 ---
 
 # Urban Rehab house format: paper collage + typewriter

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ffc83d; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ffc83d; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    #h1 { top: 300px; font-size: 60px; }
+    #h2 { top: 372px; font-size: 116px; }
+    #hb { top: 500px; width: 560px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="h1" class="t">Angkat tangan je,</div>
+    <div id="h2" class="t y">bahu sakit?</div>
+    <div id="hb" class="bar"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    tl.set("#h1", { opacity: 1 }, 0);
+    up("#h2", 0.05);
+    line("#hb", 2.62);
+    out(["#h1", "#h2", "#hb"], 3.45);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

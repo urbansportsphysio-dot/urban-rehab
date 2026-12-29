@@ -1,7 +1,8 @@
 # Design log — Urban Rehab videos
 
-House format from 2026-12-02: #3 (paper collage + typewriter) — see `.claude/skills/urban-paper-collage/`.
-Every new video keeps that format but must differ from the ones below in its details (illustration, collage photos, beat layout, music).
+House format for tips videos from 2026-12-29: #9 (minimal kinetic type) — see `.claude/skills/urban-minimal-type/`.
+Before that (2026-12-02 → 12-23): #3 paper collage + typewriter — `.claude/skills/urban-paper-collage/` (use only if the owner asks).
+Every new video keeps the format but must differ from the ones below in its details (accent colour, icons, beat layout, music).
 Read this before designing; add a row when a video is done.
 
 | # | Project | Date | Look | Palette | Type | Graphic device | Transitions | Captions |
