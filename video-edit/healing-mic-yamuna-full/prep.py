@@ -21,10 +21,14 @@ def nframes(path):
 
 
 def main(work, orig):
-    offs, t = {}, 0.0
-    for c in CLIPS:
-        offs[c] = round(t, 4); t += nframes(os.path.join(work, f"mezz_{c}.mp4")) / FPS
-    json.dump(offs, open(os.path.join(work, "offsets.json"), "w"), indent=1)
+    op = os.path.join(work, "offsets.json")
+    if os.path.exists(op):  # written once while the per-clip mezzanines existed (they are deleted after joining)
+        offs = json.load(open(op)); t = nframes(os.path.join(work, "mezz_all.mp4")) / FPS
+    else:
+        offs, t = {}, 0.0
+        for c in CLIPS:
+            offs[c] = round(t, 4); t += nframes(os.path.join(work, f"mezz_{c}.mp4")) / FPS
+        json.dump(offs, open(op, "w"), indent=1)
     W = []
     for c in CLIPS:
         off = offs[c]
@@ -52,6 +56,8 @@ def main(work, orig):
     os.remove(rawp)
     if "--no-video" in sys.argv:
         return print(f"{len(W)} words, audio only", offs)
+    if os.path.exists(os.path.join(work, "mezz_all.mp4")):
+        return print(f"{len(W)} words (mezz_all.mp4 already joined)", offs)
     lst = os.path.join(work, "mezz.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(os.path.join(work, f'mezz_{c}.mp4'))}'\n" for c in CLIPS))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", os.path.join(work, "mezz_all.mp4")], check=True)
