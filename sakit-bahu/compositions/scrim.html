@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #sc { position: absolute; left: 0; top: 0; width: 1080px; height: 760px;
+      background: linear-gradient(180deg, rgba(8, 10, 14, 0.62) 0%, rgba(8, 10, 14, 0.42) 45%, rgba(8, 10, 14, 0) 100%); }
+    #sb { position: absolute; left: 0; top: 1000px; width: 1080px; height: 400px;
+      background: linear-gradient(180deg, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.28) 50%, rgba(8, 10, 14, 0) 100%); }
+  </style>
+  <div id="root" data-composition-id="scrim" data-width="1080" data-height="1920">
+    <div id="sc" data-layout-ignore></div>
+    <div id="sb" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#sc", "#sb"], { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    window.__timelines["scrim"] = tl;
+  </script>
+</template>

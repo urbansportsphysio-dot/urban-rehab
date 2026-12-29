@@ -46,3 +46,8 @@ hamstring-strain/renders/
 testimoni-kim/.hyperframes/
 testimoni-kim/renders/
 !testimoni-kim/assets/**
+.media-in9/
+sakit-bahu/.hyperframes/
+sakit-bahu/renders/
+sakit-bahu/.media/
+!sakit-bahu/assets/**

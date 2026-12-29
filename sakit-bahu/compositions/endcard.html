@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #end-white { position: absolute; inset: 0; background: #ffffff; box-shadow: 0 -20px 40px rgba(0,0,0,0.25); }
+    #end-logo { position: absolute; left: 340px; top: 196px; width: 400px; height: auto; }
+    .end-t { position: absolute; left: 140px; width: 800px; text-align: center; font-family: "Montserrat", sans-serif; white-space: nowrap; }
+    #end-l1 { top: 616px; font-size: 46px; line-height: 1.16; font-weight: 800; color: #111111; }
+    #end-l2 { top: 748px; font-size: 28px; font-weight: 600; color: #6b6b6b; }
+    #end-wa { position: absolute; left: 310px; top: 816px; width: 460px; height: 76px; border-radius: 16px; background: #1a9a3f;
+      box-shadow: 0 10px 22px rgba(26, 154, 63, 0.35); color: #ffffff; font-family: "Montserrat", sans-serif; font-weight: 800;
+      font-size: 34px; line-height: 76px; text-align: center; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="end-white"></div>
+    <img id="end-logo" src="assets/logo.png" alt="Urban Sports &amp; Rehab Centre" />
+    <div id="end-l1" class="end-t">Sakit dah lama?<br />Jangan tunggu lagi.</div>
+    <div id="end-l2" class="end-t">Lagi lama tunggu, lagi lama nak pulih.</div>
+    <div id="end-wa">WhatsApp 017-800 8083</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a clean white page slides up over the last shot and becomes the card
+    tl.fromTo("#end-white", { y: 2000, rotation: 4 }, { y: 0, rotation: 0, duration: 0.36, ease: "power3.out" }, 0.05);
+    tl.fromTo("#end-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 0.3);
+    tl.fromTo("#end-l1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.75);
+    tl.fromTo("#end-l2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.0);
+    tl.fromTo("#end-wa", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 1.45);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

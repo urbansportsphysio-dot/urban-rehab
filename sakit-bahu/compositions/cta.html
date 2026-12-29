@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ffc83d; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ffc83d; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    #u1 { top: 300px; font-size: 76px; }
+    #u2 { top: 384px; font-size: 76px; }
+    #u0 { top: 492px; color: #ffc83d; }
+    #v1 { top: 300px; font-size: 64px; }
+    #v2 { top: 376px; font-size: 104px; }
+    #vb { top: 498px; width: 520px; }
+    #w1 { top: 330px; font-size: 76px; }
+    #w2 { top: 420px; font-size: 76px; }
+    #wa { position: absolute; left: 470px; top: 420px; width: 90px; height: 90px; overflow: visible; }
+    #wa path { fill: none; stroke: #ffc83d; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="u0" class="k">bantu kurangkan sakit</div>
+    <div id="u1" class="t">Urban Sports &amp;</div>
+    <div id="u2" class="t">Rehab Centre</div>
+    <div id="v1" class="t">kembali aktif</div>
+    <div id="v2" class="t y">macam biasa.</div>
+    <div id="vb" class="bar"></div>
+    <div id="w1" class="t">Link di <span class="y">bio</span></div>
+    <div id="w2" class="t">Follow untuk tips</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    up("#u1", 0.31);
+    up("#u2", 0.87);
+    up("#u0", 2.6);
+    out(["#u0", "#u1", "#u2"], 4.6);
+    up("#v1", 5.49);
+    up("#v2", 6.15);
+    line("#vb", 7.1);
+    out(["#v1", "#v2", "#vb"], 7.75);
+    up("#w1", 8.15);
+    up("#w2", 9.47);
+    out(["#w1", "#w2"], 12.2);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
