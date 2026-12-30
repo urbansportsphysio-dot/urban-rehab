@@ -122,3 +122,31 @@ Client: many hooks cut the sentence before the next clip; make the design simple
   - **06:** the retranscription doesn't hear "okay" after "started this", so that caption word is dropped
     (`SRC_FIX` 909.43).
 - Graphic handoffs: `fade_out` now ends at `t_end` (0.12 s), so two graphics in the same band never overlap mid-switch.
+
+## Final (31 Dec 2026)
+Client: "Render final, dan masukkan sekali thumbnail dekat setiap video. Lepastu beri caption untuk tiktok sekali".
+- 15 finals `$S/out/final/HMY_Short_<id>_FINAL.mp4`:
+  - 1080x1920, 30 fps, x264 CRF 16, AAC 192k;
+  - -13.6 to -14.7 LUFS, true peak ≤ -1.4 dB;
+  - 38–61 s, 38–61 MB each.
+- QA:
+  - Face audit 0 frames in all 15.
+  - `tiktok_safe.py` on the finals (cover frame included) is clean.
+- **Thumbnail in the video:** `comp --cover <png>` writes the 9:16 cover as the first `COVER_F = 9` frames (0.3 s)
+  straight into the encoder, so there's no second encode. The audio gets `adelay` 300 ms after loudnorm; measured voice
+  onset 0.302 s vs 0.002 s in the preview.
+- **Covers:** `cover.py` (Node Playwright via `shot.js`), `$S/out/covers/HMY_Short_<id>_cover_916.png` and
+  `_cover_34.jpg` (1080x1440, crop from y 180–200).
+  - Logo, "THE HEALING MIC · PUAN YAMUNA" eyebrow, navy title card with one gold word, and the line "Pengasas Urban
+    Sports & Rehab Centre".
+  - The title is fitted (100 → 76 px) to end ≥ 74 px above the head top (30 px margin + 44 px card shadow).
+  - Audit: 0 px on the head and 0 px within 30 px of it, for all 15.
+- **Cover frames:** `$S/yshorts/cov/pick.py` scores the 1 fps face scan (smile, blink, jaw, yaw, size), then refines
+  at 0.1 s on sharpness.
+  - 01–07, 09 and 15 come from their own clips.
+  - 08, 10, 11, 12 and 14 use smiling face-on frames from elsewhere in the episode (191.4, 86.5, 482.7, 2012.4 and
+    380.1 s).
+  - 13 uses 593.4 s, because she faces Puga throughout that clip.
+- **Captions:** `CAPTIONS.md` (TikTok / IG, BM, each with its Kevin MacLeod CC BY 4.0 credit and a posting order).
+  - In 13 the caption avoids "senior", because that word is still unconfirmed (the chip in the video reads
+    "KINI: SENIOR SPORTS THERAPIST").
