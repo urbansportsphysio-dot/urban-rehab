@@ -52,3 +52,8 @@ sakit-bahu/renders/
 sakit-bahu/.media/
 !sakit-bahu/assets/**
 __pycache__/
+.media-in10/
+warm-up/.hyperframes/
+warm-up/renders/
+warm-up/.media/
+!warm-up/assets/**

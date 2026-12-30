@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ff6b5b; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ff6b5b; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #ff6b5b; margin-right: 22px; vertical-align: 10px; }
+
+  </style>
+  <div id="root" data-composition-id="shoe" data-width="1080" data-height="1920">
+    <div id="s0" class="k" style="top: 430px;">ramai orang</div>
+    <svg id="si" class="ic" style="top: 330px; width: 120px; height: 120px;" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M12 100 L12 56 L42 56 C52 72 74 76 96 78 C116 80 130 88 130 104 L12 104 Z" /><path pathLength="1" d="M36 64 L48 56 M48 74 L60 66 M60 80 L72 72" /></svg>
+    <div id="s1" class="t" style="top: 476px; font-size: 60px;">pakai kasut,</div>
+    <div id="s2" class="t y" style="top: 548px; font-size: 60px;">terus main.</div>
+    <div id="s3" class="t" style="top: 470px; font-size: 60px;">tak nak</div>
+    <div id="s4" class="t y" style="top: 540px; font-size: 96px;">warm up.</div>
+    <div id="s5" class="k" style="top: 664px;">ini yang kena cegah</div>
+    <div id="s6" class="t" style="top: 470px; font-size: 96px;">warm up</div>
+    <div id="s7" class="t y" style="top: 576px; font-size: 96px;">dulu.</div>
+    <div id="s7b" class="bar" style="top: 690px; width: 240px;"></div>
+    <div id="s8" class="k" style="top: 430px;">kawan-kawan main</div>
+    <div id="s9" class="t" style="top: 476px; font-size: 60px;"><span class="dot"></span>badminton</div>
+    <div id="s10" class="t" style="top: 550px; font-size: 60px;"><span class="dot"></span>bola</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    up("#s0", 0.3);
+    draw("#si path", 2.3, 0.5); up("#s1", 2.42); up("#s2", 3.12);
+    out(["#s0", "#si", "#s1", "#s2"], 3.8);
+    up("#s3", 4.36); up("#s4", 4.6); up("#s5", 5.02);
+    out(["#s3", "#s4", "#s5"], 6.5);
+    up("#s6", 7.2); up("#s7", 7.74); line("#s7b", 8.0);
+    out(["#s6", "#s7", "#s7b"], 9.2);
+    up("#s8", 9.4); up("#s9", 10.42); up("#s10", 11.66);
+    out(["#s8", "#s9", "#s10"], 11.92);
+    window.__timelines["shoe"] = tl;
+  </script>
+</template>

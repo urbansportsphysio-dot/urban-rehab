@@ -30,12 +30,19 @@ review-card look of `testimoni-kim/` for patient testimonials.
 ## What changes every video (so no two look the same)
 
 Keep the format; change the content, and check `DESIGN-LOG.md` first:
-- the accent colour (used so far: yellow `#ffc83d` on sakit-bahu; next ideas: coral `#ff6b5b`, mint `#3ee0a1`, sky `#4cc3ff`, orange `#ff9a3c`),
+- the accent colour (used so far: yellow `#ffc83d` sakit-bahu, coral `#ff6b5b` warm-up; next ideas: mint `#3ee0a1`, sky `#4cc3ff`, orange `#ff9a3c`, lilac `#b98cff`),
 - the line icons (drawn for the topic: objects, body part, movement arrows),
 - the beat layout (counter list, dot list, big single statement, two-line question, number/stat, do vs don't),
 - which line gets the `impact` and the underline,
 - the music (new MusicGen prompt + seed every time, instrumental, calm under the voice),
 - the hook title (his strongest line, on frame 0).
+
+## Wide shots (face high in the frame)
+
+When he stands far back and the face sits at y ≈ 400–650 there is no room above the head. Do what `warm-up/` did:
+`make_index(..., wide=1.12, close=1.2, push=0.03, origin=(0, 0))` zooms every take about the top-left corner, which makes him
+bigger and pushes the face right/down; put the text in a left column (x 120 to ~40 px short of the face's left edge after zoom,
+y 330–720) and swap `scrim.html` for a left-side shade with a masked bottom fade (see `warm-up/compositions/scrim.html`).
 
 ## Standing rules from the owner (also in /CLAUDE.md)
 

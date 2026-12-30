@@ -1,0 +1,47 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ff6b5b; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ff6b5b; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #ff6b5b; margin-right: 22px; vertical-align: 10px; }
+
+  </style>
+  <div id="root" data-composition-id="why" data-width="1080" data-height="1920">
+    <div id="wk" class="k" style="top: 330px;">warm up bantu</div>
+    <svg id="w1i" class="ic" style="top: 390px; width: 110px; height: 110px;" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M82 8 L34 78 L68 78 L56 132 L106 56 L72 56 Z" /></svg>
+    <div id="w1n" class="k" style="top: 430px; left: 260px;">01 / 03</div>
+    <div id="w1a" class="t" style="top: 528px; font-size: 66px;">aktifkan</div>
+    <div id="w1b" class="t y" style="top: 602px; font-size: 66px;">muscle</div>
+    <svg id="w2i" class="ic" style="top: 390px; width: 110px; height: 110px;" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M112 74 A44 44 0 1 1 74 28" /><path pathLength="1" d="M62 12 L78 28 L62 44" /></svg>
+    <div id="w2n" class="k" style="top: 430px; left: 260px;">02 / 03</div>
+    <div id="w2a" class="t" style="top: 528px; font-size: 66px;">mobility</div>
+    <div id="w2b" class="t y" style="top: 602px; font-size: 66px;">bagus</div>
+    <svg id="w3i" class="ic" style="top: 390px; width: 110px; height: 110px;" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M20 70 A50 50 0 1 0 120 70 A50 50 0 1 0 20 70" /><path pathLength="1" d="M45 72 L63 90 L97 52" /></svg>
+    <div id="w3n" class="k" style="top: 430px; left: 260px;">03 / 03</div>
+    <div id="w3a" class="t" style="top: 528px; font-size: 66px;">muscle</div>
+    <div id="w3b" class="t y" style="top: 602px; font-size: 66px;">dah ready</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    up("#wk", 2.18);
+    draw("#w1i path", 3.02, 0.5); up("#w1n", 3.02); up("#w1a", 3.12); up("#w1b", 3.47);
+    out(["#w1i", "#w1n", "#w1a", "#w1b"], 5.18);
+    draw("#w2i path", 5.44, 0.5); up("#w2n", 5.44); up("#w2a", 5.54); up("#w2b", 5.89);
+    out(["#w2i", "#w2n", "#w2a", "#w2b"], 7.62);
+    draw("#w3i path", 7.880000000000001, 0.5); up("#w3n", 7.880000000000001); up("#w3a", 7.98); up("#w3b", 8.33);
+    out(["#wk", "#w3i", "#w3n", "#w3a", "#w3b"], 9.1);
+    window.__timelines["why"] = tl;
+  </script>
+</template>

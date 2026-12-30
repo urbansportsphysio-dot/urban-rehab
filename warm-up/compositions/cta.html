@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 600; src: url("assets/fonts/manrope-600.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Manrope", sans-serif; color: #ffffff; }
+    .t { position: absolute; left: 120px; white-space: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+    .k { position: absolute; left: 120px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); }
+    .y { color: #ff6b5b; }
+    .bar { position: absolute; left: 120px; height: 8px; border-radius: 4px; background: #ff6b5b; transform-origin: 0 50%; }
+    .ic { position: absolute; left: 120px; overflow: visible; }
+    .ic path, .ic rect, .ic circle, .ic line { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #ff6b5b; margin-right: 22px; vertical-align: 10px; }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="u0" class="k" style="top: 430px;">kami di</div>
+    <div id="u1" class="t" style="top: 476px; font-size: 60px;">Urban Sports</div>
+    <div id="u2" class="t" style="top: 544px; font-size: 50px;">&amp; Rehab Centre</div>
+    <div id="u3" class="k" style="top: 430px;">tekan link di bio</div>
+    <div id="u4" class="t" style="top: 476px; font-size: 66px;">book</div>
+    <div id="u5" class="t y" style="top: 548px; font-size: 66px;">appointment</div>
+    <div id="u6" class="t y" style="top: 476px; font-size: 96px;">follow</div>
+    <svg id="ui" class="ic" style="top: 330px; width: 110px; height: 110px;" viewBox="0 0 140 140" data-layout-ignore><path pathLength="1" d="M16 26 L124 26 L124 96 L62 96 L36 122 L38 96 L16 96 Z" /><path pathLength="1" d="M42 54 L98 54 M42 72 L80 72" /></svg>
+    <div id="u8" class="k" style="top: 430px;">ada sakit?</div>
+    <div id="u9" class="t" style="top: 476px; font-size: 66px;">komen</div>
+    <div id="u10" class="t y" style="top: 548px; font-size: 66px;">di bawah.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const up = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.45, ease: "power2.out" }, t);
+    up("#u0", 0.0); up("#u1", 0.32); up("#u2", 0.82);
+    out(["#u0", "#u1", "#u2"], 2.24);
+    up("#u3", 2.58); up("#u4", 3.38); up("#u5", 3.64);
+    out(["#u3", "#u4", "#u5"], 4.28);
+    up("#u6", 4.46);
+    out(["#u6"], 5.34);
+    draw("#ui path", 5.44, 0.45); up("#u8", 5.5); up("#u9", 6.56); up("#u10", 6.74);
+    out(["#ui", "#u8", "#u9", "#u10"], 7.74);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

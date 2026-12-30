@@ -99,16 +99,19 @@ def captions(out_dir, words, end, emph=(), accent="#ffc83d", max_words=3, max_ch
 ''')
     return len(groups)
 
-def make_index(project_dir, E, beats, takes, sfx, push=0.035, close=1.09, bed=0.16, bed_end=0.38, endcard=3.9):
+def make_index(project_dir, E, beats, takes, sfx, push=0.035, close=1.09, bed=0.16, bed_end=0.38, endcard=3.9, wide=1.0, origin=None):
     """E = talk length. beats = [(id, start)] in order (each lasts to the next, last to E).
-    takes = [(cut_time, face_x, face_y)]: every take alternates wide (1.0) / close (`close`) and drifts in by `push`.
+    takes = [(cut_time, face_x, face_y)]: every take alternates `wide` / `close` and drifts in by `push`, origin on the face.
+    origin=(x, y) instead scales every take about one fixed point - e.g. (0, 0) for a wide shot where the face sits high and
+    right: the zoom pushes the face down/right and opens a text column on the left (warm-up).
     sfx = [(id, file_stem, start, dur, vol)]; lanes are assigned so nothing overlaps on a lane."""
     END = round(E + endcard, 2)
     cam = []
     for i, (c, fx, fy) in enumerate(takes):
         nxt = takes[i + 1][0] if i + 1 < len(takes) else E
-        s0 = 1.0 if i % 2 == 0 else close
-        cam.append(f'      tl.set("#cam", {{ transformOrigin: "{fx}px {fy}px", scale: {s0} }}, {c}).to("#cam", {{ scale: {s0 + push:.3f}, duration: {nxt - c:.2f}, ease: "none" }}, {c});')
+        s0 = wide if i % 2 == 0 else close
+        if origin: fx, fy = origin
+        cam.append(f'      tl.set("#cam", {{ transformOrigin: "{fx}px {fy}px", scale: {s0} }}, {c}).to("#cam", {{ scale: {s0 + push:.3f}, duration: {int((nxt - c) * 100 - 1) / 100:.2f}, ease: "none" }}, {c});')
     hosts = []
     for i, (bid, st) in enumerate(beats):
         en = beats[i + 1][1] if i + 1 < len(beats) else E
