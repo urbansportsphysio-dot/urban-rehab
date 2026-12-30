@@ -66,6 +66,7 @@ HOOK_END = {"01_singapura": 236.93, "02_housecall": 332.60, "03_nama": 533.12, "
             "06_why": 909.70, "07_juggle": 1065.52, "08_sesi": 1292.83, "09_google": 1353.66, "10_student": 1681.82,
             "11_gerak": 1905.50, "12_complain": 2138.48, "13_amirul": 2383.12, "14_feeldown": 3068.90, "15_tidur": 2651.78}
 HOLD = 12
+COVER_F = 9                                 # thumbnail frames at the very start of the final (0.3 s)
 # EDL main segments patched for the shorts: in -> (new in, new out)
 SEG_FIX = {}
 
@@ -856,7 +857,7 @@ def punch(fr, z):
     return cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
 
 
-def comp(P, png_dir, out, final=False, audit=False):
+def comp(P, png_dir, out, final=False, audit=False, cover=None):
     import cv2
     from PIL import Image, ImageDraw, ImageFont
     build = os.path.join(os.path.dirname(os.path.abspath(out)), "build_" + P["id"])
@@ -885,6 +886,10 @@ def comp(P, png_dir, out, final=False, audit=False):
     checked, hits, worst = 0, [], 0
     last = np.zeros((H, W, 3), np.uint8)
     f = 0
+    if cover:       # the TikTok / IG thumbnail as the first COVER_F frames, so it can be picked as the cover frame
+        cv_img = np.asarray(Image.open(cover).convert("RGB").resize((W, H), Image.LANCZOS))
+        for _ in range(COVER_F):
+            ff.stdin.write(cv_img.tobytes())
     for p in P["pieces"]:
         rd = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{p['src']:.3f}", "-i", os.path.join(WORK, "mezz_all.mp4"), "-frames:v", str(p["n"]),
                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -916,7 +921,7 @@ def comp(P, png_dir, out, final=False, audit=False):
     while f < nf:
         f = write(ff, np.zeros((H, W, 3), np.uint8), png_dir, pngs, f, wm, None, False, hits, final)
     ff.stdin.close(); ff.wait()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", os.path.join(build, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", os.path.join(build, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11" + (f",adelay={int(COVER_F / FPS * 1000)}:all=1" if cover else ""),
                     "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     if audit:
         nh = sum(1 for h in hits if h[1] >= 0)
@@ -979,4 +984,5 @@ if __name__ == "__main__":
             now = json.loads(json.dumps({k: P[k] for k in ("pieces", "caps", "beats")}, default=float))
             if any(saved[k] != now[k] for k in now):     # the PNG overlay was rendered from this plan.json
                 sys.exit(f"{i}: the plan changed since the graphics were built; run build and render again")
-            comp(P, sys.argv[4], sys.argv[5], final="--final" in sys.argv, audit="--audit" in sys.argv)
+            cv = sys.argv[sys.argv.index("--cover") + 1] if "--cover" in sys.argv else None
+            comp(P, sys.argv[4], sys.argv[5], final="--final" in sys.argv, audit="--audit" in sys.argv, cover=cv)
