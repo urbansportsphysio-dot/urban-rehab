@@ -13,3 +13,8 @@ Scripts: `cut.py` (cut list + automatic pause trimming), `build_scenes.py` (scen
 
 ## Draft 1
 - Coral accent, left text column (wide-shot variant, see DESIGN-LOG row 10). Voice -13.6 LUFS, music ~20 dB under it.
+
+## Delivered
+- renders/warm-up-final.mp4 — 1080×1920, 30 fps, 59.87 s, -13.6 LUFS, peak -1.3 dB (same as draft 1, approved).
+- thumbnail/cover_916.jpg + cover_34.jpg (frame at 44.9 s, "MALAS WARM UP? / RISIKO INJURY TINGGI!", zoom 1.7).
+- CAPTION-TIKTOK.md.
