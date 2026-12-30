@@ -74,3 +74,17 @@ Batch: `$S/yshorts/render.sh <ids>` (build + HyperFrames PNGs, one at a time) an
 
 ## Music credit (put in the TikTok / IG caption)
 "<track>" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0
+
+## Preview QA (30 Dec 2026)
+- Face audit (MediaPipe head mask, every 3rd frame): **0 frames** with graphics on a head, in all 15.
+- `tiktok_safe.py` sheets (7 frames each, end card included): all text inside x 0.10–0.86, y 0.12–0.72.
+- `verify_short.py` (en) over every cut: no clipped words. In 01 the hook ends on "this job", which lands on the
+  silence before "like".
+- Loudness: -13.9 to -14.6 LUFS, true peak ≤ -1.4 dB.
+- Caption fixes after the first pass:
+  - Whisper's "..." and the "Grab it.." double stop are collapsed to one full stop.
+  - "air" → "ha," in 10_student (SRC_FIX at 1778.317 / 1779.177 / 1788.237).
+- Still to confirm with the client:
+  - 13_amirul "carry out the senior for this sports therapist" (maybe "session");
+  - 12_complain "grab it" (Whisper heard "craft it");
+  - 10_student "ha, boleh tidur tau, ha, tak sakit".

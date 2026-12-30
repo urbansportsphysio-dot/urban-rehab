@@ -51,9 +51,9 @@ COL = {"red": RED, "grn": GREEN, "yel": YEL, "blu": BLUE, "nav": "rgba(10,28,54,
 FG = {"yel": NAVY}
 BADGE = (119, 246, 78)                      # x, y, size
 EXTRA_FIX = {"Kerjaya": "kerjaya"}
-EXTRA_PHRASE = [("i should grab it grab it", "I should grab it. Grab it."), ("in this the sports therapist", "in sports therapist")]
+EXTRA_PHRASE = [("i should grab it grab it", "I should grab it. Grab it"), ("in this the sports therapist", "in sports therapist")]
 # single words fixed by their source start time; None drops the word (none needed yet)
-SRC_FIX = {}
+SRC_FIX = {1778.317: "ha,", 1779.177: "ha,", 1788.237: "Ha,"}   # Whisper heard the "ha" as "air"
 # piece edges set by hand where Whisper's word times are off: spec time -> source time
 A_FIX = {}
 B_FIX = {}
@@ -222,7 +222,7 @@ def plan(spec, words, segs, heads):
                 txt = w["w"].strip(); key = txt.lower().strip(".,?!")
                 if key in RF.WORD_FIX and w["w"] == next(x["w"] for x in words if x["s"] == w["src0"]):
                     txt = txt.lower().replace(key, RF.WORD_FIX[key])
-                txt = EXTRA_FIX.get(txt, txt)
+                txt = re.sub(r"\.{2,}", ".", EXTRA_FIX.get(txt, txt))     # Whisper's "..." trails read as a typo on screen
                 ow.append(dict(w=txt, s=r3(p["t0"] + max(0.0, w["s"] - x0)), e=r3(p["t0"] + min(x1, w["e"]) - x0), g=p["group"],
                                src=w["src0"], ss=w.get("ss", 0)))
     nz = lambda x: x.lower().strip(".,?!")
@@ -233,7 +233,7 @@ def plan(spec, words, segs, heads):
                 fw = frm.split()
                 if [nz(x["w"]) for x in ow[i:i + len(fw)]] == fw and len({x["g"] for x in ow[i:i + len(fw)]}) == 1:
                     tail = ow[i + len(fw) - 1]["w"]; punct = tail[len(nz(tail)):] if tail.lower().startswith(nz(tail)) else ""
-                    ow[i]["w"] = to + punct; ow[i]["e"] = ow[i + len(fw) - 1]["e"]
+                    ow[i]["w"] = re.sub(r"\.{2,}", ".", to + punct); ow[i]["e"] = ow[i + len(fw) - 1]["e"]
                     del ow[i + 1:i + len(fw)]
                     break
             i += 1
