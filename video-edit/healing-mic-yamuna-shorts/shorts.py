@@ -49,14 +49,23 @@ END = 3.8
 NAVY, BLUE, GREEN, YEL, RED, WH = "#0A1C36", "#104E8C", "#2E8B2C", "#FFD23F", "#D93030", "#FFFFFF"
 COL = {"red": RED, "grn": GREEN, "yel": YEL, "blu": BLUE, "nav": "rgba(10,28,54,0.92)"}
 FG = {"yel": NAVY}
+# "simple & elegant" style (31 Dec): white cards, navy text, one accent per graphic as a thin side stripe, gold for keywords
+INK, PAPER, MUTE, GOLD = "#0B1F3A", "rgba(252,250,246,0.97)", "#5B6B7C", "#FFD25E"
+ACC = {"red": "#D64545", "grn": "#2E8B2C", "yel": "#D9A520", "blu": "#1F5FA8", "nav": "#0B1F3A"}
 BADGE = (119, 246, 78)                      # x, y, size
 EXTRA_FIX = {"Kerjaya": "kerjaya"}
 EXTRA_PHRASE = [("i should grab it grab it", "I should grab it. Grab it"), ("in this the sports therapist", "in sports therapist")]
 # single words fixed by their source start time; None drops the word (none needed yet)
-SRC_FIX = {1778.317: "ha,", 1779.177: "ha,", 1788.237: "Ha,"}   # Whisper heard the "ha" as "air"
+SRC_FIX = {1065.42: None, 1778.317: "ha,", 1779.177: "ha,", 1788.237: "Ha,"}   # Whisper heard the "ha" as "air"
 # piece edges set by hand where Whisper's word times are off: spec time -> source time
 A_FIX = {}
 B_FIX = {}
+# the hook ends on a full sentence, cut on the real breath after it (source time; Whisper's word ends run ~0.2-0.3 s early
+# on this voice, which clipped the last word), then holds the last frame HOLD frames before the whoosh into the story
+HOOK_END = {"01_singapura": 236.93, "02_housecall": 332.60, "03_nama": 533.12, "04_atoz": 618.58, "05_suami": 698.69,
+            "06_why": 909.70, "07_juggle": 1065.52, "08_sesi": 1292.83, "09_google": 1350.10, "10_student": 1681.82,
+            "11_gerak": 1905.50, "12_complain": 2138.48, "13_amirul": 2383.12, "14_feeldown": 3068.90, "15_tidur": 2651.78}
+HOLD = 12
 # EDL main segments patched for the shorts: in -> (new in, new out)
 SEG_FIX = {}
 
@@ -170,10 +179,15 @@ def plan(spec, words, segs, heads):
             if x1 - x0 >= 0.1:
                 ref.append((x0, x1))
         subs = ref
+        last_hook = kind == "hook" and (a, b) == tuple(spec["hook"][-1][:2]) and spec["id"] in HOOK_END
+        if last_hook:
+            subs[-1] = (subs[-1][0], HOOK_END[spec["id"]])
         for k, (x0, x1) in enumerate(subs):
             cut = "start" if prev is None else ("hook2story" if kind == "story" and pieces[-1]["kind"] == "hook" and k == 0
                                                 else "story" if k == 0 and pieces[-1]["group"] != gi
                                                 else "jump" if x0 - prev > JUMP_GAP else "cont")
+            if cut == "hook2story":                 # freeze the last hook frame: the sentence lands before the cut
+                hp = pieces[-1]; hp["hold"] = HOLD; f += HOLD; hp["t1"] = r3(f / FPS)
             if cut in ("jump", "story", "hook2story"):
                 zoom = PUNCH if zoom == 1.0 else 1.0
             n = max(1, round((x1 - x0) * FPS))
@@ -458,15 +472,16 @@ BASE_CSS = f"""
     .bk {{ font-family: 'IDB', sans-serif; font-weight: 900; }}
     .xb {{ font-family: 'IDX', sans-serif; font-weight: 800; }}
     .bd7 {{ font-family: 'IB', sans-serif; font-weight: 700; }}
-    .cd {{ position: absolute; left: {LX}px; width: {CW}px; border-radius: 24px; background: rgba(10,28,54,0.9); opacity: 0;
-          box-shadow: 0 18px 40px rgba(0,0,0,0.42), inset 0 0 0 2px rgba(255,255,255,0.12); padding: 18px 24px 20px; }}
-    .lab {{ display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 7px; border-radius: 10px; background: {GREEN};
-           font-family: 'IDB', sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0.04em; color: {WH}; }}
+    .cd {{ position: absolute; left: {LX}px; width: {CW}px; border-radius: 22px; background: {PAPER}; color: {INK}; opacity: 0;
+          box-shadow: 0 16px 38px rgba(0,0,0,0.30); padding: 18px 26px 20px; border-left: 10px solid {GREEN}; }}
+    .lab {{ display: inline-block; font-family: 'IDB', sans-serif; font-weight: 900; font-size: 27px; line-height: 1;
+           letter-spacing: 0.14em; color: {GREEN}; }}
     .band {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; }}
-    .chip {{ display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 12px; border-radius: 18px; font-family: 'IDB', sans-serif;
-            font-weight: 900; font-size: 42px; line-height: 1; color: {WH}; box-shadow: 0 10px 24px rgba(0,0,0,0.38); opacity: 0; white-space: nowrap; }}
-    .red {{ background: {RED}; }} .grn {{ background: {GREEN}; }} .blu {{ background: {BLUE}; }} .yel {{ background: {YEL}; color: {NAVY}; }}
-    .nav {{ background: rgba(10,28,54,0.92); }}
+    .chip {{ display: inline-flex; align-items: center; gap: 14px; padding: 15px 26px 13px 22px; border-radius: 16px; font-family: 'IDX', sans-serif;
+            font-weight: 800; font-size: 42px; line-height: 1; color: {INK}; background: {PAPER}; border-left: 10px solid {GREEN};
+            box-shadow: 0 12px 28px rgba(0,0,0,0.30); opacity: 0; white-space: nowrap; letter-spacing: 0.01em; }}
+    .red {{ border-left-color: {ACC['red']}; }} .grn {{ border-left-color: {ACC['grn']}; }} .blu {{ border-left-color: {ACC['blu']}; }}
+    .yel {{ border-left-color: {ACC['yel']}; }} .nav {{ border-left-color: {ACC['nav']}; }}
 """
 
 
@@ -515,14 +530,13 @@ def fade_out(sel, t, d=0.18):
 
 
 def chip_html(id_, b, size=42):
-    fg = FG.get(b["color"], WH)
-    return f'<span class="chip {b["color"]}" id="{id_}" style="font-size:{size}px">{ic(b.get("icon"), int(size * 1.05), fg)}{b["text"]}</span>'
+    return f'<span class="chip {b["color"]}" id="{id_}" style="font-size:{size}px">{ic(b.get("icon"), int(size * 0.95), ACC[b["color"]])}{b["text"]}</span>'
 
 
 def chip_size(text, icon=True):
     from PIL import ImageFont
-    f = ImageFont.truetype(os.path.join(ASSETS, "fonts", "InterDisplay-Black.otf"), 42)
-    w = f.getlength(text) + (56 if icon else 0) + 48
+    f = ImageFont.truetype(os.path.join(ASSETS, "fonts", "InterDisplay-ExtraBold.otf"), 42)
+    w = f.getlength(text) + (54 if icon else 0) + 62
     return 42 if w <= CW else int(42 * CW / w)
 
 
@@ -553,10 +567,10 @@ def build(P, proj):
         hb_js.append(slam(f"#hc{k}", b["t"] - 0.06 - F))
     add("plate", 0, pe + 0.25, f"""
     #pl {{ position: absolute; left: {LX}px; width: {CW}px; top: {P['plate_top']}px; text-align: center; opacity: 0; }}
-    #pl span {{ display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 10px; border-radius: 14px; background: rgba(10,28,54,0.92);
-               font-size: 32px; line-height: 1; letter-spacing: 0.03em; box-shadow: 0 10px 24px rgba(0,0,0,0.35); white-space: nowrap; }}
+    #pl span {{ display: inline-flex; align-items: center; gap: 12px; padding: 13px 24px 11px; border-radius: 30px; background: rgba(11,31,58,0.88);
+               font-size: 28px; line-height: 1; letter-spacing: 0.12em; box-shadow: 0 10px 24px rgba(0,0,0,0.28); white-space: nowrap; }}
 """, f"""
-    <div id="pl"><span class="bk">{ic(pk, 36, YEL)}{ptxt}</span></div>
+    <div id="pl"><span class="bk">{ic(pk, 30, GOLD)}{ptxt}</span></div>
     {chr(10).join(hb_html)}
 """, f"""
 {pop_in("#pl", 0.06, 0.6)}
@@ -576,35 +590,37 @@ def build(P, proj):
         elif b["type"] == "name":
             n, s = ("PUAN YAMUNA", "Pengasas, Urban Sports &amp; Rehab Centre") if b["who"] == "yamuna" else ("PUGANESHESWARY", "Fisioterapis")
             add(nm, F, E, f"""
-    #nt {{ position: absolute; left: {LX}px; top: {top}px; display: flex; align-items: stretch; border-radius: 18px; overflow: hidden; background: #fff;
-          box-shadow: 0 14px 30px rgba(0,0,0,0.4); opacity: 0; }}
-    #nt .bar {{ width: 16px; background: {GREEN if b['who'] == 'yamuna' else BLUE}; }}
-    #nt .tx {{ padding: 16px 26px 16px 20px; }}
-    #nt .n {{ font-size: 54px; line-height: 1; color: {BLUE}; }}
-    #nt .s {{ margin-top: 10px; font-size: 30px; line-height: 1; color: #46586B; }}
+    #nt {{ position: absolute; left: {LX}px; top: {top}px; display: flex; align-items: stretch; border-radius: 18px; overflow: hidden; background: {PAPER};
+          box-shadow: 0 14px 32px rgba(0,0,0,0.30); opacity: 0; }}
+    #nt .bar {{ width: 10px; background: {GREEN if b['who'] == 'yamuna' else ACC['blu']}; }}
+    #nt .tx {{ padding: 17px 28px 17px 22px; }}
+    #nt .n {{ font-size: 50px; line-height: 1; color: {INK}; letter-spacing: 0.02em; }}
+    #nt .s {{ margin-top: 11px; font-size: 29px; line-height: 1; color: {MUTE}; }}
 """, f'    <div id="nt"><div class="bar"></div><div class="tx"><div class="n bk">{n}</div><div class="s bd7">{s}</div></div></div>',
                 slide("#nt", b["t"] - F, -60) + "\n" + fade_out("#nt", b["t_end"] - F))
         elif b["type"] == "card":
-            lc = COL[b.get("label_color", "grn")]
             rows = "\n".join(
-                f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{COL[r["color"]]}">{ic(r["icon"], 32, FG.get(r["color"], WH))}</span><span>{r["text"]}</span></div>'
+                f'      <div class="rw xb" id="r{i}"><span class="ib" style="background:{ACC[r["color"]]}">{ic(r["icon"], 28, WH)}</span><span>{r["text"]}</span></div>'
                 for i, r in enumerate(b["rows"]))
             add(nm, F, E, f"""
     #cd {{ top: {top}px; padding: 16px 22px 18px; }}
-    #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 36px; line-height: 1.1; opacity: 0; }}
-    #cd .rw b {{ font-family: 'IDB', sans-serif; font-weight: 900; color: {YEL}; }}
-    #cd .ib {{ flex: none; width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }}
+    #cd .rw {{ display: flex; align-items: center; gap: 14px; margin-top: 10px; height: 42px; font-size: 36px; line-height: 1.1; opacity: 0; }}
+    #cd > .rw {{ height: 0; margin-top: 0; overflow: hidden; }}
+    #cd .rw b {{ font-family: 'IDB', sans-serif; font-weight: 900; color: {GREEN}; }}
+    #cd .ib {{ flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }}
     #cd .gr {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }}
     #cd .gr .rw {{ font-size: 32px; gap: 10px; }}
-""", f"""    <div class="cd" id="cd"><span class="lab" style="background:{lc}{';color:' + NAVY if b.get('label_color') == 'yel' else ''}">{b['label']}</span>
+""", f"""    <div class="cd" id="cd" style="border-left-color:{ACC[b.get('label_color', 'grn')]}"><span class="lab" style="color:{ACC[b.get('label_color', 'grn')]}">{b['label']}</span>
 {('<div class="gr">' + rows + '</div>') if len(b['rows']) >= 4 else rows}
-    </div>""", card_in("#cd", b["t"] - F) + "\n" + "\n".join(slide(f"#r{i}", r["t"] - F - 0.08) for i, r in enumerate(b["rows"]))
+    </div>""", card_in("#cd", b["t"] - F) + "\n" + "\n".join((slide(f"#r{i}", r["t"] - F - 0.08) if len(b["rows"]) >= 4 else
+                            f'    tl.fromTo("#r{i}", {{ opacity: 0, height: 0, marginTop: 0, x: -30 }}, {{ opacity: 1, height: 42, marginTop: 10, x: 0, duration: 0.26, ease: "power3.out" }}, {at(r["t"] - F - 0.1)});')
+                           for i, r in enumerate(b["rows"]))
                 + "\n" + fade_out("#cd", b["t_end"] - F))
         elif b["type"] == "stat":
             add(nm, F, E, f"""
     #st {{ top: {top}px; text-align: center; padding: 18px 24px 22px; }}
-    #st .big {{ margin-top: 12px; font-size: 92px; line-height: 1; color: {YEL}; opacity: 0; }}
-    #st .sm {{ margin-top: 8px; font-size: 34px; line-height: 1; letter-spacing: 0.06em; color: #fff; opacity: 0; }}
+    #st .big {{ margin-top: 12px; font-size: 92px; line-height: 1; color: {INK}; opacity: 0; }}
+    #st .sm {{ margin-top: 8px; font-size: 32px; line-height: 1; letter-spacing: 0.12em; color: {MUTE}; opacity: 0; }}
 """, f"""    <div class="cd" id="st"><span class="lab">{b['label']}</span><div class="big bk" id="sb">{b['big']}</div><div class="sm bk" id="ss">{b['small']}</div></div>""",
                 card_in("#st", b["t"] - F - 0.25) + "\n" + slam("#sb", b["t"] - F - 0.05, 1.8) + "\n" +
                 f'    tl.fromTo("#ss", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }}, {at(b["t"] - F + 0.25)});' + "\n" +
@@ -613,8 +629,8 @@ def build(P, proj):
             add(nm, F, E, f"""
     #br {{ top: {top}px; padding: 18px 24px 24px; }}
     #br .hd {{ display: flex; justify-content: space-between; align-items: center; }}
-    #br .pc {{ font-size: 72px; line-height: 1; color: {YEL}; }}
-    #br .tr {{ margin-top: 16px; height: 34px; border-radius: 17px; background: rgba(255,255,255,0.16); overflow: hidden; }}
+    #br .pc {{ font-size: 72px; line-height: 1; color: {INK}; }}
+    #br .tr {{ margin-top: 16px; height: 30px; border-radius: 15px; background: #E3E8EE; overflow: hidden; }}
     #br .fl {{ width: 0%; height: 100%; border-radius: 17px; background: linear-gradient(90deg, {GREEN}, #5DD35A); }}
 """, f"""    <div class="cd" id="br"><div class="hd"><span class="lab">{b['label']}</span><span class="pc bk" id="pc">{b['pct']}%</span></div>
       <div class="tr"><div class="fl" id="fl"></div></div></div>""",
@@ -623,25 +639,26 @@ def build(P, proj):
                 slam("#pc", b["t"] - F - 0.05, 1.5) + "\n" + fade_out("#br", b["t_end"] - F))
         elif b["type"] == "vs":
             (lk, lv, lc, li), (rk, rv, rc, ri) = b["left"], b["right"]
-            mid = ic("arrow", 40, WH) if lk else '<span class="bk" style="font-size:34px;color:#FFD23F">VS</span>'
+            mid = ic("arrow", 40, WH) if lk else '<span class="bk" style="font-size:30px;color:#fff;letter-spacing:0.1em;text-shadow:0 2px 8px rgba(0,0,0,0.6)">VS</span>'
 
             def box(id_, k_, v_, c_, i_):
                 kk = f'<div class="k bk">{k_}</div>' if k_ else ""
-                return f'<div class="bx" id="{id_}" style="background:{COL[c_]}">{kk}<div class="v bk">{ic(i_, 34, WH)}<span>{v_}</span></div></div>'
+                return f'<div class="bx" id="{id_}" style="border-top-color:{ACC[c_]}">{kk}<div class="v bk">{ic(i_, 32, ACC[c_])}<span>{v_}</span></div></div>'
             js = [f'    tl.fromTo("#vs", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.01 }}, {at(b["t"] - F - 0.1)});',
                   slam("#L", b["t"] - F - 0.06, 1.4), slam("#R", (b["t2"] if lk else b["t"] + 0.35) - F - 0.06, 1.4),
                   f'    tl.fromTo("#M", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {at(b["t"] - F + 0.15)});']
             if "win" in b:
                 win, lose = ("#L", "#R") if b["win"][0] == "L" else ("#R", "#L")
-                js += [f'    tl.to("{win}", {{ backgroundColor: "{GREEN}", scale: 1.06, duration: 0.18, ease: "back.out(3)" }}, {at(b["tw"] - F - 0.05)});',
+                js += [f'    tl.to("{win}", {{ backgroundColor: "#EAF6E9", scale: 1.06, duration: 0.18, ease: "back.out(3)" }}, {at(b["tw"] - F - 0.05)});',
                        f'    tl.to("{lose}", {{ opacity: 0.35, scale: 0.94, duration: 0.18 }}, {at(b["tw"] - F - 0.05)});',
                        f'    tl.fromTo("{win} .tk", {{ opacity: 0, scale: 0.3 }}, {{ opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.6)" }}, {at(b["tw"] - F)});']
             js.append(fade_out("#vs", b["t_end"] - F))
             add(nm, F, E, f"""
     #vs {{ position: absolute; left: {LX}px; width: {CW}px; top: {top}px; display: flex; align-items: center; justify-content: space-between; gap: 12px; opacity: 0; }}
-    #vs .bx {{ position: relative; flex: 1; border-radius: 20px; padding: 18px 12px 18px; text-align: center; opacity: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    #vs .bx {{ position: relative; flex: 1; border-radius: 18px; padding: 16px 12px 18px; text-align: center; opacity: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.30);
+              background: {PAPER}; color: {INK}; border-top: 8px solid {GREEN};
               min-height: 112px; display: flex; flex-direction: column; justify-content: center; }}
-    #vs .k {{ font-size: 26px; line-height: 1; letter-spacing: 0.08em; opacity: 0.92; margin-bottom: 10px; }}
+    #vs .k {{ font-size: 24px; line-height: 1; letter-spacing: 0.12em; color: {MUTE}; margin-bottom: 10px; }}
     #vs .v {{ display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; line-height: 1.1; }}
     #vs .tk {{ position: absolute; right: -10px; top: -14px; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex;
               align-items: center; justify-content: center; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }}
@@ -657,19 +674,18 @@ def build(P, proj):
         spans = []
         for i, w in enumerate(c["words"]):
             key = emph.get(w["w"].lower()) or emph.get(nz(w["w"]))
-            if key:
-                spans.append(f'<span class="w em" id="w{j}_{i}" style="background:{COL[key]};color:{FG.get(key, WH)}">{w["w"]}</span>')
-            else:
-                spans.append(f'<span class="w" id="w{j}_{i}">{w["w"]}</span>')
-        body.append(f'    <div class="cp bk" id="cp{j}" style="top:{c["top"]}px;font-size:{c["fs"]}px;line-height:{c["lh"]}px">{" ".join(spans)}</div>')
-        js.append(f'    tl.set("#cp{j}", {{ opacity: 1 }}, {r3(c["a"])});')
+            spans.append(f'<span class="w{" em" if key else ""}" id="w{j}_{i}">{w["w"]}</span>')
+        body.append(f'    <div class="cp xb" id="cp{j}" style="top:{c["top"]}px;font-size:{c["fs"] - 4}px;line-height:{c["lh"]}px"><span class="bx">{" ".join(spans)}</span></div>')
+        js.append(f'    tl.fromTo("#cp{j}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }}, {r3(max(0.0, c["a"] - 0.06))});')
         for i, w in enumerate(c["words"]):
-            js.append(f'    tl.fromTo("#w{j}_{i}", {{ opacity: 0, scale: 0.6, y: 14 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.4)" }}, {r3(max(c["a"], w["s"] - 0.03))});')
+            js.append(f'    tl.fromTo("#w{j}_{i}", {{ opacity: 0.62 }}, {{ opacity: 1, duration: 0.10, ease: "none" }}, {r3(max(c["a"], w["s"] - 0.03))});')
         js.append(f'    tl.set("#cp{j}", {{ opacity: 0 }}, {r3(c["e"])});')
     add("captions", 0, body_t, f"""
-    .cp {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; opacity: 0; font-size: 52px; line-height: 66px; }}
-    .cp .w {{ display: inline-block; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 8px #000; text-shadow: 0 6px 14px rgba(0,0,0,0.5); opacity: 0; }}
-    .cp .em {{ -webkit-text-stroke: 0; text-shadow: none; padding: 2px 14px 0; border-radius: 12px; line-height: 58px; box-shadow: 0 8px 18px rgba(0,0,0,0.4); }}
+    .cp {{ position: absolute; left: {LX}px; width: {CW}px; text-align: center; opacity: 0; font-size: 48px; line-height: 66px; }}
+    .cp .bx {{ background: rgba(8,18,34,0.74); padding: 5px 18px 7px; border-radius: 14px; -webkit-box-decoration-break: clone;
+              box-decoration-break: clone; }}
+    .cp .w {{ color: #fff; opacity: 0.62; }}
+    .cp .em {{ color: {GOLD}; }}
 """, "\n".join(body), "\n".join(js), z=8)
 
     # ---- end card
@@ -725,12 +741,11 @@ def build(P, proj):
       #scrim {{ position: absolute; left: 0; top: 0; width: {W}px; height: 780px; z-index: 1; background: linear-gradient(180deg,
                 rgba(6,16,32,0.50) 0%, rgba(6,16,32,0.42) 40%, rgba(6,16,32,0.22) 75%, rgba(6,16,32,0) 100%); }}
       #pbar {{ position: absolute; left: {LX}px; top: {PBAR_Y}px; width: {CW}px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); z-index: 7; overflow: hidden; }}
-      #pfill {{ position: absolute; left: 0; top: 0; height: 8px; width: 0; border-radius: 4px; background: #5DD35A; }}
+      #pfill {{ position: absolute; left: 0; top: 0; height: 8px; width: 0; border-radius: 4px; background: #FFFFFF; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
-      <div id="scrim" class="clip" data-start="0" data-duration="{body_t}" data-track-index="1"></div>
       <img id="mic" class="clip" src="assets/healing_mic.png" alt="The Healing Mic" data-start="0" data-duration="{body_t}" data-track-index="3">
       <div id="pbar" class="clip" data-start="0" data-duration="{body_t}" data-track-index="2"><i id="pfill"></i></div>
 {chr(10).join(hosts)}
@@ -804,6 +819,8 @@ def mix_audio(P, out_wav):
         a0 = int(round(p["src"] * SR)); n = int(round(p["n"] / FPS * SR))
         x = src[a0:a0 + n].copy()
         x[:fade] *= ramp; x[-fade:] *= ramp[::-1]
+        if p.get("hold"):
+            lf = int(0.04 * SR); x[-lf:] *= np.linspace(1, 0, lf, dtype=np.float32)
         o = int(round(p["t0"] * SR)); voice[o:o + len(x)] += x
     voice *= 10 ** ((-16 - lufs(voice[:int(P["body"] * SR)])) / 20)      # voice at -16 LUFS before the final loudnorm
     mix = voice.copy()
@@ -886,6 +903,11 @@ def comp(P, png_dir, out, final=False, audit=False):
                 k = (int(P["body"] * FPS) - f) / 9
                 img = (img.astype(np.float32) * max(0.0, k)).astype(np.uint8)
             last = fr
+            f = write(ff, img, png_dir, pngs, f, wm, seg, audit, hits, final)
+            if audit and (f - 1) % 3 == 0:
+                checked += 1
+        for i in range(p.get("hold", 0)):                 # freeze-frame hold after the hook, with a slow push-in
+            img = punch(last, p["z"] + 0.02 + 0.015 * (i + 1) / p["hold"])
             f = write(ff, img, png_dir, pngs, f, wm, seg, audit, hits, final)
             if audit and (f - 1) % 3 == 0:
                 checked += 1

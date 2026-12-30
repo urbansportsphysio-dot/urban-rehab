@@ -88,3 +88,29 @@ Batch: `$S/yshorts/render.sh <ids>` (build + HyperFrames PNGs, one at a time) an
   - 13_amirul "carry out the senior for this sports therapist" (maybe "session");
   - 12_complain "grab it" (Whisper heard "craft it");
   - 10_student "ha, boleh tidur tau, ha, tak sakit".
+
+## Round 2 (31 Dec 2026): "biar habis cakap dahulu" + simple, elegant design
+Client: many hooks cut the sentence before the next clip; make the design simple and elegant with clear wording.
+- **Why the hooks clipped:** this voice track's room tone sits around -38 dB, so `edge_end` (silence < -42 dB) never
+  found silence and kept Whisper's word end. Whisper runs ~0.2-0.3 s early here, so the tail of the last hook word was
+  cut, and in most hooks she carries straight on into the next sentence.
+- **Fix:**
+  - Every hook now ends on a full sentence.
+  - The cut sits at the measured breath after it (`HOOK_END`, source time, found from the voice envelope).
+  - The voice fades over 40 ms, then the last frame **holds 0.4 s** (`HOLD = 12`, slow 1.5% push) before the gwhoosh
+    and the flash into the story.
+  - Hooks extended to the end of the sentence:
+    - 01 "...this job, like it's so hard for me."
+    - 04 "...so nothing that people is going to help you."
+    - 06 "...why we started this, okay."
+    - 07 "...so I try to go five times but I get injured."
+    - 08 "...why you came so late, if it's very severe, correct."
+    - 12 "...negativity you attract, this is me lah, okay."
+  - Pieces the story already used are trimmed automatically, so nothing plays twice.
+- **Design:**
+  - Graphics are white cards (`PAPER`) with navy text (`INK`) and one accent per graphic, shown as a thin side stripe
+    (`ACC`). Icons are small and in one colour.
+  - Topic plate is a small uppercase eyebrow on navy. Card labels are small uppercase green. Cards grow row by row.
+  - Captions are Inter Display ExtraBold, white on a soft dark box per line. The whole line shows at once and each
+    word brightens (0.62 → 1) as it is spoken. Keywords are gold.
+  - The top scrim is gone. The progress bar is white.
