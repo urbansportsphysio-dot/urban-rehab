@@ -8,7 +8,20 @@ YouTube title, description, chapters and tags are in `YOUTUBE.md`.
 | `HealingMic_Full_Yamuna_cover_916.jpg` | 1080x1920 (9:16) | Reels / Stories cover. Key text inside the centre 3:4 band, brand and WhatsApp pills below it. |
 | `HealingMic_Full_Yamuna_cover_yt.jpg` | 1280x720 (16:9) | YouTube thumbnail |
 
-COVER_NOTES
+**Cover photo:** IMG_0132.MOV (original) at 265.633 s (video 45:28, "always remember why we started"): Puan Yamuna
+and Puganesheswary both laughing, eyes open.
+- Found with a 1 fps face-blendshape scan (smile, blink) over the whole episode, then the sharpest frame of that laugh
+  (Laplacian variance over both faces).
+- Scaled with lanczos, with the video's light contrast/saturation lift and no sharpening. Saved as JPEG quality 97 (4:4:4).
+
+**Design:** same look as the Amirul full episode (Inter Display Black, navy card, Healing Mic badge).
+- Both heads sit low in this shot, so the title card goes **above** the heads (on the banners): "FOUNDER OF", a green
+  "URBAN SPORTS & REHAB CENTRE" chip, "Perjalanan, Cabaran dan Impian" in yellow, and
+  "bersama PUAN YAMUNA & PUGANESHESWARY". Brand and WhatsApp pills sit on the table.
+- YouTube: the photo on the right (both faces), the title block on the left.
+
+**Checks and build:** head-overlap audit (selfie_multiclass hair + face, plus a 30 px margin): 0 px on all 3 covers.
+Built with `thumbnail.py`.
 
 **Upload:** TikTok takes uploads up to 60 minutes, so the full 50:43 file can go up as it is. Use the 353 MB copy
 (`HealingMic_Full_Yamuna_FINAL_kecil2.mp4`) if the phone upload is slow.

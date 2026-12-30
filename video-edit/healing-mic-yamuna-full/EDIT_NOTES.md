@@ -13,6 +13,10 @@ moving between the two-shot and close-ups of Ms Yamuna. Host: Puga (fisioterapis
   "bersama Puan Yamuna (Pengasas) & Puganesheswary (Fisioterapis)". Names fixed in subs: Puganesheswary, Roshini, Arif, Afifah.
 - 1457 subtitle events, 287 moved up above a head. Face audit (final subs on the 540 clean render): 0 of 30,319 head frames.
 - tiktok_safe sheet at 5 14 19 25 120 900 1800 2400 2700 3000 3038 s: clean.
+- Send copies: the 640 MB HEVC was over the upload limit, so a 353 MB copy was made (HEVC 870k, max 1400k, AAC 96k):
+  `HealingMic_Full_Yamuna_FINAL_kecil2.mp4`, same 1080x1920, -13.6 LUFS.
+- Caption (TikTok / IG) in `CAPTIONS.md`, YouTube title / description / chapters / tags in `YOUTUBE.md`, covers
+  (3:4, 9:16, YouTube 16:9) from `thumbnail.py`.
 - Still unconfirmed by ear: "pukul enam", "UAE ladies match team", "bank CEOs".
 
 ## Format (same as `healing-mic-amirul-full`, with one layout change)
