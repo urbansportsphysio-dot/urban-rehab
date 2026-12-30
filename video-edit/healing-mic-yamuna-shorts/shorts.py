@@ -56,14 +56,14 @@ BADGE = (119, 246, 78)                      # x, y, size
 EXTRA_FIX = {"Kerjaya": "kerjaya"}
 EXTRA_PHRASE = [("i should grab it grab it", "I should grab it. Grab it"), ("in this the sports therapist", "in sports therapist")]
 # single words fixed by their source start time; None drops the word (none needed yet)
-SRC_FIX = {1065.42: None, 1778.317: "ha,", 1779.177: "ha,", 1788.237: "Ha,"}   # Whisper heard the "ha" as "air"
+SRC_FIX = {909.43: None, 1065.42: None, 1778.317: "ha,", 1779.177: "ha,", 1788.237: "Ha,"}   # Whisper heard the "ha" as "air"
 # piece edges set by hand where Whisper's word times are off: spec time -> source time
 A_FIX = {}
 B_FIX = {}
 # the hook ends on a full sentence, cut on the real breath after it (source time; Whisper's word ends run ~0.2-0.3 s early
 # on this voice, which clipped the last word), then holds the last frame HOLD frames before the whoosh into the story
 HOOK_END = {"01_singapura": 236.93, "02_housecall": 332.60, "03_nama": 533.12, "04_atoz": 618.58, "05_suami": 698.69,
-            "06_why": 909.70, "07_juggle": 1065.52, "08_sesi": 1292.83, "09_google": 1350.10, "10_student": 1681.82,
+            "06_why": 909.70, "07_juggle": 1065.52, "08_sesi": 1292.83, "09_google": 1353.66, "10_student": 1681.82,
             "11_gerak": 1905.50, "12_complain": 2138.48, "13_amirul": 2383.12, "14_feeldown": 3068.90, "15_tidur": 2651.78}
 HOLD = 12
 # EDL main segments patched for the shorts: in -> (new in, new out)
@@ -525,8 +525,9 @@ def slide(sel, t, dx=-40):
     return f'    tl.fromTo("{sel}", {{ opacity: 0, x: {dx} }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }}, {at(t)});'
 
 
-def fade_out(sel, t, d=0.18):
-    return f'    tl.fromTo("{sel}", {{ opacity: 1 }}, {{ opacity: 0, duration: {d}, ease: "power2.in", immediateRender: false }}, {r3(t)});'
+def fade_out(sel, t, d=0.12):
+    """Gone by t, so the next graphic in the same band never crosses it."""
+    return f'    tl.fromTo("{sel}", {{ opacity: 1 }}, {{ opacity: 0, duration: {d}, ease: "power2.in", immediateRender: false }}, {r3(max(0.02, t - d))});'
 
 
 def chip_html(id_, b, size=42):

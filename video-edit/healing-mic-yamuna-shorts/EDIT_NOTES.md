@@ -114,3 +114,11 @@ Client: many hooks cut the sentence before the next clip; make the design simple
   - Captions are Inter Display ExtraBold, white on a soft dark box per line. The whole line shows at once and each
     word brightens (0.62 → 1) as it is spoken. Keywords are gold.
   - The top scrim is gone. The progress bar is white.
+
+- Re-check after round 2 (`verify_short.py`): hook ends are clean. Two more fixes:
+  - **09:** "diagnosis" ran straight into "so…" with no breath. The hook is now Puga's whole question
+    ("...how you will actually handle it?", cut at the breath at 1353.66), and her name tag is dropped (the plate and
+    hook chip hold the top band during the hook).
+  - **06:** the retranscription doesn't hear "okay" after "started this", so that caption word is dropped
+    (`SRC_FIX` 909.43).
+- Graphic handoffs: `fade_out` now ends at `t_end` (0.12 s), so two graphics in the same band never overlap mid-switch.

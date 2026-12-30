@@ -256,7 +256,7 @@ short("08_sesi", title="Berapa sesi fisio yang perlu?", music="Dreamer",
 # 9 ---------------------------------------------------------------------------------------------------------------
 short("09_google", title="Pesakit diagnose sendiri?", music="Easy_Lemon",
       plate=("q", "PESAKIT DIAGNOSE SENDIRI?"),
-      hook=[piece("sometimes they come with their own diagnosis", "diagnosis", 1347.3)],
+      hook=[piece("sometimes they come with their own diagnosis", "actually handle it", 1347.3)],
       story=[piece("so for that kind of patients", "handle it", 1350.0),
              piece("now with the technologies", "very smart", 1355.0),
              piece("before we do something,", "chat GPT,", 1364.0),
@@ -266,7 +266,6 @@ short("09_google", title="Pesakit diagnose sendiri?", music="Easy_Lemon",
              piece("even though a doctor", "assess them thoroughly", 1408.0)],
       beats=[
           dict(type="chip", at=at("own diagnosis", 1348.5), color="yel", icon="q", text="DIAGNOSIS SENDIRI?", band="hook"),
-          dict(type="name", who=PUGA, at=at("so for that kind of patients", 1350.0)),
           dict(type="name", who=YAM, at=at("now with the technologies", 1355.0)),
           dict(type="card", at=at("youtubes", 1356.5), label="SUMBER INFO PESAKIT", label_color="blu", rows=[
               ("up", "red", "<b>YouTube</b>", at("youtubes", 1356.5)),
