@@ -6,7 +6,7 @@ ABOVE the heads (on the banners) and the brand pills go on the table. Sizes:
 - 916: 1080x1920 (9:16, key text inside the centre 3:4 band y 240-1680, brand pills on the table)
 - yt:  1280x720  (YouTube 16:9: photo on the right, title on the left)
 
-Photo: IMG_0132.MOV (portrait) at 265.633 s, in the "always remember why we started" laugh: both laugh with open eyes.
+Photo: IMG_0132.MOV (portrait) at 265.633 s (video 40:44, while Puga thanks her): both laugh with open eyes.
 Candidates came from a 1 fps face-blendshape scan of the whole episode (mouthSmile, eyeBlink); this frame was then
 picked from the sharpest frames of that laugh (Laplacian variance over both faces), scaled to 1080x1920 with lanczos,
 with the video's light contrast/saturation lift and no sharpening.

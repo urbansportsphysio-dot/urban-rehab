@@ -8,7 +8,7 @@ YouTube title, description, chapters and tags are in `YOUTUBE.md`.
 | `HealingMic_Full_Yamuna_cover_916.jpg` | 1080x1920 (9:16) | Reels / Stories cover. Key text inside the centre 3:4 band, brand and WhatsApp pills below it. |
 | `HealingMic_Full_Yamuna_cover_yt.jpg` | 1280x720 (16:9) | YouTube thumbnail |
 
-**Cover photo:** IMG_0132.MOV (original) at 265.633 s (video 45:28, "always remember why we started"): Puan Yamuna
+**Cover photo:** IMG_0132.MOV (original) at 265.633 s (video 40:44, while Puga thanks her): Puan Yamuna
 and Puganesheswary both laughing, eyes open.
 - Found with a 1 fps face-blendshape scan (smile, blink) over the whole episode, then the sharpest frame of that laugh
   (Laplacian variance over both faces).
