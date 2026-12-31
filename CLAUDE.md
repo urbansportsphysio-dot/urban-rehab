@@ -16,4 +16,5 @@ Standing preferences from the owner (apply to every video):
 - Use good-quality sound effects, placed where something happens on screen.
 - Show a preview before the final render.
 - Thumbnails: the owner's "FISIO BERSAMA URBAN" episode format (face on top, dark fade, series name, two-line white + orange headline, no episode number) — see the `urban-paper-collage` skill, Thumbnail section (shared by every format).
+- Every final video opens on its 9:16 thumbnail for 0.4 s and carries it as embedded cover art (owner, 2026-12-31): after the delivery render and the covers, run `.claude/skills/urban-paper-collage/kit/thumbnail/prepend_cover.sh <project>/renders/<name>-final.mp4 <project>/thumbnail/cover_916.jpg`. Draft previews stay without it.
 - Reply to the owner in simple Bahasa Melayu; don't ask technical questions.

@@ -57,6 +57,9 @@ python3 kit/thumbnail/make_cover.py <project>/thumbnail <frame.jpg> <faceX> <fac
 node kit/thumbnail/shoot.js /abs/path/<project>/thumbnail
 ```
 
+Every final then opens on the 9:16 cover for 0.4 s and carries it as embedded cover art (owner, 2026-12-31):
+`kit/thumbnail/prepend_cover.sh <project>/renders/<name>-final.mp4 <project>/thumbnail/cover_916.jpg`.
+
 ## Workflow
 
 1. **Get footage**: `pip install gdown` then `gdown --folder <drive url> -O .media-in-<name>`; probe with ffprobe

@@ -83,7 +83,8 @@ node $K/shoot.js /abs/path/<project>/thumbnail
    `loudnorm I=-16` → `assets/bgm.mp3`.
 8. **Check + look**: `check --json` (0 errors; fix any TikTok/IG `outside_safe_zone`), `snapshot --at …` on every beat, read the frames.
 9. **Preview**: `render --quality draft -o previews/<name>-draft.mp4`, ebur128 (voice ≈ −13 LUFS, peak ≤ −1), SendUserFile, wait for "render".
-10. **Final**: `render --quality delivery -o <project>/renders/<name>-final.mp4`, thumbnail, caption, `REVIEW.md`, a row in `DESIGN-LOG.md`,
+10. **Final**: `render --quality delivery -o <project>/renders/<name>-final.mp4`, thumbnail, then put the cover in the video
+    (`../urban-paper-collage/kit/thumbnail/prepend_cover.sh <final.mp4> <project>/thumbnail/cover_916.jpg`, owner's rule 2026-12-31), caption, `REVIEW.md`, a row in `DESIGN-LOG.md`,
     `git add -f` the final, commit, push.
 
 `kit/scripts/face_blur.py` (from testimoni-kim) blurs a tracked face in `talk.mp4` when a patient asks to stay anonymous.

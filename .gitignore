@@ -62,3 +62,4 @@ front-desk/.hyperframes/
 front-desk/renders/
 front-desk/.media/
 !front-desk/assets/**
+*-final-nocover.mp4
