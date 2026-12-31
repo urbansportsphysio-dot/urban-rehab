@@ -12,3 +12,8 @@ WA0009 = front-desk shot, WA0008 = treatment-room shot. Both are mimed (room sou
   If the owner wants the trending sound, add it inside TikTok/IG on a copy without our music.
 - SFX: pop on the first title, whoosh + sparkle into the physio shot, record scratch back to the desk, end-card whoosh + pop.
 - Draft 1: -14.0 LUFS, peak -1.1 dB, 17.1 s.
+
+## Delivered
+- renders/front-desk-final.mp4 — 1080×1920, 30 fps, 17.1 s, -14.0 LUFS, peak -1.1 dB (same as draft 1, approved).
+- thumbnail/cover_916.jpg + cover_34.jpg (both laughing, 5.6 s, "CARA PESAKIT CAKAP: / FRONT DESK VS FISIO").
+- CAPTION-TIKTOK.md.
