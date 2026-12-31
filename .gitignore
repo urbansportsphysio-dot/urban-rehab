@@ -57,3 +57,8 @@ warm-up/.hyperframes/
 warm-up/renders/
 warm-up/.media/
 !warm-up/assets/**
+.media-in11/
+front-desk/.hyperframes/
+front-desk/renders/
+front-desk/.media/
+!front-desk/assets/**

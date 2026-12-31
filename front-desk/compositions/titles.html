@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    /* trend-style title like the owner's reference: white, thick black outline, centred at the top */
+    .tt { position: absolute; left: 120px; width: 780px; top: 300px; text-align: center; opacity: 0;
+      font-family: "Manrope", sans-serif; font-weight: 800; font-size: 66px; line-height: 1.12; letter-spacing: -0.01em; color: #ffffff;
+      -webkit-text-stroke: 10px #000000; paint-order: stroke fill; word-spacing: 0.14em; }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+    <div id="ta" class="tt">Cara pesakit cakap<br>dengan front desk</div>
+    <div id="tb" class="tt">vs cara dia cakap<br>dengan fisioterapis</div>
+    <div id="tc" class="tt">Cara pesakit cakap<br>dengan front desk</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, a, b) => {
+      tl.fromTo(sel, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.2)" }, a);
+      tl.set(sel, { opacity: 0 }, b);
+    };
+    show("#ta", 0, 4.5);
+    show("#tb", 4.5, 11.15);
+    show("#tc", 11.15, 13.2);
+    window.__timelines["titles"] = tl;
+  </script>
+</template>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0d12; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+      #cam video, #cam img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #titles { z-index: 4; }
+      #endcard { z-index: 8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.1" data-width="1080" data-height="1920">
+      <div id="cam">
+        <!-- mimed skit: the room sound is muted, the music carries it -->
+        <video id="skit" class="clip" src="assets/skit.mp4" data-start="0" data-duration="13.2" data-track-index="0" muted playsinline></video>
+        <img id="still" class="clip" src="assets/end-still.jpg" data-start="13.2" data-duration="0.7" data-track-index="0" alt="" />
+      </div>
+      <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html" data-start="0" data-duration="13.2" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="13.2" data-duration="3.9" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- music cuts mood with the picture: grumpy at the desk, sweet with the physio, grumpy again -->
+      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="17.1" data-track-index="6" data-volume="0.85" data-fade-out="1.2"></audio>
+
+      <audio id="sfx-ta" src="assets/sfx/pop.mp3" data-start="0.0" data-duration="0.7" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="sfx-sw" src="assets/sfx/whoosh-short.mp3" data-start="4.3" data-duration="0.57" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx-sp" src="assets/sfx/sparkle.mp3" data-start="4.5" data-duration="1.8" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="sfx-sc" src="assets/sfx/scratch.mp3" data-start="11.12" data-duration="0.49" data-track-index="8" data-volume="0.55"></audio>
+      <audio id="sfx-end" src="assets/sfx/whoosh-short.mp3" data-start="13.25" data-duration="0.57" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="sfx-wa" src="assets/sfx/pop.mp3" data-start="14.56" data-duration="0.7" data-track-index="7" data-volume="0.42"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // a slow push on each shot; origin between the two faces so nobody leaves the frame
+      tl.set("#cam", { transformOrigin: "540px 900px", scale: 1 }, 0).to("#cam", { scale: 1.05, duration: 4.49, ease: "none" }, 0);
+      tl.set("#cam", { transformOrigin: "500px 950px", scale: 1 }, 4.5).to("#cam", { scale: 1.05, duration: 6.69, ease: "none" }, 4.5);
+      tl.set("#cam", { transformOrigin: "260px 1000px", scale: 1.12 }, 11.2).to("#cam", { scale: 1.14, duration: 1.99, ease: "none" }, 11.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
