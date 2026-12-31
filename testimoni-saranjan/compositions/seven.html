@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/nunito-900.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito", sans-serif; color: #0f1b3d; }
+    .card { position: absolute; left: 120px; background: #ffffff; border-radius: 30px; box-shadow: 0 16px 38px rgba(10, 20, 50, 0.30); }
+    .chip { position: absolute; left: 120px; border-radius: 999px; padding: 10px 26px 11px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      box-shadow: 0 10px 24px rgba(10, 20, 50, 0.26); }
+    .av { position: absolute; border-radius: 50%; color: #ffffff; font-weight: 900; text-align: center; }
+    .t { position: absolute; white-space: nowrap; line-height: 1.1; }
+    .ib { position: absolute; border-radius: 34px; }
+    .ib svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #sv-card { top: 380px; width: 780px; height: 206px; }
+    #sv-l { left: 34px; top: 30px; font-size: 30px; font-weight: 800; color: #6b7591; }
+    #sv-n { left: 34px; top: 66px; font-size: 64px; font-weight: 900; }
+    #sv-d { position: absolute; left: 34px; top: 146px; width: 430px; height: 60px; overflow: visible; }
+    #sv-chip { top: 610px; background: #17a05d; color: #ffffff; font-size: 40px; }
+  </style>
+  <div id="root" data-composition-id="seven" data-width="1080" data-height="1920">
+    <div id="sv-card" class="card">
+      <div id="sv-l" class="t">datang rawatan baru</div>
+      <div id="sv-n" class="t">7 hari</div>
+      <svg id="sv-d" viewBox="0 0 430 60" data-layout-ignore><circle cx="30" cy="30" r="24" fill="#e3e9f7" /><circle id="sd0" cx="30" cy="30" r="24" fill="#2f6bff" /><circle cx="92" cy="30" r="24" fill="#e3e9f7" /><circle id="sd1" cx="92" cy="30" r="24" fill="#2f6bff" /><circle cx="154" cy="30" r="24" fill="#e3e9f7" /><circle id="sd2" cx="154" cy="30" r="24" fill="#2f6bff" /><circle cx="216" cy="30" r="24" fill="#e3e9f7" /><circle id="sd3" cx="216" cy="30" r="24" fill="#2f6bff" /><circle cx="278" cy="30" r="24" fill="#e3e9f7" /><circle id="sd4" cx="278" cy="30" r="24" fill="#2f6bff" /><circle cx="340" cy="30" r="24" fill="#e3e9f7" /><circle id="sd5" cx="340" cy="30" r="24" fill="#2f6bff" /><circle cx="402" cy="30" r="24" fill="#e3e9f7" /><circle id="sd6" cx="402" cy="30" r="24" fill="#2f6bff" /></svg>
+    </div>
+    <div id="sv-chip" class="chip">&#10004; rasa jauh lebih baik!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slideIn = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, t);
+    const popIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, t);
+    const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
+    slideIn("#sv-card", 0.6);
+    tl.fromTo("#sv-n", { scale: 1.2 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.76);
+    for (let i = 0; i < 7; i++) popIn("#sd" + i, 2.8 + i * 0.09);
+    popIn("#sv-chip", 12.1);
+    out(["#sv-card", "#sv-chip"], 65.06);
+    window.__timelines["seven"] = tl;
+  </script>
+</template>

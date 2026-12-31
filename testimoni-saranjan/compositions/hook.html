@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/nunito-900.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito", sans-serif; color: #0f1b3d; }
+    .card { position: absolute; left: 120px; background: #ffffff; border-radius: 30px; box-shadow: 0 16px 38px rgba(10, 20, 50, 0.30); }
+    .chip { position: absolute; left: 120px; border-radius: 999px; padding: 10px 26px 11px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      box-shadow: 0 10px 24px rgba(10, 20, 50, 0.26); }
+    .av { position: absolute; border-radius: 50%; color: #ffffff; font-weight: 900; text-align: center; }
+    .t { position: absolute; white-space: nowrap; line-height: 1.1; }
+    .ib { position: absolute; border-radius: 34px; }
+    .ib svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #hk-chip { top: 300px; background: #2f6bff; color: #ffffff; font-size: 30px; letter-spacing: 0.06em; padding-left: 22px; }
+    #hk-chip svg { width: 176px; height: 36px; vertical-align: -6px; margin-right: 12px; }
+    #hk-card { top: 380px; width: 780px; height: 196px; }
+    #hk-ib { left: 24px; top: 24px; width: 148px; height: 148px; background: #ffe9e6; }
+    #hk-t1 { left: 200px; top: 34px; font-size: 30px; font-weight: 800; color: #6b7591; }
+    #hk-t2 { left: 200px; top: 70px; font-size: 50px; font-weight: 900; }
+    #hk-t3 { left: 200px; top: 132px; font-size: 34px; font-weight: 900; color: #ef5b4b; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-chip" class="chip"><svg viewBox="0 0 176 36" data-layout-ignore><path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(18 18) scale(0.52)" fill="#f6b40e" /><path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(52 18) scale(0.52)" fill="#f6b40e" /><path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(86 18) scale(0.52)" fill="#f6b40e" /><path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(120 18) scale(0.52)" fill="#f6b40e" /><path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(154 18) scale(0.52)" fill="#f6b40e" /></svg>TESTIMONI PESAKIT</div>
+    <div id="hk-card" class="card">
+      <div id="hk-ib" class="ib"><svg viewBox="0 0 148 148" data-layout-ignore>
+        <path id="hk-zap" pathLength="1" d="M84 22 L52 76 L78 76 L64 126 L100 64 L74 64 Z" fill="none" stroke="#ef5b4b" stroke-width="8" stroke-linejoin="round" />
+        <path id="hk-moon" d="M92 34 A44 44 0 1 0 116 102 A36 36 0 1 1 92 34 Z" fill="#0f1b3d" opacity="0" />
+        <g id="hk-z" opacity="0" fill="#ef5b4b" font-family="Nunito" font-weight="900"><text x="96" y="46" font-size="26">z</text><text x="110" y="30" font-size="20">z</text></g></svg></div>
+      <div id="hk-t1" class="t">kecederaan bahu</div>
+      <div id="hk-t2" class="t">bahu kanan terkehel</div>
+      <div id="hk-t3" class="t">&hellip; sampai masa tidur pun!</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slideIn = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, t);
+    const popIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, t);
+    const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
+    popIn("#hk-chip", 0.0);
+    slideIn("#hk-card", 0.3);
+    draw("#hk-zap", 0.5, 0.4);
+    tl.fromTo("#hk-card", { x: 0 }, { x: 7, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 4.82);
+    tl.to("#hk-zap", { opacity: 0, duration: 0.15 }, 6.2);
+    popIn("#hk-moon", 6.28); rise("#hk-z", 6.5);
+    rise("#hk-t3", 6.28);
+    out(["#hk-chip", "#hk-card"], 7.9399999999999995);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

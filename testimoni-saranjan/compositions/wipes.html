@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #wp0 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #2f6bff; }
+    #wp1 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0f1b3d; }
+    #wp2 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #2f6bff; }
+    #wp3 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0f1b3d; }
+  </style>
+  <div id="root" data-composition-id="wipes" data-width="1080" data-height="1920">
+    <div id="wp0" data-layout-ignore></div>
+    <div id="wp1" data-layout-ignore></div>
+    <div id="wp2" data-layout-ignore></div>
+    <div id="wp3" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#wp0", { clipPath: "inset(0 100% 0 0)" }, 0);
+tl.set("#wp1", { clipPath: "inset(0 100% 0 0)" }, 0);
+tl.set("#wp2", { clipPath: "inset(0 100% 0 0)" }, 0);
+tl.set("#wp3", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.fromTo("#wp0", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.2, ease: "power3.in" }, 10.90).to("#wp0", { clipPath: "inset(0 0 0 100%)", duration: 0.24, ease: "power3.out" }, 11.10);
+    tl.fromTo("#wp1", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.2, ease: "power3.in" }, 26.80).to("#wp1", { clipPath: "inset(0 100% 0 0)", duration: 0.24, ease: "power3.out" }, 27.00);
+    tl.fromTo("#wp2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.2, ease: "power3.in" }, 51.10).to("#wp2", { clipPath: "inset(0 0 0 100%)", duration: 0.24, ease: "power3.out" }, 51.30);
+    tl.fromTo("#wp3", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.2, ease: "power3.in" }, 79.90).to("#wp3", { clipPath: "inset(0 100% 0 0)", duration: 0.24, ease: "power3.out" }, 80.10);
+    window.__timelines["wipes"] = tl;
+  </script>
+</template>

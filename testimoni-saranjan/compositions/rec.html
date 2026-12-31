@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/nunito-900.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito", sans-serif; color: #0f1b3d; }
+    .card { position: absolute; left: 120px; background: #ffffff; border-radius: 30px; box-shadow: 0 16px 38px rgba(10, 20, 50, 0.30); }
+    .chip { position: absolute; left: 120px; border-radius: 999px; padding: 10px 26px 11px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      box-shadow: 0 10px 24px rgba(10, 20, 50, 0.26); }
+    .av { position: absolute; border-radius: 50%; color: #ffffff; font-weight: 900; text-align: center; }
+    .t { position: absolute; white-space: nowrap; line-height: 1.1; }
+    .ib { position: absolute; border-radius: 34px; }
+    .ib svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #rc-card { top: 380px; width: 780px; height: 236px; }
+    #rc-k { left: 34px; top: 30px; font-size: 30px; font-weight: 800; color: #6b7591; }
+    #rc-n { left: 34px; top: 66px; font-size: 52px; font-weight: 900; color: #2f6bff; }
+    #rc-s { position: absolute; left: 34px; top: 150px; width: 340px; height: 68px; overflow: visible; }
+    #rc-v { left: 400px; top: 158px; font-size: 46px; font-weight: 900; }
+    #rc-chip { top: 300px; background: #0f1b3d; color: #ffffff; font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="rec" data-width="1080" data-height="1920">
+    <div id="rc-chip" class="chip">ada injury? datang ke sini</div>
+    <div id="rc-card" class="card">
+      <div id="rc-k" class="t">terima kasih</div>
+      <div id="rc-n" class="t">Urban Sports &amp; Rehab</div>
+      <svg id="rc-s" viewBox="0 0 340 68" data-layout-ignore><path id="rs0" d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(34 34)" fill="#f6b40e" /><path id="rs1" d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(104 34)" fill="#f6b40e" /><path id="rs2" d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(174 34)" fill="#f6b40e" /><path id="rs3" d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(244 34)" fill="#f6b40e" /><path id="rs4" d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" transform="translate(314 34)" fill="#f6b40e" /></svg>
+      <div id="rc-v" class="t">5.0</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slideIn = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, t);
+    const popIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, t);
+    const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
+    slideIn("#rc-card", 1.6);
+    for (let i = 0; i < 5; i++) tl.fromTo("#rs" + i, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 4.16 + i * 0.12);
+    rise("#rc-v", 4.8);
+    popIn("#rc-chip", 7.0);
+    out(["#rc-card", "#rc-chip"], 92.49000000000001);
+    window.__timelines["rec"] = tl;
+  </script>
+</template>

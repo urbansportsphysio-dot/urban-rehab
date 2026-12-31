@@ -63,3 +63,8 @@ front-desk/renders/
 front-desk/.media/
 !front-desk/assets/**
 *-final-nocover.mp4
+.media-in12/
+testimoni-saranjan/.hyperframes/
+testimoni-saranjan/renders/
+testimoni-saranjan/.media/
+!testimoni-saranjan/assets/**

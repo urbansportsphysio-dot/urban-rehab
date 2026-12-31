@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
+    @font-face { font-family: "Nunito"; font-weight: 900; src: url("assets/fonts/nunito-900.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito", sans-serif; color: #0f1b3d; }
+    .card { position: absolute; left: 120px; background: #ffffff; border-radius: 30px; box-shadow: 0 16px 38px rgba(10, 20, 50, 0.30); }
+    .chip { position: absolute; left: 120px; border-radius: 999px; padding: 10px 26px 11px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      box-shadow: 0 10px 24px rgba(10, 20, 50, 0.26); }
+    .av { position: absolute; border-radius: 50%; color: #ffffff; font-weight: 900; text-align: center; }
+    .t { position: absolute; white-space: nowrap; line-height: 1.1; }
+    .ib { position: absolute; border-radius: 34px; }
+    .ib svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #in-card { top: 380px; width: 780px; height: 196px; }
+    #in-av { left: 26px; top: 26px; width: 144px; height: 144px; line-height: 144px; font-size: 56px; background: #2f6bff; }
+    #in-n { left: 200px; top: 40px; font-size: 52px; font-weight: 900; }
+    #in-s { left: 200px; top: 110px; font-size: 32px; font-weight: 800; color: #6b7591; }
+    #in-b { position: absolute; left: 200px; top: 154px; width: 210px; height: 14px; border-radius: 7px; background: #0f1b3d; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="in-card" class="card">
+      <div id="in-av" class="av">SR</div>
+      <div id="in-n" class="t">Saranjan Rajindran</div>
+      <div id="in-s" class="t">atlet taekwondo</div>
+      <div id="in-b"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slideIn = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, t);
+    const popIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, t);
+    const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
+    const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
+    slideIn("#in-card", 0.22);
+    popIn("#in-av", 0.3);
+    rise("#in-s", 2.26);
+    tl.fromTo("#in-b", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 2.4);
+    out(["#in-card"], 10.84);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
