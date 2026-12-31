@@ -17,3 +17,4 @@ WA0009 = front-desk shot, WA0008 = treatment-room shot. Both are mimed (room sou
 - renders/front-desk-final.mp4 — 1080×1920, 30 fps, 17.1 s, -14.0 LUFS, peak -1.1 dB (same as draft 1, approved).
 - thumbnail/cover_916.jpg + cover_34.jpg (both laughing, 5.6 s, "CARA PESAKIT CAKAP: / FRONT DESK VS FISIO").
 - CAPTION-TIKTOK.md.
+- Owner asked for the thumbnail inside the video: renders/front-desk-final.mp4 now opens on cover_916.jpg for 0.4 s (12 frames) before the skit, and carries the cover as embedded cover art. 17.5 s, -14.1 LUFS, peak -1.1 dB.
