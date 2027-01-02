@@ -29,3 +29,8 @@ Cut = 95.16 s talk + 3.9 s end card = 99.06 s (draft 2). Scripts: `cut.py` (cut 
 - `cut.py`: `KEEP_END` labels keep their hand-set end (no auto-extend into the next filler).
 - Card + caption: Ms. Yamuna, avatar MY. Captions rebuilt from the new transcript (`talk_words.json`) with the sentence marks restored.
 - All card/sfx/b-roll/camera times moved to the new cut by word anchors.
+
+## Delivered (2027-01-02, owner: "Render final")
+- `renders/testimoni-saranjan-final.mp4`: 1080×1920, 99.47 s = 0.4 s cover + 95.16 s talk + 3.9 s end card; -13.1 LUFS, peak -1.0 dB; cover embedded as attached_pic (`prepend_cover.sh`). No-cover copy: `renders/testimoni-saranjan-final-nocover.mp4` (not committed).
+- Thumbnail `thumbnail/cover_916.jpg` + `cover_34.jpg`: frame at talk 66.3 s ("I feel so much better"), face 536/922, zoom 1.35, "FISIO BERSAMA URBAN" / "BAHU TERKEHEL 4 TAHUN" / "7 HARI DAH LEBIH BAIK!".
+- `CAPTION-TIKTOK.md` written.
