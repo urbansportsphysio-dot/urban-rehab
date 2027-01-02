@@ -32,12 +32,12 @@
     const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
-    slideIn("#gn-card", 0.1);
-    rise("#g1", 0.5); draw("#g1k path", 0.65, 0.3);
-    rise("#g2", 3.7); draw("#g2k path", 3.85, 0.3);
-    rise("#g3", 9.26); draw("#g3k path", 9.41, 0.3);
-    rise("#g4", 14.14); draw("#g4k path", 14.290000000000001, 0.3);
-    out(["#gn-card"], 79.83999999999999);
+    slideIn("#gn-card", 0.12);
+    rise("#g1", 0.52); draw("#g1k path", 0.67, 0.3);
+    rise("#g2", 3.72); draw("#g2k path", 3.87, 0.3);
+    rise("#g3", 9.72); draw("#g3k path", 9.870000000000001, 0.3);
+    rise("#g4", 14.46); draw("#g4k path", 14.610000000000001, 0.3);
+    out(["#gn-card"], 82.3);
     window.__timelines["gains"] = tl;
   </script>
 </template>

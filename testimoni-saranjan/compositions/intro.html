@@ -31,11 +31,11 @@
     const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
-    slideIn("#in-card", 0.22);
+    slideIn("#in-card", 0.24);
     popIn("#in-av", 0.3);
-    rise("#in-s", 2.26);
-    tl.fromTo("#in-b", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 2.4);
-    out(["#in-card"], 10.84);
+    rise("#in-s", 2.24);
+    tl.fromTo("#in-b", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 2.38);
+    out(["#in-card"], 10.44);
     window.__timelines["intro"] = tl;
   </script>
 </template>

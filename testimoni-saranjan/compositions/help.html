@@ -29,8 +29,8 @@
       <div id="hp-n" class="t">Urban Sports &amp; Rehab</div>
     </div>
     <div id="dr-card" class="card">
-      <div id="dr-av" class="av">DY</div>
-      <div id="dr-n" class="t">Dr. Yamuna</div>
+      <div id="dr-av" class="av">MY</div>
+      <div id="dr-n" class="t">Ms. Yamuna</div>
       <svg id="dr-v" viewBox="-25 -25 50 50" data-layout-ignore><circle r="23" fill="#2f6bff" /><g transform="scale(0.95)"><path pathLength="1" d="M-12 1 L-4 9 L13 -9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
       <div id="dr-s" class="t">fisioterapis, Urban Sports</div>
     </div>
@@ -42,12 +42,12 @@
     const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
-    popIn("#hp-chip", 4.86);
-    out(["#hp-chip"], 8.8);
-    slideIn("#hp-card", 9.1); draw("#hp-pp", 9.2, 0.5);
-    out(["#hp-card"], 11.6);
-    slideIn("#dr-card", 11.9); popIn("#dr-av", 12.0); popIn("#dr-v", 13.4);
-    out(["#dr-card"], 41.74);
+    popIn("#hp-chip", 4.28);
+    out(["#hp-chip"], 7.86);
+    slideIn("#hp-card", 8.26); draw("#hp-pp", 8.32, 0.5);
+    out(["#hp-card"], 10.42);
+    slideIn("#dr-card", 10.72); popIn("#dr-av", 10.82); popIn("#dr-v", 12.2);
+    out(["#dr-card"], 45.35);
     window.__timelines["help"] = tl;
   </script>
 </template>

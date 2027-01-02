@@ -29,11 +29,11 @@
     const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
-    slideIn("#pl-card", 0.3);
-    rise("#pl1", 0.62); draw("#pl1k path", 0.77, 0.3);
-    rise("#pl2", 2.04); draw("#pl2k path", 2.19, 0.3);
-    rise("#pl3", 6.14); draw("#pl3k path", 6.29, 0.3);
-    out(["#pl-card"], 51.04);
+    slideIn("#pl-card", -0.17);
+    rise("#pl1", 0.17); draw("#pl1k path", 0.32, 0.3);
+    rise("#pl2", 1.57); draw("#pl2k path", 1.72, 0.3);
+    rise("#pl3", 5.33); draw("#pl3k path", 5.48, 0.3);
+    out(["#pl-card"], 53.54);
     window.__timelines["plan"] = tl;
   </script>
 </template>

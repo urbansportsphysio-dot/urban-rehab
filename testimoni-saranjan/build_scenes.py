@@ -1,7 +1,7 @@
 import json, html as H
 P='/home/user/urban-rehab/testimoni-saranjan'; OUT=P+'/compositions/'
 BLUE='#2f6bff'; NAVY='#0f1b3d'; GOLD='#f6b40e'; CORAL='#ef5b4b'; GREEN='#17a05d'; GREY='#6b7591'; SOFT='#eaf0ff'
-E=92.73
+E=95.16
 HEAD='''<template>
   <style>
     @font-face { font-family: "Nunito"; font-weight: 800; src: url("assets/fonts/nunito-800.woff2") format("woff2"); }
@@ -36,7 +36,7 @@ def scene(id, css, body, js):
 STAR='M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z'
 def tick(c, sw=7): return f'<path pathLength="1" d="M-12 1 L-4 9 L13 -9" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" />'
 smallstars=''.join(f'<path d="{STAR}" transform="translate({18+i*34} 18) scale(0.52)" fill="{GOLD}" />' for i in range(5))
-BEATS=[('hook',0),('intro',8.2),('injury',11.1),('help',27.0),('plan',42.0),('seven',51.3),('gains',65.3),('rec',80.1)]
+BEATS=[('hook',0),('intro',7.82),('injury',10.7),('help',31.88),('plan',45.61),('seven',53.8),('gains',67.44),('rec',82.56)]
 def L(b,t): return round(t-dict(BEATS)[b],2)
 def end(b):
     i=[x[0] for x in BEATS].index(b); return BEATS[i+1][1] if i+1<len(BEATS) else E
@@ -62,10 +62,10 @@ f'''    <div id="hk-chip" class="chip"><svg viewBox="0 0 176 36" data-layout-ign
 f'''    popIn("#hk-chip", 0.0);
     slideIn("#hk-card", 0.3);
     draw("#hk-zap", 0.5, 0.4);
-    tl.fromTo("#hk-card", {{ x: 0 }}, {{ x: 7, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }}, {L('hook',4.82)});
-    tl.to("#hk-zap", {{ opacity: 0, duration: 0.15 }}, {L('hook',6.2)});
-    popIn("#hk-moon", {L('hook',6.28)}); rise("#hk-z", {L('hook',6.5)});
-    rise("#hk-t3", {L('hook',6.28)});
+    tl.fromTo("#hk-card", {{ x: 0 }}, {{ x: 7, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }}, {L('hook',4.94)});
+    tl.to("#hk-zap", {{ opacity: 0, duration: 0.15 }}, {L('hook',6.3)});
+    popIn("#hk-moon", {L('hook',6.38)}); rise("#hk-z", {L('hook',6.6)});
+    rise("#hk-t3", {L('hook',6.38)});
     out(["#hk-chip", "#hk-card"], {end('hook')-0.26});''')
 
 # 2) intro 7.2-11.1: name card
@@ -80,10 +80,10 @@ scene('intro',f'''    #in-card {{ top: 380px; width: 780px; height: 196px; }}
       <div id="in-s" class="t">atlet taekwondo</div>
       <div id="in-b"></div>
     </div>''',
-f'''    slideIn("#in-card", {L('intro',8.42)});
-    popIn("#in-av", {L('intro',8.5)});
-    rise("#in-s", {L('intro',10.46)});
-    tl.fromTo("#in-b", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "expo.out" }}, {L('intro',10.6)});
+f'''    slideIn("#in-card", {L('intro',8.06)});
+    popIn("#in-av", {L('intro',8.12)});
+    rise("#in-s", {L('intro',10.06)});
+    tl.fromTo("#in-b", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "expo.out" }}, {L('intro',10.2)});
     out(["#in-card"], {end('intro')-0.26});''')
 
 # 3) injury 11.1-27.0: 4 years of pain, strength drops
@@ -102,12 +102,12 @@ f'''    <div id="ij-card" class="card">
         <path id="ij-line" pathLength="1" d="M20 22 L110 34 L190 56 L260 70 L318 88" fill="none" stroke="{CORAL}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
         <path id="ij-ah" d="M300 74 L322 90 L296 96" fill="none" stroke="{CORAL}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0" /></svg>
     </div>''',
-f'''    slideIn("#ij-card", {L('injury',14.64)});
-    ["1", "2", "3", "4"].forEach((n, i) => tl.set("#ij-num", {{ textContent: n }}, {L('injury',18.9)} + i * 0.14));
-    tl.fromTo("#ij-num", {{ scale: 1.25 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2)" }}, {L('injury',19.32)});
-    tl.fromTo(["#ij-r", "#ij-g"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {L('injury',24.7)});
-    draw("#ij-line", {L('injury',25.58)}, 0.9);
-    tl.to("#ij-ah", {{ opacity: 1, duration: 0.12 }}, {L('injury',26.4)});
+f'''    slideIn("#ij-card", {L('injury',14.08)});
+    ["1", "2", "3", "4"].forEach((n, i) => tl.set("#ij-num", {{ textContent: n }}, {L('injury',18.74)} + i * 0.14));
+    tl.fromTo("#ij-num", {{ scale: 1.25 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2)" }}, {L('injury',19.16)});
+    tl.fromTo(["#ij-r", "#ij-g"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {L('injury',25)});
+    draw("#ij-line", {L('injury',25.86)}, 0.9);
+    tl.to("#ij-ah", {{ opacity: 1, duration: 0.12 }}, {L('injury',26.66)});
     out(["#ij-card"], {end('injury')-0.26});''')
 
 # 4) help 27.0-42.0: seek help → found Urban → Dr. Yamuna
@@ -128,26 +128,26 @@ f'''    <div id="hp-chip" class="chip">cari bantuan profesional</div>
       <div id="hp-n" class="t">Urban Sports &amp; Rehab</div>
     </div>
     <div id="dr-card" class="card">
-      <div id="dr-av" class="av">DY</div>
-      <div id="dr-n" class="t">Dr. Yamuna</div>
+      <div id="dr-av" class="av">MY</div>
+      <div id="dr-n" class="t">Ms. Yamuna</div>
       <svg id="dr-v" viewBox="-25 -25 50 50" data-layout-ignore><circle r="23" fill="{BLUE}" /><g transform="scale(0.95)">{tick('#ffffff', 6)}</g></svg>
       <div id="dr-s" class="t">fisioterapis, Urban Sports</div>
     </div>''',
-f'''    popIn("#hp-chip", {L('help',31.86)});
-    out(["#hp-chip"], {L('help',35.8)});
-    slideIn("#hp-card", {L('help',36.1)}); draw("#hp-pp", {L('help',36.2)}, 0.5);
-    out(["#hp-card"], {L('help',38.6)});
-    slideIn("#dr-card", {L('help',38.9)}); popIn("#dr-av", {L('help',39.0)}); popIn("#dr-v", {L('help',40.4)});
+f'''    popIn("#hp-chip", {L('help',36.16)});
+    out(["#hp-chip"], {L('help',39.74)});
+    slideIn("#hp-card", {L('help',40.14)}); draw("#hp-pp", {L('help',40.2)}, 0.5);
+    out(["#hp-card"], {L('help',42.3)});
+    slideIn("#dr-card", {L('help',42.6)}); popIn("#dr-av", {L('help',42.7)}); popIn("#dr-v", {L('help',44.08)});
     out(["#dr-card"], {end('help')-0.26});''')
 
 # 5) plan 42.0-51.3 (over the first rehab clip): consult → diagnosis → plan, ticked off
-rows=[('pl1','konsultasi',42.62),('pl2','diagnosis',44.04),('pl3','pelan rawatan',48.14)]
+rows=[('pl1','konsultasi',45.78),('pl2','diagnosis',47.18),('pl3','pelan rawatan',50.94)]
 css=f'''    #pl-card {{ top: 300px; width: 600px; height: 236px; }}
     .pl-r {{ position: absolute; left: 30px; height: 60px; }}
     .pl-r svg {{ position: absolute; left: 0; top: 4px; width: 52px; height: 52px; overflow: visible; }}
     .pl-r .t {{ left: 72px; top: 6px; font-size: 40px; font-weight: 900; }}'''
 body='    <div id="pl-card" class="card">\n'+'\n'.join(f'      <div id="{i}" class="pl-r" style="top: {28+n*66}px;"><svg viewBox="-26 -26 52 52" data-layout-ignore><circle r="24" fill="{SOFT}" /><g id="{i}k">{tick(BLUE)}</g></svg><div class="t">{t}</div></div>' for n,(i,t,_) in enumerate(rows))+'\n    </div>'
-js=[f'    slideIn("#pl-card", {L("plan",42.3)});']
+js=[f'    slideIn("#pl-card", {L("plan",45.44)});']
 for i,t,at in rows: js.append(f'    rise("#{i}", {L("plan",at)}); draw("#{i}k path", {L("plan",at)+0.15}, 0.3);')
 js.append(f'    out(["#pl-card"], {end("plan")-0.26});')
 scene('plan',css,body,'\n'.join(js))
@@ -165,21 +165,21 @@ f'''    <div id="sv-card" class="card">
       <svg id="sv-d" viewBox="0 0 430 60" data-layout-ignore>{dots}</svg>
     </div>
     <div id="sv-chip" class="chip">&#10004; rasa jauh lebih baik!</div>''',
-f'''    slideIn("#sv-card", {L('seven',51.9)});
-    tl.fromTo("#sv-n", {{ scale: 1.2 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2)" }}, {L('seven',54.06)});
-    for (let i = 0; i < 7; i++) popIn("#sd" + i, {L('seven',54.1)} + i * 0.09);
-    popIn("#sv-chip", {L('seven',63.4)});
+f'''    slideIn("#sv-card", {L('seven',54.06)});
+    tl.fromTo("#sv-n", {{ scale: 1.2 }}, {{ scale: 1, duration: 0.3, ease: "back.out(2)" }}, {L('seven',56.22)});
+    for (let i = 0; i < 7; i++) popIn("#sd" + i, {L('seven',56.26)} + i * 0.09);
+    popIn("#sv-chip", {L('seven',65.72)});
     out(["#sv-card", "#sv-chip"], {end('seven')-0.24});''')
 
 # 7) gains 64.62-80.1: checklist grows as he lists them
-gl=[('g1','kawalan pergerakan',65.80),('g2','lebih kuat',69.00),('g3','bahu lebih stabil',74.56),('g4','lebih yakin',79.44)]
+gl=[('g1','kawalan pergerakan',67.96),('g2','lebih kuat',71.16),('g3','bahu lebih stabil',77.16),('g4','lebih yakin',81.9)]
 css=f'''    #gn-card {{ top: 300px; width: 640px; height: 330px; }}
     #gn-k {{ left: 30px; top: 24px; font-size: 30px; font-weight: 800; color: {GREY}; }}
     .gn-r {{ position: absolute; left: 30px; height: 60px; }}
     .gn-r svg {{ position: absolute; left: 0; top: 4px; width: 52px; height: 52px; overflow: visible; }}
     .gn-r .t {{ left: 72px; top: 6px; font-size: 40px; font-weight: 900; }}'''
 body='    <div id="gn-card" class="card">\n      <div id="gn-k" class="t">selepas 7 hari</div>\n'+'\n'.join(f'      <div id="{i}" class="gn-r" style="top: {70+n*64}px;"><svg viewBox="-26 -26 52 52" data-layout-ignore><circle r="24" fill="{GREEN}" /><g id="{i}k">{tick("#ffffff")}</g></svg><div class="t">{t}</div></div>' for n,(i,t,_) in enumerate(gl))+'\n    </div>'
-js=[f'    slideIn("#gn-card", {L("gains",65.4)});']+[f'    rise("#{i}", {L("gains",at)}); draw("#{i}k path", {L("gains",at)+0.15}, 0.3);' for i,t,at in gl]+[f'    out(["#gn-card"], {end("gains")-0.26});']
+js=[f'    slideIn("#gn-card", {L("gains",67.56)});']+[f'    rise("#{i}", {L("gains",at)}); draw("#{i}k path", {L("gains",at)+0.15}, 0.3);' for i,t,at in gl]+[f'    out(["#gn-card"], {end("gains")-0.26});']
 scene('gains',css,'\n'.join([body]),'\n'.join(js))
 
 # 8) recommend 80.1-92.73: seal card + 5 stars, then "ada injury? datang ke sini"
@@ -197,23 +197,34 @@ f'''    <div id="rc-chip" class="chip">ada injury? datang ke sini</div>
       <svg id="rc-s" viewBox="0 0 340 68" data-layout-ignore>{bigstars}</svg>
       <div id="rc-v" class="t">5.0</div>
     </div>''',
-f'''    slideIn("#rc-card", {L('rec',81.7)});
-    for (let i = 0; i < 5; i++) tl.fromTo("#rs" + i, {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, {L('rec',84.26)} + i * 0.12);
-    rise("#rc-v", {L('rec',84.9)});
-    popIn("#rc-chip", {L('rec',87.1)});
+f'''    slideIn("#rc-card", {L('rec',84.16)});
+    for (let i = 0; i < 5; i++) tl.fromTo("#rs" + i, {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }}, {L('rec',86.7)} + i * 0.12);
+    rise("#rc-v", {L('rec',87.38)});
+    popIn("#rc-chip", {L('rec',89.48)});
     out(["#rc-card", "#rc-chip"], {end('rec')-0.24});''')
 
 # captions: his English words, white pill, words darken as he says them, key words in blue
-D=json.load(open('/home/user/urban-rehab/.work/v12/raw16.json'))
+D=json.load(open('/home/user/urban-rehab/testimoni-saranjan/talk_words.json'))
 W=[{'text':w['word'].strip(),'start':w['start'],'end':w['end']} for s in D['segments'] for w in s['words']]
 for w in W:
-    if w['text']=='Clinic.': w['text']='Centre.'
-EM={'dislocated','shoulder','sleep.','Saranjan','Rajindran','Taekwondo','athlete.','injury','four','years.','pain,','strength','professional','help.','Urban','Sports','Rehab','Centre.','Dr.','Yamuna,','plan','seven','days.','better.','control','intact','loose.','confident','recommend','best'}
+    if w['text'] in ('Clinic.','Clinic'): w['text']='Centre.'
+    if w['text']=='Dr.': w['text']='Ms.'
+# this transcript lost most sentence marks: put them back so caption groups end with the sentence
+KEEP={'I',"I'm","I've",'Saranjan','Rajindran','Taekwondo','Urban','Sports','Rehab','Centre.','Ms.','Yamuna,','Yamuna'}
+for i,w in enumerate(W[:-1]):
+    if W[i+1]['text'][:1].isupper() and W[i+1]['text'] not in KEEP and w['text'][-1] not in '.,?!': w['text']+='.'
+FIX={('athlete',0):'athlete.',('here',0):'here.',('days',0):'days.',('training',0):'training,',('better',1):'better.',('better',2):'better',('better',3):'better,',('now',0):'now.',
+     ('loose',0):'loose.',('well',0):'well.',('guys',0):'guys.',('4',0):'four',('7',0):'seven',('7',1):'seven',('years',0):'years'}
+seen={}
+for w in W:
+    b=w['text'].rstrip('.,?!'); k=(b,seen.get(b,0)); seen[b]=k[1]+1
+    if k in FIX: w['text']=FIX[k]
+EM={'dislocated','shoulder','sleep.','Saranjan','Rajindran','Taekwondo','athlete.','injury','four','years','pain,','strength','professional','help.','Urban','Sports','Rehab','Centre.','Ms.','Yamuna,','plan','seven','days.','better.','control','intact','loose.','confident','recommend','best'}
 groups=[];cur=[]
 for w in W:
     if cur:
         txt=' '.join(x['text'] for x in cur+[w])
-        if len(txt)>24 or cur[-1]['text'][-1:] in '.?!,' or w['start']-cur[-1]['end']>0.5: groups.append(cur);cur=[]
+        if len(txt)>24 or (cur[-1]['text'][-1:] in '.?!,' and cur[-1]['text']!='Ms.') or w['start']-cur[-1]['end']>0.5: groups.append(cur);cur=[]
     cur.append(w)
 groups.append(cur)
 mk=[];data=[];wid=0
@@ -259,7 +270,7 @@ open(OUT+'captions.html','w').write(f'''<template>
 print('caption groups',len(groups))
 
 # brand wipes between chapters (blue/navy), like the testimonial family
-WIPES=[(11.1,BLUE,'l'),(27.0,NAVY,'r'),(51.3,BLUE,'l'),(80.1,NAVY,'r')]
+WIPES=[(10.7,BLUE,'l'),(31.88,NAVY,'r'),(53.8,BLUE,'l'),(82.56,NAVY,'r')]
 wcss='\n'.join(f'    #wp{i} {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: {c}; }}' for i,(t,c,d) in enumerate(WIPES))
 wbody='\n'.join(f'    <div id="wp{i}" data-layout-ignore></div>' for i in range(len(WIPES)))
 wjs=[]
@@ -285,17 +296,17 @@ open(OUT+'wipes.html','w').write(f'''<template>
 ''')
 
 # index
-BROLL=[('br1','WA0034',0.3,42.0,51.3),('br2','WA0035',1.0,57.1,64.62),('br3','WA0036',0.2,64.62,71.0)]
+BROLL=[('br1','WA0034',0.3,45.61,53.8),('br2','WA0035',1.0,58.9,66.62),('br3','WA0036',0.2,66.62,73.14)]
 hosts='\n'.join(f'      <div id="{b}" data-composition-id="{b}" data-composition-src="compositions/{b}.html" data-start="{s}" data-duration="{end(b)-s:.2f}" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>' for b,s in BEATS)
 brolls='\n'.join(f'        <video id="{i}" class="clip" src="assets/{f.lower()}.mp4" data-start="{a}" data-duration="{b-a:.2f}" data-media-start="{ms}" data-track-index="1" muted playsinline></video>' for i,f,ms,a,b in BROLL)
-SFX=[('chip','pop-ui',0.0,0.72,0.3),('hk','whoosh-short',0.25,0.57,0.24),('zap','click-soft',0.5,0.37,0.3),('shake','pop',4.82,0.7,0.3),('moon','sparkle',6.28,1.8,0.26),
- ('in','whoosh-short',8.38,0.57,0.24),('in-av','pop-ui',8.5,0.72,0.26),('ij','whoosh-short',14.6,0.57,0.24)]
-SFX+=[(f'ij{i}','click-soft',18.9+i*0.14,0.37,0.3) for i in range(4)]
-SFX+=[('ijd','whoosh-short',25.5,0.57,0.2),('hp','pop-ui',31.86,0.72,0.3),('pin','whoosh-short',36.05,0.57,0.24),('dr','whoosh-short',38.85,0.57,0.24),('drv','ping',40.4,1.32,0.28),
- ('pl','whoosh-short',42.25,0.57,0.22)]+[(f'pl{n}','click-soft',at+0.12,0.37,0.32) for n,at in enumerate([42.62,44.04,48.14])]
-SFX+=[('sv','whoosh-short',51.85,0.57,0.24)]+[(f'sd{i}','click-soft',54.1+i*0.09,0.37,0.26) for i in range(7)]+[('svc','sparkle',63.4,1.8,0.3),
- ('gn','whoosh-short',65.35,0.57,0.22)]+[(f'gn{n}','pop-ui',at,0.72,0.28) for n,at in enumerate([65.80,69.00,74.56,79.44])]
-SFX+=[('rc','whoosh-short',81.65,0.57,0.24)]+[(f'rs{i}','click-soft',84.26+i*0.12,0.37,0.3) for i in range(5)]+[('rsp','sparkle',84.9,1.8,0.3),('rcc','notification',87.1,2.46,0.24),
+SFX=[('chip','pop-ui',0,0.72,0.3),('hk','whoosh-short',0.25,0.57,0.24),('zap','click-soft',0.5,0.37,0.3),('shake','pop',4.94,0.7,0.3),('moon','sparkle',6.38,1.8,0.26),
+ ('in','whoosh-short',8,0.57,0.24),('in-av','pop-ui',8.12,0.72,0.26),('ij','whoosh-short',14.04,0.57,0.24)]
+SFX+=[(f'ij{i}','click-soft',18.74+i*0.14,0.37,0.3) for i in range(4)]
+SFX+=[('ijd','whoosh-short',25.78,0.57,0.2),('hp','pop-ui',36.16,0.72,0.3),('pin','whoosh-short',40.09,0.57,0.24),('dr','whoosh-short',42.55,0.57,0.24),('drv','ping',44.08,1.32,0.28),
+ ('pl','whoosh-short',45.39,0.57,0.22)]+[(f'pl{n}','click-soft',at+0.12,0.37,0.32) for n,at in enumerate([45.78,47.18,50.94])]
+SFX+=[('sv','whoosh-short',54.01,0.57,0.24)]+[(f'sd{i}','click-soft',56.26+i*0.09,0.37,0.26) for i in range(7)]+[('svc','sparkle',65.72,1.8,0.3),
+ ('gn','whoosh-short',67.49,0.57,0.22)]+[(f'gn{n}','pop-ui',at,0.72,0.28) for n,at in enumerate([67.96,71.16,77.16,81.9])]
+SFX+=[('rc','whoosh-short',84.11,0.57,0.24)]+[(f'rs{i}','click-soft',86.7+i*0.12,0.37,0.3) for i in range(5)]+[('rsp','sparkle',87.38,1.8,0.3),('rcc','notification',89.48,2.46,0.24),
  ('end','whoosh-short',E+0.05,0.57,0.4),('wa','pop',E+1.36,0.7,0.42)]
 SFX+=[(f'wp{i}','whoosh-short',t-0.24,0.57,0.38) for i,(t,c,d) in enumerate(WIPES)]
 lanes={};rows=[]
@@ -303,7 +314,7 @@ for sid,f,st,du,vo in SFX:
     for ln in range(7,20):
         if all(st>=e+0.01 or st+du<=s for s,e in lanes.get(ln,[])): lanes.setdefault(ln,[]).append((st,st+du)); break
     rows.append(f'      <audio id="sfx-{sid}" src="assets/sfx/{f}.mp3" data-start="{st:.2f}" data-duration="{du}" data-track-index="{ln}" data-volume="{vo}"></audio>')
-TAKES=[(0,1),(8.2,1.06),(11.1,1),(20.0,1.06),(27.0,1),(33.3,1.06),(37.9,1),(51.3,1.06),(71.0,1),(76.0,1.06),(80.1,1),(85.4,1.06)]
+TAKES=[(0,1),(7.82,1.06),(10.7,1),(20.6,1.06),(31.88,1),(37.58,1.06),(41.82,1),(53.8,1.06),(73.14,1),(78.6,1.06),(82.56,1),(87.8,1.06)]
 cam=[]
 for i,(t,s) in enumerate(TAKES):
     nx=TAKES[i+1][0] if i+1<len(TAKES) else E

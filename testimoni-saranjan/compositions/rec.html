@@ -34,10 +34,10 @@
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
     slideIn("#rc-card", 1.6);
-    for (let i = 0; i < 5; i++) tl.fromTo("#rs" + i, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 4.16 + i * 0.12);
-    rise("#rc-v", 4.8);
-    popIn("#rc-chip", 7.0);
-    out(["#rc-card", "#rc-chip"], 92.49000000000001);
+    for (let i = 0; i < 5; i++) tl.fromTo("#rs" + i, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 4.14 + i * 0.12);
+    rise("#rc-v", 4.82);
+    popIn("#rc-chip", 6.92);
+    out(["#rc-card", "#rc-chip"], 94.92);
     window.__timelines["rec"] = tl;
   </script>
 </template>

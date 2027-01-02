@@ -35,13 +35,13 @@
     const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, t);
     const out = (sels, t) => tl.to(sels, { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" }, t);
     const draw = (sel, t, d) => tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.out" }, t);
-    slideIn("#ij-card", 3.54);
-    ["1", "2", "3", "4"].forEach((n, i) => tl.set("#ij-num", { textContent: n }, 7.8 + i * 0.14));
-    tl.fromTo("#ij-num", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 8.22);
-    tl.fromTo(["#ij-r", "#ij-g"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.6);
-    draw("#ij-line", 14.48, 0.9);
-    tl.to("#ij-ah", { opacity: 1, duration: 0.12 }, 15.3);
-    out(["#ij-card"], 26.74);
+    slideIn("#ij-card", 3.38);
+    ["1", "2", "3", "4"].forEach((n, i) => tl.set("#ij-num", { textContent: n }, 8.04 + i * 0.14));
+    tl.fromTo("#ij-num", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 8.46);
+    tl.fromTo(["#ij-r", "#ij-g"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.3);
+    draw("#ij-line", 15.16, 0.9);
+    tl.to("#ij-ah", { opacity: 1, duration: 0.12 }, 15.96);
+    out(["#ij-card"], 31.619999999999997);
     window.__timelines["injury"] = tl;
   </script>
 </template>
